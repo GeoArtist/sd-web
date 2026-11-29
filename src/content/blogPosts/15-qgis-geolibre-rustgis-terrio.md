@@ -2,7 +2,7 @@
 id: 15
 title: QGIS, GeoLibre, RustGIS i terrio - cztery narzędzia GIS w jednym zestawieniu. Co wybrać do jakiej pracy?
 addDate: 2026-10-31
-modifyDate: 2026-10-31
+modifyDate: 2026-11-29
 keywords:
     - geodezja
     - gis
@@ -40,6 +40,21 @@ Artykuły sprzed tygodnia już wymagają dopisków:
 - **RustGIS 0.4.0 (25 października)** - mapa, którą można obracać i pochylać, z drapowaniem na terenie; Esri File Geodatabase czytana bez GDAL; odczyt tabel MySQL, MariaDB, SQL Server i Azure SQL na żywo; **otwieranie projektów QGIS jako map razem ze stylami warstw QML**; zapis COG; suwak czasu i kostki danych z trendami (test Manna-Kendalla, nachylenie Sena); **edycja wierzchołków**, złączenie przestrzenne, statystyki strefowe, IDW i kriging zwyczajny, bufory geodezyjne; klasy etykiet i etykiety wzdłuż linii; eksport kompozycji do SVG; agenci AI z umiejętnościami i podagentami. Dwie luki, które wytykaliśmy tydzień temu (brak edycji wierzchołków i brak spatial join), zostały zamknięte.
 - **terrio 0.5.0 (24 października)** - operacje geometryczne (bufor, nakładanie, agregacja, naprawa geometrii), warstwice, statystyki strefowe, zapytania SQL, sterownik GRIB, wielowątkowe WebAssembly. Benchmarki względem GDAL zostały po krytyce wycofane i zastąpione skromniejszymi, zweryfikowanymi liczbami. Opisaliśmy to w aktualizacji wpisu nr 14.
 - **QGIS** - wersja 4.4.0 była w harmonogramie na 30 października 2026 r., ale 31 października strona pobierania wciąż oferuje 4.2.3 i 3.44.15 LTR. Pierwszym LTR linii 4.x ma być 4.4.4 z marca 2027 r., do tego czasu do pracy produkcyjnej zalecane jest 3.44 LTR.
+________________________________________
+
+### 🔄 Aktualizacja z 29 listopada 2026 r.: QGIS 4.4
+QGIS 4.4.0 trafił do repozytorium projektu 20 listopada 2026 r., trzy tygodnie po pierwotnym terminie, razem z poprawkowym 3.44.16. Reszta wpisu opisuje stan z 31 października, a tutaj zbieramy to, co zmieniło się od tamtej pory.
+- **Dostępność** - 29 listopada strona pobierania QGIS nadal podaje 4.2.3 jako wersję bieżącą i 3.44.15 jako LTR. Wydanie 4.4.0 jest oznaczone w repozytorium, ale instalatorów na stronie jeszcze nie ogłoszono.
+- **LTR dopiero w marcu** - 4.4 jest kandydatem na wydanie długoterminowe. Według harmonogramu do repozytoriów LTR trafi jako 4.4.4 26 marca 2027 r., razem z QGIS 4.6.0. W październiku zespół podawał 5 marca. Do tego czasu wydaniem długoterminowym pozostaje 3.44.
+- **DB Manager poza programem** - wbudowany menedżer baz danych został usunięty. W jego miejscu QGIS pokazuje komunikat z odsyłaczem do wtyczki społecznościowej `db_manager_community`. Kto pracuje z PostGIS przez DB Manager, po przejściu na 4.4 powinien ją doinstalować.
+- **Hydrologia bez SAGA** - QGIS dostał własne wersje narzędzi SAGA: sieć rzeczną i zlewnie, kierunek spływu D8, rzędy Strahlera, obszar zasilania oraz interpolację funkcjami sklejanymi (thin plate spline). W naszym teście z wpisu o [pakietach Python z opengeos](/blog/16-opengeos-python-packages) SAGA z QGIS 3.40.2 liczyła hydrologię dziesięć razy wolniej niż Whitebox. Nowych algorytmów jeszcze nie mierzyliśmy.
+- **Dane** - eksport GeoJSON ma teraz profile do wyboru, w tym RFC 7946 i JSON-FG (o tym, czym RFC 7946 różni się od starszego wariantu GeoJSON, pisaliśmy we wpisie o [formatach danych przestrzennych](/blog/18-spatial-data-formats)). Kafle XYZ można zapisać do GeoPackage i w formacie WebP, a nowy algorytm czyści pokrycia poligonowe (wymaga GEOS 3.14).
+- **Kartografia i 3D** - rastry można rysować jako pole wektorowe (strzałki, linie prądu, chorągiewki wiatru), symbolizację 3D da się utworzyć z gotowej symbolizacji 2D, a etykiety zaznaczonych obiektów są wyróżnione na mapie.
+- **Automatyzacja** - projektant modeli podpowiada pasujące algorytmy, `qgis_process` pozwala wskazać profil użytkownika, a QGIS Server udostępnia JSON-FG i wymiar czasu w OGC API Features.
+
+Dla naszego zestawienia zmienia to niewiele. Test szybkości dotyczył GDAL z QGIS 3.40.2 i pozostaje aktualny, a rozmiaru instalatora 4.4 nie znamy, bo plików nie ma jeszcze na stronie pobierania. QGIS pozostaje narzędziem pierwszego wyboru.
+
+Pozostałe trzy narzędzia też mają nowe wersje: 29 listopada aktualne są GeoLibre 3.11.0, RustGIS 0.8.0 i terrio 0.10.0. Najważniejsza zmiana dotyczy RustGIS. Według notatek do wydań od wersji 0.5.0 ma polski interfejs, a od 0.8.0 przechowuje każdą warstwę w jej własnym układzie współrzędnych i pobiera siatki korekcyjne na żądanie. To dwa nasze główne zastrzeżenia z tego wpisu (wektory tylko w WGS 84 i brak polskiego interfejsu). Tych wersji jeszcze nie testowaliśmy, więc macierz funkcji i ocena niżej opisują RustGIS 0.4.
 ________________________________________
 
 ### 🧩 Funkcjonalność: kto co ma na pokładzie
@@ -145,6 +160,7 @@ ________________________________________
 - [notatki do wydań GeoLibre 3.5.0-3.5.2](https://github.com/opengeos/GeoLibre/releases) i [porównanie GeoLibre z innymi programami](https://geolibre.app/comparison/),
 - [notatki do wydania RustGIS 0.4.0](https://github.com/opengeos/RustGIS/releases/tag/v0.4.0), [RustGIS i QGIS - porównanie autorów](https://rustgis.app/comparison/qgis/) oraz [dokumentacja danych RustGIS](https://rustgis.app/user-guide/data/) (układy współrzędnych),
 - [notatki do wydania terrio 0.5.0](https://github.com/opengeos/terrio/releases/tag/v0.5.0), [benchmarki terrio po korekcie](https://terrio.opengeos.org/benchmarks/), zgłoszenia [nr 149 o odwzorowaniach elipsoidalnych](https://github.com/opengeos/terrio/issues/149) i [nr 253 o różnicach względem GDAL](https://github.com/opengeos/terrio/issues/253),
+- [dziennik zmian QGIS 4.4](https://changelog.qgis.org/en/version/4.4/), [wydania QGIS w repozytorium](https://github.com/qgis/QGIS/releases) i [strona pobierania QGIS](https://qgis.org/download/) (stan z 29 listopada 2026 r.) oraz notatki do wydań [GeoLibre](https://github.com/opengeos/GeoLibre/releases), [RustGIS](https://github.com/opengeos/RustGIS/releases) i [terrio](https://github.com/opengeos/terrio/releases) z listopada 2026 r.,
 - [harmonogram wydań QGIS](https://qgis.org/resources/roadmap/) i [blog QGIS o zmianie harmonogramu LTR](https://blog.qgis.org/2026/10/03/release-schedule-changes-for-next-qgis-ltr/),
 - [serwer pobierania QGIS](https://download.qgis.org/downloads/) (rozmiary instalatorów), [statystyki PyPI](https://pypistats.org/) i API GitHuba (gwiazdki, współautorzy, zgłoszenia),
 - dane testowe: [Natural Earth, Admin 1 - States, Provinces](https://www.naturalearthdata.com/) oraz scena Sentinel-2 (Copernicus) z archiwum AWS Earth Search.
