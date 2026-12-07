@@ -114,3 +114,12 @@
         }
     }
 }
+
+@media (height < 1000px) and (width > 1200px), (height < 700px) {
+    .MainServicesBar {
+        --_text-indent: 1;
+        &__wrapper {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}

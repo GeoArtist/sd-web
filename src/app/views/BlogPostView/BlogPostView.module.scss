@@ -46,9 +46,22 @@
         line-height: 1.4;
         & li {
             list-style: "🔹";
+        }
+
+        // nested list: small indent, accent-coloured triangle marker
+        & ul,
+        & ol {
+            margin-inline: 0;
+            margin-block: 0.25rem 0;
+            padding-left: 1rem;
 
             & li {
-                list-style: "- ";
+                list-style: "▸ ";
+                margin-block: 0.25rem;
+
+                &::marker {
+                    color: var(--clr-theme-2);
+                }
             }
         }
     }
