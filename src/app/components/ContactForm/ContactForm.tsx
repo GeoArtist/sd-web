@@ -19,13 +19,17 @@ export function ContactForm() {
 
   async function onSubmit(formData: ContactFormValues) {
     toast.info("Wysyłanie wiadomości...");
-    const status = await sendMail(formData);
-    if (status.status === 200) {
-      reset();
-      toast.success("Wiadomość została wysłana");
-    } else {
-      toast.error("Wysłanie wiadomości nie powiodło się");
+    try {
+      const response = await sendMail(formData);
+      if (response.status === 200) {
+        reset();
+        toast.success("Wiadomość została wysłana");
+        return;
+      }
+    } catch (error) {
+      console.error("Contact form: the request failed", error);
     }
+    toast.error("Wysłanie wiadomości nie powiodło się");
   }
 
   const isEmailOrTelephone =

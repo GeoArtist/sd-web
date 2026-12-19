@@ -1,7 +1,9 @@
 "use server";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
-import { Email, EmailResponse } from "@/types/email";
+import { contactFormSchema } from "@/schemas/contactForm";
+import { EmailResponse } from "@/types/email";
+import { escapeHtml } from "@/utils/escapeHtml";
 dotenv.config(); // Load environment variables from .env file
 
 const SMTP_SERVER_HOST = process.env.SMTP_SERVER_HOST;
@@ -16,44 +18,44 @@ const transporter = nodemailer.createTransport({
     user: SMTP_SERVER_USERNAME,
     pass: SMTP_SERVER_PASSWORD,
   },
-  tls: {
-    rejectUnauthorized: false,
-  },
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 20_000,
 });
 
-export async function sendMail({
-  name,
-  telephone,
-  email,
-  message,
-}: Email): Promise<EmailResponse> {
-  // Verify the connection configuration
+// A server action is a public endpoint: the payload may not come from our form, so it is validated here again
+export async function sendMail(payload: unknown): Promise<EmailResponse> {
+  const parsed = contactFormSchema.safeParse(payload);
+  if (!parsed.success) {
+    return { status: 400, message: "Nieprawidłowe dane formularza" };
+  }
+  const { name, telephone, email, message } = parsed.data;
+
+  // Prepare email content
+  const sendDateTime = `${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`;
+  const subject = `Nowa wiadomość z formularza kontaktowego od ${name.replace(/\s+/g, " ")} z dnia ${sendDateTime}`;
+  const html = `Wiadomość od: <b>${escapeHtml(name)}</b> <br> Data wysłania: <b>${sendDateTime}</b> <br> Telefon: <b>${escapeHtml(telephone)}</b> <br> Email: <b>${escapeHtml(email)}</b> <br> Wiadomość:<br>&emsp;<b>${escapeHtml(message)}</b>`;
+
+  // Send email
   try {
-    await transporter.verify();
+    await transporter.sendMail({
+      from: SMTP_SERVER_USERNAME,
+      to: SMTP_SERVER_USERNAME,
+      subject: subject,
+      html: html,
+      text: message,
+    });
   } catch (error) {
+    // Never log the SMTP credentials or the sender's personal data
     console.error(
-      "Something Went Wrong",
-      SMTP_SERVER_USERNAME,
-      SMTP_SERVER_PASSWORD,
-      error,
+      "Contact form: sending the e-mail failed:",
+      error instanceof Error ? error.message : "unknown error",
     );
     return {
       status: 500,
-      message: `Błąd, nie udało sie wysłać wiadomości. Spróbuj ponownie później`,
+      message:
+        "Błąd, nie udało się wysłać wiadomości. Spróbuj ponownie później",
     };
   }
-  // Prepare email content
-  const sendDateTime = `${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`;
-  const subject = `Nowa wiadomość z formularza kontaktowego od ${name} z dnia ${sendDateTime}`;
-  const html = `Wiadomość od: <b>${name}</b> <br> Data wysłania: <b>${sendDateTime}</b> <br> Telefon: <b>${telephone}</b> <br> Email: <b>${email}</b> <br> Wiadomość:<br>&emsp;<b>${message}</b>`;
-
-  // Send email
-  await transporter.sendMail({
-    from: SMTP_SERVER_USERNAME,
-    to: SMTP_SERVER_USERNAME,
-    subject: subject,
-    html: html,
-    text: message,
-  });
   return { status: 200, message: "Wiadomość wysłana pomyślnie" };
 }
