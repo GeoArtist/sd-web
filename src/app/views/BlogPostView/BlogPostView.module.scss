@@ -1,6 +1,6 @@
 .blogPost {
     display: grid;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     background-color: var(--clr-white);
     margin: 0 auto 1.5rem auto;
     padding: 2rem 2rem 2.5rem 2rem;
@@ -8,6 +8,11 @@
     border-radius: 1rem;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
     font-size: clamp(1rem, 1vw, 1.1rem);
+    overflow-wrap: break-word;
+
+    @media (width < 600px) {
+        padding-inline: 0.75rem;
+    }
 
     &__title {
         font-size: clamp(1.5rem, 1vw + 1.5rem, 2.5rem);
@@ -115,7 +120,7 @@
         justify-content: center;
         margin-block: 5rem 0rem;
         & button {
-            min-width: 300px;
+            min-width: min(300px, 100%);
         }
     }
 }

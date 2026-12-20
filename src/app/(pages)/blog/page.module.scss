@@ -20,7 +20,8 @@
     margin-inline: auto;
     place-items: center;
     @media (width < 1200px) {
-        grid-template-columns: 1fr;
+        // minmax(0, …): a bare 1fr never gets narrower than its content
+        grid-template-columns: minmax(0, 1fr);
         padding-inline: 0.75rem;
         margin-inline: 2rem;
         margin-bottom: 3rem;
