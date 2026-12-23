@@ -2,7 +2,6 @@
 import React, { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import logo from "@/public/icons/feather_white.svg";
 import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
@@ -16,11 +15,9 @@ export function FooterLinks() {
     <>
       <div className={styles.footer__wrapper}>
         <section className={styles.footer__card}>
-          <Link href="/" prefetch={false}>
-            <Image className={styles.footer__logo} src={logo} alt="logo" />
-          </Link>
-          <Link href="/" prefetch={false}>
-            SOFT-DATA
+          <Link href="/" prefetch={false} className={styles.footer__brand}>
+            <span className={styles.footer__brandIcon} />
+            <span className={styles.footer__brandText}>SOFT-DATA</span>
           </Link>
           <p> © {year}</p>
         </section>

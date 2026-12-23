@@ -1,0 +1,164 @@
+@use "../../styles/home" as h;
+
+$count: 5;
+
+.features {
+    @include h.section;
+    @include h.divider;
+    @include h.pattern(lines, 75% 100% at 0% 50%);
+    background:
+        radial-gradient(
+            70% 60% at 100% 50% in oklab,
+            rgb(from var(--h-pink) r g b / 0.12),
+            transparent 70%
+        ),
+        radial-gradient(
+            45% 55% at 0% 100% in oklab,
+            rgb(from var(--h-cyan) r g b / 0.1),
+            transparent 70%
+        ),
+        var(--h-bg);
+}
+
+.features__inner {
+    @include h.inner;
+}
+
+.features__heading {
+    @include h.heading;
+    @include h.reveal;
+    margin-block-end: clamp(2rem, 4cqi, 3.5rem);
+}
+
+.features__list {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    // No gap: the cards touch, so the pointer never leaves them on its way
+    // from one card to the next and the highlight does not blink.
+
+    // One highlight for the whole list. It is anchored to the card under the pointer
+    // and glides to the next one (anchor positioning + a transition on `inset`).
+    @supports (position-anchor: --a) {
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            position-anchor: --home-feature-1;
+            inset-block-start: anchor(top);
+            inset-inline-start: anchor(left);
+            inset-block-end: anchor(bottom);
+            inset-inline-end: anchor(right);
+            border: 2.5px solid transparent;
+            border-radius: 1.25rem;
+            // ring: a hairline, plus a beam that starts once the highlight has settled
+            background:
+                linear-gradient(var(--h-surface-2), var(--h-surface-2))
+                    padding-box,
+                conic-gradient(
+                        from var(--h-beam-angle) in oklab,
+                        transparent 0 40%,
+                        rgb(from var(--h-cyan) r g b / var(--h-beam-on)) 68%,
+                        rgb(from var(--h-pink) r g b / var(--h-beam-on)) 94%,
+                        transparent
+                    )
+                    border-box,
+                linear-gradient(var(--h-line-strong), var(--h-line-strong))
+                    border-box;
+            box-shadow: 0 0 2.5rem rgb(from var(--h-cyan) r g b / 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+
+            @include h.motion-ok {
+                transition:
+                    inset 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+                    opacity 0.25s ease,
+                    --h-beam-on 0.4s ease 0.35s;
+            }
+
+            @media (forced-colors: active) {
+                border-color: Highlight;
+            }
+        }
+
+        &:has(.feature:hover)::before {
+            --h-beam-on: 1;
+            opacity: 1;
+
+            @include h.motion-ok {
+                animation: h-spin 5s linear infinite;
+            }
+        }
+
+        @for $i from 1 through $count {
+            & > .feature:nth-child(#{$i}) {
+                anchor-name: --home-feature-#{$i};
+            }
+
+            &:has(.feature:nth-child(#{$i}):hover)::before {
+                position-anchor: --home-feature-#{$i};
+            }
+        }
+    }
+}
+
+// Each card takes three rows of the list (icon, title, text) and passes them on as
+// a subgrid: titles and texts of cards in one line of the list start at the same height.
+.feature {
+    display: grid;
+    position: relative;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    row-gap: 0.85em;
+    padding: clamp(1.25rem, 2.4cqi, 1.75rem);
+    border-radius: 1.25rem;
+
+    @include h.reveal(entry 10%, entry 90%);
+
+    // browsers without anchor positioning: plain hover background
+    @supports not (position-anchor: --a) {
+        transition: background-color 0.25s ease;
+
+        &:hover {
+            background-color: var(--h-surface-2);
+        }
+    }
+}
+
+// Pointer light, as on the offer tiles. It sits above the gliding highlight
+// of the list and below the content of the card.
+.feature__clip {
+    @include h.spot-clip;
+    z-index: -1;
+}
+
+.feature__light {
+    // stronger than on the tiles: it lies on the solid highlight, not on glass
+    @include h.spot-light(30em, 0.2);
+
+    .feature:hover & {
+        opacity: 1;
+    }
+}
+
+.feature__icon {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    object-fit: contain;
+}
+
+.feature__title {
+    font-family: var(--h-font-display);
+    font-stretch: 108%;
+    font-size: 1.4em;
+    text-wrap: balance;
+}
+
+.feature__text {
+    color: var(--h-muted);
+    line-height: 1.55;
+    text-wrap: pretty;
+}

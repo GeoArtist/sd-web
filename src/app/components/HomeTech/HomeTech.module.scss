@@ -1,0 +1,191 @@
+@use "../../styles/home" as h;
+
+@keyframes marquee {
+    to {
+        translate: calc(-50% - var(--_gap) / 2) 0;
+    }
+}
+
+.tech {
+    @include h.section;
+    @include h.divider;
+    @include h.pattern(grid, 70% 100% at 50% 50%);
+    background:
+        radial-gradient(
+            45% 60% at 85% 35% in oklab,
+            rgb(from var(--h-pink) r g b / 0.2),
+            transparent 72%
+        ),
+        radial-gradient(
+            45% 60% at 15% 70% in oklab,
+            rgb(from var(--h-cyan) r g b / 0.22),
+            transparent 72%
+        ),
+        var(--h-surface);
+}
+
+.tech__inner {
+    @include h.inner;
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.5rem, 3.5cqi, 2.5rem);
+    text-align: center;
+}
+
+.tech__header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+
+    @include h.reveal;
+}
+
+.tech__heading {
+    @include h.heading;
+}
+
+.tech__lead {
+    @include h.lead;
+}
+
+.tech__link {
+    @include h.button-ghost;
+    @include h.button-large;
+}
+
+// The logos run inside a framed panel of limited width, not across the whole page.
+.tech__panel {
+    // hovered anywhere: the colour beam runs around the whole panel (glass variant:
+    // ring and outer glow only, nothing covers the see-through pane)
+    @include h.beam-border(1.5rem, 2.5px, var(--h-bg), 9s, $glow: 0.9rem);
+    @include h.beam-glass(1.5rem, 2.5px, 5rem);
+    container-type: inline-size;
+    display: grid;
+    // minmax(0, ...): the max-content wide strips must not stretch the panel
+    // (each strip clips itself; the panel must not, or its glow would be cut off)
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    inline-size: min(100%, 60rem);
+
+    // wide screens (section of 1400px and more): the strip takes the full content width
+    @container (min-width: 87.5rem) {
+        inline-size: 100%;
+    }
+    padding-block: clamp(0.75rem, 2cqi, 1.25rem);
+    // ring at rest
+    box-shadow: inset 0 0 0 2px rgb(from var(--h-cyan) r g b / 0.38);
+    // glass: a translucent pane that blurs the grid and the colour clouds of the section
+    background: linear-gradient(
+        135deg in oklab,
+        rgb(from var(--h-cyan) r g b / 0.12),
+        rgb(from var(--h-bg) r g b / 0.5) 50%,
+        rgb(from var(--h-pink) r g b / 0.1)
+    );
+    backdrop-filter: blur(0.75em) saturate(1.4);
+}
+
+.marquee {
+    --_gap: clamp(0.6rem, 1.6cqi, 1rem);
+    --_size: clamp(4.5rem, 3.25rem + 5.5cqi, 6.75rem);
+    overflow: clip;
+    // room for the hovered tile to grow and glow without being clipped
+    padding-block: 0.85rem;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 14%,
+        #000 86%,
+        transparent
+    );
+}
+
+.marquee__track {
+    display: flex;
+    gap: var(--_gap);
+    inline-size: max-content;
+
+    @include h.motion-ok {
+        animation: marquee calc(var(--_count) * 2.6s) linear infinite;
+    }
+
+    // WCAG 2.2.2: the strip stops while it is pointed at or holds keyboard focus
+    .marquee:hover &,
+    .marquee:focus-within & {
+        animation-play-state: paused;
+    }
+
+    // reduced motion: a plain wrapped list instead of a strip that runs off screen
+    @media (prefers-reduced-motion: reduce) {
+        flex-wrap: wrap;
+        justify-content: center;
+        inline-size: auto;
+        padding-inline: 1.25rem;
+
+        & > [aria-hidden] {
+            display: none;
+        }
+    }
+}
+
+.marquee__track--reverse {
+    animation-direction: reverse;
+}
+
+.marquee__item {
+    flex: none;
+    transition:
+        filter 0.25s ease,
+        opacity 0.25s ease;
+
+    // while one logo is pointed at (or focused), the rest of its row steps back
+    .marquee__track:has(.marquee__logo:is(:hover, :focus-visible))
+        &:not(:has(.marquee__logo:is(:hover, :focus-visible))) {
+        filter: grayscale(1);
+        opacity: 0.4;
+    }
+}
+
+// Light, slightly tinted tile. `multiply` lets the white background
+// that many logo files carry take the colour of the tile.
+.marquee__logo {
+    @include h.beam-border(
+        1rem,
+        2.5px,
+        linear-gradient(
+            135deg in oklab,
+            color-mix(in oklab, var(--h-cyan) 16%, #fff),
+            color-mix(in oklab, var(--h-pink) 20%, #fff)
+        ),
+        $surface-image: true,
+        $glow: 0.5rem
+    );
+    display: block;
+    inline-size: var(--_size);
+
+    // only the ring here: the strip clips its tiles, a glow would end in a hard rectangle
+    &::after {
+        display: none;
+    }
+
+    aspect-ratio: 1;
+    padding: 0.7rem;
+    transition: scale 0.2s ease;
+
+    & img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+        border-radius: 0.5rem;
+        mix-blend-mode: multiply;
+    }
+
+    &:hover,
+    &:focus-visible {
+        scale: 1.08;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--h-cyan);
+        outline-offset: 2px;
+    }
+}

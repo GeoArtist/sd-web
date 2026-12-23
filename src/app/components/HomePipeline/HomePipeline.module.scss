@@ -1,0 +1,103 @@
+@use "../../styles/home" as h;
+
+@keyframes draw {
+    from {
+        scale: var(--_from);
+    }
+}
+
+.pipeline {
+    @include h.section;
+    @include h.pattern(dots, 75% 85% at 50% 100%);
+    background: var(--h-bg);
+}
+
+.pipeline__inner {
+    @include h.inner;
+}
+
+.pipeline__heading {
+    @include h.heading;
+    @include h.reveal;
+    margin-block-end: clamp(2rem, 5cqi, 4rem);
+}
+
+.pipeline__steps {
+    --_line: 2px;
+    --_from: 1 0; // the line grows down in the one-column layout
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3cqi, 2.5rem);
+    padding-inline-start: 1.75rem;
+    view-timeline: --pipeline-steps;
+
+    // The line that connects the stages; it draws itself while the list scrolls in.
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: var(--_line);
+        background: linear-gradient(
+            to bottom in oklch,
+            var(--h-cyan),
+            var(--h-cyan),
+            var(--h-pink)
+        );
+        transform-origin: 0 0;
+
+        @include h.scroll-driven {
+            animation: draw linear both;
+            animation-timeline: --pipeline-steps;
+            animation-range: entry 20% cover 55%;
+        }
+    }
+
+    @container (min-width: 52rem) {
+        --_from: 0 1; // four columns: the line grows to the right
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding-inline-start: 0;
+        padding-block-start: 2rem;
+
+        &::before {
+            inset-block: 0 auto;
+            inset-inline: 0;
+            inline-size: auto;
+            block-size: var(--_line);
+            background: var(--h-grad);
+        }
+    }
+}
+
+.step {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+
+    // each stage appears a little later than the previous one
+    @include h.reveal(
+        cover calc(8% + var(--i) * 5%),
+        cover calc(24% + var(--i) * 5%)
+    );
+}
+
+.step__number {
+    font-family: var(--h-font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--h-cyan);
+}
+
+.step__title {
+    font-family: var(--h-font-display);
+    font-stretch: 112%;
+    font-size: clamp(1.25rem, 1rem + 1.2cqi, 1.75rem);
+}
+
+.step__text {
+    color: var(--h-muted);
+    line-height: 1.55;
+    text-wrap: pretty;
+}

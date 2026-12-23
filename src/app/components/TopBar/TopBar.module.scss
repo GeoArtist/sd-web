@@ -1,4 +1,5 @@
 @use "../../styles/constants" as c;
+@use "../../styles/home" as h;
 .topbar {
     background-color: var(--clr-white);
     display: grid;
@@ -14,6 +15,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+    }
+
+    &__wordmark {
+        display: none;
     }
 
     // Adjust logo to left
@@ -51,5 +56,128 @@
 @media (max-width: 450px) {
     .topbar__logo {
         display: none;
+    }
+}
+
+// --- Home page: dark top bar that reacts to scrolling -----------------------
+// Transparent over the hero, turns into tinted glass once the page moves,
+// and its bottom line shows how far the page has been scrolled.
+
+@keyframes topbar-glass {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes topbar-progress {
+    from {
+        scale: 0 1;
+    }
+}
+
+:global(body:has([data-home])) .topbar {
+    @include h.tokens;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--h-text);
+
+    // one clock for every travelling gradient in the bar: progress line, menu, logo
+    @include h.flow-clock(3s);
+
+    // The glass is a pseudo-element: `backdrop-filter` on the bar itself
+    // would turn it into the containing block of the fixed mobile menu.
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -3;
+        inset: 0;
+        background: linear-gradient(
+            100deg in oklab,
+            rgb(from var(--h-bg) r g b / 0.82),
+            color-mix(in oklab, var(--h-cyan) 16%, var(--h-bg)) 55%,
+            color-mix(in oklab, var(--h-pink) 22%, var(--h-bg))
+        );
+        backdrop-filter: blur(14px) saturate(1.5);
+        box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.45);
+
+        @include h.scroll-driven {
+            animation: topbar-glass linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 45vh;
+        }
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 2px;
+        @include h.flow-line;
+        transform-origin: 0 50%;
+
+        // the colours travel on the clock of the bar, in step with the menu
+        background-position: h.flow-x() 0;
+
+        // the length of the line follows the scroll position
+        @include h.scroll-driven {
+            animation: topbar-progress linear both;
+            animation-timeline: scroll(root block);
+        }
+    }
+
+    & .topbar__logo {
+        display: none;
+    }
+
+    & .topbar__wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        // the display face is loaded for the home content only; the bar keeps the site font
+        font-weight: 900;
+        font-size: 1.6rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+    }
+
+    // Feather (a mask) and name share one gradient field: 2.4rem icon + 0.6rem gap = 3rem offset.
+    & .topbar__wordmarkIcon {
+        inline-size: 2.4rem;
+        block-size: 2.4rem;
+        @include h.wordmark-fill(0rem);
+        mask: url("/icons/feather.svg") center / contain no-repeat;
+
+        @media (forced-colors: active) {
+            background: CanvasText;
+        }
+    }
+
+    // hamburger in the same cyan
+    & svg path {
+        stroke: var(--h-cyan);
+    }
+
+    & .topbar__wordmarkText {
+        @include h.wordmark-fill(3rem);
+        background-clip: text;
+        color: transparent;
+
+        @media (forced-colors: active) {
+            background: none;
+            color: CanvasText;
+        }
+    }
+
+    // hovered: the colours travel through the feather and the letters together
+    & a:is(:hover, :focus-visible) {
+        & .topbar__wordmarkIcon {
+            background-position-x: h.wordmark-x(0rem);
+        }
+
+        & .topbar__wordmarkText {
+            background-position-x: h.wordmark-x(3rem);
+        }
     }
 }

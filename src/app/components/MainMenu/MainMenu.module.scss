@@ -1,3 +1,5 @@
+@use "../../styles/home" as h;
+
 .desktopMenu {
     align-self: stretch;
     display: flex;
@@ -119,4 +121,171 @@
     &:global(.displayMenu) {
         right: 0px;
     }
+}
+
+// --- Home page: menu on the dark top bar (see TopBar.module.scss) ----------
+$items: 6;
+
+:global(body:has([data-home])) .desktopMenu > ul {
+    position: relative;
+    isolation: isolate;
+
+    & > li {
+        &:hover,
+        &:focus-within {
+            background: none;
+        }
+
+        // Current page: a soft pill behind the label. A shape, not a line and not colour
+        // alone, so it reads differently from the hover line and adds no extra stripe.
+        & > a[class*="active"] {
+            // label in the colours of the logo
+            background: var(--h-grad);
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+
+            @media (forced-colors: active) {
+                background: none;
+                color: LinkText;
+            }
+
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                inset-block: 0.4rem;
+                inset-inline: -0.2rem;
+                border-radius: 999px;
+                // fill and ring are two layers, so the ring can change on hover
+                border: 2px solid transparent;
+                background:
+                    linear-gradient(var(--_pill), var(--_pill)) padding-box,
+                    linear-gradient(var(--_ring), var(--_ring)) border-box;
+                --_pill: color-mix(in oklab, var(--h-cyan) 18%, var(--h-bg));
+                --_ring: rgb(from var(--h-cyan) r g b / 0.65);
+            }
+        }
+
+        // hovered: the ring of the pill takes the travelling gradient of the bar
+        &:is(:hover, :focus-within) > a[class*="active"]::before {
+            background:
+                linear-gradient(var(--_pill), var(--_pill)) padding-box,
+                linear-gradient(
+                        to right in oklch,
+                        var(--h-cyan),
+                        var(--h-pink),
+                        var(--h-cyan)
+                    )
+                    h.flow-x() 0 / 200% 100% border-box;
+        }
+
+        // room for the wider pill
+        &:has(> a[class*="active"]) {
+            margin-inline: 0.35rem;
+        }
+
+        // the label takes the same travelling gradient as the line under it
+        &:is(:hover, :focus-within) > a {
+            @include h.flow-line(100%);
+            background-clip: text;
+            color: transparent;
+            text-decoration-color: var(--h-cyan);
+
+            background-position: h.flow-x() 0;
+
+            @media (forced-colors: active) {
+                background: none;
+                color: LinkText;
+            }
+        }
+    }
+
+    // One indicator for the whole menu: it is anchored to the item under the pointer
+    // and glides to the next one (anchor positioning + a transition on `inset`).
+    @supports (position-anchor: --a) {
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            position-anchor: --home-nav-1;
+            inset-block-start: anchor(top);
+            inset-inline-start: anchor(left);
+            // stops above the scroll progress line of the bar, so the two lines never merge
+            inset-block-end: calc(anchor(bottom) + 0.45rem);
+            inset-inline-end: anchor(right);
+            // gradient line on the bottom edge over a soft tint
+            background:
+                linear-gradient(
+                        to right in oklch,
+                        var(--h-cyan),
+                        var(--h-pink),
+                        var(--h-cyan)
+                    )
+                    h.flow-x() 100% / 200% 3px repeat-x,
+                linear-gradient(
+                        to bottom in oklab,
+                        transparent,
+                        rgb(from var(--h-cyan) r g b / 0.24)
+                    )
+                    0 100% / 100% 0% no-repeat;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+
+            @media (prefers-reduced-motion: no-preference) {
+                // the glow rises from the bottom line when the pointer enters the menu
+                transition:
+                    inset 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+                    opacity 0.2s ease,
+                    background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+        }
+
+        &:has(> li:is(:hover, :focus-within))::before {
+            opacity: 1;
+            background-size:
+                200% 3px,
+                100% 100%;
+        }
+
+        // the current page already has its pill: no hover line on top of it
+        // (it goes out at once, where it stands, instead of gliding under the pill)
+        &:has(> li:is(:hover, :focus-within) > a[class*="active"])::before {
+            opacity: 0;
+            background-size:
+                200% 3px,
+                100% 0%;
+            // no transition at all: a fading line would flash under the pill on its way out
+            transition: none;
+        }
+
+        @for $i from 1 through $items {
+            & > li:nth-child(#{$i}) {
+                anchor-name: --home-nav-#{$i};
+            }
+
+            &:has(> li:nth-child(#{$i}):is(:hover, :focus-within))::before {
+                position-anchor: --home-nav-#{$i};
+            }
+        }
+    }
+
+    // browsers without anchor positioning: the same look, without the glide
+    @supports not (position-anchor: --a) {
+        & > li:is(:hover, :focus-within) {
+            background: linear-gradient(
+                to bottom,
+                transparent 35%,
+                rgb(from var(--h-cyan) r g b / 0.2)
+            );
+            box-shadow: inset 0 -2px 0 var(--h-cyan);
+        }
+    }
+}
+
+:global(body:has([data-home])) .mobileMenu > ul {
+    background-color: var(--h-surface);
+    box-shadow: inset 0 0 0 1px var(--h-line-strong);
+    color: var(--h-text);
 }

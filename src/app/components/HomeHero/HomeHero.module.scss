@@ -1,0 +1,301 @@
+@use "../../styles/home" as h;
+
+// Scroll distance over which the hero effects play.
+$scroll-range: 0 70vh;
+
+@keyframes drop-in {
+    from {
+        opacity: 0;
+        scale: 0.86;
+    }
+}
+
+@keyframes explode {
+    to {
+        translate: 0 0 calc(var(--i) * var(--_gap) * 3.8);
+    }
+}
+
+// Each depth plane travels its own distance: that difference is the parallax.
+@keyframes drift-far {
+    to {
+        translate: 0 42%;
+    }
+}
+
+@keyframes drift-stage {
+    to {
+        translate: 0 34%;
+        scale: 1.12;
+    }
+}
+
+@keyframes drift-orb {
+    to {
+        translate: var(--_dx) -70vh;
+        scale: 1.6;
+    }
+}
+
+@keyframes tilt {
+    to {
+        transform: translateY(14%) rotateX(48deg) rotateZ(-18deg);
+    }
+}
+
+@keyframes lift-out {
+    to {
+        opacity: 0;
+        translate: 0 -14rem;
+        scale: 0.94;
+    }
+}
+
+@keyframes copy-in {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+}
+
+.hero {
+    @include h.section;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    // headline and labels are not editable text: no I-beam over them
+    cursor: default;
+    background:
+        radial-gradient(
+            110% 80% at 85% 0%,
+            rgb(from var(--h-cyan) r g b / 0.24),
+            transparent 60%
+        ),
+        radial-gradient(
+            80% 70% at 0% 100%,
+            rgb(from var(--h-pink) r g b / 0.06),
+            transparent 60%
+        ),
+        var(--h-bg);
+}
+
+// Topographic contour lines behind everything; they move slower than the page.
+.hero__contours {
+    position: absolute;
+    z-index: -1;
+    inset: -12% 0;
+    background: url("/images/home/contours.svg") center / cover no-repeat;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    opacity: 0.55;
+
+    @include h.scroll-driven {
+        animation: drift-far linear both;
+        animation-timeline: scroll(root block);
+        animation-range: $scroll-range;
+    }
+}
+
+// A blurred colour orb in front of the contours; it rises faster than the page scrolls.
+.hero__orb {
+    --_dx: -8vw;
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 18%;
+    inset-inline-start: 58%;
+    inline-size: clamp(9rem, 22cqi, 20rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side,
+        rgb(from var(--h-cyan) r g b / 0.38),
+        transparent
+    );
+
+    @include h.scroll-driven {
+        animation: drift-orb linear both;
+        animation-timeline: scroll(root block);
+        animation-range: $scroll-range;
+    }
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 4cqi, 3rem);
+    max-inline-size: 82rem;
+    min-block-size: min(100svh, 62rem);
+    margin-inline: auto;
+    // the hero starts under the transparent top bar
+    padding-block: calc(var(--navbar-height) + clamp(2rem, 5cqi, 4rem))
+        clamp(2.5rem, 6cqi, 5rem);
+    padding-inline: clamp(1.25rem, 5cqi, 4rem);
+
+    @container (min-width: 60rem) {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+}
+
+.hero__copy {
+    // the title is sized from the width of this column
+    container-type: inline-size;
+    display: grid;
+    justify-items: start;
+    gap: clamp(0.5rem, 1.5cqi, 1rem);
+
+    @include h.motion-ok {
+        animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @include h.scroll-driven {
+        animation:
+            copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+            lift-out linear forwards;
+        animation-timeline: auto, scroll(root block);
+        animation-range: normal, $scroll-range;
+    }
+}
+
+.hero__title {
+    font-family: var(--h-font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    // fills the copy column; max is 2.5x min, so the text can still be zoomed to 200% (WCAG 1.4.4)
+    font-size: clamp(2.6em, 13.8cqi, 6.5em);
+    white-space: nowrap;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    @include h.brand-text;
+
+    &:hover {
+        @include h.brand-text-flow;
+    }
+}
+
+.hero__slogan {
+    font-family: var(--h-font-display);
+    font-weight: 300;
+    font-size: clamp(1.75em, 1em + 5.6cqi, 4em);
+    line-height: 1.1;
+}
+
+.hero__lead {
+    @include h.lead;
+    // larger than the lead of the other sections: it belongs to the headline
+    font-size: clamp(1.1em, 0.9em + 1.7cqi, 1.6em);
+    margin-block-start: 0.5em;
+    max-inline-size: 52ch;
+
+    // each sentence starts on its own line
+    & span {
+        display: block;
+    }
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin-block-start: 1.5em;
+}
+
+.hero__primary {
+    @include h.button-primary;
+    @include h.button-large;
+}
+
+.hero__ghost {
+    @include h.button-ghost;
+    @include h.button-large;
+}
+
+// --- The layer stack -------------------------------------------------------
+
+.hero__stage {
+    container-type: inline-size;
+    inline-size: min(100%, 36em);
+    aspect-ratio: 1;
+    margin-inline: auto;
+
+    // from about 690px of hero width the picture may grow further
+    @container (min-width: 43em) {
+        inline-size: min(100%, 46em);
+    }
+
+    // two columns: it also reaches a little past its column, into the gap and the side padding
+    @container (min-width: 60rem) {
+        inline-size: 122%;
+        margin-inline: -11%;
+    }
+
+    @include h.scroll-driven {
+        // falls behind the page a little: the parallax
+        animation: drift-stage linear both;
+        animation-timeline: scroll(root block);
+        animation-range: $scroll-range;
+    }
+}
+
+.hero__stack {
+    position: relative;
+    block-size: 100%;
+    transform-style: preserve-3d;
+    transform: translateY(14%) rotateX(58deg) rotateZ(-40deg);
+
+    @include h.scroll-driven {
+        // the whole stack turns towards the viewer while it comes apart
+        animation: tilt linear both;
+        animation-timeline: scroll(root block);
+        animation-range: $scroll-range;
+    }
+}
+
+.hero__layer {
+    --_gap: 9cqi;
+    position: absolute;
+    inset: 16% 6%;
+    translate: 0 0 calc(var(--i) * var(--_gap));
+    border: 2px solid transparent;
+    border-radius: 3cqi;
+    background:
+        linear-gradient(var(--h-surface), var(--h-surface)) padding-box,
+        var(--h-grad) border-box;
+    box-shadow:
+        0 0 4cqi rgb(from var(--h-cyan) r g b / 0.35),
+        -3cqi 4cqi 6cqi rgb(0 0 0 / 0.55);
+    overflow: clip;
+
+    & img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    @include h.motion-ok {
+        animation: drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(var(--i) * 160ms + 150ms);
+    }
+
+    @include h.scroll-driven {
+        // on load the layers land one by one; on scroll they move apart
+        animation:
+            drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+            explode linear both;
+        animation-delay: calc(var(--i) * 160ms + 150ms), 0s;
+        animation-timeline: auto, scroll(root block);
+        animation-range: normal, $scroll-range;
+    }
+}
+
+.hero__label {
+    position: absolute;
+    inset-block-end: 3cqi;
+    inset-inline-start: 3cqi;
+    padding: 1cqi 2.4cqi;
+    border-radius: 999px;
+    background: rgb(from var(--h-bg) r g b / 0.82);
+    color: var(--h-text);
+    font-family: var(--h-font-display);
+    font-weight: 700;
+    font-size: clamp(0.7rem, 3.4cqi, 1.15rem);
+}

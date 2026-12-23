@@ -1,4 +1,21 @@
-@use "../../styles/constants" as c;
-.mainPage {
-    display: grid;
+@use "../../styles/home" as h;
+
+// Home page theme. The tokens are scoped to the home page (and the site chrome that opts in),
+// the rest of the site keeps theme.scss.
+.home {
+    @include h.tokens;
+    --h-font-display: var(--font-display), var(--ff-default);
+
+    // The top bar is transparent at the top of the home page: the hero runs under it.
+    margin-block-start: calc(-1 * var(--navbar-height));
+    background: var(--h-bg);
+    color: var(--h-text);
+    color-scheme: dark;
+    // Glows of the glass panels reach past the screen edge and would widen the layout
+    // viewport on phones. `clip` (not `hidden`) keeps the vertical axis visible.
+    overflow-x: clip;
+    // Presentation copy, not a document: no text cursor and no accidental selection
+    // over headings, tiles and cards. Contact details stay selectable (HomeContact).
+    cursor: default;
+    user-select: none;
 }

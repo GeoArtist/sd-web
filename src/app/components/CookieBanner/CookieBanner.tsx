@@ -22,17 +22,22 @@ export function CookieBanner() {
     <div className={styles.cookieBanner}>
       <div className={styles.cookieBanner__wrapper}>
         <div className={styles.cookieBanner__text}>
+          <p className={styles.cookieBanner__title}>Pliki cookies</p>
           <p>
             Serwis wykorzystuje pliki cookies. Korzystając ze strony wyrażasz
-            zgodę na wykorzystywanie plików cookies. Więcej informacji
-            znajdziesz w naszej:
+            zgodę na ich wykorzystywanie.
           </p>
-          <Link href="/regulaminy/polityka-prywatnosci">
-            polityce prywatności
-          </Link>
-          <Link href="/regulaminy/polityka-cookies">
-            polityce plików cookie
-          </Link>
+          <p>
+            Więcej informacji znajdziesz w naszej{" "}
+            <Link href="/regulaminy/polityka-prywatnosci">
+              polityce prywatności
+            </Link>{" "}
+            i{" "}
+            <Link href="/regulaminy/polityka-cookies">
+              polityce plików cookie
+            </Link>
+            .
+          </p>
         </div>
 
         <div className={styles.cookieBanner__buttons}>
