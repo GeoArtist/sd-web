@@ -1,36 +1,20 @@
-.contactLayout__wrapper {
-    max-width: 400px;
-    margin-inline: auto 3rem;
+@use "../../styles/ui";
 
-    &:nth-last-of-type(1) {
-        margin-inline: 3rem auto;
-    }
-
-    & h2,
-    h3 {
-        font-size: 2rem;
-        color: var(--clr-theme-2);
-
-        text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
-        margin-inline: auto;
-        margin-block: 1.5rem 0.25rem;
-        padding-bottom: 0.25rem;
-        width: fit-content;
-    }
+// Company details beside the form; one column when the section is narrow.
+.contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+    gap: clamp(1rem, 2.5cqi, 2rem);
 }
 
-@media (max-width: 1000px) {
-    .contactLayout__wrapper {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 0;
+.contact__card {
+    @include ui.enter;
+    display: grid;
+    gap: clamp(1rem, 3cqi, 1.75rem);
+    padding: clamp(1.25rem, 4cqi, 2.5rem);
+}
 
-        max-width: 500px;
-        margin-inline: auto;
-
-        &:nth-of-type(2) {
-            margin-block: 3rem 3rem;
-            margin-inline: auto;
-        }
-    }
+.contact__heading {
+    @include ui.subheading;
 }

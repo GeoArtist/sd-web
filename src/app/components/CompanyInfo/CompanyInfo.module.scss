@@ -1,42 +1,30 @@
-.companyInfo {
-    display: block;
-    width: fit-content;
-    padding: 2rem;
-    background-color: var(--clr-white);
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-    border-radius: 1rem;
-    margin-inline: auto;
-    & p {
-        text-align: center;
-    }
-
-    & h4 {
-        font-size: 1.25rem;
-        margin-bottom: 0.35rem;
-        text-wrap: pretty;
-        &:first-of-type {
-            margin-bottom: 1rem;
-        }
-    }
-
-    & section:first-of-type {
-        margin-bottom: 2.5rem;
-    }
-
-    & section.address {
-        & p:not(:last-child) {
-            margin-bottom: 0.35rem;
-        }
-    }
+.company {
+    display: grid;
+    gap: 1.75em;
+    // the details may be selected and copied
+    user-select: text;
 }
 
-@media (max-width: 1000px) {
-    .companyInfo {
-        width: unset;
-        max-width: 350px;
-        padding: 1.5rem;
-        & section:first-of-type {
-            margin-bottom: 1.5rem;
-        }
-    }
+.company__block {
+    display: grid;
+    gap: 0.4em;
+    color: var(--clr-muted);
+    font-style: normal;
+    line-height: 1.5;
+}
+
+.company__label {
+    font-size: 1rem;
+    font-weight: var(--fw-regular);
+}
+
+.company__links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.company__name {
+    color: var(--clr-text);
+    font-size: 1.1rem;
 }

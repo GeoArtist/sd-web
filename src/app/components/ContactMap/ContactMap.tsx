@@ -28,32 +28,28 @@ const popupDescription = (
 
 export function ContactMap() {
   return (
-    <>
-      <div>
-        <MapContainer
-          className={styles.map}
-          center={homePosition}
-          zoom={13}
-          scrollWheelZoom={true}
+    <MapContainer
+      className={styles.map}
+      center={homePosition}
+      zoom={13}
+      scrollWheelZoom={true}
+    >
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <Marker icon={IconMarker} position={homePosition}>
+        <Popup>{popupDescription}</Popup>
+        <Tooltip
+          className={styles.bold}
+          direction="bottom"
+          offset={[-sizeMarkerIcon / 9, sizeMarkerIcon / 3.25]}
+          opacity={1}
+          permanent
         >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          <Marker icon={IconMarker} position={homePosition}>
-            <Popup>{popupDescription}</Popup>
-            <Tooltip
-              className={styles.bold}
-              direction="bottom"
-              offset={[-sizeMarkerIcon / 9, sizeMarkerIcon / 3.25]}
-              opacity={1}
-              permanent
-            >
-              SOFT-DATA
-            </Tooltip>
-          </Marker>
-        </MapContainer>
-      </div>
-    </>
+          SOFT-DATA
+        </Tooltip>
+      </Marker>
+    </MapContainer>
   );
 }

@@ -1,72 +1,82 @@
-.bold {
-    font-weight: var(--fw-bold);
-}
-
+// The map closes the contact page, full width, between two gradient hairlines.
 .map {
-    --_drop_shadow: var(--_drop_shadow);
-
-    height: 500px;
-    // width: 90vw;
-    margin-inline: auto;
     z-index: 1;
+    block-size: clamp(20rem, 60vh, 32rem);
+    border-block: 2px solid transparent;
+    border-image: var(--grad-brand) 1;
+    background: var(--clr-surface);
+    // leaflet sets its own font: use the one of the site
+    font-family: inherit;
 
-    // PopUp
-    & div:global(.leaflet-popup-content-wrapper) {
-        padding: 10px 5px 5px 5px;
+    // OpenStreetMap tiles are light: inverted and turned back in hue they read as a dark map
+    & :global(.leaflet-tile-pane) {
+        filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9)
+            saturate(0.7);
+    }
+
+    // Popup and tooltip: dark surfaces of the site
+    & :global(.leaflet-popup-content-wrapper),
+    & :global(.leaflet-popup-tip),
+    & :global(.leaflet-tooltip) {
+        border: 1px solid var(--clr-line-strong);
+        background: var(--clr-surface);
+        color: var(--clr-text);
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+    }
+
+    & :global(.leaflet-popup-content-wrapper) {
+        border-radius: 1rem;
         text-align: center;
-        background-color: var(--clr-white);
+        line-height: 1.5;
 
-        & > div {
-            filter: drop-shadow(var(--_drop_shadow));
-        }
-        & a {
-            color: var(--clr-black);
-        }
-        & a:hover,
-        &:focus-visible {
-            color: var(--clr-link-default);
-        }
         & p {
             margin: 0;
-            padding: 0;
-
-            &:has(+ span) {
-                margin-bottom: 0.5rem;
-            }
-            &:first-of-type {
-                color: var(--clr-theme-2);
-                filter: drop-shadow(var(--_drop_shadow));
-            }
         }
-        & span {
-            margin-top: 0.25rem;
-        }
-    }
-    & div:global(.leaflet-popup-tip) {
-        filter: drop-shadow(var(--_drop_shadow));
-    }
 
-    // Marker
-    & div:global(.leaflet-marker-pane) {
-        & img {
-            filter: drop-shadow(0px 0px 2px rgb(0, 0, 0, 0.4));
-            border-radius: 100% 0% 93% 7% / 100% 14% 86% 0%;
-            background-color: white;
+        & a {
+            color: var(--clr-cyan);
         }
     }
 
-    // ToolTip
-    & div:global(.leaflet-tooltip-pane) {
-        filter: drop-shadow(1px 2px 3px rgb(0, 0, 0, 0.4));
-        & > div {
-            padding: 1px 4px 0px 4px;
-            margin-top: 0.75rem;
-            border: None;
+    & :global(.leaflet-tooltip) {
+        margin-block-start: 0.75rem;
+        padding: 0.1em 0.5em;
+        border-radius: 999px;
+        color: var(--clr-cyan);
 
-            &::before {
-                display: none;
-            }
-            color: var(--clr-theme-2);
+        &::before {
+            display: none;
         }
     }
+
+    // the feather marker on a light disc, so it stands out on the dark map
+    & :global(.leaflet-marker-icon) {
+        padding: 0.35rem;
+        border-radius: 50%;
+        background: var(--clr-text);
+        box-shadow: 0 0 0 2px var(--clr-cyan);
+    }
+
+    & :global(.leaflet-control-attribution) {
+        background: rgb(from var(--clr-bg) r g b / 0.75);
+        color: var(--clr-muted);
+
+        & a {
+            color: var(--clr-cyan);
+        }
+    }
+
+    & :global(.leaflet-bar a) {
+        border-color: var(--clr-line-strong);
+        background: var(--clr-surface);
+        color: var(--clr-text);
+
+        &:hover {
+            background: var(--clr-surface-2);
+        }
+    }
+}
+
+.bold {
+    font-weight: var(--fw-bold);
 }

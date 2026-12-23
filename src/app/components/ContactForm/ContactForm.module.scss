@@ -1,116 +1,39 @@
 .form {
     display: grid;
-    // gap: 1rem;
-    margin-inline: auto;
-    // border: 2px solid var(--clr-theme-2);
-    background-color: var(--clr-white);
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-    padding: 0.5rem 2rem 1.5rem 2rem;
-    border-radius: 1rem;
-
-    & input {
-        border: 1px solid black;
-    }
-    & label:has(+ input:focus-visible),
-    & label:has(+ input:not(:placeholder-shown)),
-    & label:has(+ textarea:focus-visible),
-    & label:has(+ textarea:not(:placeholder-shown)) {
-        transform: translateY(0.8rem);
-        background: linear-gradient(
-            0deg,
-            var(--clr-grey) 0%,
-            var(--clr-grey) 40%,
-            var(--clr-white) 40%,
-            var(--clr-white) 100%
-        );
-        color: var(--clr-black);
-        font-weight: var(--fw-bold);
-        font-size: 1rem;
-    }
-
-    & div {
-        display: grid;
-    }
-
-    &__label {
-        width: fit-content;
-        padding-inline: 0.025rem;
-        margin-bottom: 0.25rem;
-        margin-left: 0.5rem;
-        font-weight: var(--fw-normal);
-        color: var(--clr-disabled-color);
-        transform: translateY(2rem);
-        transition: transform 0.2s ease;
-    }
-    &__input {
-        padding: 0.5rem;
-        border-radius: 0.25rem;
-        background-color: var(--clr-grey);
-        &:focus-visible {
-            border: 1px solid var(--clr-theme-2);
-        }
-    }
-
-    &__textarea {
-        min-height: 100px;
-        padding: 0.5rem;
-        border-radius: 0.5rem;
-        background-color: var(--clr-grey);
-        field-sizing: content;
-    }
-    .error {
-        color: var(--clr-red);
-        font-style: italic;
-        margin-left: 0.5rem;
-        margin-top: 0.125rem;
-        font-size: 0.9rem;
-    }
-
-    .valid:not(:placeholder-shown),
-    .valid:not(:placeholder-shown):focus-visible {
-        border: 2px solid var(--clr-light-green);
-        background-color: var(--clr-white);
-    }
-    label:has(+ .valid:not(:placeholder-shown)) {
-        color: var(--clr-light-green);
-        background: var(--clr-white);
-    }
-    .invalid {
-        border: 2px solid var(--clr-red);
-        background: var(--clr-white);
-    }
-    label:has(+ input.invalid),
-    label:has(+ textarea.invalid) {
-        color: var(--clr-red);
-        background: var(--clr-white);
-    }
-
-    .success {
-        color: var(--clr-dark-green);
-    }
+    gap: 0.5em;
 }
 
 .form__rodo {
-    & div {
-        display: block;
+    display: grid;
+    gap: 0.35em;
+    margin-block: 0.25em 0.75em;
+    color: var(--clr-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+
+    & label {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.7em;
+        align-items: start;
+        cursor: pointer;
     }
-    text-wrap: pretty;
-    margin-block: 1rem;
-    & input[type="checkbox"] {
-        vertical-align: -4px;
-        margin-inline: 0rem 0.5rem;
-        width: 1.2rem;
-        aspect-ratio: 1;
-        accent-color: limegreen !important;
-    }
-    & span {
-        font-style: italic;
-        margin-inline: 0.5ch;
+
+    & input {
+        inline-size: 1.25em;
+        block-size: 1.25em;
+        margin-block-start: 0.1em;
+        accent-color: var(--clr-cyan);
     }
 }
 
-@media (max-width: 1000px) {
-    .form {
-        margin-inline: 2rem;
-    }
+.form__error {
+    min-block-size: 1.3em;
+    color: var(--clr-danger);
+    font-size: 0.85rem;
+}
+
+.form__submit {
+    justify-self: start;
+    min-inline-size: 10em;
 }

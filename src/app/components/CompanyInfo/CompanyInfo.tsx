@@ -1,21 +1,24 @@
-import React from "react";
-import { ContactInfo } from "@/components/ContactInfo/ContactInfo";
+import { ContactLinks } from "@/components/ContactLinks/ContactLinks";
 
 import styles from "./CompanyInfo.module.scss";
 
+/** How to reach the company and its registered details. */
 export function CompanyInfo() {
   return (
-    <>
-      <article className={styles.companyInfo}>
-        <ContactInfo />
-        <section className={styles.address}>
-          <h4>SOFT-DATA Marek Szczepkowski</h4>
-          <p>ul. Marii Dąbrowskiej 13/52</p>
-          <p>10-685 Olsztyn</p>
-          <p>NIP: 739-387-00-60</p>
-          <p>REGON: 281628752</p>
-        </section>
-      </article>
-    </>
+    <div className={styles.company}>
+      <section className={styles.company__block}>
+        <h3 className={styles.company__label}>
+          Zadzwoń do nas lub wyślij e-mail
+        </h3>
+        <ContactLinks className={styles.company__links} />
+      </section>
+      <address className={styles.company__block}>
+        <h3 className={styles.company__name}>SOFT-DATA Marek Szczepkowski</h3>
+        <p>ul. Marii Dąbrowskiej 13/52</p>
+        <p>10-685 Olsztyn</p>
+        <p>NIP: 739-387-00-60</p>
+        <p>REGON: 281628752</p>
+      </address>
+    </div>
   );
 }

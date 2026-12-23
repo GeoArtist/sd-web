@@ -1,0 +1,55 @@
+.field {
+    display: grid;
+    gap: 0.35em;
+}
+
+.field__label {
+    color: var(--clr-muted);
+    font-size: 0.9rem;
+    font-weight: var(--fw-bold);
+}
+
+.field__control {
+    inline-size: 100%;
+    padding: 0.7em 0.9em;
+    border: 1.5px solid var(--clr-line-strong);
+    border-radius: 0.75em;
+    background: rgb(from var(--clr-bg) r g b / 0.6);
+    color: var(--clr-text);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        border-color: rgb(from var(--clr-cyan) r g b / 0.7);
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-color: var(--clr-cyan);
+        box-shadow: 0 0 0 3px rgb(from var(--clr-cyan) r g b / 0.25);
+    }
+
+    &[aria-invalid="true"] {
+        border-color: var(--clr-danger);
+
+        &:focus-visible {
+            box-shadow: 0 0 0 3px rgb(from var(--clr-danger) r g b / 0.25);
+        }
+    }
+
+    // the message field
+    &:is(textarea) {
+        min-block-size: 9em;
+        resize: vertical;
+        field-sizing: content;
+    }
+}
+
+// keeps its line even when empty, so the form does not jump while typing
+.field__error {
+    min-block-size: 1.3em;
+    color: var(--clr-danger);
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
