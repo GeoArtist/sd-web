@@ -1,12 +1,29 @@
-import AnimatedSection from "@/components/FrameMotion/FrameMotionSection";
+import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { PageSection } from "@/components/PageSection/PageSection";
+import { Prose } from "@/components/Prose/Prose";
+
 import styles from "./RegulationView.module.scss";
 
-export function RegulationView({ md_contentHTML }: { md_contentHTML: string }) {
+type RegulationViewProps = {
+  title: string;
+  md_contentHTML: string;
+};
+
+export function RegulationView({ title, md_contentHTML }: RegulationViewProps) {
   return (
     <>
-      <AnimatedSection className={styles.regulation}>
-        <div dangerouslySetInnerHTML={{ __html: md_contentHTML }} />
-      </AnimatedSection>
+      <PageHeader title={title} long />
+      <PageSection pattern="lines" width="text">
+        <GlassCard
+          as="article"
+          light={false}
+          solid
+          className={styles.regulation}
+        >
+          <Prose html={md_contentHTML} />
+        </GlassCard>
+      </PageSection>
     </>
   );
 }

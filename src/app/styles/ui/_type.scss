@@ -121,4 +121,21 @@
         border: 0;
         border-block-start: 1px solid var(--clr-line-strong);
     }
+
+    & code {
+        padding: 0.1em 0.4em;
+        border-radius: 0.4em;
+        background: rgb(from var(--clr-cyan) r g b / 0.12);
+        color: var(--clr-text);
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+    }
+
+    & img {
+        block-size: auto;
+        max-inline-size: 100%;
+        margin: 1em auto;
+        border-radius: 0.75em;
+    }
 }

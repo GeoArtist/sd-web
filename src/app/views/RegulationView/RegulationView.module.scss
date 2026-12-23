@@ -1,54 +1,12 @@
+@use "../../styles/ui";
+
 .regulation {
-    max-width: 100ch;
-    margin-inline: auto;
-    margin-block: 3rem;
+    @include ui.enter;
+    padding: clamp(1.25rem, 4cqi, 3rem);
+    // a legal text may be selected and copied
+    user-select: text;
 
-    border-radius: 1rem;
-    padding: 2rem;
-    background-color: var(--clr-white);
-    text-wrap: pretty;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-
-    h1 {
-        font-size: 2.5rem;
-        margin-block: 1rem 2.5rem;
-        text-align: center;
-    }
-    h2 {
-        font-size: 1.5rem;
-        margin-block: 2.5rem 0.25rem;
-    }
-
-    p,
-    ol,
-    ul,
-    li {
-        line-height: 1.4;
-    }
-
-    ol {
-        counter-reset: aaa;
-        counter-set: 0;
-        & li:before {
-            counter-increment: aaa;
-            content: counter(aaa) ".";
-            margin-inline: 0.25rem 0.5rem;
-        }
-    }
-
-    ul {
-        & li:before {
-            content: "-";
-            margin-inline: 0.25rem 0.5rem;
-        }
-    }
-    strong {
-        font-weight: 700;
-    }
-}
-
-@media (max-width: 1000px) {
-    .regulation {
-        margin-inline: 2rem;
+    & h2:first-of-type {
+        margin-block-start: 0.6em;
     }
 }

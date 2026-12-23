@@ -4,6 +4,7 @@ import { regulations } from "@/constants/regulations";
 
 import { getSelectedContentHTML } from "@/utils/markdownParser";
 import { Metadata } from "next/types";
+import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
   return regulations.map((reg) => ({ regulation: reg.path }));
@@ -19,18 +20,25 @@ export async function generateMetadata({
   return pagesMetadata[regulation];
 }
 
+/** The document opens with its title (`<h1>`): the page header shows it, the text follows. */
+function splitTitle(html: string, fallback: string) {
+  const heading = /<h1>(.*?)<\/h1>/s.exec(html);
+  if (!heading) return { title: fallback, body: html };
+  return { title: heading[1], body: html.replace(heading[0], "") };
+}
+
 export default async function RegulationsPage(
   props: PageProps<"/regulaminy/[regulation]">,
 ) {
-  const regulation = (await props.params).regulation;
+  const path = (await props.params).regulation;
+  const regulation = regulations.find((reg) => reg.path === path);
+  if (!regulation) notFound();
 
-  const md_filename = regulations.filter((reg) => reg.path === regulation)[0]
-    ?.mdFileName;
-
-  const md_contentHTML = await getSelectedContentHTML(
-    md_filename,
+  const html = await getSelectedContentHTML(
+    regulation.mdFileName,
     "regulations",
   );
+  const { title, body } = splitTitle(html, regulation.navName);
 
-  return <RegulationView md_contentHTML={md_contentHTML} />;
+  return <RegulationView title={title} md_contentHTML={body} />;
 }

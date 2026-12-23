@@ -57,7 +57,7 @@ export function ServiceDescription({
   const { title, description, time, legalBasis } = md_content;
 
   return (
-    <GlassCard as="article" light={false} className={styles.service}>
+    <GlassCard as="article" light={false} solid className={styles.service}>
       <h2 className={styles.service__title}>{title}</h2>
       <Image
         src={offer.imgUrl}
