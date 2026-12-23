@@ -1,0 +1,5 @@
+@use "../../styles/ui";
+
+.prose {
+    @include ui.prose;
+}

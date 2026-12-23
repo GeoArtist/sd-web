@@ -1,28 +1,34 @@
+import Image from "next/image";
+import aboutUs from "@/public/images/about-us-min.jpg";
 import { getSelectedContentHTML } from "@/utils/markdownParser";
 import { CertificatesImage } from "@/components/CertificatesImages/CertificatesImage";
-import aboutUs from "@/public/images/about-us-min.jpg";
-import Image from "next/image";
+import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { Prose } from "@/components/Prose/Prose";
 
 import styles from "./AboutUsDescription.module.scss";
 
 export async function AboutUsDescription() {
-  const descriptionPart1 = await getSelectedContentHTML("aboutUsP1", "aboutUs");
-  const descriptionPart2 = await getSelectedContentHTML("aboutUsP2", "aboutUs");
+  const [aboutCompany, aboutWork] = await Promise.all([
+    getSelectedContentHTML("aboutUsP1", "aboutUs"),
+    getSelectedContentHTML("aboutUsP2", "aboutUs"),
+  ]);
 
   return (
     <div className={styles.about}>
-      <Image src={aboutUs} alt="niebieskie pióro przed komputerem" />
-      <div className={styles.about__wrapper}>
-        <div
-          dangerouslySetInnerHTML={{ __html: descriptionPart1 }}
-          className={styles.about__description}
-        />
-        <CertificatesImage />
-        <div
-          dangerouslySetInnerHTML={{ __html: descriptionPart2 }}
-          className={styles.about__description}
-        />
-      </div>
+      <Image
+        src={aboutUs}
+        alt="niebieskie pióro przed komputerem"
+        className={styles.about__image}
+        sizes="(max-width: 900px) 100vw, 480px"
+        placeholder="blur"
+      />
+      <GlassCard className={styles.about__card}>
+        <Prose html={aboutCompany} />
+      </GlassCard>
+      <CertificatesImage />
+      <GlassCard className={`${styles.about__card} ${styles.about__work}`}>
+        <Prose html={aboutWork} />
+      </GlassCard>
     </div>
   );
 }

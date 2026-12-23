@@ -40,6 +40,12 @@
     }
 }
 
+.header__title--long {
+    font-size: clamp(1.5em, 0.9em + 3cqi, 3em);
+    font-stretch: 110%;
+    line-height: 1.1;
+}
+
 .header__lead {
     @include ui.lead;
     @include ui.enter(0.1s);

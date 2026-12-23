@@ -1,0 +1,30 @@
+@use "../../styles/ui";
+
+.section {
+    @include ui.section;
+    @include ui.divider;
+}
+
+.raised {
+    background: var(--clr-surface);
+}
+
+.dots {
+    @include ui.pattern(dots, 75% 85% at 50% 0%);
+}
+
+.grid {
+    @include ui.pattern(grid, 80% 100% at 50% 50%);
+}
+
+.lines {
+    @include ui.pattern(lines, 75% 100% at 0% 50%);
+}
+
+.inner {
+    @include ui.inner;
+}
+
+.text {
+    max-inline-size: 62rem;
+}

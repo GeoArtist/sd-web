@@ -1,97 +1,47 @@
+@use "../../styles/ui";
+
+// One column; from 60rem of section width the photo stands beside the first card.
 .about {
-    --_font-shadow: 8px;
-    --_font-blur: 10px;
     display: grid;
-    justify-content: center;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2.5cqi, 2rem);
 
-    background-color: var(--clr-white);
-    margin: 0 auto 3rem auto;
-    padding: 2rem;
-    max-width: 900px;
-    border-radius: 1rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    & img {
-        object-fit: contain;
-        width: 100%;
-        height: 100%;
-    }
-}
+    @container (min-width: 60rem) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
 
-.about__wrapper {
-    display: grid;
-    justify-content: center;
-    margin-top: 1rem;
-}
-
-.about__description {
-    margin-top: 2rem;
-    margin-inline: auto;
-    max-width: 90ch;
-    text-wrap: pretty;
-    line-height: 1.4;
-
-    & strong {
-        font-weight: var(--fw-bold);
-        color: var(--clr-theme-2);
-        filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.15));
-        font-size: 1.1rem;
-    }
-
-    & p {
-        text-indent: 1.5rem;
-    }
-    h2:first-of-type {
-        margin-block: 0 0.35rem;
-    }
-
-    h2,
-    h3 {
-        font-size: 1.75rem;
-        margin-block: 2.5rem 0.5rem;
-        color: var(--clr-theme-2);
-        text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
-    }
-    h3:last-of-type {
-        text-shadow: none;
-    }
-
-    ul {
-        margin-block: 0.75rem 1rem;
-
-        width: fit-content;
-
-        margin-inline: auto;
-    }
-    li {
-        margin-block: 0.25rem;
-        line-height: 1.35;
-
-        &:before {
-            content: "- ";
-            margin-inline-start: 2rem;
-        }
-    }
-
-    & a {
-        color: var(--clr-link-default);
-
-        &:hover,
-        &:focus-visible {
-            font-weight: var(--fw-bold);
+        // certificates and the second card span both columns
+        & > :nth-child(n + 3) {
+            grid-column: 1 / -1;
         }
     }
 }
 
-.about__description:last-of-type:has(> p) {
-    margin-top: 1.5rem;
-    & h3:nth-last-of-type(1) {
-        text-align: center;
-        margin-block: 3rem 4rem;
-        font-size: 1.25rem;
-        color: var(--clr-black);
+.about__image {
+    @include ui.enter;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 1.25rem;
+    box-shadow:
+        0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.38),
+        0 0 4rem rgb(from var(--clr-cyan) r g b / 0.18);
+
+    // beside the card: it stays in view while the text scrolls
+    @container (min-width: 60rem) {
+        position: sticky;
+        inset-block-start: calc(var(--navbar-height) + 1.5rem);
     }
-    p:last-of-type {
-        text-align: center;
+}
+
+.about__card {
+    padding: clamp(1.25rem, 4cqi, 2.5rem);
+
+    // the first heading of a card needs no space above it
+    & :is(h2, h3):first-child {
+        margin-block-start: 0;
     }
+}
+
+.about__work {
+    @include ui.reveal;
 }

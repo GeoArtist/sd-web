@@ -6,32 +6,31 @@ import python from "@/public/logos/certificates/python_institute_logo.svg";
 
 import styles from "./CertificatesImage.module.scss";
 
+const certificates = [
+  { href: "https://www.gov.pl/web/gugik", logo: gugik, alt: "gugik logo" },
+  { href: "https://www.safe.com/", logo: fme, alt: "fme logo" },
+  {
+    href: "https://pythoninstitute.org",
+    logo: python,
+    alt: "python institute logo",
+  },
+];
+
 export function CertificatesImage() {
   return (
-    <>
-      <div className={styles.certificates}>
-        <Link
-          href="https://www.gov.pl/web/gugik"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image src={gugik} alt={"gugik logo"} />
-        </Link>
-        <Link
-          href="https://www.safe.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image src={fme} alt={"fme logo"} />
-        </Link>
-        <Link
-          href="https://pythoninstitute.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image src={python} alt={"python institute logo"} />
-        </Link>
-      </div>
-    </>
+    <ul className={styles.certificates}>
+      {certificates.map(({ href, logo, alt }) => (
+        <li key={href}>
+          <Link
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.certificate}
+          >
+            <Image src={logo} alt={alt} />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

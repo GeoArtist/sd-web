@@ -4,6 +4,8 @@
 // A section is a size container; its `inner` wrapper scales with it (cqi), not with the viewport.
 @mixin section {
     container-type: inline-size;
+    // glows of cards near the edge must not widen the page
+    overflow-x: clip;
     color: var(--clr-text);
 }
 
