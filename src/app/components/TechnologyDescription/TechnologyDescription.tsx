@@ -1,37 +1,34 @@
-import styles from "./TechnologyDescription.module.scss";
-
-import { InfitnieHorizontalScroll } from "@/components/InfitnieHorizontalScroll/InfitnieHorizontalScroll";
 import {
+  imgsTechAi,
   imgsTechData,
   imgsTechDb,
   imgsTechGeo,
   imgsTechTech,
   imgsTechWeb,
-  imgsTechAi,
 } from "@/constants/InfiniteScrollImgs";
-import { ImgsLinks } from "@/types/imgsLinks";
-import { Fragment } from "react";
+import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
+
+import styles from "./TechnologyDescription.module.scss";
+
+const groups = [
+  { title: "AI", logos: imgsTechAi },
+  { title: "Narzędzia", logos: imgsTechTech },
+  { title: "Wizualizacje", logos: imgsTechWeb },
+  { title: "Analiza i Przetwarzanie Danych", logos: imgsTechData },
+  { title: "Bazy Danych", logos: imgsTechDb },
+  { title: "Geodezja", logos: imgsTechGeo },
+];
 
 export function TechnologyDescription() {
-  const wheelToImgsMap: { [key: string]: ImgsLinks[] } = {
-    AI: imgsTechAi,
-    Narzędzia: imgsTechTech,
-    Wizualizacje: imgsTechWeb,
-    "Analiza i Przetwarzanie Danych": imgsTechData,
-    "Bazy Danych": imgsTechDb,
-    Geodezja: imgsTechGeo,
-  };
   return (
-    <>
-      <div className={styles.technologyDescription}>
-        {Object.entries(wheelToImgsMap).map(([title, imgs]) => (
-          <Fragment key={title}>
-            <h2>{title}</h2>
-            <InfitnieHorizontalScroll imgs={imgs} />
-            <hr />
-          </Fragment>
-        ))}
-      </div>
-    </>
+    <ul className={styles.groups}>
+      {groups.map(({ title, logos }, index) => (
+        <GlassCard as="li" key={title} className={styles.group}>
+          <h2 className={styles.group__title}>{title}</h2>
+          <LogoMarquee logos={logos} reverse={index % 2 === 1} />
+        </GlassCard>
+      ))}
+    </ul>
   );
 }

@@ -19,32 +19,43 @@ type LogoMarqueeProps = {
  * One endless strip of technology logos; every logo links to its home page.
  * The strip stops while it is pointed at or holds keyboard focus.
  */
+// The strip must stay wider than its panel, however few logos a group has.
+const MIN_TILES = 20;
+
 export function LogoMarquee({ logos, reverse = false }: LogoMarqueeProps) {
+  const copies = Math.max(2, Math.ceil(MIN_TILES / logos.length));
+
   return (
     <div className={styles.marquee}>
       <ul
         className={`${styles.track} ${reverse ? styles["track--reverse"] : ""}`}
-        style={{ "--_count": logos.length } as React.CSSProperties}
+        style={
+          {
+            "--_count": logos.length,
+            "--_copies": copies,
+          } as React.CSSProperties
+        }
       >
-        {/* The second copy only makes the loop seamless: hidden from assistive tech and from Tab */}
-        {[false, true].map((isCopy) =>
+        {/* Only the first copy is content; the rest makes the loop seamless:
+            hidden from assistive tech and from Tab */}
+        {Array.from({ length: copies }, (_, copy) =>
           logos.map((logo) => (
             <li
-              key={`${logo.alt}-${isCopy}`}
+              key={`${logo.alt}-${copy}`}
               className={styles.item}
-              aria-hidden={isCopy || undefined}
+              aria-hidden={copy > 0 || undefined}
             >
               <Link
                 href={logo.href || "/technologie"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.logo}
-                tabIndex={isCopy ? -1 : undefined}
+                tabIndex={copy > 0 ? -1 : undefined}
               >
                 {/* Eager: a lazy image would pop in while its tile is already moving */}
                 <Image
                   src={logo.url}
-                  alt={isCopy ? "" : logoName(logo.alt)}
+                  alt={copy > 0 ? "" : logoName(logo.alt)}
                   sizes="108px"
                   loading="eager"
                 />

@@ -1,8 +1,9 @@
 @use "../../styles/ui";
 
+// One lap moves the strip by one copy of the logos (the strip holds --_copies of them).
 @keyframes marquee {
     to {
-        translate: calc(-50% - var(--_gap) / 2) 0;
+        translate: calc((-100% - var(--_gap)) / var(--_copies)) 0;
     }
 }
 
