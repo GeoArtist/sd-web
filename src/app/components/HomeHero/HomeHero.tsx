@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { ButtonLink } from "@/components/Button/Button";
 import pointcloud from "@/public/images/home/layer-pointcloud.jpg";
 import vector from "@/public/images/home/layer-vector.jpg";
 import terrain from "@/public/images/home/layer-terrain.jpg";
@@ -29,12 +29,12 @@ export function HomeHero() {
             <span>Od pomiaru w terenie po działającą aplikację.</span>
           </p>
           <div className={styles.hero__actions}>
-            <Link href="#oferta" className={styles.hero__primary}>
+            <ButtonLink href="#oferta" variant="primary" size="lg">
               Zobacz ofertę
-            </Link>
-            <Link href="/kontakt" className={styles.hero__ghost}>
+            </ButtonLink>
+            <ButtonLink href="/kontakt" size="lg">
               Napisz do nas
-            </Link>
+            </ButtonLink>
           </div>
         </div>
 

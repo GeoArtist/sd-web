@@ -1,46 +1,59 @@
-body {
-    --font-size-default: 16px;
-    --font-family-default: var(--font-roboto), Arial, sans-serif;
+// Global theme: design tokens and the registered custom properties of the design system.
+// Mixins that use them live in styles/ui.
 
-    --fz-default: 16px;
+// Angle of the colour beam and its visibility (0..1), see ui/_beam.scss.
+// Registered, so they can be animated and transitioned.
+@property --beam-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@property --beam-on {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+// Shared clock of the travelling gradients (0..1 per lap), see ui/_flow.scss.
+// Inherited: it is animated on one ancestor and read by everything under it.
+@property --flow {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+:root {
+    // brand
+    --clr-cyan: #3fe1ff;
+    --clr-pink: #feabfd;
+    --grad-brand: linear-gradient(
+        100deg in oklch,
+        var(--clr-cyan),
+        var(--clr-pink)
+    );
+
+    // surfaces and text
+    --clr-bg: #050b18;
+    --clr-surface: #0a1428;
+    --clr-surface-2: #101d38;
+    --clr-text: #eaf3ff;
+    --clr-muted: #a3b6d2;
+    --clr-line: rgb(from var(--clr-cyan) r g b / 0.16);
+    --clr-line-strong: rgb(from var(--clr-cyan) r g b / 0.4);
+
+    // feedback
+    --clr-danger: #ff6b7d;
+    --clr-success: #4fd9a0;
+
+    // type
     --ff-default: var(--font-roboto), Arial, sans-serif;
-
-    --fw-light: 200;
+    --ff-display: var(--font-display), var(--ff-default);
     --fw-regular: 400;
     --fw-bold: 700;
 
-    // COLORS
-    --clr-text-default: #222020;
-    --clr-text-grey: #7a7a7a;
-    --clr-link-default: #0000ee;
-    --clr-text-logo: #383838;
-
-    --clr-red: #f0120e;
-    --clr-yellow: #f0ef0e;
-    --clr-light-green: #32cd32;
-    --clr-dark-green: #008000;
-    --clr-white: #ffffff;
-    --clr-grey: #f0f2f5;
-    --clr-black: #000000;
-    --clr-darkgrey: #232222;
-    --clr-hover-submenu: #4ca0de50;
-
-    --clr-theme-1: #65edfc;
-    --clr-theme-2: #4ca0de;
-    --clr-theme-3: #658efc;
-    --clr-theme-4: #6d65fc;
-    --clr-theme-5: #b9cbfc;
-
-    --clr-disabled-border: #999999;
-    --clr-disabled-bg: #cccccc;
-    --clr-disabled-color: #666666;
-
+    // layout
     --navbar-height: 60px;
-}
 
-.active {
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+    color-scheme: dark;
 }

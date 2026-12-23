@@ -1,32 +1,32 @@
-@use "../../styles/home" as h;
+@use "../../styles/ui";
 
 $count: 5;
 
 .features {
-    @include h.section;
-    @include h.divider;
-    @include h.pattern(lines, 75% 100% at 0% 50%);
+    @include ui.section;
+    @include ui.divider;
+    @include ui.pattern(lines, 75% 100% at 0% 50%);
     background:
         radial-gradient(
             70% 60% at 100% 50% in oklab,
-            rgb(from var(--h-pink) r g b / 0.12),
+            rgb(from var(--clr-pink) r g b / 0.12),
             transparent 70%
         ),
         radial-gradient(
             45% 55% at 0% 100% in oklab,
-            rgb(from var(--h-cyan) r g b / 0.1),
+            rgb(from var(--clr-cyan) r g b / 0.1),
             transparent 70%
         ),
-        var(--h-bg);
+        var(--clr-bg);
 }
 
 .features__inner {
-    @include h.inner;
+    @include ui.inner;
 }
 
 .features__heading {
-    @include h.heading;
-    @include h.reveal;
+    @include ui.heading;
+    @include ui.reveal;
     margin-block-end: clamp(2rem, 4cqi, 3.5rem);
 }
 
@@ -54,28 +54,28 @@ $count: 5;
             border-radius: 1.25rem;
             // ring: a hairline, plus a beam that starts once the highlight has settled
             background:
-                linear-gradient(var(--h-surface-2), var(--h-surface-2))
+                linear-gradient(var(--clr-surface-2), var(--clr-surface-2))
                     padding-box,
                 conic-gradient(
-                        from var(--h-beam-angle) in oklab,
+                        from var(--beam-angle) in oklab,
                         transparent 0 40%,
-                        rgb(from var(--h-cyan) r g b / var(--h-beam-on)) 68%,
-                        rgb(from var(--h-pink) r g b / var(--h-beam-on)) 94%,
+                        rgb(from var(--clr-cyan) r g b / var(--beam-on)) 68%,
+                        rgb(from var(--clr-pink) r g b / var(--beam-on)) 94%,
                         transparent
                     )
                     border-box,
-                linear-gradient(var(--h-line-strong), var(--h-line-strong))
+                linear-gradient(var(--clr-line-strong), var(--clr-line-strong))
                     border-box;
-            box-shadow: 0 0 2.5rem rgb(from var(--h-cyan) r g b / 0.3);
+            box-shadow: 0 0 2.5rem rgb(from var(--clr-cyan) r g b / 0.3);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
 
-            @include h.motion-ok {
+            @include ui.motion-ok {
                 transition:
                     inset 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
                     opacity 0.25s ease,
-                    --h-beam-on 0.4s ease 0.35s;
+                    --beam-on 0.4s ease 0.35s;
             }
 
             @media (forced-colors: active) {
@@ -84,12 +84,10 @@ $count: 5;
         }
 
         &:has(.feature:hover)::before {
-            --h-beam-on: 1;
+            --beam-on: 1;
             opacity: 1;
 
-            @include h.motion-ok {
-                animation: h-spin 5s linear infinite;
-            }
+            @include ui.beam-run(5s);
         }
 
         @for $i from 1 through $count {
@@ -116,32 +114,23 @@ $count: 5;
     padding: clamp(1.25rem, 2.4cqi, 1.75rem);
     border-radius: 1.25rem;
 
-    @include h.reveal(entry 10%, entry 90%);
+    @include ui.reveal(entry 10%, entry 90%);
 
     // browsers without anchor positioning: plain hover background
     @supports not (position-anchor: --a) {
         transition: background-color 0.25s ease;
 
         &:hover {
-            background-color: var(--h-surface-2);
+            background-color: var(--clr-surface-2);
         }
     }
 }
 
-// Pointer light, as on the offer tiles. It sits above the gliding highlight
-// of the list and below the content of the card.
-.feature__clip {
-    @include h.spot-clip;
-    z-index: -1;
-}
-
-.feature__light {
-    // stronger than on the tiles: it lies on the solid highlight, not on glass
-    @include h.spot-light(30em, 0.2);
-
-    .feature:hover & {
-        opacity: 1;
-    }
+// The pointer light (PointerLight) lies on the solid highlight, not on glass:
+// stronger than on the tiles.
+.feature {
+    --light-strength: 0.2;
+    isolation: isolate;
 }
 
 .feature__icon {
@@ -151,14 +140,14 @@ $count: 5;
 }
 
 .feature__title {
-    font-family: var(--h-font-display);
+    font-family: var(--ff-display);
     font-stretch: 108%;
     font-size: 1.4em;
     text-wrap: balance;
 }
 
 .feature__text {
-    color: var(--h-muted);
+    color: var(--clr-muted);
     line-height: 1.55;
     text-wrap: pretty;
 }

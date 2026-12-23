@@ -9,7 +9,7 @@ export const roboto = Roboto({
   preload: true,
 });
 
-// Display face of the home page; `wdth` lets headings run wider than body text.
+// Display face (headings); `wdth` lets headings run wider than body text.
 export const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],

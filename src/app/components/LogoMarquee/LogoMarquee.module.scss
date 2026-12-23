@@ -1,0 +1,112 @@
+@use "../../styles/ui";
+
+@keyframes marquee {
+    to {
+        translate: calc(-50% - var(--_gap) / 2) 0;
+    }
+}
+
+// Sizes follow the nearest size container (the panel the strip sits in).
+.marquee {
+    --_gap: clamp(0.6rem, 1.6cqi, 1rem);
+    --_size: clamp(4.5rem, 3.25rem + 5.5cqi, 6.75rem);
+    overflow: clip;
+    // room for the hovered tile to grow without being clipped
+    padding-block: 0.85rem;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 14%,
+        #000 86%,
+        transparent
+    );
+}
+
+.track {
+    display: flex;
+    gap: var(--_gap);
+    inline-size: max-content;
+
+    @include ui.motion-ok {
+        animation: marquee calc(var(--_count) * 2.6s) linear infinite;
+    }
+
+    // WCAG 2.2.2: the strip stops while it is pointed at or holds keyboard focus
+    .marquee:hover &,
+    .marquee:focus-within & {
+        animation-play-state: paused;
+    }
+
+    // reduced motion: a plain wrapped list instead of a strip that runs off screen
+    @media (prefers-reduced-motion: reduce) {
+        flex-wrap: wrap;
+        justify-content: center;
+        inline-size: auto;
+        padding-inline: 1.25rem;
+
+        & > [aria-hidden] {
+            display: none;
+        }
+    }
+}
+
+.track--reverse {
+    animation-direction: reverse;
+}
+
+.item {
+    flex: none;
+    transition:
+        filter 0.25s ease,
+        opacity 0.25s ease;
+
+    // while one logo is pointed at (or focused), the rest of its row steps back
+    .track:has(.logo:is(:hover, :focus-visible))
+        &:not(:has(.logo:is(:hover, :focus-visible))) {
+        filter: grayscale(1);
+        opacity: 0.4;
+    }
+}
+
+// Light, slightly tinted tile. `multiply` lets the white background
+// that many logo files carry take the colour of the tile.
+.logo {
+    @include ui.beam-border(
+        1rem,
+        2.5px,
+        linear-gradient(
+            135deg in oklab,
+            color-mix(in oklab, var(--clr-cyan) 16%, #fff),
+            color-mix(in oklab, var(--clr-pink) 20%, #fff)
+        ),
+        $surface-image: true
+    );
+    display: block;
+    inline-size: var(--_size);
+    aspect-ratio: 1;
+    padding: 0.7rem;
+    transition: scale 0.2s ease;
+
+    // only the ring here: the strip clips its tiles, a glow would end in a hard rectangle
+    &::after {
+        display: none;
+    }
+
+    & img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+        border-radius: 0.5rem;
+        mix-blend-mode: multiply;
+    }
+
+    &:hover,
+    &:focus-visible {
+        scale: 1.08;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 2px;
+    }
+}

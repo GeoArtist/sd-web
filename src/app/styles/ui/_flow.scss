@@ -1,0 +1,89 @@
+// Travelling gradients: lines and labels whose colours move from left to right.
+@use "keyframes";
+@use "motion";
+
+// The periodic brand gradient: cyan leads, pink only closes the first half.
+@function -brand-wave() {
+    @return linear-gradient(
+        to right in oklch,
+        var(--clr-cyan),
+        var(--clr-cyan) 19%,
+        var(--clr-pink) 50%,
+        var(--clr-cyan)
+    );
+}
+
+// Horizontal position of a `flow-line` / `brand-text` image, driven by the shared clock.
+@function flow-x() {
+    @return calc(var(--flow) * -200%);
+}
+
+// cyan -> pink -> cyan: one period of a travelling line or label.
+@function flow-wave() {
+    @return linear-gradient(
+        to right in oklch,
+        var(--clr-cyan),
+        var(--clr-pink),
+        var(--clr-cyan)
+    );
+}
+
+// A line of the brand colours, two boxes wide (move it with `flow-x` or `flow-run`).
+@mixin flow-line($height: 2px) {
+    background: flow-wave() 0 0 / 200% $height repeat-x;
+}
+
+// A label in the travelling colours, moved by the shared clock.
+@mixin flow-text {
+    background: flow-wave() flow-x() 0 / 200% 100% repeat-x;
+    background-clip: text;
+    color: transparent;
+
+    @media (forced-colors: active) {
+        background: none;
+        color: LinkText;
+    }
+}
+
+// Shared clock (--flow, 0..1 per lap): run it on one ancestor and everything
+// under it that reads `flow-x()` moves in the same phase.
+@mixin flow-clock($duration: 3s) {
+    @include keyframes.flow-clock;
+
+    @include motion.motion-ok {
+        animation: ui-flow-clock $duration linear infinite;
+    }
+}
+
+// Gradient text in the brand colours. At rest the first half of the wave shows.
+@mixin brand-text {
+    background: -brand-wave() 0 0 / 200% 100% repeat-x;
+    background-clip: text;
+    color: transparent;
+
+    @media (forced-colors: active) {
+        background: none;
+        color: CanvasText;
+    }
+}
+
+// The colours of a `brand-text` / `flow-line` element travel on their own (no shared clock).
+@mixin flow-run($duration: 3s) {
+    @include keyframes.flow;
+
+    @include motion.motion-ok {
+        animation: ui-flow $duration linear infinite;
+    }
+}
+
+// Logo = feather + name. Both parts are painted with one gradient field of a fixed
+// period, the name shifted by its distance from the feather ($offset), so the colours
+// run through the feather and the letters as one piece.
+@mixin wordmark-fill($offset: 0rem, $period: 23rem) {
+    background: -brand-wave() calc(-1 * #{$offset}) 0 / #{$period} 100% repeat-x;
+}
+
+// Position of that field while the colours travel (shared clock).
+@function wordmark-x($offset: 0rem, $period: 23rem) {
+    @return calc(var(--flow) * #{$period} - #{$offset});
+}

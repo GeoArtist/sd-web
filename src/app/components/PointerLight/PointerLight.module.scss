@@ -1,0 +1,14 @@
+@use "../../styles/ui";
+
+.clip {
+    @include ui.light-clip;
+}
+
+.light {
+    @include ui.light-disc;
+}
+
+// visible while the pointer is over the host (the parent of the clip)
+:hover > .clip > .light {
+    opacity: 1;
+}

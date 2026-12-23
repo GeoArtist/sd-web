@@ -1,0 +1,124 @@
+// Typography.
+
+@mixin heading {
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1rem + 3.2cqi, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+// Smaller heading: titles of cards and of sub-sections.
+@mixin subheading {
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: clamp(1.25em, 1em + 1cqi, 1.65em);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+@mixin lead {
+    color: var(--clr-muted);
+    font-size: clamp(1rem, 0.9rem + 0.6cqi, 1.25rem);
+    line-height: 1.55;
+    max-inline-size: 60ch;
+    text-wrap: pretty;
+}
+
+// Text link inside copy.
+@mixin link {
+    color: var(--clr-cyan);
+    text-decoration: underline;
+    text-decoration-color: var(--clr-line-strong);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 3px;
+        border-radius: 0.25em;
+    }
+}
+
+// Long-form text rendered from Markdown (regulations, blog posts, descriptions).
+@mixin prose {
+    color: var(--clr-muted);
+    line-height: 1.7;
+    text-wrap: pretty;
+
+    & :is(h1, h2, h3, h4) {
+        color: var(--clr-text);
+        font-family: var(--ff-display);
+        font-stretch: 112%;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    & h1 {
+        font-size: clamp(1.75em, 1.2em + 2.4cqi, 2.6em);
+        margin-block-end: 1em;
+    }
+
+    & h2 {
+        font-size: clamp(1.3em, 1.1em + 1cqi, 1.7em);
+        margin-block: 1.8em 0.6em;
+    }
+
+    & h3 {
+        font-size: 1.2em;
+        margin-block: 1.5em 0.5em;
+    }
+
+    & h4 {
+        font-size: 1.05em;
+        margin-block: 1.2em 0.4em;
+    }
+
+    & p {
+        margin-block-end: 0.9em;
+    }
+
+    & :is(ul, ol) {
+        margin-block-end: 0.9em;
+        padding-inline-start: 1.4em;
+    }
+
+    & ul > li {
+        list-style: disc;
+    }
+
+    & ol > li {
+        list-style: decimal;
+    }
+
+    & li {
+        margin-block-end: 0.35em;
+
+        &::marker {
+            color: var(--clr-cyan);
+        }
+    }
+
+    & :is(strong, b) {
+        color: var(--clr-text);
+        font-weight: var(--fw-bold);
+    }
+
+    & a {
+        @include link;
+    }
+
+    & hr {
+        margin-block: 2em;
+        border: 0;
+        border-block-start: 1px solid var(--clr-line-strong);
+    }
+}

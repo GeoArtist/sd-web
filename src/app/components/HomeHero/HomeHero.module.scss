@@ -1,4 +1,4 @@
-@use "../../styles/home" as h;
+@use "../../styles/ui";
 
 // Scroll distance over which the hero effects play.
 $scroll-range: 0 70vh;
@@ -59,7 +59,7 @@ $scroll-range: 0 70vh;
 }
 
 .hero {
-    @include h.section;
+    @include ui.section;
     position: relative;
     isolation: isolate;
     overflow: clip;
@@ -68,15 +68,15 @@ $scroll-range: 0 70vh;
     background:
         radial-gradient(
             110% 80% at 85% 0%,
-            rgb(from var(--h-cyan) r g b / 0.24),
+            rgb(from var(--clr-cyan) r g b / 0.24),
             transparent 60%
         ),
         radial-gradient(
             80% 70% at 0% 100%,
-            rgb(from var(--h-pink) r g b / 0.06),
+            rgb(from var(--clr-pink) r g b / 0.06),
             transparent 60%
         ),
-        var(--h-bg);
+        var(--clr-bg);
 }
 
 // Topographic contour lines behind everything; they move slower than the page.
@@ -88,7 +88,7 @@ $scroll-range: 0 70vh;
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
     opacity: 0.55;
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         animation: drift-far linear both;
         animation-timeline: scroll(root block);
         animation-range: $scroll-range;
@@ -107,11 +107,11 @@ $scroll-range: 0 70vh;
     border-radius: 50%;
     background: radial-gradient(
         closest-side,
-        rgb(from var(--h-cyan) r g b / 0.38),
+        rgb(from var(--clr-cyan) r g b / 0.38),
         transparent
     );
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         animation: drift-orb linear both;
         animation-timeline: scroll(root block);
         animation-range: $scroll-range;
@@ -143,11 +143,11 @@ $scroll-range: 0 70vh;
     justify-items: start;
     gap: clamp(0.5rem, 1.5cqi, 1rem);
 
-    @include h.motion-ok {
+    @include ui.motion-ok {
         animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         animation:
             copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
             lift-out linear forwards;
@@ -157,7 +157,7 @@ $scroll-range: 0 70vh;
 }
 
 .hero__title {
-    font-family: var(--h-font-display);
+    font-family: var(--ff-display);
     font-stretch: 125%;
     font-weight: 800;
     // fills the copy column; max is 2.5x min, so the text can still be zoomed to 200% (WCAG 1.4.4)
@@ -165,22 +165,22 @@ $scroll-range: 0 70vh;
     white-space: nowrap;
     line-height: 0.95;
     letter-spacing: -0.02em;
-    @include h.brand-text;
+    @include ui.brand-text;
 
     &:hover {
-        @include h.brand-text-flow;
+        @include ui.flow-run;
     }
 }
 
 .hero__slogan {
-    font-family: var(--h-font-display);
+    font-family: var(--ff-display);
     font-weight: 300;
     font-size: clamp(1.75em, 1em + 5.6cqi, 4em);
     line-height: 1.1;
 }
 
 .hero__lead {
-    @include h.lead;
+    @include ui.lead;
     // larger than the lead of the other sections: it belongs to the headline
     font-size: clamp(1.1em, 0.9em + 1.7cqi, 1.6em);
     margin-block-start: 0.5em;
@@ -197,16 +197,6 @@ $scroll-range: 0 70vh;
     flex-wrap: wrap;
     gap: 1em;
     margin-block-start: 1.5em;
-}
-
-.hero__primary {
-    @include h.button-primary;
-    @include h.button-large;
-}
-
-.hero__ghost {
-    @include h.button-ghost;
-    @include h.button-large;
 }
 
 // --- The layer stack -------------------------------------------------------
@@ -228,7 +218,7 @@ $scroll-range: 0 70vh;
         margin-inline: -11%;
     }
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         // falls behind the page a little: the parallax
         animation: drift-stage linear both;
         animation-timeline: scroll(root block);
@@ -242,7 +232,7 @@ $scroll-range: 0 70vh;
     transform-style: preserve-3d;
     transform: translateY(14%) rotateX(58deg) rotateZ(-40deg);
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         // the whole stack turns towards the viewer while it comes apart
         animation: tilt linear both;
         animation-timeline: scroll(root block);
@@ -258,10 +248,10 @@ $scroll-range: 0 70vh;
     border: 2px solid transparent;
     border-radius: 3cqi;
     background:
-        linear-gradient(var(--h-surface), var(--h-surface)) padding-box,
-        var(--h-grad) border-box;
+        linear-gradient(var(--clr-surface), var(--clr-surface)) padding-box,
+        var(--grad-brand) border-box;
     box-shadow:
-        0 0 4cqi rgb(from var(--h-cyan) r g b / 0.35),
+        0 0 4cqi rgb(from var(--clr-cyan) r g b / 0.35),
         -3cqi 4cqi 6cqi rgb(0 0 0 / 0.55);
     overflow: clip;
 
@@ -271,12 +261,12 @@ $scroll-range: 0 70vh;
         object-fit: cover;
     }
 
-    @include h.motion-ok {
+    @include ui.motion-ok {
         animation: drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         animation-delay: calc(var(--i) * 160ms + 150ms);
     }
 
-    @include h.scroll-driven {
+    @include ui.scroll-driven {
         // on load the layers land one by one; on scroll they move apart
         animation:
             drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
@@ -293,9 +283,9 @@ $scroll-range: 0 70vh;
     inset-inline-start: 3cqi;
     padding: 1cqi 2.4cqi;
     border-radius: 999px;
-    background: rgb(from var(--h-bg) r g b / 0.82);
-    color: var(--h-text);
-    font-family: var(--h-font-display);
+    background: rgb(from var(--clr-bg) r g b / 0.82);
+    color: var(--clr-text);
+    font-family: var(--ff-display);
     font-weight: 700;
     font-size: clamp(0.7rem, 3.4cqi, 1.15rem);
 }

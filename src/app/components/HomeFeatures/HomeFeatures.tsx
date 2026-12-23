@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { featureCards } from "@/constants/featureCards";
-import { Spotlight } from "@/components/HomeOffer/Spotlight";
+import { PointerLight } from "@/components/PointerLight/PointerLight";
 
 import styles from "./HomeFeatures.module.scss";
 
@@ -11,12 +11,10 @@ export function HomeFeatures() {
         <h2 id="home-features" className={styles.features__heading}>
           Dlaczego Soft-Data
         </h2>
-        <Spotlight className={styles.features__list}>
+        <ul className={styles.features__list}>
           {featureCards.map((card) => (
-            <li key={card.title} className={styles.feature} data-spot>
-              <span className={styles.feature__clip} aria-hidden="true">
-                <span className={styles.feature__light} data-spot-light />
-              </span>
+            <li key={card.title} className={styles.feature}>
+              <PointerLight />
               <Image
                 src={card.icon}
                 alt=""
@@ -28,7 +26,7 @@ export function HomeFeatures() {
               <p className={styles.feature__text}>{card.description}</p>
             </li>
           ))}
-        </Spotlight>
+        </ul>
       </div>
     </section>
   );

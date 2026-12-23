@@ -6,7 +6,7 @@ import drone from "@/public/icons/offer/drone.svg";
 import earth from "@/public/icons/offer/earth.svg";
 import gnss from "@/public/icons/offer/gnss.svg";
 import map from "@/public/icons/offer/roadmap.svg";
-import { Spotlight } from "./Spotlight";
+import { GlassCard } from "@/components/GlassCard/GlassCard";
 
 import styles from "./HomeOffer.module.scss";
 
@@ -62,17 +62,14 @@ export function HomeOffer() {
         <h2 id="home-offer" className={styles.offer__heading}>
           Czym się zajmujemy
         </h2>
-        <Spotlight className={styles.offer__grid}>
+        <ul className={styles.offer__grid}>
           {tiles.map((tile, index) => (
             <li
               key={tile.title}
               className={styles.offer__item}
               style={{ "--i": index } as React.CSSProperties}
             >
-              <article className={styles.tile} data-spot>
-                <span className={styles.tile__clip} aria-hidden="true">
-                  <span className={styles.tile__light} data-spot-light />
-                </span>
+              <GlassCard as="article" className={styles.tile}>
                 <Image
                   src={tile.icon}
                   alt=""
@@ -90,10 +87,10 @@ export function HomeOffer() {
                   )}
                 </h3>
                 <p className={styles.tile__text}>{tile.text}</p>
-              </article>
+              </GlassCard>
             </li>
           ))}
-        </Spotlight>
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,101 @@
+// Pill buttons. One behaviour for all of them: a visible ring at rest; on hover / focus
+// the colour beam runs around the pill, the ring gets thicker, the label turns cyan
+// and the pill comes forward. Only the fill tells the variants apart.
+@use "beam";
+@use "motion";
+
+// The fill is the custom property --button-fill (an image), so a variant or a state
+// changes one value instead of repeating the whole rule.
+@mixin button {
+    --button-fill: #{solid(var(--clr-bg))};
+    @include beam.beam-border(
+        999px,
+        2px,
+        var(--button-fill),
+        $surface-image: true
+    );
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-block-size: 3em;
+    padding: 0.75em 1.5em;
+    border: 0;
+    background: none;
+    box-shadow: inset 0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.6);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--clr-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        scale 0.2s ease;
+
+    &::before {
+        transition:
+            --beam-on 0.3s ease,
+            border-width 0.2s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--button-ink, var(--clr-cyan));
+
+        &::before {
+            border-width: 3.5px;
+        }
+
+        @include motion.motion-ok {
+            scale: 1.07;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        pointer-events: none;
+    }
+}
+
+// A plain colour as an image, for --button-fill.
+@function solid($color) {
+    @return linear-gradient($color, $color);
+}
+
+// Fill of the primary action: a tint of the brand gradient.
+@function primary-fill() {
+    @return linear-gradient(
+        100deg in oklab,
+        color-mix(in oklab, var(--clr-cyan) 30%, var(--clr-bg)),
+        color-mix(in oklab, var(--clr-pink) 26%, var(--clr-bg))
+    );
+}
+
+// On hover / focus only: a faint tint of $tint on the fill and the label.
+@mixin button-tint($tint) {
+    &:is(:hover, :focus-visible) {
+        --button-fill: #{solid(
+                color-mix(in oklab, #{$tint} 15%, var(--clr-bg))
+            )};
+        --button-ink: color-mix(in oklab, #{$tint} 60%, var(--clr-text));
+    }
+}
+
+// Sizes. Everything inside the pill is in em, so it scales as one.
+@mixin button-small {
+    font-size: 0.85rem;
+    min-block-size: 2.9em;
+    padding: 0.65em 1.5em;
+}
+
+@mixin button-large {
+    font-size: clamp(1em, 0.85em + 0.9cqi, 1.3em);
+    padding: 0.8em 1.7em;
+}

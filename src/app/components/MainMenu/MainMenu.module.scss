@@ -1,291 +1,198 @@
-@use "../../styles/home" as h;
+@use "../../styles/ui";
 
+$items: 6;
+
+// ---------------------------------------------------------------------------
+// Desktop: a row of labels in the top bar.
+// Hover: one indicator (a gradient line with a glow rising from it) glides from item
+// to item; the label takes the same travelling gradient.
+// Current page: a pill behind the label. A shape, not a line and not colour alone,
+// so it reads differently from the hover state.
+// ---------------------------------------------------------------------------
 .desktopMenu {
     align-self: stretch;
     display: flex;
-    justify-content: space-between;
-    margin-left: 3rem;
 
     > ul {
-        align-self: stretch;
-        display: flex;
-        align-items: center;
-        text-wrap: nowrap;
-        font-size: 1.2rem;
-
-        & > li {
-            align-self: stretch;
-            display: flex;
-            cursor: pointer;
-
-            &:hover,
-            &:focus-visible {
-                background: var(--clr-theme-2);
-                color: var(--clr-white);
-                // font-weight: var(--fw-bold);
-            }
-
-            // Links
-            & > a {
-                align-self: center;
-                padding: 1rem 0.75rem;
-                position: relative;
-            }
-            &:nth-of-type(2) > a {
-                padding-right: 1.75rem;
-            }
-            &:nth-of-type(2) > a:after {
-                content: "▼";
-                position: absolute;
-                transform: scale(1, 0.5);
-                right: 0.5rem;
-                top: 1rem;
-            }
-        }
-    }
-
-    & .active {
-        font-weight: var(--fw-bold);
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-    }
-    .dropDown {
         position: relative;
-        font-weight: normal;
-    }
-}
-
-.mobileMenu {
-    --_menu-width: 230px;
-
-    position: fixed;
-    top: 0px;
-    right: calc(-1 * var(--_menu-width));
-    width: var(--_menu-width);
-    height: min-content;
-    display: grid;
-    grid-template-rows: var(--navbar-height) 1fr;
-    grid-template-columns: 1fr var(--_menu-width);
-    overflow: hidden;
-    transition: right 0.3s cubic-bezier(0.1, 0.76, 0.58, 1);
-    z-index: -1;
-
-    & > ul {
-        grid-row: 2;
-        grid-column: 2;
-        padding: 2rem 2rem;
-        background-color: var(--clr-theme-2);
+        isolation: isolate;
         display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
         align-items: stretch;
-        gap: 1rem;
-        color: var(--clr-white);
-        transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        overflow: hidden;
-        border-bottom-left-radius: 1rem;
+        font-size: 1.1rem;
+        white-space: nowrap;
 
-        & li {
-            display: flex;
-            text-align: center;
-            transition: transform 0.3s ease;
-            filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.4));
-            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
-            border-radius: 0.75rem;
-
-            & a {
-                width: 100%;
-                padding: 1rem 0.75rem;
-                filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.4));
-            }
-
-            &:hover,
-            &:focus-visible {
-                filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.4));
-                transform: scale(1.2);
-                font-weight: var(--fw-bold);
-                box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
-            }
-        }
-    }
-    & .sidebarBGC {
-        position: fixed;
-        top: var(--navbar-height);
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 0, 0, 0.4);
-        z-index: -2;
-    }
-    &:global(.displayMenu) {
-        right: 0px;
-    }
-}
-
-// --- Home page: menu on the dark top bar (see TopBar.module.scss) ----------
-$items: 6;
-
-:global(body:has([data-home])) .desktopMenu > ul {
-    position: relative;
-    isolation: isolate;
-
-    & > li {
-        &:hover,
-        &:focus-within {
-            background: none;
-        }
-
-        // Current page: a soft pill behind the label. A shape, not a line and not colour
-        // alone, so it reads differently from the hover line and adds no extra stripe.
-        & > a[class*="active"] {
-            // label in the colours of the logo
-            background: var(--h-grad);
-            background-clip: text;
-            color: transparent;
-            text-decoration: none;
-
-            @media (forced-colors: active) {
-                background: none;
-                color: LinkText;
-            }
-
-            &::before {
-                content: "";
-                position: absolute;
-                z-index: -1;
-                inset-block: 0.4rem;
-                inset-inline: -0.2rem;
-                border-radius: 999px;
-                // fill and ring are two layers, so the ring can change on hover
-                border: 2px solid transparent;
-                background:
-                    linear-gradient(var(--_pill), var(--_pill)) padding-box,
-                    linear-gradient(var(--_ring), var(--_ring)) border-box;
-                --_pill: color-mix(in oklab, var(--h-cyan) 18%, var(--h-bg));
-                --_ring: rgb(from var(--h-cyan) r g b / 0.65);
-            }
-        }
-
-        // hovered: the ring of the pill takes the travelling gradient of the bar
-        &:is(:hover, :focus-within) > a[class*="active"]::before {
+        @include ui.glide(nav, $items, 0.45rem) {
+            // gradient line on the bottom edge (it stops above the scroll progress line
+            // of the bar, so the two never merge) over a soft tint that rises from it
             background:
-                linear-gradient(var(--_pill), var(--_pill)) padding-box,
-                linear-gradient(
-                        to right in oklch,
-                        var(--h-cyan),
-                        var(--h-pink),
-                        var(--h-cyan)
-                    )
-                    h.flow-x() 0 / 200% 100% border-box;
-        }
-
-        // room for the wider pill
-        &:has(> a[class*="active"]) {
-            margin-inline: 0.35rem;
-        }
-
-        // the label takes the same travelling gradient as the line under it
-        &:is(:hover, :focus-within) > a {
-            @include h.flow-line(100%);
-            background-clip: text;
-            color: transparent;
-            text-decoration-color: var(--h-cyan);
-
-            background-position: h.flow-x() 0;
-
-            @media (forced-colors: active) {
-                background: none;
-                color: LinkText;
-            }
-        }
-    }
-
-    // One indicator for the whole menu: it is anchored to the item under the pointer
-    // and glides to the next one (anchor positioning + a transition on `inset`).
-    @supports (position-anchor: --a) {
-        &::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            position-anchor: --home-nav-1;
-            inset-block-start: anchor(top);
-            inset-inline-start: anchor(left);
-            // stops above the scroll progress line of the bar, so the two lines never merge
-            inset-block-end: calc(anchor(bottom) + 0.45rem);
-            inset-inline-end: anchor(right);
-            // gradient line on the bottom edge over a soft tint
-            background:
-                linear-gradient(
-                        to right in oklch,
-                        var(--h-cyan),
-                        var(--h-pink),
-                        var(--h-cyan)
-                    )
-                    h.flow-x() 100% / 200% 3px repeat-x,
+                #{ui.flow-wave()} ui.flow-x() 100% / 200% 3px repeat-x,
                 linear-gradient(
                         to bottom in oklab,
                         transparent,
-                        rgb(from var(--h-cyan) r g b / 0.24)
+                        rgb(from var(--clr-cyan) r g b / 0.24)
                     )
                     0 100% / 100% 0% no-repeat;
-            opacity: 0;
-            pointer-events: none;
             transition: opacity 0.2s ease;
 
-            @media (prefers-reduced-motion: no-preference) {
-                // the glow rises from the bottom line when the pointer enters the menu
+            @include ui.motion-ok {
                 transition:
-                    inset 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+                    inset 0.3s ui.$ease,
                     opacity 0.2s ease,
                     background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
             }
         }
 
         &:has(> li:is(:hover, :focus-within))::before {
-            opacity: 1;
             background-size:
                 200% 3px,
                 100% 100%;
         }
 
-        // the current page already has its pill: no hover line on top of it
-        // (it goes out at once, where it stands, instead of gliding under the pill)
-        &:has(> li:is(:hover, :focus-within) > a[class*="active"])::before {
+        // The current page already has its pill: no hover indicator on top of it.
+        // No transition at all: a fading line would flash under the pill on its way out.
+        &:has(> li:is(:hover, :focus-within) > .active)::before {
             opacity: 0;
             background-size:
                 200% 3px,
                 100% 0%;
-            // no transition at all: a fading line would flash under the pill on its way out
             transition: none;
         }
+    }
 
-        @for $i from 1 through $items {
-            & > li:nth-child(#{$i}) {
-                anchor-name: --home-nav-#{$i};
+    > ul > li {
+        display: flex;
+
+        & > a {
+            position: relative;
+            align-self: center;
+            padding: 1rem 0.75rem;
+        }
+
+        // the label takes the same travelling gradient as the line under it
+        &:is(:hover, :focus-within) > a {
+            @include ui.flow-text;
+        }
+
+        @include ui.no-glide {
+            &:is(:hover, :focus-within) {
+                box-shadow: inset 0 -3px 0 var(--clr-cyan);
             }
+        }
 
-            &:has(> li:nth-child(#{$i}):is(:hover, :focus-within))::before {
-                position-anchor: --home-nav-#{$i};
+        // room for the pill, which is wider than the label
+        &:has(> .active) {
+            margin-inline: 0.35rem;
+        }
+    }
+
+    // the offer has a dropdown: a small arrow after the label
+    > ul > li.dropDown {
+        position: relative;
+
+        & > a {
+            padding-inline-end: 1.75rem;
+
+            &::after {
+                content: "▼";
+                position: absolute;
+                inset-block-start: 1rem;
+                inset-inline-end: 0.5rem;
+                scale: 1 0.5;
             }
         }
     }
 
-    // browsers without anchor positioning: the same look, without the glide
-    @supports not (position-anchor: --a) {
-        & > li:is(:hover, :focus-within) {
-            background: linear-gradient(
-                to bottom,
-                transparent 35%,
-                rgb(from var(--h-cyan) r g b / 0.2)
-            );
-            box-shadow: inset 0 -2px 0 var(--h-cyan);
+    & .active {
+        font-weight: var(--fw-bold);
+        background: var(--grad-brand);
+        background-clip: text;
+        color: transparent;
+
+        @media (forced-colors: active) {
+            background: none;
+            color: LinkText;
         }
+
+        // the pill: fill and ring are two layers, so the ring can change on hover
+        &::before {
+            --_pill: #{ui.solid(
+                    color-mix(in oklab, var(--clr-cyan) 18%, var(--clr-bg))
+                )};
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset-block: 0.4rem;
+            inset-inline: -0.2rem;
+            border: 2px solid transparent;
+            border-radius: 999px;
+            background:
+                var(--_pill) padding-box,
+                #{ui.solid(rgb(from var(--clr-cyan) r g b / 0.65))} border-box;
+        }
+    }
+
+    // hovered: the ring of the pill takes the travelling gradient of the bar
+    li:is(:hover, :focus-within) > .active::before {
+        background:
+            var(--_pill) padding-box,
+            #{ui.flow-wave()} ui.flow-x() 0 / 200% 100% border-box;
     }
 }
 
-:global(body:has([data-home])) .mobileMenu > ul {
-    background-color: var(--h-surface);
-    box-shadow: inset 0 0 0 1px var(--h-line-strong);
-    color: var(--h-text);
+// ---------------------------------------------------------------------------
+// Mobile: a panel that slides in from the right, under the top bar.
+// ---------------------------------------------------------------------------
+.mobileMenu {
+    --_menu-width: 15rem;
+    position: fixed;
+    z-index: -1;
+    inset-block-start: 0;
+    inset-inline-end: calc(-1 * var(--_menu-width));
+    inline-size: var(--_menu-width);
+    padding-block-start: var(--navbar-height);
+    overflow: hidden;
+    transition: inset-inline-end 0.3s cubic-bezier(0.1, 0.76, 0.58, 1);
+
+    &:global(.displayMenu) {
+        inset-inline-end: 0;
+    }
+
+    & > ul {
+        display: grid;
+        gap: 0.35rem;
+        padding: 1rem;
+        border-end-start-radius: 1.25rem;
+        background: var(--clr-surface);
+        box-shadow: inset 0 0 0 1px var(--clr-line-strong);
+    }
+
+    & li {
+        border-radius: 0.75rem;
+        transition: background-color 0.2s ease;
+
+        & a {
+            display: block;
+            padding: 0.85rem 1rem;
+            text-align: center;
+        }
+
+        &:hover,
+        &:focus-within {
+            background-color: rgb(from var(--clr-cyan) r g b / 0.14);
+            color: var(--clr-cyan);
+        }
+    }
+
+    & .active {
+        font-weight: var(--fw-bold);
+        color: var(--clr-cyan);
+    }
+
+    // dims the page; a click on it closes the menu
+    & .sidebarBGC {
+        position: fixed;
+        z-index: -2;
+        inset: var(--navbar-height) 0 0;
+        background-color: rgb(0 0 0 / 0.55);
+    }
 }

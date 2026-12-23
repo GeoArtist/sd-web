@@ -1,0 +1,38 @@
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 3rem;
+    color: var(--clr-text);
+    // contact details can always be selected and copied
+    user-select: text;
+    font-size: clamp(1.05rem, 0.9rem + 1cqi, 1.4rem);
+    text-decoration: underline;
+    text-decoration-color: var(--clr-line-strong);
+    text-underline-offset: 0.3em;
+    transition:
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+
+    & svg {
+        color: var(--clr-cyan);
+    }
+
+    &:hover {
+        color: var(--clr-cyan);
+        text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 3px;
+        border-radius: 0.25rem;
+    }
+}

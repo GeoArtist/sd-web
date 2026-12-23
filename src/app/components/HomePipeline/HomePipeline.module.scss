@@ -1,4 +1,4 @@
-@use "../../styles/home" as h;
+@use "../../styles/ui";
 
 @keyframes draw {
     from {
@@ -7,18 +7,18 @@
 }
 
 .pipeline {
-    @include h.section;
-    @include h.pattern(dots, 75% 85% at 50% 100%);
-    background: var(--h-bg);
+    @include ui.section;
+    @include ui.pattern(dots, 75% 85% at 50% 100%);
+    background: var(--clr-bg);
 }
 
 .pipeline__inner {
-    @include h.inner;
+    @include ui.inner;
 }
 
 .pipeline__heading {
-    @include h.heading;
-    @include h.reveal;
+    @include ui.heading;
+    @include ui.reveal;
     margin-block-end: clamp(2rem, 5cqi, 4rem);
 }
 
@@ -41,13 +41,13 @@
         inline-size: var(--_line);
         background: linear-gradient(
             to bottom in oklch,
-            var(--h-cyan),
-            var(--h-cyan),
-            var(--h-pink)
+            var(--clr-cyan),
+            var(--clr-cyan),
+            var(--clr-pink)
         );
         transform-origin: 0 0;
 
-        @include h.scroll-driven {
+        @include ui.scroll-driven {
             animation: draw linear both;
             animation-timeline: --pipeline-steps;
             animation-range: entry 20% cover 55%;
@@ -65,7 +65,7 @@
             inset-inline: 0;
             inline-size: auto;
             block-size: var(--_line);
-            background: var(--h-grad);
+            background: var(--grad-brand);
         }
     }
 }
@@ -76,28 +76,28 @@
     gap: 0.5rem;
 
     // each stage appears a little later than the previous one
-    @include h.reveal(
+    @include ui.reveal(
         cover calc(8% + var(--i) * 5%),
         cover calc(24% + var(--i) * 5%)
     );
 }
 
 .step__number {
-    font-family: var(--h-font-display);
+    font-family: var(--ff-display);
     font-stretch: 125%;
     font-weight: 800;
     font-size: 0.95rem;
-    color: var(--h-cyan);
+    color: var(--clr-cyan);
 }
 
 .step__title {
-    font-family: var(--h-font-display);
+    font-family: var(--ff-display);
     font-stretch: 112%;
     font-size: clamp(1.25rem, 1rem + 1.2cqi, 1.75rem);
 }
 
 .step__text {
-    color: var(--h-muted);
+    color: var(--clr-muted);
     line-height: 1.55;
     text-wrap: pretty;
 }

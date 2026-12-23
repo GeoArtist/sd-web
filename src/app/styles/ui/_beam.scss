@@ -1,0 +1,124 @@
+// The colour beam that runs around a border on hover / keyboard focus.
+@use "keyframes";
+@use "motion";
+
+// One full lap of the beam.
+$speed: 2.8s;
+
+// The beam as an image: a conic gradient turned by --beam-angle, faded by --beam-on.
+@function beam-image() {
+    @return conic-gradient(
+        from var(--beam-angle) in oklab,
+        transparent 0 40%,
+        rgb(from var(--clr-cyan) r g b / var(--beam-on)) 68%,
+        rgb(from var(--clr-pink) r g b / var(--beam-on)) 94%,
+        transparent
+    );
+}
+
+// Turns the beam of the element: include in the state in which it should run.
+@mixin beam-run($speed: $speed) {
+    @include keyframes.spin;
+
+    @include motion.motion-ok {
+        animation: ui-spin $speed linear infinite;
+    }
+}
+
+// Border with the beam. `::before` is the surface plus the ring (the beam shows in its
+// transparent border), `::after` is the same beam, blurred: a soft glow that leaks
+// outside of the element. The beam turns through a registered custom property, so the
+// box itself does not rotate and nothing has to be clipped. It repaints, but only
+// while one element is hovered.
+// $surface must be a colour; pass an image (gradient) with $surface-image: true.
+@mixin beam-border(
+    $radius: 1.25rem,
+    $width: 1.5px,
+    $surface: var(--clr-surface),
+    $speed: $speed,
+    $surface-image: false,
+    $glow: 0.6rem
+) {
+    $fill: $surface;
+    @if not $surface-image {
+        $fill: linear-gradient($surface, $surface);
+    }
+
+    position: relative;
+    isolation: isolate;
+    border-radius: $radius;
+    // static hairline, visible through the ring while the beam is off
+    box-shadow: inset 0 0 0 1px var(--clr-line);
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    &::before {
+        z-index: -1;
+        border: $width solid transparent;
+        background:
+            $fill padding-box,
+            beam-image() border-box;
+        transition: --beam-on 0.3s ease;
+    }
+
+    &::after {
+        --beam-on: 1;
+        z-index: -2;
+        background: beam-image();
+        filter: blur($glow);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover,
+    &:focus-within,
+    &:focus-visible {
+        &::before {
+            --beam-on: 1;
+        }
+
+        &::after {
+            opacity: 0.55;
+        }
+
+        &::before,
+        &::after {
+            @include beam-run($speed);
+        }
+    }
+}
+
+// Variant for see-through elements (see glass.scss). Neither layer of the beam may then
+// cover the inside: the ring is cut down to the border width, and the blurred glow is
+// cut out of the inside. The glow layer is larger than the element by $far on every
+// side; its content box is the element again, with the same rounded corners (radius
+// minus padding), and that shape is the hole of the mask. Masking runs after the blur,
+// so the glow stays soft outside and never enters the pane.
+@mixin beam-hollow($radius: 1.25rem, $width: 1.5px, $far: 4rem) {
+    &::before {
+        padding: $width;
+        border: 0;
+        background: beam-image();
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+    }
+
+    &::after {
+        inset: -$far;
+        padding: $far;
+        border-radius: calc(#{$far} + #{$radius});
+        background-origin: content-box;
+        background-clip: content-box;
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+    }
+}

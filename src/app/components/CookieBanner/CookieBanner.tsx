@@ -41,10 +41,15 @@ export function CookieBanner() {
         </div>
 
         <div className={styles.cookieBanner__buttons}>
-          <Button type="button" onClick={() => setConsent(false)}>
+          <Button size="sm" tone="danger" onClick={() => setConsent(false)}>
             Odrzuć
           </Button>
-          <Button type="button" onClick={() => setConsent(true)}>
+          <Button
+            size="sm"
+            variant="primary"
+            tone="success"
+            onClick={() => setConsent(true)}
+          >
             Zaakceptuj
           </Button>
         </div>

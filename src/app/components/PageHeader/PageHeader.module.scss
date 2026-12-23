@@ -1,0 +1,47 @@
+@use "../../styles/ui";
+
+.header {
+    @include ui.section;
+    @include ui.pattern(contours, 90% 120% at 50% 0%);
+    // the transparent top bar lies over the header, as over the home hero
+    margin-block-start: calc(-1 * var(--navbar-height));
+    background:
+        ui.clouds(
+            (60% 90% at 85% 0%, --clr-cyan, 0.2),
+            (50% 80% at 0% 100%, --clr-pink, 0.08)
+        ),
+        var(--clr-bg);
+    overflow: clip;
+    cursor: default;
+}
+
+.header__inner {
+    @include ui.inner;
+    display: grid;
+    gap: 0.75em;
+    padding-block: calc(var(--navbar-height) + clamp(2em, 5cqi, 4em))
+        clamp(2em, 5cqi, 4em);
+}
+
+.header__title {
+    @include ui.brand-text;
+    @include ui.enter;
+    justify-self: start;
+    font-family: var(--ff-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(2em, 1em + 5cqi, 4.5em);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+
+    &:hover {
+        @include ui.flow-run;
+    }
+}
+
+.header__lead {
+    @include ui.lead;
+    @include ui.enter(0.1s);
+    font-size: clamp(1.05em, 0.9em + 1cqi, 1.45em);
+}

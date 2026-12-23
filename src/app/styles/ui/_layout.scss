@@ -1,0 +1,105 @@
+// Page structure: sections, their inner column, dividers and background patterns.
+@use "sass:list";
+
+// A section is a size container; its `inner` wrapper scales with it (cqi), not with the viewport.
+@mixin section {
+    container-type: inline-size;
+    color: var(--clr-text);
+}
+
+@mixin inner($max: 78rem) {
+    max-inline-size: $max;
+    margin-inline: auto;
+    padding-block: clamp(2.5em, 6cqi, 5em);
+    padding-inline: clamp(1.25rem, 5cqi, 4rem);
+}
+
+// Gradient hairline on the top edge of a section: separates it from the previous one.
+@mixin divider {
+    border-block-start: 1px solid transparent;
+    border-image: linear-gradient(
+            to right in oklab,
+            transparent,
+            var(--clr-cyan) 30%,
+            var(--clr-pink) 70%,
+            transparent
+        )
+        1;
+}
+
+// Decorative pattern behind the content of a section (`::before`), faded out by a mask.
+// $kind: dots | grid | lines | rings | contours
+@mixin pattern($kind: dots, $fade: 70% 80% at 50% 0%) {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        mask-image: radial-gradient($fade, #000, transparent);
+        background: -pattern-image($kind);
+    }
+}
+
+@function -pattern-image($kind) {
+    $ink: rgb(from var(--clr-cyan) r g b / 0.1);
+
+    @if $kind == lines {
+        @return repeating-linear-gradient(
+            135deg,
+            transparent 0 1.1rem,
+            $ink 1.1rem calc(1.1rem + 1px)
+        );
+    }
+
+    @if $kind == dots {
+        @return radial-gradient(
+                circle,
+                rgb(from var(--clr-cyan) r g b / 0.34) 1px,
+                transparent 1.5px
+            )
+            0 0 / 1.5rem 1.5rem;
+    }
+
+    @if $kind == rings {
+        @return repeating-radial-gradient(
+            circle at 50% 50%,
+            transparent 0 3.5rem,
+            rgb(from var(--clr-cyan) r g b / 0.24) 3.5rem calc(3.5rem + 1.5px)
+        );
+    }
+
+    @if $kind == contours {
+        @return url("/images/home/contours.svg") center / cover no-repeat;
+    }
+
+    // grid
+    @return (
+        linear-gradient(to right, $ink 1px, transparent 1px) 0 0 / 3.5rem 3.5rem,
+        linear-gradient(to bottom, $ink 1px, transparent 1px) 0 0 / 3.5rem
+            3.5rem
+    );
+}
+
+// Soft colour clouds as a section background (glass panes blur them).
+// Each cloud: (<size> at <position>, <colour token>, <alpha>).
+@function clouds($clouds...) {
+    $layers: ();
+
+    @each $shape, $token, $alpha in $clouds {
+        $layers: list.append(
+            $layers,
+            radial-gradient(
+                #{$shape} in oklab,
+                rgb(from var(#{$token}) r g b / #{$alpha}),
+                transparent 72%
+            ),
+            comma
+        );
+    }
+
+    @return $layers;
+}

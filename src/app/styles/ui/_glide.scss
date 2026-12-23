@@ -1,0 +1,46 @@
+// One highlight for a whole list (its `::before`): anchored to the item under the
+// pointer, it glides to the next one (anchor positioning + a transition on `inset`).
+// The list must be positioned and isolated. Pass the look of the highlight as content;
+// for the glide itself give it `transition: inset ...` (see $ease).
+// $name: prefix of the anchor names, unique on the page. $count: number of items.
+// $bottom-gap: distance kept from the bottom edge of the item.
+$ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+@mixin glide($name, $count, $bottom-gap: 0px) {
+    @supports (position-anchor: --a) {
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            position-anchor: --#{$name}-1;
+            inset-block-start: anchor(top);
+            inset-inline-start: anchor(left);
+            inset-block-end: calc(anchor(bottom) + #{$bottom-gap});
+            inset-inline-end: anchor(right);
+            opacity: 0;
+            pointer-events: none;
+            @content;
+        }
+
+        &:has(> :is(:hover, :focus-within))::before {
+            opacity: 1;
+        }
+
+        @for $i from 1 through $count {
+            & > :nth-child(#{$i}) {
+                anchor-name: --#{$name}-#{$i};
+            }
+
+            &:has(> :nth-child(#{$i}):is(:hover, :focus-within))::before {
+                position-anchor: --#{$name}-#{$i};
+            }
+        }
+    }
+}
+
+// Styles for browsers without anchor positioning (no glide: style the item itself).
+@mixin no-glide {
+    @supports not (position-anchor: --a) {
+        @content;
+    }
+}

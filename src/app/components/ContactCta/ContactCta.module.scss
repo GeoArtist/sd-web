@@ -1,0 +1,73 @@
+@use "../../styles/ui";
+
+.contact {
+    @include ui.section;
+    @include ui.divider;
+    // "signal" rings spreading from the card
+    @include ui.pattern(rings, 60% 75% at 50% 50%);
+    overflow: clip;
+    background:
+        ui.clouds((60% 90% at 50% 100%, --clr-cyan, 0.22)), var(--clr-bg);
+}
+
+.contact__inner {
+    @include ui.inner;
+
+    // large, faint phone and envelope on the sides of the card (wide layouts only)
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-start: 50%;
+        display: none;
+        inline-size: clamp(9rem, 16cqi, 15rem);
+        aspect-ratio: 1;
+        translate: 0 -50%;
+        background: var(--grad-brand);
+        opacity: 0.16;
+        pointer-events: none;
+
+        @container (min-width: 76rem) {
+            display: block;
+        }
+    }
+
+    &::before {
+        inset-inline-start: max(2rem, 50% - 46rem);
+        rotate: -14deg;
+        mask: url("/icons/telephone.svg") center / contain no-repeat;
+    }
+
+    &::after {
+        inset-inline-end: max(2rem, 50% - 46rem);
+        rotate: 12deg;
+        mask: url("/icons/email.svg") center / contain no-repeat;
+    }
+}
+
+// A big GlassCard: slower beam, wider glow, and a soft light around it,
+// so it does not sit flat on the rings.
+.contact__card {
+    @include ui.glass-card(1.75rem, 2px, 8s, 1rem, 6rem);
+    @include ui.reveal;
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.25rem, 3cqi, 2rem);
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 6cqi, 4rem) clamp(1.25rem, 4cqi, 3rem);
+    box-shadow:
+        inset 0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.38),
+        0 0 5rem rgb(from var(--clr-cyan) r g b / 0.16),
+        0 0 11rem rgb(from var(--clr-pink) r g b / 0.1);
+    text-align: center;
+}
+
+.contact__heading {
+    @include ui.heading;
+}
+
+.contact__text {
+    @include ui.lead;
+}

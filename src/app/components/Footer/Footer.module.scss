@@ -1,9 +1,8 @@
-@use "../../styles/home" as h;
+@use "../../styles/ui";
 
-// Dark footer, shared by every page. It is a size container:
-// its parts (FooterLinks, VersionTag) lay themselves out by its width.
+// The footer is a size container: its parts (FooterLinks, VersionTag)
+// lay themselves out by its width.
 .footer {
-    @include h.tokens;
     container-type: inline-size;
     position: relative;
     display: grid;
@@ -12,15 +11,8 @@
     align-items: center;
     gap: 0.75rem 0;
     padding-block: 1.25rem;
-    background:
-        radial-gradient(
-            50% 140% at 50% 0% in oklab,
-            rgb(from var(--h-pink) r g b / 0.1),
-            transparent
-        ),
-        #030812;
-    color: var(--h-muted);
-    color-scheme: dark;
+    background: ui.clouds((50% 140% at 50% 0%, --clr-pink, 0.1)), #030812;
+    color: var(--clr-muted);
 
     // gradient hairline on top
     &::before {
@@ -29,6 +21,6 @@
         inset-inline: 0;
         inset-block-start: 0;
         block-size: 2px;
-        background: var(--h-grad);
+        background: var(--grad-brand);
     }
 }

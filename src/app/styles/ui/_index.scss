@@ -1,0 +1,11 @@
+// Design system of the site: mixins and functions only, no CSS of its own.
+// Usage in a module:  @use "../../styles/ui";  then  @include ui.section;
+// Tokens (--clr-*, --grad-brand, ...) and registered properties live in theme.scss.
+@forward "motion";
+@forward "flow";
+@forward "beam";
+@forward "glass";
+@forward "glide";
+@forward "layout";
+@forward "type";
+@forward "button";

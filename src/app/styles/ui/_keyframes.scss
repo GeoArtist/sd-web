@@ -1,0 +1,60 @@
+// Shared @keyframes. A module gets a keyframes rule only if it uses a mixin that
+// needs it, and only once (CSS modules scope the name to that module).
+@use "sass:map";
+
+$-emitted: ();
+
+@mixin -once($name) {
+    @if not map.has-key($-emitted, $name) {
+        $-emitted: map.set($-emitted, $name, true) !global;
+
+        @at-root (without: all) {
+            @content;
+        }
+    }
+}
+
+// One turn of the colour beam (see beam.scss).
+@mixin spin {
+    @include -once(spin) {
+        @keyframes ui-spin {
+            to {
+                --beam-angle: 1turn;
+            }
+        }
+    }
+}
+
+// One lap of the shared clock of travelling gradients (see flow.scss).
+@mixin flow-clock {
+    @include -once(flow-clock) {
+        @keyframes ui-flow-clock {
+            to {
+                --flow: 1;
+            }
+        }
+    }
+}
+
+// A gradient twice as wide as its box slides right by exactly one period.
+@mixin flow {
+    @include -once(flow) {
+        @keyframes ui-flow {
+            to {
+                background-position: -200% 0;
+            }
+        }
+    }
+}
+
+// Fade in and rise (see motion.scss).
+@mixin rise {
+    @include -once(rise) {
+        @keyframes ui-rise {
+            from {
+                opacity: 0;
+                translate: 0 2.5rem;
+            }
+        }
+    }
+}

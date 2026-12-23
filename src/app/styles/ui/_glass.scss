@@ -1,0 +1,68 @@
+// Glass surfaces and the pointer light that plays on them.
+@use "beam";
+
+// Ring of a card at rest (the beam replaces it on hover).
+@mixin rest-ring($width: 2px) {
+    box-shadow: inset 0 0 0 $width rgb(from var(--clr-cyan) r g b / 0.38);
+}
+
+// A translucent, lightly tinted pane that blurs what lies behind it.
+// Put it on the element that carries the reveal animation, not on a child:
+// an animated ancestor becomes the backdrop root and the blur would see nothing.
+@mixin glass($blur: 0.75em, $tint: 0.1) {
+    background: linear-gradient(
+        135deg in oklab,
+        rgb(from var(--clr-cyan) r g b / #{$tint}),
+        rgb(from var(--clr-bg) r g b / 0.5) 50%,
+        rgb(from var(--clr-pink) r g b / #{$tint * 0.8})
+    );
+    backdrop-filter: blur($blur) saturate(1.4);
+}
+
+// Glass card: pane + visible ring at rest + colour beam with outer glow on hover.
+@mixin glass-card(
+    $radius: 1.25rem,
+    $width: 2.5px,
+    $speed: 5s,
+    $glow: 0.6rem,
+    $far: 3rem
+) {
+    @include beam.beam-border($radius, $width, $speed: $speed, $glow: $glow);
+    @include beam.beam-hollow($radius, $width, $far);
+    @include rest-ring;
+    @include glass;
+}
+
+// --- Pointer light (see components/PointerLight) ---------------------------
+// `light-clip` keeps the light inside its card (the card itself must not clip,
+// or the glow of its border would be cut off); `light-disc` is the light:
+// a soft disc that follows the pointer.
+@mixin light-clip {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+@mixin light-disc($size: 40em) {
+    position: absolute;
+    inset-block-start: calc(#{$size} / -2);
+    inset-inline-start: calc(#{$size} / -2);
+    inline-size: $size;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side in oklab,
+        rgb(from var(--clr-cyan) r g b / var(--light-strength, 0.09)),
+        rgb(
+                from var(--clr-pink) r g b /
+                    calc(var(--light-strength, 0.09) * 0.4)
+            )
+            45%,
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
