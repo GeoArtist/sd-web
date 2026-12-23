@@ -4,6 +4,8 @@
 // for the glide itself give it `transition: inset ...` (see $ease).
 // $name: prefix of the anchor names, unique on the page. $count: number of items.
 // $bottom-gap: distance kept from the bottom edge of the item.
+// Keyboard focus counts as pointing (`:has(:focus-visible)`), but not `:focus-within`:
+// a link clicked with the mouse keeps focus and would hold the highlight on itself.
 $ease: cubic-bezier(0.3, 0.7, 0.2, 1);
 
 @mixin glide($name, $count, $bottom-gap: 0px) {
@@ -22,7 +24,7 @@ $ease: cubic-bezier(0.3, 0.7, 0.2, 1);
             @content;
         }
 
-        &:has(> :is(:hover, :focus-within))::before {
+        &:has(> :is(:hover, :has(:focus-visible)))::before {
             opacity: 1;
         }
 
@@ -31,7 +33,9 @@ $ease: cubic-bezier(0.3, 0.7, 0.2, 1);
                 anchor-name: --#{$name}-#{$i};
             }
 
-            &:has(> :nth-child(#{$i}):is(:hover, :focus-within))::before {
+            &:has(
+                    > :nth-child(#{$i}):is(:hover, :has(:focus-visible))
+                )::before {
                 position-anchor: --#{$name}-#{$i};
             }
         }

@@ -20,7 +20,7 @@ export function SubCategoryMenu({ category }: { category: OfferCategory }) {
   const listId = `offer-menu-${category.path.split("/").pop()}`;
 
   return (
-    <li className={styles.category}>
+    <li>
       <button
         type="button"
         className={`${styles.category__button} ${isCurrent ? styles.current : ""}`}

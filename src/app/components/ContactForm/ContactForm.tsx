@@ -50,6 +50,7 @@ export function ContactForm() {
         label="Email:"
         errors={[errors.email?.message]}
         invalid={Boolean(contactError)}
+        describedBy={contactError ? "telephone-error" : undefined}
         control={register("email")}
       />
       <FormField
@@ -80,7 +81,7 @@ export function ContactForm() {
           Wyrażam zgodę na przetwarzanie danych osobowych do celów
           marketingowych
         </label>
-        <p className={styles.form__error} role="alert">
+        <p className={styles.form__error} aria-live="polite">
           {errors.rodo_permission?.message}
         </p>
       </div>

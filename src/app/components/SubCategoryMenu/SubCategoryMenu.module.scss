@@ -25,8 +25,9 @@
         content: "";
         inline-size: 0.55em;
         aspect-ratio: 1;
-        border-inline-end: 2px solid currentColor;
-        border-block-end: 2px solid currentColor;
+        // a fixed colour: the label of the current category is gradient text (transparent)
+        border-inline-end: 2px solid var(--clr-cyan);
+        border-block-end: 2px solid var(--clr-cyan);
         rotate: 45deg;
         translate: 0 -0.15em;
         transition:
@@ -53,7 +54,8 @@
     @include ui.brand-text;
 }
 
-// Closed: no height. `interpolate-size` (set on body) lets the height animate to `auto`.
+// Closed: no height. Where `interpolate-size` (set on body) is supported the height
+// animates to `auto`; elsewhere the list opens at once.
 .services {
     display: grid;
     block-size: 0;

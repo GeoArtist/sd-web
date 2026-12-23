@@ -1,5 +1,6 @@
 // Glass surfaces and the pointer light that plays on them.
 @use "beam";
+@use "motion";
 
 // Ring of a card at rest (the beam replaces it on hover).
 @mixin rest-ring($width: 2px) {
@@ -94,8 +95,10 @@
         mix-blend-mode: multiply;
     }
 
-    &:hover,
-    &:focus-visible {
-        scale: 1.06;
+    @include motion.motion-ok {
+        &:hover,
+        &:focus-visible {
+            scale: 1.06;
+        }
     }
 }

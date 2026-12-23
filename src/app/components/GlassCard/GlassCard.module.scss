@@ -12,4 +12,9 @@
         color-mix(in oklab, var(--clr-pink) 6%, var(--clr-surface))
     );
     backdrop-filter: none;
+
+    &::before,
+    &::after {
+        display: none;
+    }
 }

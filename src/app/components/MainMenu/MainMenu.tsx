@@ -1,11 +1,15 @@
 "use client";
 import Link from "next/link";
+import { useEffect } from "react";
 import { isCurrent, mainMenuLinks } from "@/constants/mainMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
 import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 
 import styles from "./MainMenu.module.scss";
+
+// keep in step with ui.$nav-compact (styles/ui/_layout.scss)
+const WIDE_VIEWPORT = "(width >= 68.75rem)";
 
 type MenuItemsProps = {
   /** Called after a link is chosen (the mobile menu closes itself). */
@@ -53,6 +57,16 @@ export function DesktopMenu() {
 export function MobileMenu() {
   const open = useMenu();
   const toggle = useMenuUpdate();
+
+  // The panel is hidden by CSS on wide viewports: close it there,
+  // or it would come back open when the window narrows again.
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia(WIDE_VIEWPORT);
+    const closeWhenWide = () => wide.matches && toggle();
+    wide.addEventListener("change", closeWhenWide);
+    return () => wide.removeEventListener("change", closeWhenWide);
+  }, [open, toggle]);
 
   return (
     <nav

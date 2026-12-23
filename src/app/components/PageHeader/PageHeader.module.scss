@@ -15,18 +15,18 @@
     cursor: default;
 }
 
+// The entrance runs on the wrapper: the title has its own animation on hover,
+// and one `animation` replacing the other would replay the entrance.
 .header__inner {
     @include ui.inner;
-    display: grid;
-    gap: 0.75em;
+    @include ui.enter;
     padding-block: calc(var(--navbar-height) + clamp(2em, 5cqi, 4em))
         clamp(2em, 5cqi, 4em);
 }
 
 .header__title {
     @include ui.brand-text;
-    @include ui.enter;
-    justify-self: start;
+    inline-size: fit-content;
     font-family: var(--ff-display);
     font-stretch: 120%;
     font-weight: 800;
@@ -44,10 +44,4 @@
     font-size: clamp(1.5em, 0.9em + 3cqi, 3em);
     font-stretch: 110%;
     line-height: 1.1;
-}
-
-.header__lead {
-    @include ui.lead;
-    @include ui.enter(0.1s);
-    font-size: clamp(1.05em, 0.9em + 1cqi, 1.45em);
 }

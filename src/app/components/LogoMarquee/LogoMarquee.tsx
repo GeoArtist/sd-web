@@ -46,7 +46,7 @@ export function LogoMarquee({ logos, reverse = false }: LogoMarqueeProps) {
               aria-hidden={copy > 0 || undefined}
             >
               <Link
-                href={logo.href || "/technologie"}
+                href={logo.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.logo}

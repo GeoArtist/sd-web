@@ -46,7 +46,7 @@ $items: 6;
             }
         }
 
-        &:has(> li:is(:hover, :focus-within))::before {
+        &:has(> li:is(:hover, :has(:focus-visible)))::before {
             background-size:
                 200% 3px,
                 100% 100%;
@@ -54,7 +54,7 @@ $items: 6;
 
         // The current page already has its pill: no hover indicator on top of it.
         // No transition at all: a fading line would flash under the pill on its way out.
-        &:has(> li:is(:hover, :focus-within) > .active)::before {
+        &:has(> li:is(:hover, :has(:focus-visible)) > .active)::before {
             opacity: 0;
             background-size:
                 200% 3px,
@@ -73,12 +73,12 @@ $items: 6;
         }
 
         // the label takes the same travelling gradient as the line under it
-        &:is(:hover, :focus-within) > a {
+        &:is(:hover, :has(:focus-visible)) > a {
             @include ui.flow-text;
         }
 
         @include ui.no-glide {
-            &:is(:hover, :focus-within) {
+            &:is(:hover, :has(:focus-visible)) {
                 box-shadow: inset 0 -3px 0 var(--clr-cyan);
             }
         }
@@ -110,7 +110,7 @@ $items: 6;
             }
         }
 
-        &:is(:hover, :focus-within) > a::after,
+        &:is(:hover, :has(:focus-visible)) > a::after,
         & > .active::after {
             border-color: var(--clr-cyan);
         }
@@ -120,7 +120,7 @@ $items: 6;
             display: none;
         }
 
-        &:is(:hover, :focus-within) > ul {
+        &:is(:hover, :has(:focus-visible)) > ul {
             display: grid;
         }
     }
@@ -155,7 +155,7 @@ $items: 6;
     }
 
     // hovered: the ring of the pill takes the travelling gradient of the bar
-    li:is(:hover, :focus-within) > .active::before {
+    li:is(:hover, :has(:focus-visible)) > .active::before {
         background:
             var(--_pill) padding-box,
             #{ui.flow-wave()} ui.flow-x() 0 / 200% 100% border-box;

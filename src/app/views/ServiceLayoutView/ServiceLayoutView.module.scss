@@ -10,10 +10,14 @@
     }
 }
 
+// Beside the service the menu stays in view, but only in a window tall enough to show
+// it whole: in a low one its end would be out of reach until the section ends.
 .layout__menu {
     @container (min-width: 62rem) {
-        position: sticky;
-        inset-block-start: calc(var(--navbar-height) + 1.5rem);
+        @media (height >= 48rem) {
+            position: sticky;
+            inset-block-start: calc(var(--navbar-height) + 1.5rem);
+        }
     }
 }
 

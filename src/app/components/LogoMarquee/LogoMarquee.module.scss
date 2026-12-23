@@ -21,6 +21,11 @@
         #000 86%,
         transparent
     );
+
+    // reduced motion: the logos wrap into a static list, nothing fades out at the edges
+    @media (prefers-reduced-motion: reduce) {
+        mask-image: none;
+    }
 }
 
 .track {

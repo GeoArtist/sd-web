@@ -10,10 +10,11 @@ export function CompanyInfo() {
         <h3 className={styles.company__label}>
           Zadzwoń do nas lub wyślij e-mail
         </h3>
-        <ContactLinks className={styles.company__links} />
+        <ContactLinks layout="column" />
       </section>
+      {/* <address> may not contain headings: the name is its first line */}
       <address className={styles.company__block}>
-        <h3 className={styles.company__name}>SOFT-DATA Marek Szczepkowski</h3>
+        <p className={styles.company__name}>SOFT-DATA Marek Szczepkowski</p>
         <p>ul. Marii Dąbrowskiej 13/52</p>
         <p>10-685 Olsztyn</p>
         <p>NIP: 739-387-00-60</p>

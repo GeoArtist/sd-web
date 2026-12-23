@@ -5,8 +5,10 @@ type FormFieldProps = {
   label: string;
   /** Validation messages to show under the control (empty ones are skipped). */
   errors?: (string | undefined)[];
-  /** Marks the control as invalid even without a message of its own. */
+  /** Marks the control as invalid even without a message of its own... */
   invalid?: boolean;
+  /** ...and names the element that explains why (id of the message shown elsewhere). */
+  describedBy?: string;
   multiline?: boolean;
   /** Props of the control, e.g. the result of react-hook-form's `register`. */
   control: React.InputHTMLAttributes<HTMLInputElement> &
@@ -19,6 +21,7 @@ export function FormField({
   label,
   errors = [],
   invalid = false,
+  describedBy,
   multiline = false,
   control,
 }: FormFieldProps) {
@@ -29,7 +32,7 @@ export function FormField({
     id,
     className: styles.field__control,
     "aria-invalid": isInvalid || undefined,
-    "aria-describedby": messages.length > 0 ? errorId : undefined,
+    "aria-describedby": messages.length > 0 ? errorId : describedBy,
     ...control,
   };
 
@@ -39,7 +42,7 @@ export function FormField({
         {label}
       </label>
       {multiline ? <textarea {...shared} /> : <input type="text" {...shared} />}
-      <p id={errorId} className={styles.field__error} role="alert">
+      <p id={errorId} className={styles.field__error} aria-live="polite">
         {messages.join(" ")}
       </p>
     </div>

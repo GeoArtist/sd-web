@@ -2,9 +2,17 @@
 
 .links {
     display: flex;
+}
+
+.row {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 2rem;
+}
+
+.column {
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .link {

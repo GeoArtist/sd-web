@@ -18,13 +18,8 @@
     font-weight: var(--fw-regular);
 }
 
-.company__links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-}
-
 .company__name {
     color: var(--clr-text);
     font-size: 1.1rem;
+    font-weight: var(--fw-bold);
 }

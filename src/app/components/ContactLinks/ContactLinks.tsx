@@ -4,10 +4,15 @@ import { FaPhoneAlt } from "react-icons/fa";
 
 import styles from "./ContactLinks.module.scss";
 
+type ContactLinksProps = {
+  /** row = side by side, centred; column = one under the other, from the start. */
+  layout?: "row" | "column";
+};
+
 /** Phone number and e-mail address of the company, as links. */
-export function ContactLinks({ className = "" }: { className?: string }) {
+export function ContactLinks({ layout = "row" }: ContactLinksProps) {
   return (
-    <ul className={`${styles.links} ${className}`}>
+    <ul className={`${styles.links} ${styles[layout]}`}>
       <li>
         <Link href="tel:+48535154251" className={styles.link}>
           <FaPhoneAlt aria-hidden="true" />
