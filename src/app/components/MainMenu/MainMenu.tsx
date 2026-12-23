@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { OfferMenu } from "@/components/OfferMenu/OfferMenu";
+import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 import { useToogle } from "@/hooks/useToogle";
 import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
@@ -54,10 +54,8 @@ export function MainMenu({ mode, showSidebar }: MainMenuProps) {
             >
               OFERTA
             </Link>
-            {/* if sidebar dont render OfferMenu */}
-            {mode == "desktop" && openDropDown && (
-              <OfferMenu display={openDropDown} menuType={"dropdown"} />
-            )}
+            {/* the mobile menu has no dropdown */}
+            {mode == "desktop" && openDropDown && <OfferDropdown />}
           </li>
           <li>
             <Link

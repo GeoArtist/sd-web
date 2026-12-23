@@ -9,10 +9,16 @@ type ContactCtaProps = {
   title: string;
   /** Sentence under the heading. */
   text?: string;
+  /** Label of the button that leads to the contact page. */
+  actionLabel?: string;
 };
 
 /** Closing section of a page: how to reach the company, and a link to the contact form. */
-export function ContactCta({ title, text }: ContactCtaProps) {
+export function ContactCta({
+  title,
+  text,
+  actionLabel = "Napisz do nas",
+}: ContactCtaProps) {
   return (
     <section className={styles.contact} aria-labelledby="contact-cta">
       <div className={styles.contact__inner}>
@@ -23,7 +29,7 @@ export function ContactCta({ title, text }: ContactCtaProps) {
           {text && <p className={styles.contact__text}>{text}</p>}
           <ContactLinks />
           <ButtonLink href="/kontakt" variant="primary" size="lg">
-            Napisz do nas
+            {actionLabel}
           </ButtonLink>
         </GlassCard>
       </div>

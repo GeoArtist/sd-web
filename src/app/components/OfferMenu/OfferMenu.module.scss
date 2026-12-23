@@ -1,132 +1,15 @@
-.open {
+@use "../../styles/ui";
+
+// A glass panel; on wide layouts it stays in view while the service text scrolls.
+.menu {
+    @include ui.glass-card($speed: 7s);
+    @include ui.enter;
+    padding: 0.5rem;
+    // menu labels are not text to select
+    user-select: none;
+}
+
+.menu__list {
     display: grid;
-    opacity: 1;
-    @starting-style {
-        display: grid;
-        opacity: 0;
-    }
-}
-
-.offerMenu {
-    --_border_clr: rgba(0, 0, 0, 0.2);
-    font-weight: var(--fw-regular);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-
-    background-color: var(--clr-white);
-    color: var(--clr-white);
-
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
-    box-shadow: 0px 5px 15px var(--_border_clr);
-    overflow: hidden;
-
-    & > li {
-        background-color: var(--clr-theme-2);
-        font-weight: var(--fw-bold);
-        font-size: clamp(1rem, 1rem + 0.5vw, 1.2rem);
-
-        &:not(:last-of-type) {
-            border-bottom: 1px solid var(--_border_clr);
-        }
-    }
-    & > li > ul {
-        background-color: var(--clr-white);
-    }
-
-    & > .active {
-        color: var(--clr-black);
-        font-weight: var(--fw-bold);
-
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-    }
-}
-
-@media (max-width: 1000px) {
-    .sidebar {
-        max-width: 600px;
-    }
-}
-
-@media (max-width: 1200px) {
-    .offerMenu {
-        width: max(320px, 40vw);
-    }
-}
-
-// --- Dropdown of the top bar ----------------------------------------------
-@keyframes dropdown-in {
-    from {
-        opacity: 0;
-        translate: 0 -0.5rem;
-    }
-}
-
-.dropDownMenu {
-    position: absolute;
-    inset-inline-start: 0;
-    opacity: 0;
-    transition:
-        display 0.3s cubic-bezier(0.1, 0.76, 0.58, 1) allow-discrete,
-        opacity 0.25s cubic-bezier(0.1, 0.76, 0.58, 1);
-    inset-block-start: calc(100% + 0.35rem);
-    inline-size: 13.5rem;
-    padding: 0.4rem;
-    border: 1px solid transparent;
-    border-radius: 1rem;
-    background:
-        linear-gradient(
-                rgb(from var(--clr-surface) r g b / 0.94),
-                rgb(from var(--clr-surface) r g b / 0.94)
-            )
-            padding-box,
-        var(--grad-brand) border-box;
-    box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.55);
-    color: var(--clr-text);
-    overflow: visible;
-
-    // bridges the gap to the menu item, so the pointer can travel down without closing it
-    &::before {
-        content: "";
-        position: absolute;
-        inset-inline: 0;
-        inset-block-end: 100%;
-        block-size: 0.6rem;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        animation: dropdown-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-
-    & li {
-        border-radius: 0.65rem;
-        transition:
-            background-color 0.2s ease,
-            color 0.2s ease;
-
-        &:not(:last-child) {
-            border-block-end: 0;
-        }
-
-        & a {
-            padding: 0.6rem 0.8rem;
-            font-weight: var(--fw-regular);
-        }
-
-        &:hover,
-        &:focus-within {
-            outline: 0;
-            background-color: rgb(from var(--clr-cyan) r g b / 0.14);
-            color: var(--clr-cyan);
-
-            & a {
-                font-weight: var(--fw-regular);
-            }
-        }
-    }
+    gap: 0.25rem;
 }

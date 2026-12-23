@@ -1,0 +1,59 @@
+@use "../../styles/ui";
+
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        translate: 0 -0.5rem;
+    }
+}
+
+.dropdown {
+    position: absolute;
+    inset-block-start: calc(100% + 0.35rem);
+    inset-inline-start: 0;
+    display: grid;
+    inline-size: 13.5rem;
+    padding: 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    background:
+        ui.solid(rgb(from var(--clr-surface) r g b / 0.94)) padding-box,
+        var(--grad-brand) border-box;
+    box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.55);
+
+    @include ui.motion-ok {
+        animation: dropdown-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    // bridges the gap to the menu item, so the pointer can travel down without closing it
+    &::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 100%;
+        block-size: 0.6rem;
+    }
+
+    & li {
+        border-radius: 0.65rem;
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+        &:hover,
+        &:focus-within {
+            background-color: rgb(from var(--clr-cyan) r g b / 0.14);
+            color: var(--clr-cyan);
+        }
+    }
+
+    & a {
+        display: block;
+        padding: 0.6rem 0.8rem;
+    }
+
+    & .active {
+        color: var(--clr-cyan);
+        font-weight: var(--fw-bold);
+    }
+}

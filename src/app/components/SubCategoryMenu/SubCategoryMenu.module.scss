@@ -1,90 +1,108 @@
-.submenu {
-    width: 300px;
-    height: 0;
-    visibility: hidden;
-    transition: height 0.5s ease;
+@use "../../styles/ui";
 
-    @supports (interpolate-size: allow-keywords) {
-        transition:
-            height 0.5s ease,
-            visibility 0.05s linear;
-    }
-    & li {
-        font-weight: var(--fw-regular);
-        color: var(--clr-black);
-        border-bottom: 1px solid var(--_border_clr);
-    }
-    & li :hover,
-    & li :focus-visible {
-        background-color: var(--clr-theme-2);
-        font-weight: var(--fw-bold);
-        color: var(--clr-white);
-    }
-    & .active {
-        color: var(--clr-black);
-        font-weight: var(--fw-bold);
-
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 3px;
-    }
-    & a {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 0.5rem 0.75rem;
-        font-size: clamp(1rem, 1rem + 0.2vw, 1.1rem);
-    }
-
-    & a:hover,
-    & a:focus-visible {
-        color: var(--clr-black);
-        background-color: var(--clr-hover-submenu);
-        border-bottom: none;
-        outline: 1px solid var(--_border_clr);
-    }
-}
-.visible {
-    visibility: visible;
-    height: max-content;
-}
-
-// Subcategory menu item
-.subCategoryMenu {
-    position: relative;
-    transition: transform 0.3s ease;
-    cursor: pointer;
+.category__button {
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 0.5rem 0.75rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    inline-size: 100%;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: none;
+    color: var(--clr-text);
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-weight: var(--fw-bold);
+    font-size: 1.1rem;
+    text-align: start;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+    // arrow: points down, turns up when the list is open
     &::after {
-        content: "▼";
-        position: absolute;
-        transform: scale(1.1, 0.6);
-        rotate: 180deg;
-        right: 1rem;
-        top: 0.6rem;
-        transition: rotate 0.3s ease;
+        content: "";
+        inline-size: 0.55em;
+        aspect-ratio: 1;
+        border-inline-end: 2px solid currentColor;
+        border-block-end: 2px solid currentColor;
+        rotate: 45deg;
+        translate: 0 -0.15em;
+        transition:
+            rotate 0.3s ease,
+            translate 0.3s ease;
     }
+
+    &[aria-expanded="true"]::after {
+        rotate: -135deg;
+        translate: 0 0.15em;
+    }
+
     &:hover,
     &:focus-visible {
-        color: var(--clr-black);
+        background-color: rgb(from var(--clr-cyan) r g b / 0.12);
+        color: var(--clr-cyan);
     }
-}
-.open {
-    &::after {
-        content: "▼";
-        rotate: 180deg;
-        display: flex;
+
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: -2px;
     }
 }
 
-@media (max-width: 1200px) {
-    .submenu {
-        width: max(320px, 40vw);
-        & a {
-            justify-content: center;
+// the category of the page that is open
+.current {
+    @include ui.brand-text;
+}
+
+// Closed: no height. `interpolate-size` (set on body) lets the height animate to `auto`.
+.services {
+    display: grid;
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.4s ease;
+
+    .category__button[aria-expanded="true"] + & {
+        block-size: auto;
+    }
+
+    & a {
+        display: block;
+        padding: 0.5rem 1rem 0.5rem 1.5rem;
+        border-radius: 0.65rem;
+        color: var(--clr-muted);
+        line-height: 1.35;
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: rgb(from var(--clr-cyan) r g b / 0.12);
+            color: var(--clr-cyan);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--clr-cyan);
+            outline-offset: -2px;
+        }
+    }
+
+    // current service: a gradient bar on its left edge
+    & .active {
+        position: relative;
+        color: var(--clr-text);
+        font-weight: var(--fw-bold);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-block: 0.45rem;
+            inset-inline-start: 0.5rem;
+            inline-size: 3px;
+            border-radius: 3px;
+            background: var(--grad-brand);
         }
     }
 }

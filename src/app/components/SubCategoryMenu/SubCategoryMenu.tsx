@@ -1,54 +1,52 @@
 "use client";
-import { OfferCategories } from "@/constants/offerCategories";
 import Link from "next/link";
+import { useState } from "react";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 import { OfferCategory } from "@/types/offerCategory";
-import { useState } from "react";
+
 import styles from "./SubCategoryMenu.module.scss";
 
-export function SubCategoryMenu({ item }: { item: OfferCategory }) {
+/** One category of the offer menu: a button that opens the list of its services. */
+export function SubCategoryMenu({ category }: { category: OfferCategory }) {
   const currentPath = useCurrentPath();
+  const isCurrent = currentPath.includes(category.path);
+
   // The menu of the current category is open; a click overrides that until the path changes
   const [toggled, setToggled] = useState<{
     path: string;
     open: boolean;
   } | null>(null);
-  const open =
-    toggled?.path === currentPath
-      ? toggled.open
-      : currentPath.includes(item.path);
-
-  const toggleOpen = () => {
-    setToggled({ path: currentPath, open: !open });
-  };
-
-  const category = item.name.toLowerCase();
-  const offerServices = OfferCategories.filter(
-    (offer) => offer.path.split("/")[2] === category,
-  )[0].subcategories;
+  const open = toggled?.path === currentPath ? toggled.open : isCurrent;
+  const listId = `offer-menu-${category.path.split("/").pop()}`;
 
   return (
-    <>
-      <li
-        key={item.name}
-        className={`${styles.subCategoryMenu} ${open ? styles.open : ""}`}
-        onClick={toggleOpen}
+    <li className={styles.category}>
+      <button
+        type="button"
+        className={`${styles.category__button} ${isCurrent ? styles.current : ""}`}
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setToggled({ path: currentPath, open: !open })}
       >
-        {item.name.replace("-", " ")}
-      </li>
-      <ul className={`${styles.submenu} ${open ? styles.visible : ""}`}>
-        {offerServices.map((item, index) => (
-          <li key={index}>
-            <Link
-              key={`${index}__${index}`}
-              href={`/oferta/${category}/` + item.path}
-              className={currentPath.includes(item.path) ? styles.active : ""}
-            >
-              {item.navName}
-            </Link>
-          </li>
-        ))}
+        {category.name.replace("-", " ")}
+      </button>
+      <ul id={listId} className={styles.services} inert={!open}>
+        {category.subcategories.map((service) => {
+          const href = `${category.path}/${service.path}`;
+          const active = currentPath === href;
+          return (
+            <li key={service.path}>
+              <Link
+                href={href}
+                className={active ? styles.active : ""}
+                aria-current={active ? "page" : undefined}
+              >
+                {service.navName}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-    </>
+    </li>
   );
 }

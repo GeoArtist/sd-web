@@ -85,20 +85,30 @@ $items: 6;
         }
     }
 
-    // the offer has a dropdown: a small arrow after the label
+    // the offer has a dropdown: a small chevron after the label
     > ul > li.dropDown {
         position: relative;
 
         & > a {
             padding-inline-end: 1.75rem;
 
+            // drawn with borders, so it keeps its colour when the label turns into gradient text
             &::after {
-                content: "▼";
+                content: "";
                 position: absolute;
-                inset-block-start: 1rem;
-                inset-inline-end: 0.5rem;
-                scale: 1 0.5;
+                inset-block-start: calc(50% - 0.35em);
+                inset-inline-end: 0.65rem;
+                inline-size: 0.42em;
+                aspect-ratio: 1;
+                border-inline-end: 2px solid var(--clr-text);
+                border-block-end: 2px solid var(--clr-text);
+                rotate: 45deg;
             }
+        }
+
+        &:is(:hover, :focus-within) > a::after,
+        & > .active::after {
+            border-color: var(--clr-cyan);
         }
     }
 

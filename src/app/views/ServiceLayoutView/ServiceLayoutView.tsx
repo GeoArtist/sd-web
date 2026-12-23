@@ -1,27 +1,24 @@
+import { ContactCta } from "@/components/ContactCta/ContactCta";
 import { OfferMenu } from "@/components/OfferMenu/OfferMenu";
-import { SubPageHeader } from "@/components/SubPageHeader/SubPageHeader";
-import { OfferFooter } from "@/components/OfferFooter/OfferFooter";
+import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { PageSection } from "@/components/PageSection/PageSection";
 
 import styles from "./ServiceLayoutView.module.scss";
-import AnimatedSection from "@/components/FrameMotion/FrameMotionSection";
 
 export function ServiceLayoutView({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <AnimatedSection>
-        <div className={styles.grid}>
-          <div className={styles.header}>
-            <SubPageHeader title={"OFERTA"} />
-          </div>
-          {children}
-          <div className={styles.menu}>
-            <OfferMenu menuType={"offerMenu"}></OfferMenu>
-          </div>
-          <div className={styles.footerDescription}>
-            <OfferFooter />
-          </div>
-        </div>
-      </AnimatedSection>
+      <PageHeader title="OFERTA" />
+      <PageSection pattern="dots" className={styles.layout}>
+        <aside className={styles.layout__menu}>
+          <OfferMenu />
+        </aside>
+        <div className={styles.layout__content}>{children}</div>
+      </PageSection>
+      <ContactCta
+        title="Jesteś zainteresowany naszą ofertą? Masz pytania?"
+        actionLabel="Skontaktuj się z nami!"
+      />
     </>
   );
 }

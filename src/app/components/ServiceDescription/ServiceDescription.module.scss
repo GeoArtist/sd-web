@@ -1,75 +1,84 @@
-.serviceDescription {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    // width: 70ch;
-    background-color: var(--clr-white);
-    border-radius: 0.5rem;
-    padding: 2rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+@use "../../styles/ui";
 
-    &__wrapper {
-        margin-inline: 1.5rem;
-        padding-inline: 0.5rem;
-    }
+.service {
+    @include ui.enter;
+    display: grid;
+    gap: clamp(1rem, 2.5cqi, 1.75rem);
+    padding: clamp(1.25rem, 4cqi, 2.5rem);
+    // the text of a service may be selected and copied
+    user-select: text;
+}
 
-    img {
-        width: 100%;
-        height: auto;
-        object-fit: cover;
-        display: block;
-        border-radius: 1rem;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-        margin-bottom: 0.5rem;
-        filter: brightness(0.99) sharpen(1.1);
-    }
+.service__title {
+    @include ui.heading;
+    @include ui.brand-text;
+    font-size: clamp(1.5rem, 1rem + 2.4cqi, 2.5rem);
+    // gradient text needs room for descenders
+    padding-block-end: 0.1em;
+}
 
-    & h2 {
-        color: var(--clr-theme-2);
-        font-size: 2rem;
-        margin-block: 0.5rem 0.5rem;
-        align-self: center;
-        margin-bottom: 1.5rem;
-        text-wrap: balance;
-        text-align: center;
-        text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
-    }
-    &__name {
-        font-weight: var(--fw-bold);
-        font-size: 1.25rem;
-        margin-block: 1.25rem 0.25rem;
-    }
+.service__image {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1px var(--clr-line-strong);
+}
 
-    .listItem {
-        margin-left: 3rem;
-        margin-bottom: 0.35rem;
-        font-style: italic;
-        line-height: 1.4;
-    }
-    .paragraph {
-        margin-block: 0.25rem 0.5rem;
-        text-indent: 1.5rem;
-        text-wrap: pretty;
-        line-height: 1.35rem;
-        word-wrap: break-word;
-    }
+.service__body {
+    color: var(--clr-muted);
+    line-height: 1.65;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
 
-    // First paragraph after a list item
-    p.listItem:has(+ p.paragraph) + p {
-        margin-block: 1.25rem 0.5rem;
-    }
-    span {
+    & strong {
+        color: var(--clr-text);
         font-weight: var(--fw-bold);
     }
 }
-@media (max-width: 1200px) {
-    .serviceDescription {
-        grid-column: 1;
+
+.service__label {
+    @include ui.subheading;
+    margin-block: 1.4em 0.5em;
+    color: var(--clr-text);
+    font-size: 1.2rem;
+
+    &:first-child {
+        margin-block-start: 0;
     }
 }
-@media (max-width: 600px) {
-    .serviceDescription {
-        padding: 1rem;
+
+.paragraph {
+    margin-block-end: 0.8em;
+}
+
+// a dash-prefixed line of the description: shown as a bullet
+.listItem {
+    position: relative;
+    margin-block-end: 0.4em;
+    padding-inline-start: 1.4em;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.65em;
+        inset-inline-start: 0.35em;
+        inline-size: 0.4em;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--clr-cyan);
+    }
+
+    // the paragraph after a list starts with more air
+    & + .paragraph {
+        margin-block-start: 1.1em;
+    }
+}
+
+.service__acts {
+    display: grid;
+    gap: 0.5em;
+
+    & a {
+        @include ui.link;
     }
 }
