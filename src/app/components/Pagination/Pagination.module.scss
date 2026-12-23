@@ -1,56 +1,61 @@
 .pagination {
     display: flex;
     justify-content: center;
-    align-items: center;
-    margin-bottom: 3rem;
+    margin-block-start: clamp(2rem, 5cqi, 3.5rem);
+    user-select: none;
 }
+
 .pagination__container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    gap: 0.25rem;
-}
-.pagination__link {
-    border: 1px solid transparent;
-    border-radius: 0.25rem;
-    padding: 0.5rem 0.75rem;
-    overflow: hidden;
-    &:hover {
-        background-color: var(--clr-theme-2);
-        font-weight: var(--fw-bold);
-        color: white;
+    gap: 0.35rem;
+
+    // every item of the list (page, previous, next, break) is a round pill
+    & a {
+        display: grid;
+        place-items: center;
+        min-inline-size: 2.75rem;
+        block-size: 2.75rem;
+        padding-inline: 0.75rem;
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1.5px var(--clr-line-strong);
+        color: var(--clr-text);
+        cursor: pointer;
+        transition:
+            background-color 0.2s ease,
+            box-shadow 0.2s ease,
+            color 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: rgb(from var(--clr-cyan) r g b / 0.14);
+            box-shadow: inset 0 0 0 2px var(--clr-cyan);
+            color: var(--clr-cyan);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--clr-cyan);
+            outline-offset: 2px;
+        }
     }
 }
-.pagination__active {
-    font-size: 1.15rem;
-    color: var(--clr-black);
+
+.pagination__active a {
+    background: var(--grad-brand);
+    box-shadow: none;
+    color: var(--clr-bg);
     font-weight: var(--fw-bold);
-    text-decoration: underline;
-    text-underline-offset: 0.1em;
-    &:hover {
-        text-decoration: none;
-    }
-}
-.pagination__previous a,
-.pagination__next a {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid transparent;
-    border-radius: 0.25rem;
-    &:hover {
-        background-color: var(--clr-theme-2);
-        font-weight: var(--fw-bold);
-        color: white;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--grad-brand);
+        box-shadow: none;
+        color: var(--clr-bg);
     }
 }
 
 .pagination__disabled a {
-    background-color: transparent;
-    cursor: default;
-    color: transparent;
-    opacity: 0.35;
-    &:hover {
-        background-color: transparent;
-        font-weight: var(--fw-normal);
-        color: transparent;
-    }
+    opacity: 0.3;
+    pointer-events: none;
 }

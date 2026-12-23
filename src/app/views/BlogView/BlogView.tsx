@@ -1,6 +1,7 @@
 import { BlogPostMeta } from "@/types/blogPost";
-import Pagination from "@/components/Pagination/Pagination";
 import BlogCards from "@/components/BlogCards/BlogCards";
+import { PageSection } from "@/components/PageSection/PageSection";
+import Pagination from "@/components/Pagination/Pagination";
 
 export function BlogView({
   posts,
@@ -12,9 +13,9 @@ export function BlogView({
   totalPages: number;
 }) {
   return (
-    <>
-      <BlogCards currentPosts={posts} currentPage={currentPage} />
+    <PageSection pattern="dots">
+      <BlogCards currentPosts={posts} />
       <Pagination currentPage={currentPage} totalPages={totalPages} />
-    </>
+    </PageSection>
   );
 }

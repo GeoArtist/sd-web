@@ -1,42 +1,50 @@
-"use client";
-import { BlogPostMeta } from "@/types/blogPost";
-import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/Button/Button";
-import { AnimatedLi } from "@/components/FrameMotion/FrameMotionList";
+import Link from "next/link";
+import { BlogPostMeta } from "@/types/blogPost";
+import { ButtonLink } from "@/components/Button/Button";
+import { GlassCard } from "@/components/GlassCard/GlassCard";
+
 import styles from "./BlogCard.module.scss";
 
-export default function BlogCard({ post }: { post: BlogPostMeta }) {
+type BlogCardProps = {
+  post: BlogPostMeta;
+  /** Position in the list: cards enter one after another. */
+  index: number;
+};
+
+export default function BlogCard({ post, index }: BlogCardProps) {
   const href = `/blog/${post.slug}`;
+
   return (
-    <AnimatedLi
-      key={post.slug}
+    <GlassCard
+      as="li"
       className={styles.blogCard}
-      variantType="fromTop"
+      style={{ "--i": index } as React.CSSProperties}
     >
-      <Link href={href} className={styles.blogCard__link}>
-        <h2 className={styles.blogCard__title}>{post.title}</h2>
-      </Link>
+      <h2 className={styles.blogCard__title}>
+        <Link href={href}>{post.title}</Link>
+      </h2>
       <p className={styles.blogCard__date}>
         {/* Frontmatter dates are UTC midnight; UTC keeps the day the same everywhere */}
         {post.addDate.toLocaleDateString("pl-PL", { timeZone: "UTC" })}
       </p>
+      {/* the image repeats the link of the title: skipped by Tab and by assistive tech */}
       {post.thumbnail && (
-        <Link href={href}>
+        <Link href={href} tabIndex={-1} aria-hidden="true">
           <Image
             src={post.thumbnail.src}
             alt={post.thumbnail.alt}
             width={post.thumbnail.width}
             height={post.thumbnail.height}
-            sizes="300px"
+            sizes="(max-width: 700px) 100vw, 360px"
             className={styles.blogCard__image}
           />
         </Link>
       )}
       <p className={styles.blogCard__summary}>{post.summary}</p>
-      <Link href={href}>
-        <Button type="button">Czytaj więcej</Button>
-      </Link>
-    </AnimatedLi>
+      <ButtonLink href={href} size="sm" className={styles.blogCard__more}>
+        Czytaj więcej
+      </ButtonLink>
+    </GlassCard>
   );
 }

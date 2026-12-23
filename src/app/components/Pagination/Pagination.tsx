@@ -33,11 +33,7 @@ export default function Pagination({
         hrefBuilder={(page) => blogPageHref(page)}
         forcePage={currentPage - 1}
         containerClassName={styles.pagination__container}
-        pageClassName={styles.pagination__page}
-        pageLinkClassName={styles.pagination__link}
         activeClassName={styles.pagination__active}
-        previousClassName={styles.pagination__previous}
-        nextClassName={styles.pagination__next}
         renderOnZeroPageCount={null}
       />
     </div>
