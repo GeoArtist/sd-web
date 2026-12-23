@@ -1,48 +1,16 @@
-"use client";
 import { Hamburger } from "@/components/Hamburger/Hamburger";
-import { useState, useLayoutEffect, useEffect } from "react";
-import { WindowSizeType } from "@/types/window";
-import { MainMenu } from "@/components/MainMenu/MainMenu";
-import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
+import { DesktopMenu, MobileMenu } from "@/components/MainMenu/MainMenu";
 
+/**
+ * Navigation of the top bar. Both variants are rendered; CSS shows the one that
+ * fits the viewport (see MainMenu.module.scss), so nothing is measured in JS.
+ */
 export function Navbar() {
-  const showSidebarMenu = useMenu();
-  const showMenuUpdate = useMenuUpdate();
-  const [windowSize, setWindowSize] = useState<WindowSizeType>({
-    width: undefined,
-    height: undefined,
-  });
-
-  // MEDIA QUERY
-  useLayoutEffect(() => {
-    function handleResize() {
-      setWindowSize({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    }
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Close sidebar menu
-  useEffect(() => {
-    if (windowSize.width && windowSize.width > 1100 && showSidebarMenu) {
-      showMenuUpdate();
-    }
-  }, [windowSize.width, showSidebarMenu, showMenuUpdate]);
-
   return (
     <>
-      {windowSize.width ? (
-        windowSize.width < 1100 ? (
-          <Hamburger />
-        ) : (
-          <MainMenu mode="desktop" />
-        )
-      ) : null}
-      {<MainMenu mode="mobile" showSidebar={showSidebarMenu} />}
+      <DesktopMenu />
+      <Hamburger />
+      <MobileMenu />
     </>
   );
 }

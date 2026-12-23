@@ -1,3 +1,4 @@
+"use client";
 import styles from "./Hamburger.module.scss";
 import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
 
@@ -9,9 +10,7 @@ export function Hamburger() {
     <>
       <button
         type="button"
-        className={`${styles.hamburger__icon} ${
-          showMenu ? "showMenuSidebar" : ""
-        }`}
+        className={`${styles.hamburger__icon} ${showMenu ? styles.open : ""}`}
         onClick={showMenuUpdate}
         aria-label={showMenu ? "Zamknij menu" : "Otwórz menu"}
         aria-expanded={showMenu}

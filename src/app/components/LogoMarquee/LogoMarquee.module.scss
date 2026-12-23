@@ -69,45 +69,15 @@
     }
 }
 
-// Light, slightly tinted tile. `multiply` lets the white background
-// that many logo files carry take the colour of the tile.
 .logo {
-    @include ui.beam-border(
-        1rem,
-        2.5px,
-        linear-gradient(
-            135deg in oklab,
-            color-mix(in oklab, var(--clr-cyan) 16%, #fff),
-            color-mix(in oklab, var(--clr-pink) 20%, #fff)
-        ),
-        $surface-image: true
-    );
+    @include ui.logo-tile;
+    @include ui.focus-ring(2px);
     display: block;
     inline-size: var(--_size);
     aspect-ratio: 1;
     padding: 0.7rem;
-    transition: scale 0.2s ease;
-
-    // only the ring here: the strip clips its tiles, a glow would end in a hard rectangle
-    &::after {
-        display: none;
-    }
 
     & img {
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: contain;
         border-radius: 0.5rem;
-        mix-blend-mode: multiply;
-    }
-
-    &:hover,
-    &:focus-visible {
-        scale: 1.08;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: 2px;
     }
 }

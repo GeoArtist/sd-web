@@ -11,7 +11,7 @@
     position: absolute;
     inset-block-start: calc(100% + 0.35rem);
     inset-inline-start: 0;
-    display: grid;
+    // `display` is set by the menu item that owns the dropdown (MainMenu.module.scss)
     inline-size: 13.5rem;
     padding: 0.4rem;
     border: 1px solid transparent;

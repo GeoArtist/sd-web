@@ -13,6 +13,10 @@ $items: 6;
     align-self: stretch;
     display: flex;
 
+    @media (width < ui.$nav-compact) {
+        display: none;
+    }
+
     > ul {
         position: relative;
         isolation: isolate;
@@ -110,6 +114,15 @@ $items: 6;
         & > .active::after {
             border-color: var(--clr-cyan);
         }
+
+        // the dropdown (OfferDropdown) opens for the pointer and for the keyboard alike
+        & > ul {
+            display: none;
+        }
+
+        &:is(:hover, :focus-within) > ul {
+            display: grid;
+        }
     }
 
     & .active {
@@ -154,6 +167,11 @@ $items: 6;
 // ---------------------------------------------------------------------------
 .mobileMenu {
     --_menu-width: 15rem;
+
+    @media (width >= ui.$nav-compact) {
+        display: none;
+    }
+
     position: fixed;
     z-index: -1;
     inset-block-start: 0;
@@ -163,7 +181,7 @@ $items: 6;
     overflow: hidden;
     transition: inset-inline-end 0.3s cubic-bezier(0.1, 0.76, 0.58, 1);
 
-    &:global(.displayMenu) {
+    &.open {
         inset-inline-end: 0;
     }
 
@@ -198,8 +216,7 @@ $items: 6;
         color: var(--clr-cyan);
     }
 
-    // dims the page; a click on it closes the menu
-    & .sidebarBGC {
+    & .backdrop {
         position: fixed;
         z-index: -2;
         inset: var(--navbar-height) 0 0;

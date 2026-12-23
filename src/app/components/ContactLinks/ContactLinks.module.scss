@@ -1,3 +1,5 @@
+@use "../../styles/ui";
+
 .links {
     display: flex;
     flex-wrap: wrap;
@@ -30,9 +32,5 @@
         text-decoration-color: currentColor;
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: 3px;
-        border-radius: 0.25rem;
-    }
+    @include ui.focus-ring(3px, 0.25rem);
 }

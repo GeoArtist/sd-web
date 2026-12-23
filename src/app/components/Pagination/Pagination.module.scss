@@ -1,3 +1,5 @@
+@use "../../styles/ui";
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -34,10 +36,7 @@
             color: var(--clr-cyan);
         }
 
-        &:focus-visible {
-            outline: 2px solid var(--clr-cyan);
-            outline-offset: 2px;
-        }
+        @include ui.focus-ring(2px);
     }
 }
 

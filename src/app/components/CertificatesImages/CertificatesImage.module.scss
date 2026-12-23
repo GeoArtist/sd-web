@@ -7,39 +7,12 @@
     gap: clamp(0.75rem, 2cqi, 1.5rem);
 }
 
-// Light tile, as the technology logos: the files carry their own white background.
 .certificate {
-    @include ui.beam-border(
-        1rem,
-        2.5px,
-        linear-gradient(
-            135deg in oklab,
-            color-mix(in oklab, var(--clr-cyan) 16%, #fff),
-            color-mix(in oklab, var(--clr-pink) 20%, #fff)
-        ),
-        $surface-image: true
-    );
+    @include ui.logo-tile;
+    @include ui.focus-ring;
     display: grid;
     place-items: center;
     inline-size: clamp(9rem, 22cqi, 14rem);
     aspect-ratio: 16 / 9;
     padding: 0.85rem;
-    transition: scale 0.2s ease;
-
-    & img {
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: contain;
-        mix-blend-mode: multiply;
-    }
-
-    &:hover,
-    &:focus-visible {
-        scale: 1.05;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: 3px;
-    }
 }

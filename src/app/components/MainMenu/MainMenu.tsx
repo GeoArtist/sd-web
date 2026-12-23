@@ -1,105 +1,68 @@
 "use client";
 import Link from "next/link";
-import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
+import { isCurrent, mainMenuLinks } from "@/constants/mainMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
-import { useToogle } from "@/hooks/useToogle";
 import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
-import { MainMenuProps } from "@/types/mainMenu";
-import { blogPageHref } from "@/constants/blog";
+import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 
 import styles from "./MainMenu.module.scss";
 
-export function MainMenu({ mode, showSidebar }: MainMenuProps) {
-  const currentPath = useCurrentPath();
-  const [openDropDown, toggleDropDown] = useToogle(false);
-  const showSideBarMenu = useMenu();
-  const showMenuUpdate = useMenuUpdate();
+type MenuItemsProps = {
+  /** Called after a link is chosen (the mobile menu closes itself). */
+  onNavigate?: () => void;
+  withDropdown?: boolean;
+};
 
-  // Mobile toggle function
-  const mobileFn = mode === "mobile" ? showMenuUpdate : undefined;
+function MenuItems({ onNavigate, withDropdown = false }: MenuItemsProps) {
+  const currentPath = useCurrentPath();
 
   return (
-    <>
-      <nav
-        className={
-          mode == "desktop"
-            ? styles.desktopMenu
-            : `${styles.mobileMenu} ${showSidebar ? "displayMenu" : ""}`
-        }
-      >
-        {showSideBarMenu && (
-          <div className={styles.sidebarBGC} onClick={showMenuUpdate}></div>
-        )}
-        <ul>
-          <li>
+    <ul>
+      {mainMenuLinks.map((link) => {
+        const current = isCurrent(link, currentPath);
+        const dropdown = withDropdown && link.hasOfferDropdown;
+        return (
+          <li key={link.href} className={dropdown ? styles.dropDown : ""}>
             <Link
-              onClick={mobileFn}
-              href="/"
-              className={currentPath === "/" ? styles.active : ""}
+              href={link.href}
+              className={current ? styles.active : ""}
+              aria-current={current ? "page" : undefined}
+              onClick={onNavigate}
               prefetch={false}
             >
-              STRONA GŁÓWNA
+              {link.label}
             </Link>
+            {dropdown && <OfferDropdown />}
           </li>
-          <li
-            onClick={mobileFn}
-            onMouseEnter={() => toggleDropDown(true)}
-            onMouseLeave={() => toggleDropDown(false)}
-            className={styles.dropDown}
-          >
-            <Link
-              href="/oferta/geodezja/mapa-do-celow-projektowych"
-              className={currentPath.includes("/oferta") ? styles.active : ""}
-              prefetch={false}
-            >
-              OFERTA
-            </Link>
-            {/* the mobile menu has no dropdown */}
-            {mode == "desktop" && openDropDown && <OfferDropdown />}
-          </li>
-          <li>
-            <Link
-              onClick={mobileFn}
-              href="/o-nas"
-              className={currentPath === "/o-nas" ? styles.active : ""}
-              prefetch={false}
-            >
-              O NAS
-            </Link>
-          </li>
-          <li>
-            <Link
-              onClick={mobileFn}
-              href="/technologie"
-              className={currentPath === "/technologie" ? styles.active : ""}
-              prefetch={false}
-            >
-              TECHNOLOGIE
-            </Link>
-          </li>
-          <li>
-            <Link
-              onClick={mobileFn}
-              href="/kontakt"
-              className={currentPath === "/kontakt" ? styles.active : ""}
-              prefetch={false}
-            >
-              KONTAKT
-            </Link>
-          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
-          <li>
-            <Link
-              onClick={mobileFn}
-              href={blogPageHref(1)}
-              className={currentPath.includes("/blog") ? styles.active : ""}
-              prefetch={false}
-            >
-              BLOG
-            </Link>
-          </li>
-        </ul>
-      </nav>
-    </>
+/** The row of links in the top bar (wide screens). */
+export function DesktopMenu() {
+  return (
+    <nav className={styles.desktopMenu} aria-label="Menu główne">
+      <MenuItems withDropdown />
+    </nav>
+  );
+}
+
+/** The panel that slides in from the right (narrow screens), opened by the hamburger. */
+export function MobileMenu() {
+  const open = useMenu();
+  const toggle = useMenuUpdate();
+
+  return (
+    <nav
+      className={`${styles.mobileMenu} ${open ? styles.open : ""}`}
+      aria-label="Menu główne"
+      inert={!open}
+    >
+      {/* dims the page; a click on it closes the menu */}
+      {open && <div className={styles.backdrop} onClick={toggle} />}
+      <MenuItems onNavigate={toggle} />
+    </nav>
   );
 }

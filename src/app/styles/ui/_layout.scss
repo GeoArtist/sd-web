@@ -1,6 +1,11 @@
 // Page structure: sections, their inner column, dividers and background patterns.
 @use "sass:list";
 
+// Below this viewport width the row of links in the top bar gives way to the hamburger.
+// Used in a media query, not a container query: the top bar must not become a container,
+// or it would turn into the containing block of the fixed menu panel.
+$nav-compact: 68.75rem;
+
 // A section is a size container; its `inner` wrapper scales with it (cqi), not with the viewport.
 @mixin section {
     container-type: inline-size;

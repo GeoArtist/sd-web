@@ -3,6 +3,7 @@
 // and the pill comes forward. Only the fill tells the variants apart.
 @use "beam";
 @use "motion";
+@use "type";
 
 // The fill is the custom property --button-fill (an image), so a variant or a state
 // changes one value instead of repeating the whole rule.
@@ -53,10 +54,7 @@
         }
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: 3px;
-    }
+    @include type.focus-ring;
 
     &:disabled {
         opacity: 0.45;

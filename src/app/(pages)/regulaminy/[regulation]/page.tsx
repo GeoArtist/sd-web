@@ -22,7 +22,7 @@ export async function generateMetadata({
 
 /** The document opens with its title (`<h1>`): the page header shows it, the text follows. */
 function splitTitle(html: string, fallback: string) {
-  const heading = /<h1>(.*?)<\/h1>/s.exec(html);
+  const heading = /<h1>([\s\S]*?)<\/h1>/.exec(html);
   if (!heading) return { title: fallback, body: html };
   return { title: heading[1], body: html.replace(heading[0], "") };
 }

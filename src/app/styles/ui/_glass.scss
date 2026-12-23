@@ -66,3 +66,36 @@
     opacity: 0;
     transition: opacity 0.3s ease;
 }
+
+// Light, slightly tinted tile for a logo, with the beam ring on hover. Logo files carry
+// their own white background: `multiply` lets it take the colour of the tile.
+// No glow: such tiles usually sit in a strip that clips them.
+@mixin logo-tile($radius: 1rem) {
+    @include beam.beam-border(
+        $radius,
+        2.5px,
+        linear-gradient(
+            135deg in oklab,
+            color-mix(in oklab, var(--clr-cyan) 16%, #fff),
+            color-mix(in oklab, var(--clr-pink) 20%, #fff)
+        ),
+        $surface-image: true
+    );
+    transition: scale 0.2s ease;
+
+    &::after {
+        display: none;
+    }
+
+    & img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+    }
+
+    &:hover,
+    &:focus-visible {
+        scale: 1.06;
+    }
+}

@@ -1,4 +1,13 @@
-// Typography.
+// Typography and the focus ring.
+
+// Visible keyboard focus, the same everywhere.
+@mixin focus-ring($offset: 3px, $radius: null) {
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: $offset;
+        border-radius: $radius;
+    }
+}
 
 @mixin heading {
     font-family: var(--ff-display);
@@ -41,11 +50,7 @@
         text-decoration-color: currentColor;
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: 3px;
-        border-radius: 0.25em;
-    }
+    @include focus-ring(3px, 0.25em);
 }
 
 // Long-form text rendered from Markdown (regulations, blog posts, descriptions).

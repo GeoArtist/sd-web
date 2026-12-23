@@ -45,10 +45,7 @@
         color: var(--clr-cyan);
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--clr-cyan);
-        outline-offset: -2px;
-    }
+    @include ui.focus-ring(-2px);
 }
 
 // the category of the page that is open
@@ -83,10 +80,7 @@
             color: var(--clr-cyan);
         }
 
-        &:focus-visible {
-            outline: 2px solid var(--clr-cyan);
-            outline-offset: -2px;
-        }
+        @include ui.focus-ring(-2px);
     }
 
     // current service: a gradient bar on its left edge
