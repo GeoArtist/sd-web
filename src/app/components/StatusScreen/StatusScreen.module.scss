@@ -1,0 +1,16 @@
+@use "../../styles/ui";
+
+.status {
+    container-type: inline-size;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    min-block-size: 60vh;
+    padding: 2rem 1.25rem;
+    text-align: center;
+}
+
+.status__title {
+    @include ui.heading;
+}

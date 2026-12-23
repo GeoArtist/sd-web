@@ -1,21 +1,11 @@
 "use client";
-import { Button } from "@/components/Button/Button";
-import styles from "./page.module.scss";
-import { redirect } from "next/navigation";
+import { StatusScreen } from "@/components/StatusScreen/StatusScreen";
 
-export default function NotFound() {
-  const goToMain = () => {
-    redirect("/");
-  };
-
+export default function Error() {
   return (
-    <>
-      <div className={styles.notFound}>
-        <h1>Wystąpił błąd</h1>
-        <Button type="button" onClick={goToMain}>
-          Powrót do strony głównej
-        </Button>
-      </div>
-    </>
+    <StatusScreen
+      title="Wystąpił błąd"
+      action={{ href: "/", label: "Powrót do strony głównej" }}
+    />
   );
 }

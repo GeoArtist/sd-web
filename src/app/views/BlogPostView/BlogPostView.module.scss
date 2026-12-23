@@ -1,126 +1,44 @@
+@use "../../styles/ui";
+
 .blogPost {
+    @include ui.enter;
     display: grid;
+    // minmax(0, ...): wide images and long words must not stretch the card
     grid-template-columns: minmax(0, 1fr);
-    background-color: var(--clr-white);
-    margin: 0 auto 1.5rem auto;
-    padding: 2rem 2rem 2.5rem 2rem;
-    max-width: 900px;
-    border-radius: 1rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    font-size: clamp(1rem, 1vw, 1.1rem);
+    justify-items: center;
+    gap: clamp(1.25rem, 3cqi, 2rem);
+    padding: clamp(1.25rem, 4cqi, 3rem);
+    // an article may be selected and copied
+    user-select: text;
+}
+
+.blogPost__title {
+    @include ui.heading;
+    @include ui.brand-text;
+    font-size: clamp(1.5rem, 1rem + 2.6cqi, 2.6rem);
+    // gradient text needs room for descenders
+    padding-block-end: 0.1em;
+    text-align: center;
+}
+
+.blogPost__content {
+    justify-self: stretch;
+    font-size: clamp(1rem, 0.95rem + 0.3cqi, 1.1rem);
     overflow-wrap: break-word;
 
-    @media (width < 600px) {
-        padding-inline: 0.75rem;
+    // section headings of a post
+    & h3 {
+        font-size: clamp(1.15em, 1em + 0.8cqi, 1.4em);
+        margin-block-start: 2em;
     }
 
-    &__title {
-        font-size: clamp(1.5rem, 1vw + 1.5rem, 2.5rem);
-        margin-block: 2.5rem 0.5rem;
-        color: var(--clr-theme-2);
-        text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
-        text-align: center;
-        text-wrap: balance;
-    }
-
-    h3 {
-        font-size: clamp(1.1rem, 1vw, 1.25rem);
-        margin-block: 1.5rem 0rem;
-        text-indent: 2.5rem;
+    // images are centred; the size itself is set by BlogImage
+    & :is(p, span):has(> img) {
+        display: block;
         text-align: center;
     }
 
-    p {
-        max-width: 90ch;
-        margin-block: 0.5rem 0;
-        margin-inline: 1rem;
-        line-height: 1.6;
-        color: var(--clr-black);
-        text-indent: 1rem;
-        text-wrap: pretty;
-    }
-    ul,
-    ol {
-        margin-inline: 1rem;
-        margin-block: 0.5rem 1rem;
-        padding-left: 2rem;
-        list-style-type: disc;
-        font-style: italic;
-        color: var(--clr-black);
-        text-wrap: pretty;
-        line-height: 1.4;
-        & li {
-            list-style: "🔹";
-        }
-
-        // nested list: small indent, accent-coloured triangle marker
-        & ul,
-        & ol {
-            margin-inline: 0;
-            margin-block: 0.25rem 0;
-            padding-left: 1rem;
-
-            & li {
-                list-style: "▸ ";
-                margin-block: 0.25rem;
-
-                &::marker {
-                    color: var(--clr-theme-2);
-                }
-            }
-        }
-    }
-    ol li {
-        list-style: counter + " ";
-    }
-    li {
-        margin-block: 0.5rem 0.5rem;
-    }
-
-    strong {
-        font-weight: var(--fw-bold);
-    }
-    hr {
-        margin-block: 1rem;
-    }
-    // IMG
-    & p:has(img) {
-        margin: 0;
-    }
-    img {
-        object-fit: cover;
-        max-height: 50vh;
-        width: auto;
-        // `![alt](src "full")` in Markdown: tall charts shown whole, without the height cap
-        &[data-full] {
-            max-height: none;
-        }
-        height: auto;
-        max-width: 100%;
-        margin-inline: auto;
-        margin-block: 0.75rem;
-    }
-
-    a {
-        // margin-bottom: 0.25rem;
-        text-wrap: pretty;
-        word-wrap: break-word;
-        font-style: italic;
-        text-decoration: underline;
-        font-weight: var(--fw-bold);
-
-        &:hover,
-        &:focus-visible {
-            color: var(--clr-link-default);
-        }
-    }
-
-    & div:has(button) {
-        display: flex;
-        justify-content: center;
-        margin-block: 5rem 0rem;
-        & button {
-            min-width: min(300px, 100%);
-        }
+    & img {
+        display: inline-block;
     }
 }

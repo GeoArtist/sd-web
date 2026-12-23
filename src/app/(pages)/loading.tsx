@@ -1,11 +1,10 @@
 import { Loader } from "@/components/Loader/Loader";
-import styles from "./page.module.scss";
+import { StatusFrame } from "@/components/StatusScreen/StatusScreen";
+
 export default function Loading() {
   return (
-    <>
-      <div className={styles.loader}>
-        <Loader />
-      </div>
-    </>
+    <StatusFrame>
+      <Loader />
+    </StatusFrame>
   );
 }

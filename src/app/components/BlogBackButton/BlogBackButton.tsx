@@ -17,9 +17,5 @@ export default function BlogBackButton() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  return (
-    <Button onClick={handleBackClick} type="button">
-      Powrót
-    </Button>
-  );
+  return <Button onClick={handleBackClick}>Powrót</Button>;
 }
