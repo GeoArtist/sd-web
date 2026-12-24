@@ -13,6 +13,8 @@
         var(--clr-bg);
     overflow: clip;
     cursor: default;
+    // the top bar turns into full glass while the header leaves the screen (see TopBar)
+    view-timeline: --page-header block;
 }
 
 // The entrance runs on the wrapper: the title has its own animation on hover,
@@ -32,6 +34,8 @@
     font-weight: 800;
     font-size: clamp(2em, 1em + 5cqi, 4.5em);
     line-height: 1;
+    // gradient text is clipped to its box: room for descenders ("g", "y")
+    padding-block-end: 0.14em;
     letter-spacing: -0.02em;
     text-wrap: balance;
 

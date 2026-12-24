@@ -3,11 +3,11 @@ import styles from "./PageSection.module.scss";
 type PageSectionProps = {
   children: React.ReactNode;
   /** Decorative background pattern. */
-  pattern?: "dots" | "grid" | "lines";
+  pattern?: "dots" | "grid" | "lines" | "diamonds" | "crosses";
   /** raised = one step lighter than the page, to set a section apart. */
   tone?: "base" | "raised";
-  /** text = a narrower column for long reading. */
-  width?: "wide" | "text";
+  /** text = a narrower column for long reading; broad = wider than the page column, for wide screens. */
+  width?: "wide" | "text" | "broad";
   className?: string;
 };
 

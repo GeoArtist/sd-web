@@ -1,14 +1,43 @@
 // One highlight for a whole list (its `::before`): anchored to the item under the
 // pointer, it glides to the next one (anchor positioning + a transition on `inset`).
-// The list must be positioned and isolated. Pass the look of the highlight as content;
-// for the glide itself give it `transition: inset ...` (see $ease).
+// The list must be positioned and isolated. Pass the look of the highlight as content.
 // $name: prefix of the anchor names, unique on the page. $count: number of items.
 // $bottom-gap: distance kept from the bottom edge of the item.
+// $move: time of the glide between two items. $fade: time of appearing / leaving.
+// $reveal: fade | wipe (drawn from left to right). $also: more transitions, a comma list.
+// The highlight is not rendered at all while nothing is pointed at (`display: none`),
+// so it appears on the pointed item straight away instead of gliding in from the
+// first one; on the way out it stays where it was until it is gone.
 // Keyboard focus counts as pointing (`:has(:focus-visible)`), but not `:focus-within`:
 // a link clicked with the mouse keeps focus and would hold the highlight on itself.
+@use "sass:list";
+@use "motion";
+
 $ease: cubic-bezier(0.3, 0.7, 0.2, 1);
 
-@mixin glide($name, $count, $bottom-gap: 0px) {
+@mixin -hidden($reveal) {
+    @if $reveal == wipe {
+        clip-path: inset(0 100% 0 0);
+    } @else {
+        opacity: 0;
+    }
+}
+
+@mixin glide(
+    $name,
+    $count,
+    $bottom-gap: 0px,
+    $move: 0.3s,
+    $fade: 0.25s,
+    $reveal: fade,
+    $also: ()
+) {
+    $prop: opacity;
+    @if $reveal == wipe {
+        $prop: clip-path;
+    }
+    $show: ($prop $fade ease);
+
     @supports (position-anchor: --a) {
         &::before {
             content: "";
@@ -19,13 +48,33 @@ $ease: cubic-bezier(0.3, 0.7, 0.2, 1);
             inset-inline-start: anchor(left);
             inset-block-end: calc(anchor(bottom) + #{$bottom-gap});
             inset-inline-end: anchor(right);
-            opacity: 0;
+            display: none;
             pointer-events: none;
+            @include -hidden($reveal);
+            transition: list.join(
+                ($show, display $fade allow-discrete, inset 0s $fade),
+                $also,
+                comma
+            );
             @content;
         }
 
         &:has(> :is(:hover, :has(:focus-visible)))::before {
-            opacity: 1;
+            display: block;
+            @if $reveal == wipe {
+                clip-path: inset(0);
+            } @else {
+                opacity: 1;
+            }
+            transition: list.join(($show,), $also, comma);
+
+            @include motion.motion-ok {
+                transition: list.join(($show, inset $move $ease), $also, comma);
+            }
+
+            @starting-style {
+                @include -hidden($reveal);
+            }
         }
 
         @for $i from 1 through $count {

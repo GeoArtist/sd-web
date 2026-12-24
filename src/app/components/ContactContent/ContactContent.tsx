@@ -11,7 +11,7 @@ export function ContactContent() {
         <h2 className={styles.contact__heading}>Skontaktuj się z nami!</h2>
         <CompanyInfo />
       </GlassCard>
-      <GlassCard light={false} solid className={styles.contact__card}>
+      <GlassCard className={`${styles.contact__card} ${styles.contact__form}`}>
         <h2 className={styles.contact__heading}>Formularz kontaktowy</h2>
         <ContactForm />
       </GlassCard>

@@ -34,6 +34,16 @@
     @include glass;
 }
 
+// Frame around a picture or a map: a ring at rest, the colour beam with its glow on
+// hover. The content lies inside the ring (padding = its width), so give it the
+// radius of the frame minus that width.
+@mixin media-frame($radius: 1.25rem, $width: 2.5px, $speed: 5s) {
+    @include beam.beam-border($radius, $width, $speed: $speed);
+    @include beam.beam-hollow($radius, $width);
+    @include rest-ring;
+    padding: $width;
+}
+
 // --- Pointer light (see components/PointerLight) ---------------------------
 // `light-clip` keeps the light inside its card (the card itself must not clip,
 // or the glow of its border would be cut off); `light-disc` is the light:
@@ -71,10 +81,10 @@
 // Light, slightly tinted tile for a logo, with the beam ring on hover. Logo files carry
 // their own white background: `multiply` lets it take the colour of the tile.
 // No glow: such tiles usually sit in a strip that clips them.
-@mixin logo-tile($radius: 1rem) {
+@mixin logo-tile($radius: 1rem, $width: 2.5px) {
     @include beam.beam-border(
         $radius,
-        2.5px,
+        $width,
         linear-gradient(
             135deg in oklab,
             color-mix(in oklab, var(--clr-cyan) 16%, #fff),

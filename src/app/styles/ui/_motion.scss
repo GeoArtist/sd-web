@@ -28,10 +28,12 @@
 }
 
 // Fade + rise once, when the page loads (for content that is on screen from the start).
+// Fills backwards only: an animation that still holds `opacity` after it has ended
+// would make later changes of the opacity jump instead of running their transition.
 @mixin enter($delay: 0s) {
     @include keyframes.rise;
 
     @include motion-ok {
-        animation: ui-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) $delay both;
+        animation: ui-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) $delay backwards;
     }
 }

@@ -1,11 +1,17 @@
 @use "../../styles/ui";
 
-// Company details beside the form; one column when the section is narrow.
+// Company details beside the form; when the section is narrow, one centred column
+// that stays narrower than the section.
 .contact {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: minmax(0, 32em);
+    justify-content: center;
     align-items: start;
     gap: clamp(1rem, 2.5cqi, 2rem);
+
+    @container (min-width: 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .contact__card {
@@ -17,4 +23,18 @@
 
 .contact__heading {
     @include ui.subheading;
+}
+
+// The form: the beam runs for the pointer only. Keyboard focus alone must not start
+// it, or it would turn (and repaint) for as long as the visitor types in a field.
+.contact__form:focus-within:not(:hover) {
+    &::before {
+        --beam-on: 0;
+        animation: none;
+    }
+
+    &::after {
+        opacity: 0;
+        animation: none;
+    }
 }

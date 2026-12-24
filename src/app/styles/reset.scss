@@ -21,6 +21,9 @@ video {
 html {
     // anchors and focused controls are not hidden under the sticky top bar
     scroll-padding-block-start: var(--navbar-height);
+    // the view timeline of the page header is read by the top bar, which is not
+    // inside the header
+    timeline-scope: --page-header;
 }
 
 body {
@@ -75,10 +78,4 @@ button {
     &:hover {
         background: var(--clr-pink);
     }
-}
-
-// TOASTER
-.custom-toaster {
-    top: 6vh;
-    right: 1vw;
 }

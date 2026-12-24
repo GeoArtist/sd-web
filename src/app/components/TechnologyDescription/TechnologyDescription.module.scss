@@ -1,9 +1,10 @@
 @use "../../styles/ui";
 
-// One group of technologies per glass panel; two columns when there is room.
+// One group of technologies per glass panel; two columns when there is room
+// (never three: on a wide screen the panels grow instead).
 .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
     gap: clamp(1rem, 2.5cqi, 2rem);
 }
 
@@ -11,6 +12,9 @@
     @include ui.reveal;
     // the logo strip is sized by the width of its panel
     container-type: inline-size;
+    // The section is broader than the page column (see TechnologyView), and the logo
+    // tiles follow both the panel and the window: larger on a wide screen.
+    --marquee-size: clamp(4.5rem, 2.5rem + 5.5cqi + 2.2vi, 10rem);
     display: grid;
     // minmax(0, ...): the max-content wide strip must not stretch the panel
     grid-template-columns: minmax(0, 1fr);
@@ -20,6 +24,7 @@
 
 .group__title {
     @include ui.subheading;
+    font-size: clamp(1.45em, 1.15em + 1.2cqi, 1.9em);
     padding-inline: clamp(1rem, 4cqi, 1.75rem);
     text-align: center;
 }

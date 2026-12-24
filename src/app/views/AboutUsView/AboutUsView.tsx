@@ -9,7 +9,7 @@ export function AboutUsView() {
         title="GEODEZJA | GIS | GEOINFORMATYKA | PROGRAMOWANIE"
         long
       />
-      <PageSection pattern="dots">
+      <PageSection pattern="crosses">
         <AboutUsDescription />
       </PageSection>
     </>

@@ -25,7 +25,8 @@
 }
 
 .service__body {
-    color: var(--clr-muted);
+    // a step brighter than the muted text: long copy on a tinted surface
+    color: color-mix(in oklab, var(--clr-text) 55%, var(--clr-muted));
     line-height: 1.65;
     text-wrap: pretty;
     overflow-wrap: break-word;

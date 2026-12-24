@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "../styles/theme.scss";
 import "../styles/reset.scss";
 import { archivo, roboto } from "../fonts/fonts";
-import { Toaster } from "sonner";
 import { Layout } from "@/components/Layout/Layout";
+import { Toasts } from "@/components/Toasts/Toasts";
 import { pagesMetadata } from "@/constants/metatags";
 
 export const metadata: Metadata = pagesMetadata["home"];
@@ -14,14 +14,7 @@ export default function RootLayout(props: LayoutProps<"/">) {
     <html lang="pl" className={`${roboto.variable} ${archivo.variable}`}>
       <body>
         <Layout>{props.children}</Layout>
-        <Toaster
-          richColors
-          position={"top-right"}
-          closeButton
-          expand={false}
-          duration={10000}
-          className="custom-toaster"
-        />
+        <Toasts />
       </body>
     </html>
   );

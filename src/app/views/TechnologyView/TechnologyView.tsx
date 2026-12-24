@@ -6,7 +6,7 @@ export function TechnologyView() {
   return (
     <>
       <PageHeader title="TECHNOLOGIE" />
-      <PageSection pattern="grid" tone="raised">
+      <PageSection pattern="grid" tone="raised" width="broad">
         <TechnologyDescription />
       </PageSection>
     </>

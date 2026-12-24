@@ -15,7 +15,7 @@ const IconMarker = icon({
 });
 const popupDescription = (
   <>
-    <p className={styles.bold}>SOFT-DATA Marek Szczepkowski</p>
+    <p className={styles.name}>SOFT-DATA Marek Szczepkowski</p>
     <p>ul. Marii Dąbrowskiej 13/52</p>
     <p>10-685 Olsztyn</p>
     <p>tel. +48 535 154 251</p>

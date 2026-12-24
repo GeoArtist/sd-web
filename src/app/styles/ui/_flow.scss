@@ -2,6 +2,9 @@
 @use "keyframes";
 @use "motion";
 
+// Easing of a line that draws itself and of the label coloured with it.
+$wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
 // The periodic brand gradient: cyan leads, pink only closes the first half.
 @function -brand-wave() {
     @return linear-gradient(
@@ -38,6 +41,23 @@
     background: flow-wave() flow-x() 0 / 200% 100% repeat-x;
     background-clip: text;
     color: transparent;
+
+    @media (forced-colors: active) {
+        background: none;
+        color: LinkText;
+    }
+}
+
+// A label that takes the travelling colours from left to right, in step with a line
+// drawn under it: --wipe (0%..100%) is the share already in colour, the rest stays
+// $ink. Set `--wipe: 100%` in the state in which the label is coloured.
+@mixin wipe-text($ink: var(--clr-text), $time: 0.3s) {
+    background:
+        linear-gradient(to right, transparent var(--wipe), #{$ink} 0),
+        flow-wave() flow-x() 0 / 200% 100% repeat-x;
+    background-clip: text;
+    color: transparent;
+    transition: --wipe $time $wipe-ease;
 
     @media (forced-colors: active) {
         background: none;

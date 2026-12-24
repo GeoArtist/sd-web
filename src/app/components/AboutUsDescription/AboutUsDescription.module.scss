@@ -1,5 +1,13 @@
 @use "../../styles/ui";
 
+// The photo follows the page: its spacer grows from nothing to all the free height
+// of the column while the page is scrolled from top to bottom.
+@keyframes about-travel {
+    to {
+        flex-grow: 1;
+    }
+}
+
 // One column; from 60rem of section width the photo stands beside the first card.
 .about {
     display: grid;
@@ -17,13 +25,36 @@
     }
 }
 
-.about__image {
+// The entrance runs on the wrapper: the photo is moved by its own means.
+.about__media {
     @include ui.enter;
-    inline-size: 100%;
-    block-size: auto;
-    border-radius: 1.25rem;
+
+    // Beside the card the wrapper is as tall as the card, and the photo moves down it.
+    // Two movements, the further one wins: the photo sticks under the top bar while
+    // the text scrolls, and a spacer above it grows with the scroll progress of the
+    // page. So the photo always ends level with the bottom of the card, also on
+    // a screen so tall that the page ends before a sticky photo would get there.
+    @container (min-width: 60rem) {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+
+        @include ui.scroll-driven {
+            &::before {
+                content: "";
+                animation: about-travel linear both;
+                animation-timeline: scroll(root block);
+            }
+        }
+    }
+}
+
+// Frame of the photo: ring at rest, colour beam on hover.
+.about__frame {
+    @include ui.media-frame;
+    flex: none;
     box-shadow:
-        0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.38),
+        inset 0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.38),
         0 0 4rem rgb(from var(--clr-cyan) r g b / 0.18);
 
     // beside the card: it stays in view while the text scrolls
@@ -31,6 +62,12 @@
         position: sticky;
         inset-block-start: calc(var(--navbar-height) + 1.5rem);
     }
+}
+
+.about__image {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: calc(1.25rem - 2.5px);
 }
 
 .about__card {
@@ -42,6 +79,89 @@
     }
 }
 
-.about__work {
+// Logos of the certificates with a line of text under them.
+.about__certificates {
+    display: grid;
+    gap: 1.25em;
+    justify-items: center;
+    padding-block: 0.5em;
+    text-align: center;
+
+    & p {
+        margin: 0;
+    }
+}
+
+// The second card: a lead, six points as tiles, the motto of the company.
+.about__card.about__work {
     @include ui.reveal;
+
+    // six tiles: one, two or three in a row, never a row with a single leftover
+    & ul {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75em;
+
+        @container (min-width: 36rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @container (min-width: 60rem) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        margin-block: 1.5em;
+        padding: 0;
+    }
+
+    & ul > li {
+        margin: 0;
+        padding: 1em 1.1em;
+        border-radius: 0.9em;
+        background: linear-gradient(
+            135deg in oklab,
+            rgb(from var(--clr-cyan) r g b / 0.12),
+            rgb(from var(--clr-pink) r g b / 0.07)
+        );
+        box-shadow: inset 0 0 0 1px var(--clr-line);
+        list-style: none;
+        line-height: 1.5;
+    }
+
+    // the name of a point, on a line of its own
+    & li > strong {
+        display: block;
+        margin-block-end: 0.35em;
+        color: var(--clr-cyan);
+        font-family: var(--ff-display);
+        font-stretch: 112%;
+        font-size: 1.1em;
+    }
+
+    // the motto: a line of the brand colours beside larger, brighter text
+    & blockquote {
+        margin-block: 1.75em;
+        padding: 0.4em 0 0.4em 1.2em;
+        border-inline-start: 3px solid transparent;
+        border-image: linear-gradient(
+                to bottom in oklab,
+                var(--clr-cyan),
+                var(--clr-pink)
+            )
+            1;
+        color: var(--clr-text);
+        font-family: var(--ff-display);
+        font-stretch: 108%;
+        font-weight: var(--fw-bold);
+        font-size: clamp(1.1em, 0.95em + 0.7cqi, 1.4em);
+        line-height: 1.35;
+
+        & p {
+            margin: 0;
+        }
+    }
+
+    & > div > p:last-child {
+        margin-block-end: 0;
+    }
 }

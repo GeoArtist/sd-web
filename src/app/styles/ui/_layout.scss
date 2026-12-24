@@ -35,7 +35,7 @@ $nav-compact: 68.75rem;
 }
 
 // Decorative pattern behind the content of a section (`::before`), faded out by a mask.
-// $kind: dots | grid | lines | rings | contours
+// $kind: dots | grid | lines | diamonds | rings | contours
 @mixin pattern($kind: dots, $fade: 70% 80% at 50% 0%) {
     position: relative;
     isolation: isolate;
@@ -59,6 +59,22 @@ $nav-compact: 68.75rem;
             135deg,
             transparent 0 1.1rem,
             $ink 1.1rem calc(1.1rem + 1px)
+        );
+    }
+
+    // two sets of diagonal lines: a net of diamonds
+    @if $kind == diamonds {
+        @return (
+            repeating-linear-gradient(
+                45deg,
+                transparent 0 2.6rem,
+                $ink 2.6rem calc(2.6rem + 1px)
+            ),
+            repeating-linear-gradient(
+                -45deg,
+                transparent 0 2.6rem,
+                $ink 2.6rem calc(2.6rem + 1px)
+            )
         );
     }
 

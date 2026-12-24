@@ -1,22 +1,16 @@
+## Technologie i produkty
 
-Pełna, szczegółowa lista naszych certyfikatów, uprawnień oraz odbytych szkoleń znajduje się na portalu [LinkedIn](https://www.linkedin.com/in/marekszczepkowski/details/certifications/)
+Pracujemy na nowoczesnych technologiach informatycznych – otwartoźródłowych i autorskich. Łączymy je z automatyzacją pracy oraz automatycznymi testami i kontrolami, dzięki czemu nasze produkty są rzetelne, wydajne i czytelne.
 
+- **Jakość** Automatyczne testy i kontrole pilnują jakości każdego opracowania.
+- **Optymalizacja** Dbamy o to, by nasze rozwiązania były szybkie i lekkie – optymalizujemy zarówno kod, jak i sam sposób pracy.
+- **Prostota** Stawiamy na proste, czytelne rozwiązania, które łatwo utrzymać i rozwijać.
+- **Bezpieczeństwo** Dbamy o bezpieczeństwo powierzonych nam danych i tworzonych rozwiązań.
+- **Terminowość** Zlecenia realizujemy w możliwie najkrótszym czasie.
+- **Otwartość** Nie boimy się nowych wyzwań – chętnie podejmujemy się także nietypowych zadań.
 
-### Technologie oraz produkty:
-W codziennej pracy wykorzystujemy nowoczesne technologie informatyczne: open-sourcowe oraz autorskie, wspomagane automatyzacją, harmonizacją zadań oraz automatycznymi testami, kontrolami. Nasze produkty cechują się wysoką jakością, rzetelnością oraz nowoczesnym, czytelnym designem. 
+Przykłady technologii, z których korzystamy, znajdują się w zakładce [Technologie](/technologie).
 
-Wszystkie powierzone nam zadania wykonujemy profesjonalnie, dbając o szybkość i lekkość naszych rozwiązań. Nasze produkty i  usługi staramy się realizować w jak w najkrótszym możliwym czasie. Nie boimy się nowych wyzwań i jesteśmy w stanie profesjonalnie wykonać każde powierzone nam zadanie.
+> Wysoka jakość usług, atrakcyjne ceny i indywidualne podejście do każdego zadania – tą dewizą kierujemy się w codziennej pracy.
 
-Przykłady stosowanych przez nas technologii znajduje się w zakładce [TECHNOLOGIE](/technologie). 
-
-
-
-
-
- 
-
-### Wysoka jakość usług, atrakcyjne ceny oraz indywidualne podejście do każdego zadania – to dewiza, którą kierujemy się naszej codziennej pracy.
-
-Pełna oferta naszych usług dostępna jest pod adresem [www.soft-data.pl/oferta](/oferta)
-
-
+Pełną ofertę naszych usług przedstawiamy w zakładce [Oferta](/oferta).

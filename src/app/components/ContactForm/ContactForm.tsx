@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendMail } from "@/api/send_email";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/Button/Button";
@@ -10,27 +11,46 @@ import { FormField } from "@/components/FormField/FormField";
 
 import styles from "./ContactForm.module.scss";
 
+const emptyForm: ContactFormValues = {
+  name: "",
+  email: "",
+  telephone: "",
+  message: "",
+  rodo_permission: false,
+};
+
 export function ContactForm() {
   const { register, handleSubmit, formState, getValues, reset } =
     useForm<ContactFormValues>({
       resolver: zodResolver(contactFormSchema),
       mode: "onChange",
+      defaultValues: emptyForm,
     });
   const { errors, isDirty, isSubmitting } = formState;
+  // number of messages sent: each one empties the form
+  const [sent, setSent] = useState(0);
+
+  // The form is reset in an effect, not in the submit handler: `handleSubmit` updates
+  // the form state after the handler returns, so a reset made there leaves the form
+  // dirty and the submit button enabled over empty fields.
+  useEffect(() => {
+    if (sent > 0) reset(emptyForm);
+  }, [sent, reset]);
 
   async function onSubmit(formData: ContactFormValues) {
-    toast.info("Wysyłanie wiadomości...");
+    // one toast for the whole attempt: it changes from "sending" to the result
+    const id = toast.loading("Wysyłanie wiadomości...");
     try {
       const response = await sendMail(formData);
       if (response.status === 200) {
-        reset();
-        toast.success("Wiadomość została wysłana");
+        setSent((count) => count + 1);
+        toast.success("Wiadomość została wysłana", { id });
         return;
       }
     } catch (error) {
       console.error("Contact form: the request failed", error);
     }
-    toast.error("Wysłanie wiadomości nie powiodło się");
+    toast.error("Wysłanie wiadomości nie powiodło się", { id });
   }
 
   const isEmailOrTelephone =

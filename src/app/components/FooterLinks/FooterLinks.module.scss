@@ -47,12 +47,16 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 1.5rem;
+    // the clock of the travelling colours runs all the time: stopped on leaving,
+    // it would make the colours jump while the label and its line are still going out
+    @include ui.flow-clock(3s);
 
-    // Like the menu of the top bar: on hover the label takes the travelling
-    // gradient and a line of the same gradient draws itself under it.
+    // Like the menu of the top bar: on hover a line of the travelling gradient draws
+    // itself under the label, and the label takes the same colours in step with it.
     & a {
         position: relative;
         padding-block: 0.4rem;
+        @include ui.wipe-text(var(--_ink, var(--clr-muted)));
 
         &::after {
             content: "";
@@ -64,12 +68,11 @@
             background-position: ui.flow-x() 0;
             scale: 0 1;
             transform-origin: 0 50%;
-            transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+            transition: scale 0.3s ui.$wipe-ease;
         }
 
         &:is(:hover, :focus-visible) {
-            @include ui.flow-clock(3s);
-            @include ui.flow-text;
+            --wipe: 100%;
 
             &::after {
                 scale: 1 1;
@@ -78,7 +81,7 @@
     }
 
     & .active {
-        color: var(--clr-text);
+        --_ink: var(--clr-text);
         font-weight: var(--fw-bold);
     }
 }

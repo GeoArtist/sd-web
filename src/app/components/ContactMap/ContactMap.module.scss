@@ -53,8 +53,23 @@
     & :global(.leaflet-marker-icon) {
         padding: 0.35rem;
         border-radius: 50%;
-        background: var(--clr-text);
-        box-shadow: 0 0 0 2px var(--clr-cyan);
+        // disc and ring are two layers of the background: the ring (the border)
+        // is cyan at rest and takes the colours of the logo on hover. The size and
+        // the position of the marker never change: leaflet owns its `transform`.
+        border: 3px solid transparent;
+        background:
+            linear-gradient(var(--clr-text), var(--clr-text)) padding-box,
+            linear-gradient(var(--clr-cyan), var(--clr-cyan)) border-box;
+        transition: box-shadow 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background:
+                linear-gradient(var(--clr-text), var(--clr-text)) padding-box,
+                linear-gradient(135deg, var(--clr-cyan), var(--clr-pink))
+                    border-box;
+            box-shadow: 0 0 1.25em rgb(from var(--clr-cyan) r g b / 0.75);
+        }
     }
 
     & :global(.leaflet-control-attribution) {
@@ -78,5 +93,11 @@
 }
 
 .bold {
+    font-weight: var(--fw-bold);
+}
+
+// the name of the company in the popup, in the cyan of its label on the map
+.name {
+    color: var(--clr-cyan);
     font-weight: var(--fw-bold);
 }

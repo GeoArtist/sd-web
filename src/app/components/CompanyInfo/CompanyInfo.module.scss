@@ -18,8 +18,9 @@
     font-weight: var(--fw-regular);
 }
 
+// the name of the company in cyan, as in the popup of the map
 .company__name {
-    color: var(--clr-text);
+    color: var(--clr-cyan);
     font-size: 1.1rem;
     font-weight: var(--fw-bold);
 }

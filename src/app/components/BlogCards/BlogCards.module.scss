@@ -4,9 +4,12 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: clamp(1rem, 2.5cqi, 2rem);
 
-    // while one card is pointed at, the others step back
+    // While one card is pointed at, the others step back, slowly: the card just
+    // left fades out while the next one lights up.
     &:has(> li:hover) > li:not(:hover) {
-        filter: grayscale(0.8);
-        opacity: 0.55;
+        filter: grayscale(0.6);
+        opacity: 0.65;
+        transition-duration: 0.5s;
+        transition-delay: 0.05s;
     }
 }

@@ -7,7 +7,7 @@ export function ContactView() {
   return (
     <>
       <PageHeader title="Kontakt" />
-      <PageSection pattern="dots">
+      <PageSection pattern="diamonds">
         <ContactContent />
       </PageSection>
       <DynamicContactMap />

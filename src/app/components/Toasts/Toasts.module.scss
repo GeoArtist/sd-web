@@ -1,0 +1,55 @@
+// Look of the sonner toasts: a card of the site (tinted surface, ring, soft glow)
+// instead of the library theme. `li` in the selectors lifts them above the rules
+// of the library, which arrive in a stylesheet of its own.
+.toaster {
+    font-family: var(--ff-default);
+}
+
+.toaster li.toast {
+    // colour of the ring, the icon and the glow; a state changes only this
+    --_accent: var(--clr-cyan);
+    gap: 0.75em;
+    padding: 1em 1.15em;
+    border: 1.5px solid rgb(from var(--_accent) r g b / 0.55);
+    border-radius: 1em;
+    background: linear-gradient(
+        135deg in oklab,
+        color-mix(in oklab, var(--_accent) 16%, var(--clr-surface)),
+        var(--clr-surface) 60%,
+        color-mix(in oklab, var(--clr-pink) 12%, var(--clr-surface))
+    );
+    box-shadow:
+        0 0.6em 2em rgb(0 0 0 / 0.5),
+        0 0 1.5em rgb(from var(--_accent) r g b / 0.18);
+    color: var(--clr-text);
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    &.success {
+        --_accent: var(--clr-success);
+    }
+
+    &.error {
+        --_accent: var(--clr-danger);
+    }
+
+    & .toast__title {
+        font-weight: var(--fw-bold);
+    }
+
+    & .toast__icon {
+        color: var(--_accent);
+    }
+
+    & .toast__close {
+        border-color: rgb(from var(--_accent) r g b / 0.55);
+        background: var(--clr-surface);
+        color: var(--clr-text);
+
+        &:hover {
+            border-color: var(--_accent);
+            background: var(--clr-surface-2);
+            color: var(--_accent);
+        }
+    }
+}

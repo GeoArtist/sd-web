@@ -17,7 +17,7 @@ const layers = [
 
 export function HomeHero() {
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-hero="">
       <div className={styles.hero__contours} aria-hidden="true" />
       <div className={styles.hero__orb} aria-hidden="true" />
       <div className={styles.hero__inner}>

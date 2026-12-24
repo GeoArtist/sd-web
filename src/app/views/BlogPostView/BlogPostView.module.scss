@@ -25,6 +25,9 @@
     justify-self: stretch;
     font-size: clamp(1rem, 0.95rem + 0.3cqi, 1.1rem);
     overflow-wrap: break-word;
+    // pictures slide in from the right (see BlogImage): they come out from behind
+    // the edge of the text column and never show outside the card
+    overflow-x: clip;
 
     // section headings of a post
     & h3 {

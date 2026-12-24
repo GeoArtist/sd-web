@@ -13,7 +13,7 @@ import styles from "./BlogPostView.module.scss";
 // No onError: a broken .mdx post fails the build instead of shipping an error box.
 export default function BlogPostView({ post }: { post: BlogPost }) {
   return (
-    <PageSection pattern="dots" width="text">
+    <PageSection pattern="dots">
       <GlassCard as="article" light={false} solid className={styles.blogPost}>
         <h2 className={styles.blogPost__title}>{post.title}</h2>
         <Prose className={styles.blogPost__content}>

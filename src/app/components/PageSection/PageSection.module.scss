@@ -21,10 +21,50 @@
     @include ui.pattern(lines, 75% 100% at 0% 50%);
 }
 
+.diamonds {
+    @include ui.pattern(diamonds, 85% 90% at 50% 0%);
+}
+
+// Small, sparse crosses (1em wide, one per 13.75em) painted with a cyan -> pink gradient (the crosses are a mask), over
+// soft colour clouds; the pattern fades out towards the bottom of the section.
+.crosses {
+    position: relative;
+    isolation: isolate;
+    background:
+        ui.clouds(
+            (55% 34% at 8% 6%, --clr-cyan, 0.14),
+            (50% 36% at 96% 42%, --clr-pink, 0.1),
+            (60% 34% at 24% 100%, --clr-cyan, 0.08)
+        ),
+        var(--clr-bg);
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            115deg in oklab,
+            rgb(from var(--clr-cyan) r g b / 0.55),
+            rgb(from var(--clr-pink) r g b / 0.55)
+        );
+        mask:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cpath d='M110 102v16M102 110h16' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E")
+                0 0 / 13.75em 13.75em,
+            linear-gradient(to bottom, #000, #000 35%, transparent 95%);
+        mask-composite: intersect;
+    }
+}
+
 .inner {
     @include ui.inner;
 }
 
 .text {
     max-inline-size: 62rem;
+}
+
+.broad {
+    max-inline-size: 100rem;
 }

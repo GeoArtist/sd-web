@@ -4,8 +4,9 @@ $items: 6;
 
 // ---------------------------------------------------------------------------
 // Desktop: a row of labels in the top bar.
-// Hover: one indicator (a gradient line with a glow rising from it) glides from item
-// to item; the label takes the same travelling gradient.
+// Hover: one indicator (a gradient line with a glow rising from it) draws itself under
+// the item from left to right and glides from item to item; the label takes the same
+// travelling gradient, from left to right as well.
 // Current page: a pill behind the label. A shape, not a line and not colour alone,
 // so it reads differently from the hover state.
 // ---------------------------------------------------------------------------
@@ -25,7 +26,14 @@ $items: 6;
         font-size: 1.1rem;
         white-space: nowrap;
 
-        @include ui.glide(nav, $items, 0.45rem) {
+        @include ui.glide(
+            nav,
+            $items,
+            0.45rem,
+            $fade: 0.3s,
+            $reveal: wipe,
+            $also: (background-size 0.45s ui.$wipe-ease,)
+        ) {
             // gradient line on the bottom edge (it stops above the scroll progress line
             // of the bar, so the two never merge) over a soft tint that rises from it
             background:
@@ -36,14 +44,6 @@ $items: 6;
                         rgb(from var(--clr-cyan) r g b / 0.24)
                     )
                     0 100% / 100% 0% no-repeat;
-            transition: opacity 0.2s ease;
-
-            @include ui.motion-ok {
-                transition:
-                    inset 0.3s ui.$ease,
-                    opacity 0.2s ease,
-                    background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-            }
         }
 
         &:has(> li:is(:hover, :has(:focus-visible)))::before {
@@ -72,8 +72,17 @@ $items: 6;
             padding: 1rem 0.75rem;
         }
 
-        // the label takes the same travelling gradient as the line under it
-        &:is(:hover, :has(:focus-visible)) > a {
+        // the label takes the same travelling gradient as the line under it,
+        // from left to right, as the line is drawn
+        & > a:not(.active) {
+            @include ui.wipe-text;
+        }
+
+        &:is(:hover, :has(:focus-visible)) > a:not(.active) {
+            --wipe: 100%;
+        }
+
+        &:is(:hover, :has(:focus-visible)) > .active {
             @include ui.flow-text;
         }
 

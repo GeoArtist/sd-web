@@ -13,7 +13,7 @@ export function BlogView({
   totalPages: number;
 }) {
   return (
-    <PageSection pattern="dots">
+    <PageSection pattern="lines">
       <BlogCards currentPosts={posts} />
       <Pagination currentPage={currentPage} totalPages={totalPages} />
     </PageSection>

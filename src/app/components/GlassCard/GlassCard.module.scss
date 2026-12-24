@@ -7,9 +7,9 @@
 .solid {
     background: linear-gradient(
         135deg in oklab,
-        color-mix(in oklab, var(--clr-cyan) 7%, var(--clr-surface)),
-        var(--clr-surface) 50%,
-        color-mix(in oklab, var(--clr-pink) 6%, var(--clr-surface))
+        color-mix(in oklab, var(--clr-cyan) 17%, var(--clr-surface)),
+        var(--clr-surface) 55%,
+        color-mix(in oklab, var(--clr-pink) 15%, var(--clr-surface))
     );
     backdrop-filter: none;
 

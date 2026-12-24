@@ -23,6 +23,13 @@
     initial-value: 0;
 }
 
+// Share of a label already painted in the travelling colours, see ui/_flow.scss.
+@property --wipe {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
 :root {
     // brand
     --clr-cyan: #3fe1ff;
