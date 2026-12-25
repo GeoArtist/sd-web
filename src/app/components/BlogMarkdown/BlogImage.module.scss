@@ -1,20 +1,91 @@
 @use "../../styles/ui";
 
-// Slides in from the right, from full transparency, while it scrolls into view.
-// Only sideways and over a short stretch of scrolling: a long slide adds up with
-// the page moving upwards and reads as a diagonal one. It slows down at the end.
-@keyframes slide-in {
+// The picture rises from below, tilted back, and straightens while it scrolls into
+// view. Transform and opacity only.
+@keyframes image-rise {
     from {
         opacity: 0;
-        translate: 14rem 0;
-        animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+        transform: perspective(70em) translateY(6em) rotateX(28deg) scale(0.82);
+    }
+
+    60% {
+        opacity: 1;
     }
 }
 
-.image {
-    @include ui.scroll-driven {
-        animation: slide-in linear both;
-        animation-timeline: view();
-        animation-range: entry 10% entry 100%;
+// A band of light that sweeps down over the picture, once.
+@keyframes image-scan {
+    from {
+        translate: 0 -100%;
     }
+
+    to {
+        translate: 0 300%;
+    }
+}
+
+// The button that opens the picture enlarged (see ImageZoom) takes the place the
+// picture had in the text: its width is set inline by BlogImage.
+.zoom {
+    display: inline-block;
+    margin-block: 1em;
+    border-radius: 0.75em;
+    vertical-align: top;
+    // the band of light must not show outside the picture
+    overflow: clip;
+    transform-origin: 50% 100%;
+
+    @include ui.scroll-driven {
+        animation: image-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+    }
+
+    // The band runs on the clock, not on the scroll position: tied to the scroll it
+    // would stand still on a picture that is in view when the page opens. It plays
+    // when the picture arrives while the page is scrolled (ImageZoom marks that).
+    @include ui.motion-ok {
+        &[data-arrived]::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            inset-inline: 0;
+            inset-block-start: 0;
+            // a third of the picture high: cyan, with a touch of pink above a bright edge
+            block-size: 34%;
+            background: linear-gradient(
+                to bottom in oklab,
+                transparent,
+                rgb(from var(--clr-cyan) r g b / 0.16) 55%,
+                rgb(from var(--clr-cyan) r g b / 0.5) 88%,
+                rgb(from var(--clr-pink) r g b / 0.45) 96%,
+                color-mix(in oklab, var(--clr-cyan) 55%, #fff)
+            );
+            pointer-events: none;
+            animation: image-scan 1.1s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+        }
+    }
+}
+
+// two classes: outweighs the margin that Prose gives to every img
+.zoom .image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin: 0;
+}
+
+// A picture from another site: no known size, so the button wraps the picture.
+.external {
+    display: inline-block;
+    inline-size: auto;
+    max-inline-size: 100%;
+    margin-block: 1em;
+    border-radius: 0.75em;
+    vertical-align: top;
+}
+
+.external img {
+    display: block;
+    margin: 0;
 }

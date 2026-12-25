@@ -5,8 +5,8 @@ import { TechnologyDescription } from "@/components/TechnologyDescription/Techno
 export function TechnologyView() {
   return (
     <>
-      <PageHeader title="TECHNOLOGIE" />
-      <PageSection pattern="grid" tone="raised" width="broad">
+      <PageHeader title="TECHNOLOGIE" art="technologie" />
+      <PageSection pattern="grid" tone="raised">
         <TechnologyDescription />
       </PageSection>
     </>

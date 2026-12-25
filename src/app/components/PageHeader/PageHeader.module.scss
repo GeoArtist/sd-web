@@ -17,13 +17,55 @@
     view-timeline: --page-header block;
 }
 
+// Picture of the page on the right side of the header. Decorative. The box has the
+// shape of the picture and the height of the header, so the whole subject shows; it
+// fades out towards the title on the left and towards the section below.
+.header__art {
+    position: absolute;
+    z-index: -1;
+    // under the top bar, not behind it
+    inset-block: var(--navbar-height) 0;
+    inset-inline-end: 0;
+    aspect-ratio: 21 / 9;
+    background: center / cover no-repeat;
+    mask-image:
+        linear-gradient(to right, transparent, #000 45%),
+        linear-gradient(to bottom, #000 70%, transparent);
+    mask-composite: intersect;
+    opacity: 0.85;
+    pointer-events: none;
+
+    // on a narrow header the picture lies under the title: keep it faint
+    @container (max-width: 48em) {
+        opacity: 0.35;
+    }
+}
+
+@each $name
+        in (
+            oferta,
+            oferta-gis,
+            oferta-analiza-danych,
+            oferta-programowanie,
+            oferta-uslugi-ai,
+            o-nas,
+            technologie,
+            kontakt,
+            blog
+        )
+{
+    .art--#{$name} {
+        background-image: url("/images/backgrounds/bg-#{$name}.webp");
+    }
+}
+
 // The entrance runs on the wrapper: the title has its own animation on hover,
 // and one `animation` replacing the other would replay the entrance.
 .header__inner {
     @include ui.inner;
     @include ui.enter;
-    padding-block: calc(var(--navbar-height) + clamp(2em, 5cqi, 4em))
-        clamp(2em, 5cqi, 4em);
+    padding-block: calc(var(--navbar-height) + clamp(2.5em, 6cqi, 6em))
+        clamp(2.5em, 6cqi, 6em);
 }
 
 .header__title {

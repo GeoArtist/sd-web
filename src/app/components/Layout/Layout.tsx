@@ -1,4 +1,5 @@
 import { Footer } from "@/components/Footer/Footer";
+import { Lightbox } from "@/components/ImageZoom/Lightbox";
 import { TopBar } from "@/components/TopBar/TopBar";
 import { CurrentPathProvider } from "@/contexts/CurrentPathContext";
 import { CookieBanner } from "@/components/CookieBanner/CookieBanner";
@@ -12,6 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <CookieConsentProvider>
         <TopBar />
         <main className={styles.main}>{children}</main>
+        <Lightbox />
         <CookieBanner />
         <Footer />
       </CookieConsentProvider>

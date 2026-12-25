@@ -1,5 +1,8 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import BlogImage from "@/components/BlogMarkdown/BlogImage";
+import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
+
+import styles from "./BlogImage.module.scss";
 import { BlogImageSizes } from "@/types/blogPost";
 
 /**
@@ -16,8 +19,13 @@ export function createBlogMdxComponents(images: BlogImageSizes): MDXComponents {
       const size = typeof src === "string" ? images[src] : undefined;
       if (!size) {
         // External image: no known dimensions, keep a plain lazy <img>
-        // eslint-disable-next-line @next/next/no-img-element
-        return <img src={src} alt={alt ?? ""} loading="lazy" {...props} />;
+        if (typeof src !== "string") return null;
+        return (
+          <ImageZoom src={src} alt={alt ?? ""} className={styles.external}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt ?? ""} loading="lazy" {...props} />
+          </ImageZoom>
+        );
       }
       return (
         <BlogImage

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import advice from "@/public/icons/offer/advice.svg";
+import agent from "@/public/icons/offer/agent.svg";
 import dashboard from "@/public/icons/offer/dashboard.svg";
 import data from "@/public/icons/offer/data.svg";
-import drone from "@/public/icons/offer/drone.svg";
 import earth from "@/public/icons/offer/earth.svg";
 import gnss from "@/public/icons/offer/gnss.svg";
+import knowledge from "@/public/icons/offer/knowledge.svg";
 import map from "@/public/icons/offer/roadmap.svg";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
 
@@ -27,31 +29,44 @@ const tiles: OfferTile[] = [
   {
     title: "GIS",
     icon: earth,
-    text: "Opracowania rastrowe i wektorowe, analizy przestrzenne, bazy danych, geoportale.",
+    text: "Analizy przestrzenne, geoportale, bazy danych, wykrywanie obiektów i zmian z AI.",
     href: "/oferta/gis/opracowania-rastrowe",
-  },
-  {
-    title: "Drony",
-    icon: drone,
-    text: "Zdjęcia i pomiary z powietrza.",
   },
   {
     title: "Analiza danych",
     icon: dashboard,
-    text: "Przetwarzanie i harmonizacja danych z różnych źródeł.",
+    text: "Przetwarzanie i porządkowanie danych, prognozy, modele decyzyjne, duże zbiory.",
     href: "/oferta/analiza-danych/przetwarzanie-danych",
   },
   {
     title: "Wizualizacje",
     icon: map,
-    text: "Mapy, wykresy i dashboardy, które da się zrozumieć od razu.",
+    text: "Dashboardy i raporty z komentarzem AI, interaktywne mapy i wykresy.",
     href: "/oferta/analiza-danych/wizualizacje-danych",
   },
   {
     title: "Programowanie",
     icon: data,
-    text: "Aplikacje webowe, automatyzacja pracy z danymi i narzędzia oparte na AI.",
-    href: "/technologie",
+    text: "Strony, aplikacje webowe i desktopowe, skrypty, integracje z AI.",
+    href: "/oferta/programowanie/strony-i-aplikacje",
+  },
+  {
+    title: "Agenci AI",
+    icon: agent,
+    text: "Agenci do konkretnych procesów, automatyzacja biura, monitoring przetargów.",
+    href: "/oferta/uslugi-ai/agenci-i-automatyzacja",
+  },
+  {
+    title: "Baza wiedzy",
+    icon: knowledge,
+    text: "Wiedza firmy w jednym miejscu: wyszukiwanie oraz błyskawiczne odpowiedzi ze wskazaniem źródła.",
+    href: "/oferta/uslugi-ai/dokumenty-i-baza-wiedzy",
+  },
+  {
+    title: "Doradztwo AI",
+    icon: advice,
+    text: "Gdzie AI się opłaci, a gdzie nie: przegląd procesów, warsztaty, szkolenia zespołu.",
+    href: "/oferta/uslugi-ai/doradztwo-i-szkolenia",
   },
 ];
 

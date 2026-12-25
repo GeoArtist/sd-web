@@ -6,8 +6,8 @@ import { PageSection } from "@/components/PageSection/PageSection";
 export function ContactView() {
   return (
     <>
-      <PageHeader title="Kontakt" />
-      <PageSection pattern="diamonds">
+      <PageHeader title="Kontakt" art="kontakt" />
+      <PageSection pattern="diamonds" width="compact">
         <ContactContent />
       </PageSection>
       <DynamicContactMap />

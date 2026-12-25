@@ -65,6 +65,11 @@
     max-inline-size: 62rem;
 }
 
-.broad {
-    max-inline-size: 100rem;
+.compact {
+    max-inline-size: 78rem;
+}
+
+// a blog post: four fifths of the page column
+.post {
+    max-inline-size: 80rem;
 }

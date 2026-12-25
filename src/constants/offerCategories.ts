@@ -1,23 +1,31 @@
 import { OfferCategory, OfferSubCategory } from "@/types/offerCategory";
 
 // IMAGES
-import mdcp from "@/public/images/offer/mdcp-min.jpg";
-import tyczenia from "@/public/images/offer/tyczenia-min.jpg";
-import inwentaryzacje from "@/public/images/offer/inwentaryzacje-min.jpg";
-import wznowienia from "@/public/images/offer/wznowienia-min.jpg";
-import podzialy from "@/public/images/offer/podzialy-min.jpg";
-import rozgraniczenie from "@/public/images/offer/rozgraniczenia-min.jpg";
-import prawne from "@/public/images/offer/prawne-min.jpg";
-import inne from "@/public/images/offer/inne-min.jpg";
-import obiektowanie from "@/public/images/offer/obiektowanie-min.jpg";
-import raster from "@/public/images/offer/raster-min.jpg";
-import vector from "@/public/images/offer/vector-min.jpg";
-import spatialAnalysis from "@/public/images/offer/spatial-analysis-min.jpg";
-import spatialDB from "@/public/images/offer/spatialDB-min.jpg";
-import geoportale from "@/public/images/offer/geoportale-min.jpg";
-import przetwarzanie from "@/public/images/offer/przetwarzanie-min.jpg";
-import harmonizacja from "@/public/images/offer/harmonizacja-min.jpg";
-import wizualizacje from "@/public/images/offer/wizualizacje-min.jpg";
+import mdcp from "@/public/images/offer/mdcp-v2-min.jpg";
+import tyczenia from "@/public/images/offer/tyczenia-v2-min.jpg";
+import inwentaryzacje from "@/public/images/offer/inwentaryzacje-v2-min.jpg";
+import wznowienia from "@/public/images/offer/wznowienia-v3-min.jpg";
+import podzialy from "@/public/images/offer/podzialy-v3-min.jpg";
+import rozgraniczenie from "@/public/images/offer/rozgraniczenia-v2-min.jpg";
+import prawne from "@/public/images/offer/prawne-v2-min.jpg";
+import inne from "@/public/images/offer/inne-v2-min.jpg";
+import obiektowanie from "@/public/images/offer/obiektowanie-v2-min.jpg";
+import raster from "@/public/images/offer/rastrowe-v2-min.jpg";
+import vector from "@/public/images/offer/wektorowe-v2-min.jpg";
+import spatialAnalysis from "@/public/images/offer/analizy-przestrzenne-v2-min.jpg";
+import spatialDB from "@/public/images/offer/spatial-db-v2-min.jpg";
+import geoportale from "@/public/images/offer/geoportale-v2-min.jpg";
+import aiWGis from "@/public/images/offer/ai-w-gis-v2-min.jpg";
+import przetwarzanie from "@/public/images/offer/przetwarzanie-v2-min.jpg";
+import harmonizacja from "@/public/images/offer/harmonizacja-v2-min.jpg";
+import wizualizacje from "@/public/images/offer/wizualizacje-v2-min.jpg";
+import prognozy from "@/public/images/offer/prognozy-min.jpg";
+import duzeZbiory from "@/public/images/offer/duze-zbiory-min.jpg";
+import stronyIAplikacje from "@/public/images/offer/strony-i-aplikacje-min.jpg";
+import integracjeAi from "@/public/images/offer/integracje-ai-min.jpg";
+import agenci from "@/public/images/offer/agenci-min.jpg";
+import bazaWiedzy from "@/public/images/offer/baza-wiedzy-min.jpg";
+import doradztwo from "@/public/images/offer/doradztwo-min.jpg";
 
 export const offerServices: OfferSubCategory[] = [
   {
@@ -26,7 +34,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Mapa do celów projektowych",
     category: "geodezja",
     imgUrl: mdcp,
-    imgAlt: "mapa do celow projektowych",
+    imgAlt:
+      "mapa do celów projektowych: granice działki, sieci uzbrojenia terenu, rzeźba terenu i obrys projektowanego budynku",
   },
   {
     path: "tyczenia-obiektow-budowlanych",
@@ -34,7 +43,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Tyczenie obiektów budowlanych",
     category: "geodezja",
     imgUrl: tyczenia,
-    imgAlt: "tyczenie",
+    imgAlt:
+      "tyczenie budynku: tachimetr na placu budowy, wytyczone narożniki i osie budynku",
   },
   {
     path: "pomiary-inwentaryzacyjne",
@@ -42,7 +52,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Pomiary inwentaryzacyjne",
     category: "geodezja",
     imgUrl: inwentaryzacje,
-    imgAlt: "inwentaryzacje",
+    imgAlt:
+      "inwentaryzacja powykonawcza: wybudowany dom, przyłącza pod ziemią i odbiornik GNSS",
   },
   {
     path: "wznowienia-granic",
@@ -50,7 +61,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Wznowienie / wyznaczenie granic",
     category: "geodezja",
     imgUrl: wznowienia,
-    imgAlt: "wznowienia",
+    imgAlt:
+      "wznowienie granic: kamienny znak graniczny, linia granicy i dokumentacja z zasobu",
   },
   {
     path: "podzialy-nieruchomosci",
@@ -58,7 +70,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Podziały nieruchomości",
     category: "geodezja",
     imgUrl: podzialy,
-    imgAlt: "podzialy",
+    imgAlt:
+      "podział nieruchomości: działka pierwotna podzielona na nowe działki z drogą dojazdową",
   },
   {
     path: "rozgraniczenie-nieruchomosci",
@@ -66,7 +79,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Rozgraniczenie nieruchomości",
     category: "geodezja",
     imgUrl: rozgraniczenie,
-    imgAlt: "rozgraniczenie image",
+    imgAlt:
+      "rozgraniczenie nieruchomości: dwie sąsiednie posesje, pas sporny i ustalona granica",
   },
   {
     path: "mapa-do-celow-prawnych",
@@ -74,7 +88,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Mapa do celów prawnych",
     category: "geodezja",
     imgUrl: prawne,
-    imgAlt: "mapy do celów prawnych",
+    imgAlt:
+      "mapa do celów prawnych: projekt podziału, służebność gruntowa, połączenie działek oraz wykazy i rejestry",
   },
   {
     path: "inne-opracowania",
@@ -82,7 +97,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Inne opracowania",
     category: "geodezja",
     imgUrl: inne,
-    imgAlt: "inne opracowania",
+    imgAlt:
+      "inne opracowania: pomiar dronem, numeryczny model terenu, objętość mas ziemnych i inwentaryzacja drzew",
   },
   {
     path: "obiektowanie-map",
@@ -90,7 +106,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Obiektowanie Map",
     category: "geodezja",
     imgUrl: obiektowanie,
-    imgAlt: "Obiektowanie map",
+    imgAlt:
+      "obiektowanie map: budynek, sieć i działka wyodrębnione z mapy jako obiekty z atrybutami",
   },
   {
     path: "opracowania-rastrowe",
@@ -98,7 +115,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Opracowania rastrowe",
     category: "gis",
     imgUrl: raster,
-    imgAlt: "przykład danych rastrowych",
+    imgAlt:
+      "dane rastrowe: model terenu z komórek rastra, kanały spektralne i mapa roślinności",
   },
   {
     path: "opracowania-wektorowe",
@@ -106,7 +124,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Opracowania wektorowe",
     category: "gis",
     imgUrl: vector,
-    imgAlt: "przykład danych wektorowych",
+    imgAlt:
+      "dane wektorowe: punkt, linia i poligon na mapie miasta, z tabelą atrybutów",
   },
   {
     path: "analizy-przestrzenne",
@@ -114,7 +133,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Analizy Przestrzenne",
     category: "gis",
     imgUrl: spatialAnalysis,
-    imgAlt: "przykład analiz przestrzennych",
+    imgAlt:
+      "analizy przestrzenne: strefa buforowa, najkrótsza trasa, mapa gęstości, teren zalewowy i analiza wielokryterialna",
   },
   {
     path: "przestrzenne-bazy-danych",
@@ -122,7 +142,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Przestrzenne Bazy Danych",
     category: "gis",
     imgUrl: spatialDB,
-    imgAlt: "przykład przestrzennych baz danych",
+    imgAlt:
+      "przestrzenna baza danych: warstwy danych, indeks przestrzenny, zapytanie i wynik na mapie",
   },
   {
     path: "geoportale",
@@ -130,7 +151,17 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Geoportale",
     category: "gis",
     imgUrl: geoportale,
-    imgAlt: "przykład geoportalu",
+    imgAlt:
+      "geoportal: mapa z warstwami tematycznymi, pomiarem odległości, osią czasu i logowaniem",
+  },
+  {
+    path: "ai-w-gis",
+    mdFileName: "aiWGis",
+    navName: "AI w GIS",
+    category: "gis",
+    imgUrl: aiWGis,
+    imgAlt:
+      "AI w GIS: ortofotomapa, detekcja obiektów i wykryte zmiany oraz warstwa wektorowa GIS",
   },
 
   {
@@ -139,7 +170,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Przetwarzanie Danych",
     category: "analiza-danych",
     imgUrl: przetwarzanie,
-    imgAlt: "przykładowy schemat przetwarzania danych",
+    imgAlt:
+      "schemat przetwarzania danych: czyszczenie, transformacja, łączenie, nowe atrybuty i eksport",
   },
   {
     path: "harmonizacja-danych",
@@ -147,7 +179,8 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Harmonizacja Danych",
     category: "analiza-danych",
     imgUrl: harmonizacja,
-    imgAlt: "przykładowy schemat harmonizacji danych",
+    imgAlt:
+      "schemat harmonizacji danych: różne formaty i układy współrzędnych sprowadzone do jednego spójnego źródła",
   },
   {
     path: "wizualizacje-danych",
@@ -155,7 +188,73 @@ export const offerServices: OfferSubCategory[] = [
     navName: "Wizualizacje Danych",
     category: "analiza-danych",
     imgUrl: wizualizacje,
-    imgAlt: "przykładowa wizualizacja danych ",
+    imgAlt:
+      "wizualizacja danych: mapa 3D, mapa ciepła, dashboard i wykresy z komentarzem AI",
+  },
+  {
+    path: "prognozy-i-decyzje",
+    mdFileName: "prognozy",
+    navName: "Prognozy i decyzje",
+    category: "analiza-danych",
+    imgUrl: prognozy,
+    imgAlt:
+      "schemat prognozy: dane historyczne, wykryta anomalia, prognoza z przedziałem błędu i trzy scenariusze",
+  },
+  {
+    path: "duze-zbiory-i-czujniki",
+    mdFileName: "duzeZbiory",
+    navName: "Duże zbiory i czujniki",
+    category: "analiza-danych",
+    imgUrl: duzeZbiory,
+    imgAlt:
+      "schemat: dane z czujników terenowych trafiają do bazy kolumnowej, obok wykres szeregów czasowych i mapa punktów pomiarowych",
+  },
+
+  {
+    path: "strony-i-aplikacje",
+    mdFileName: "stronyIAplikacje",
+    navName: "Strony i aplikacje",
+    category: "programowanie",
+    imgUrl: stronyIAplikacje,
+    imgAlt:
+      "telefon ze stroną firmową, laptop z aplikacją z mapą i monitor z aplikacją desktopową, w tle kod i testy",
+  },
+  {
+    path: "integracje-ai",
+    mdFileName: "integracjeAi",
+    navName: "Integracje AI",
+    category: "programowanie",
+    imgUrl: integracjeAi,
+    imgAlt:
+      "schemat integracji: model AI połączony przez serwer MCP z bazą danych, systemem zgłoszeń, repozytorium kodu, CRM i dokumentami",
+  },
+
+  {
+    path: "agenci-i-automatyzacja",
+    mdFileName: "agenci",
+    navName: "Agenci i automatyzacja",
+    category: "uslugi-ai",
+    imgUrl: agenci,
+    imgAlt:
+      "schemat procesu agenta AI: dokumenty i poczta, narzędzia firmy, szkic raportu i zatwierdzenie przez człowieka",
+  },
+  {
+    path: "dokumenty-i-baza-wiedzy",
+    mdFileName: "bazaWiedzy",
+    navName: "Dokumenty i baza wiedzy",
+    category: "uslugi-ai",
+    imgUrl: bazaWiedzy,
+    imgAlt:
+      "schemat bazy wiedzy: dokumenty i skany odczytane do bazy, pytanie i odpowiedź ze wskazaniem dokumentu źródłowego",
+  },
+  {
+    path: "doradztwo-i-szkolenia",
+    mdFileName: "doradztwo",
+    navName: "Doradztwo i szkolenia",
+    category: "uslugi-ai",
+    imgUrl: doradztwo,
+    imgAlt:
+      "trzy etapy doradztwa: przegląd procesów, prototyp z oceną kosztu i ryzyka, warsztaty zespołu",
   },
 ];
 
@@ -180,6 +279,22 @@ export const OfferCategories: OfferCategory[] = [
     mainCategoryPage: "przetwarzanie-danych",
     subcategories: offerServices.filter(
       (offer) => offer.category === "analiza-danych",
+    ),
+  },
+  {
+    name: "Programowanie",
+    path: "/oferta/programowanie",
+    mainCategoryPage: "strony-i-aplikacje",
+    subcategories: offerServices.filter(
+      (offer) => offer.category === "programowanie",
+    ),
+  },
+  {
+    name: "Usługi AI",
+    path: "/oferta/uslugi-ai",
+    mainCategoryPage: "agenci-i-automatyzacja",
+    subcategories: offerServices.filter(
+      (offer) => offer.category === "uslugi-ai",
     ),
   },
 ];

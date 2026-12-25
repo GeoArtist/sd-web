@@ -17,6 +17,11 @@
     padding-block-end: 0.1em;
 }
 
+// the picture opens enlarged when clicked (see ImageZoom)
+.service__zoom {
+    border-radius: 1rem;
+}
+
 .service__image {
     inline-size: 100%;
     block-size: auto;
@@ -25,6 +30,9 @@
 }
 
 .service__body {
+    // a readable line length, centred under the picture
+    justify-self: center;
+    inline-size: min(100%, 80ch);
     // a step brighter than the muted text: long copy on a tinted surface
     color: color-mix(in oklab, var(--clr-text) 55%, var(--clr-muted));
     line-height: 1.65;

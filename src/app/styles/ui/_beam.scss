@@ -77,8 +77,11 @@ $speed: 2.8s;
         transition: opacity 0.3s ease;
     }
 
+    // Keyboard focus inside counts (`:has(:focus-visible)`), but not `:focus-within`:
+    // a link clicked with the mouse keeps the focus, and the beam would run on
+    // after the pointer has left.
     &:hover,
-    &:focus-within,
+    &:has(:focus-visible),
     &:focus-visible {
         &::before {
             --beam-on: 1;

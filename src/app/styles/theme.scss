@@ -61,6 +61,8 @@
 
     // layout
     --navbar-height: 60px;
+    // the page column (same as the default of ui.inner); the top bar follows it
+    --page-max: 100rem;
 
     color-scheme: dark;
 }

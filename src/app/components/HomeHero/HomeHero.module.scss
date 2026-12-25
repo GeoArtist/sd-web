@@ -79,6 +79,22 @@ $scroll-range: 0 70vh;
         var(--clr-bg);
 }
 
+// A terrain drawn with contour lines, far behind everything: it fades out towards
+// the headline on the left and towards the next section.
+.hero__art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/backgrounds/bg-home.webp") right top / cover
+        no-repeat;
+    mask-image:
+        linear-gradient(to right, transparent 10%, #000 65%),
+        linear-gradient(to bottom, #000 45%, transparent 95%);
+    mask-composite: intersect;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
 // Topographic contour lines behind everything; they move slower than the page.
 .hero__contours {
     position: absolute;
@@ -123,7 +139,7 @@ $scroll-range: 0 70vh;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(1rem, 4cqi, 3rem);
-    max-inline-size: 82rem;
+    max-inline-size: 100rem;
     min-block-size: min(100svh, 62rem);
     margin-inline: auto;
     // the hero starts under the transparent top bar
@@ -281,11 +297,11 @@ $scroll-range: 0 70vh;
     position: absolute;
     inset-block-end: 3cqi;
     inset-inline-start: 3cqi;
-    padding: 1cqi 2.4cqi;
+    padding: 1.2cqi 3cqi;
     border-radius: 999px;
     background: rgb(from var(--clr-bg) r g b / 0.82);
     color: var(--clr-text);
     font-family: var(--ff-display);
     font-weight: 700;
-    font-size: clamp(0.7rem, 3.4cqi, 1.15rem);
+    font-size: clamp(0.85em, 4.6cqi, 1.7em);
 }

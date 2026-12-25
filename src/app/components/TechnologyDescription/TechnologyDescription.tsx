@@ -12,23 +12,55 @@ import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
 import styles from "./TechnologyDescription.module.scss";
 
 const groups = [
-  { title: "AI", logos: imgsTechAi },
-  { title: "Narzędzia", logos: imgsTechTech },
-  { title: "Wizualizacje", logos: imgsTechWeb },
-  { title: "Analiza i Przetwarzanie Danych", logos: imgsTechData },
-  { title: "Bazy Danych", logos: imgsTechDb },
-  { title: "Geodezja", logos: imgsTechGeo },
+  {
+    title: "AI",
+    text: "Modele językowe i narzędzia do pracy z nimi: w chmurze i uruchamiane lokalnie.",
+    logos: imgsTechAi,
+  },
+  {
+    title: "Narzędzia",
+    text: "Kontrola wersji, edytor kodu, zarządzanie zadaniami i środowisko pracy.",
+    logos: imgsTechTech,
+  },
+  {
+    title: "Wizualizacje",
+    text: "Strony i aplikacje webowe, dashboardy oraz mapy interaktywne.",
+    logos: imgsTechWeb,
+  },
+  {
+    title: "Analiza i Przetwarzanie Danych",
+    text: "Przetwarzanie danych przestrzennych i tabelarycznych, uczenie maszynowe.",
+    logos: imgsTechData,
+  },
+  {
+    title: "Bazy Danych",
+    text: "Bazy relacyjne, przestrzenne, szeregi czasowe, bazy dokumentowe/nierelacyjne.",
+    logos: imgsTechDb,
+  },
+  {
+    title: "Geodezja",
+    text: "Oprogramowanie do map numerycznych i opracowań geodezyjnych, CAD i GIS.",
+    logos: imgsTechGeo,
+  },
 ];
 
 export function TechnologyDescription() {
   return (
-    <ul className={styles.groups}>
-      {groups.map(({ title, logos }, index) => (
-        <GlassCard as="li" key={title} className={styles.group}>
-          <h2 className={styles.group__title}>{title}</h2>
-          <LogoMarquee logos={logos} reverse={index % 2 === 1} />
-        </GlassCard>
-      ))}
-    </ul>
+    <>
+      <p className={styles.intro}>
+        Narzędzia dobieramy do konkretnego zadania. Poniżej przedstawiamy
+        przykłady tych, z których korzystamy najczęściej, pogrupowane według
+        zastosowania.
+      </p>
+      <ul className={styles.groups}>
+        {groups.map(({ title, text, logos }, index) => (
+          <GlassCard as="li" key={title} className={styles.group}>
+            <h2 className={styles.group__title}>{title}</h2>
+            <p className={styles.group__text}>{text}</p>
+            <LogoMarquee logos={logos} reverse={index % 2 === 1} />
+          </GlassCard>
+        ))}
+      </ul>
+    </>
   );
 }

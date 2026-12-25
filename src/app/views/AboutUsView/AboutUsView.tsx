@@ -7,6 +7,7 @@ export function AboutUsView() {
     <>
       <PageHeader
         title="GEODEZJA | GIS | GEOINFORMATYKA | PROGRAMOWANIE"
+        art="o-nas"
         long
       />
       <PageSection pattern="crosses">

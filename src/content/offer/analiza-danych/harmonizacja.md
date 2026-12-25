@@ -16,6 +16,8 @@ description:
 - '- **Optymalizacja** — zastosowanie specjalnych technik przyśpieszających oraz zwiększających efektywność pracy na zharmonizowanym zbiorze'
 
 
+- '**Kontrola jakości danych z AI** — modele AI pomagają znaleźć błędy, których nie wychwytują proste reguły: duplikaty zapisane na różne sposoby, niespójne nazwy i adresy, wartości sprzeczne z opisem. Wynikiem jest raport błędów oraz zestaw reguł kontroli, które można uruchamiać cyklicznie.'
+
 - 'Proces harmonizacji danych znajduje zastosowanie w wielu dziedzinach, tj. systemach GIS — integracja danych przestrzennych, Analizach Biznesowych, np. łączenie danych sprzedażowych, marketingowych i finansowych, czy też w Administracji Publicznej — ujednolicenie standardów wymiany danych i wyeliminowanie duplikowania informacji, Niewątpliwe korzyści, wynikające z harmonizacji danych to:'
 - '- **Lepsza jakość danych** — eliminacja błędów, niespójności, braków danych,'
 - '- **Utworzenie rzetelnego źródła danych** – jednolite i standaryzowane dane stają się wiarygodnym fundamentem dla analiz, raportów i podejmowania decyzji,'

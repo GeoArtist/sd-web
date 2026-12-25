@@ -36,7 +36,7 @@
     }
 
     // images are centred; the size itself is set by BlogImage
-    & :is(p, span):has(> img) {
+    & :is(p, span):has(> img, > button) {
         display: block;
         text-align: center;
     }

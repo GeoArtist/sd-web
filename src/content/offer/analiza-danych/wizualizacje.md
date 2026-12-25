@@ -16,6 +16,10 @@ description:
 - '- **Udostępnienie** — wizualizacje mogą być prezentowane w raportach, publikacjach, na stronach internetowych, a także jako interaktywne aplikacje.'
 
 
+- 'Wizualizacje łączymy także z AI:'
+- '- **Dashboard z komentarzem AI** — oprócz wykresów odbiorca dostaje cykliczne podsumowanie, np. w wiadomości e-mail: co się zmieniło, o ile i gdzie szukać przyczyny,'
+- '- **Interaktywne wizualizacje i mapy danych** — mapa, wykres lub opowieść oparta na danych, przygotowana do osadzenia na stronie internetowej lub w raporcie.'
+
 - 'Najważniejsze korzyści z Wizualizacji Danych to:'
 - '- **Lepsza komunikacja** — dane przedstawione w atrakcyjnej formie są bardziej zrozumiałe i przekonujące,'
 - '- **Ułatwione podejmowanie decyzji** — wizualizacje wspierają proces analityczny, dostarczając jasnych wniosków,'

@@ -1,26 +1,33 @@
 
 
-## SOFT-DATA:
-Jesteśmy nowoczesną, szybko rozwijającą się firma, świadczącą zarówno klasyczne usługi geodezyjno-kartograficzne, jak i również zaawansowane usługi programistyczno-geoinformatyczne. 
+## SOFT-DATA
 
-Specjalizujemy się w realizacji zadań z zakresu: 
-- geodezji klasycznej, 
-- geodezji satelitarnej, 
-- map cyfrowych (numerycznych), 
-- Systemów Informacji Przestrzennych 
-- Systemów Informacji Geograficznej, 
-- systemów bazodanowych, 
-- wizualizacji danych, 
-- przetwarzania danych
-- harmonizacji danych, 
-- data-science, 
-- data-analysis  
+Łączymy geodezję z programowaniem. Wykonujemy klasyczne prace geodezyjno-kartograficzne, a z danych przestrzennych budujemy analizy, bazy danych, mapy i aplikacje.
 
-## Doświadczenie:
-Wieloletnie doświadczenie w branży geodezyjnej oraz geoinformatycznej pozwala na rzetelne, sprawne oraz terminowe wykonywanie powierzonych nam zadań. Za najwyższy priorytet uważamy dobro naszego klienta, dlatego każde zlecenie traktujemy indywidualnie, dostosowując się do konkretnych potrzeb oraz wymagań zleceniodawcy. 
+Zajmujemy się:
+- geodezją klasyczną i satelitarną,
+- mapami cyfrowymi (numerycznymi),
+- systemami informacji przestrzennej i geograficznej (GIS),
+- bazami danych,
+- przetwarzaniem i harmonizacją danych,
+- analizą i wizualizacją danych,
+- tworzeniem oprogramowania i aplikacji,
+- wdrażaniem rozwiązań opartych na AI.
 
-Jakoś naszych usług ciągle podwyższamy, doszkalając się, rozwiajając oraz testując nowe podejścia, rozwiązania, technologie. Posiadamy m.in.
-- uprawnienia zawodowe w dziedzinie Geodezji i Kartografii,
-- uprawnienia do pilotowania statków powietrznych UAV
-- bogatą historię odbytych szkoleń oraz kursów z zakresu programowania, geoinformatyki, GIS.
+## Oprogramowanie
+
+Mamy bogate doświadczenie w tworzeniu oprogramowania. Projektujemy i programujemy strony internetowe, aplikacje webowe i desktopowe, geoportale oraz skrypty i narzędzia, które automatyzują powtarzalną pracę.
+
+Dbamy o wydajność naszych rozwiązań: optymalizujemy kod, zapytania do baz danych i obliczenia, gdy analiza trwa zbyt długo.
+
+W pracy korzystamy z AI. Agenci AI skracają czas realizacji, ale każdą zmianę sprawdza programista, a kod przechodzi przegląd i testy. AI wdrażamy także u klientów: łączymy modele z ich systemami, budujemy agentów do konkretnych procesów i bazy wiedzy.
+
+## Doświadczenie
+
+W geodezji, geoinformatyce i programowaniu pracujemy od wielu lat. Każde zlecenie traktujemy indywidualnie: dostosowujemy się do potrzeb i wymagań zleceniodawcy, a prace wykonujemy rzetelnie i w terminie.
+
+Stale się szkolimy i sprawdzamy nowe podejścia, rozwiązania i technologie. Mamy m.in.:
+- uprawnienia zawodowe w dziedzinie geodezji i kartografii,
+- uprawnienia do pilotowania bezzałogowych statków powietrznych (UAV),
+- certyfikaty, ukończone szkolenia i kursy z programowania, geoinformatyki oraz GIS.
 

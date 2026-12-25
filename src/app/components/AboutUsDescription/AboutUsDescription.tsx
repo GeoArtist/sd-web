@@ -1,8 +1,9 @@
 import Image from "next/image";
-import aboutUs from "@/public/images/about-us-min.jpg";
+import aboutUs from "@/public/images/about-us-v3-min.jpg";
 import { getSelectedContentHTML } from "@/utils/markdownParser";
 import { CertificatesImage } from "@/components/CertificatesImages/CertificatesImage";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 import { Prose } from "@/components/Prose/Prose";
 
 import styles from "./AboutUsDescription.module.scss";
@@ -19,13 +20,20 @@ export async function AboutUsDescription() {
       {/* as tall as the card beside it: the photo travels down this column */}
       <div className={styles.about__media}>
         <div className={styles.about__frame}>
-          <Image
+          <ImageZoom
             src={aboutUs}
-            alt="niebieskie pióro przed komputerem"
-            className={styles.about__image}
-            sizes="(max-width: 900px) 100vw, 480px"
-            placeholder="blur"
-          />
+            alt="świecące pióro nad modelem terenu z warstwic, w tle tachimetr i monitor"
+            width={aboutUs.width}
+            height={aboutUs.height}
+          >
+            <Image
+              src={aboutUs}
+              alt="świecące pióro nad modelem terenu z warstwic, w tle tachimetr i monitor"
+              className={styles.about__image}
+              sizes="(max-width: 60rem) 100vw, 620px"
+              placeholder="blur"
+            />
+          </ImageZoom>
         </div>
       </div>
       <GlassCard className={styles.about__card}>

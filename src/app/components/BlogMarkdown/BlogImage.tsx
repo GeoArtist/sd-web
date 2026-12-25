@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
 import styles from "./BlogImage.module.scss";
 
@@ -26,15 +27,24 @@ export default function BlogImage(props: BlogImageProps) {
   const { src, alt, width, height, full = false } = props;
 
   return (
-    <Image
+    <ImageZoom
       src={src}
       alt={alt}
       width={width}
       height={height}
-      sizes="(max-width: 900px) 100vw, 900px"
-      data-full={full ? "" : undefined}
-      className={styles.image}
-      style={{ width: displayWidth(props), height: "auto" }}
-    />
+      className={styles.zoom}
+      watchArrival
+      style={{ width: displayWidth(props) }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(max-width: 900px) 100vw, 900px"
+        data-full={full ? "" : undefined}
+        className={styles.image}
+      />
+    </ImageZoom>
   );
 }

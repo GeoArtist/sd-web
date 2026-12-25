@@ -30,6 +30,11 @@
 
 .tech__heading {
     @include ui.heading;
+    // gradient text, as the titles of the subpages; the box hugs the words so the
+    // gradient runs through them, with room for descenders
+    @include ui.brand-text;
+    inline-size: fit-content;
+    padding-block-end: 0.12em;
 }
 
 .tech__lead {

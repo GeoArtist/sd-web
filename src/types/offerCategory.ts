@@ -3,8 +3,9 @@ import { MarkdownPaths } from "@/types/markdown";
 
 export type OfferSubCategory = MarkdownPaths & {
   category: string;
-  imgUrl: StaticImageData;
-  imgAlt: string;
+  /** Picture under the title; a service may have none. */
+  imgUrl?: StaticImageData;
+  imgAlt?: string;
 };
 
 export type OfferCategory = {

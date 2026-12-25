@@ -93,12 +93,16 @@
     align-items: center;
     justify-content: space-between;
     inline-size: 100%;
-    max-inline-size: 78rem;
+    max-inline-size: var(--page-max);
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 5vi, 4rem);
 }
 
 .topbar__home {
+    // a flex box, not an inline link: no room for descenders under the logo,
+    // so it stands in the middle of the bar
+    display: inline-flex;
+    align-items: center;
     border-radius: 0.5em;
     transition: scale 0.3s ease;
 

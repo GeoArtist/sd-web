@@ -1,0 +1,144 @@
+@use "../../styles/ui";
+
+// Magnifier with a plus, in the cyan of the theme (--clr-cyan; a data URL cannot read it).
+$magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233fe1ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E");
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+}
+
+@keyframes lightbox-dim {
+    from {
+        opacity: 0;
+    }
+}
+
+// The picture in the page: a button without a look of its own.
+.trigger {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: zoom-in;
+
+    // no ring: the picture has a frame of its own, and the badge below shows the focus
+    &:focus-visible {
+        outline: none;
+    }
+
+    // badge in the corner: says that the picture can be enlarged
+    &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 0.75em;
+        inset-inline-end: 0.75em;
+        inline-size: 2.25em;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1px solid var(--clr-line-strong);
+        background:
+            $magnifier center / 55% no-repeat,
+            rgb(from var(--clr-bg) r g b / 0.8);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        opacity: 1;
+    }
+}
+
+// `display` only while open: set unconditionally it would show the closed dialog.
+// Fills the viewport through `inset`, not 100vw: that would include the scrollbar of
+// the page and push the close button under it.
+.lightbox {
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 0;
+    border: 0;
+    // a scroll container, so that `overscroll-behavior` applies (not `clip`)
+    overflow: hidden;
+    background: none;
+    cursor: zoom-out;
+
+    // it takes the focus when it opens (see Lightbox): the whole screen needs no ring
+    &:focus {
+        outline: none;
+    }
+
+    &[open] {
+        display: grid;
+        place-items: center;
+
+        @include ui.motion-ok {
+            animation: lightbox-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+            &::backdrop {
+                animation: lightbox-dim 0.25s ease;
+            }
+        }
+    }
+
+    // the page behind must not scroll
+    &:modal {
+        overscroll-behavior: contain;
+    }
+
+    &::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background: rgb(from var(--clr-bg) r g b / 0.88);
+        backdrop-filter: blur(0.5em);
+    }
+}
+
+.lightbox__image {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 96vw;
+    max-block-size: 92dvh;
+    border-radius: 0.75em;
+    box-shadow:
+        0 0 0 1px var(--clr-line-strong),
+        0 0 4em rgb(from var(--clr-cyan) r g b / 0.18);
+    object-fit: contain;
+}
+
+// Close button: a cross drawn with two gradients.
+.lightbox__close {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 1em;
+    inset-inline-end: 1em;
+    inline-size: 2.75em;
+    aspect-ratio: 1;
+    border: 1px solid var(--clr-line-strong);
+    border-radius: 50%;
+    background:
+        linear-gradient(var(--clr-text) 0 0) center / 45% 2px no-repeat,
+        linear-gradient(var(--clr-text) 0 0) center / 2px 45% no-repeat,
+        rgb(from var(--clr-surface) r g b / 0.9);
+    rotate: 45deg;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+        border-color: var(--clr-cyan);
+    }
+
+    @include ui.focus-ring(3px, 50%);
+}

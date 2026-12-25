@@ -22,9 +22,33 @@
     padding-block: clamp(1rem, 4cqi, 1.75rem) clamp(0.5rem, 2cqi, 1rem);
 }
 
+// Opening line of the page, above the panels.
+.intro {
+    @include ui.lead;
+    @include ui.enter;
+    margin-block-end: clamp(1.25em, 3cqi, 2.25em);
+}
+
+// Gradient text, as the titles of the offer; the box hugs the text so that the
+// gradient runs through the words, not through the whole panel.
 .group__title {
     @include ui.subheading;
+    @include ui.brand-text;
+    justify-self: center;
     font-size: clamp(1.45em, 1.15em + 1.2cqi, 1.9em);
-    padding-inline: clamp(1rem, 4cqi, 1.75rem);
+    // gradient text needs room for descenders
+    padding-block-end: 0.1em;
+    margin-inline: clamp(1rem, 4cqi, 1.75rem);
     text-align: center;
+}
+
+.group__text {
+    justify-self: center;
+    max-inline-size: 52ch;
+    margin-block-end: 0.5em;
+    padding-inline: clamp(1rem, 4cqi, 1.75rem);
+    color: var(--clr-muted);
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
 }

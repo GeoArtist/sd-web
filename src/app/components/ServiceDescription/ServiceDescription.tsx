@@ -4,6 +4,7 @@ import { legalBasisLinks } from "@/constants/legalBasisLinks";
 import { MarkdownOfferContent } from "@/types/markdown";
 import { OfferSubCategory } from "@/types/offerCategory";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
 import styles from "./ServiceDescription.module.scss";
 
@@ -59,13 +60,23 @@ export function ServiceDescription({
   return (
     <GlassCard as="article" light={false} solid className={styles.service}>
       <h2 className={styles.service__title}>{title}</h2>
-      <Image
-        src={offer.imgUrl}
-        alt={offer.imgAlt}
-        placeholder="blur"
-        sizes="(max-width: 1000px) 100vw, 850px"
-        className={styles.service__image}
-      />
+      {offer.imgUrl && (
+        <ImageZoom
+          src={offer.imgUrl}
+          alt={offer.imgAlt ?? ""}
+          width={offer.imgUrl.width}
+          height={offer.imgUrl.height}
+          className={styles.service__zoom}
+        >
+          <Image
+            src={offer.imgUrl}
+            alt={offer.imgAlt ?? ""}
+            placeholder="blur"
+            sizes="(max-width: 62rem) 100vw, 1200px"
+            className={styles.service__image}
+          />
+        </ImageZoom>
+      )}
       <div className={styles.service__body}>
         <h3 className={styles.service__label}>Opis usługi:</h3>
         {description.map((line, index) => (

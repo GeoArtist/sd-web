@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { featureCards } from "@/constants/featureCards";
 import { PointerLight } from "@/components/PointerLight/PointerLight";
 
@@ -15,12 +14,12 @@ export function HomeFeatures() {
           {featureCards.map((card) => (
             <li key={card.title} className={styles.feature}>
               <PointerLight />
-              <Image
-                src={card.icon}
-                alt=""
+              <span
                 className={styles.feature__icon}
-                width={44}
-                height={44}
+                style={
+                  { "--icon": `url(${card.icon.src})` } as React.CSSProperties
+                }
+                aria-hidden="true"
               />
               <h3 className={styles.feature__title}>{card.title}</h3>
               <p className={styles.feature__text}>{card.description}</p>

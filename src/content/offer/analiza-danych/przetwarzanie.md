@@ -16,6 +16,8 @@ budowanie zaawansowanych modeli predykcyjnych lub wizualizacyjnych,'
 - '- **Zapis i Eksport Danych** — przetworzone dane mogą być zapisane w nowych formatach lub strukturach: jako eksport do różnorodnych formatów danych (np. CSV, GeoJSON, Shapefile, baz danych przestrzennych  itd.), jako źródło danych dla systemów GIS, hurtowni danych, serwisów API, aplikacji itd.'
 
 
+- '**Przygotowanie danych pod AI** — modele sztucznej inteligencji są tak dobre, jak dane, które dostają na wejściu. Oceniamy jakość i kompletność danych, porządkujemy je, opisujemy i budujemy automatyczny proces zasilania, tak aby asystent, agent lub model predykcyjny pracował na aktualnych i sprawdzonych danych.'
+
 - 'Korzyści z przetwarzania danych, to m.in:'
 - '- **Oszczędność czasu i zasobów** — zautomatyzowane procesy eliminują potrzebę ręcznego przetwarzania danych,'
 - '- **Precyzja** — minimalizacja ryzyka błędów dzięki standaryzacji i automatycznym kontrolom jakości,'

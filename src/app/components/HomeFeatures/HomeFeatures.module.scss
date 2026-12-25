@@ -26,6 +26,11 @@ $count: 5;
 
 .features__heading {
     @include ui.heading;
+    // gradient text, as the titles of the subpages; the box hugs the words so the
+    // gradient runs through them, with room for descenders
+    @include ui.brand-text;
+    inline-size: fit-content;
+    padding-block-end: 0.12em;
     @include ui.reveal;
     margin-block-end: clamp(2rem, 4cqi, 3.5rem);
 }
@@ -33,6 +38,8 @@ $count: 5;
 // No gap: the cards touch, so the pointer never leaves them on its way
 // from one card to the next and the highlight does not blink.
 .features__list {
+    // text and icons grow with the section: about 18% larger on a wide screen
+    font-size: clamp(1em, 0.8em + 0.32cqi, 1.2em);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -101,10 +108,23 @@ $count: 5;
     }
 }
 
+// The icon is a mask over the brand gradient. At rest the gradient is three times
+// as wide as the icon, so only its cyan start shows; on hover it shrinks to the icon
+// and the pink comes in.
 .feature__icon {
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    object-fit: contain;
+    inline-size: 3.75em;
+    aspect-ratio: 1;
+    background: var(--grad-brand) 0 0 / 300% 100% no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    transition: background-size 0.45s ease;
+
+    .feature:hover & {
+        background-size: 100% 100%;
+    }
+
+    @media (forced-colors: active) {
+        background: CanvasText;
+    }
 }
 
 .feature__title {

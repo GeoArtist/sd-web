@@ -1,23 +1,24 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/Button/Button";
-import pointcloud from "@/public/images/home/layer-pointcloud.jpg";
-import vector from "@/public/images/home/layer-vector.jpg";
-import terrain from "@/public/images/home/layer-terrain.jpg";
-import dashboard from "@/public/images/home/layer-dashboard.jpg";
+import acquisition from "@/public/images/home/layer-pozyskanie.jpg";
+import processing from "@/public/images/home/layer-przetwarzanie.jpg";
+import analysis from "@/public/images/home/layer-analiza.jpg";
+import visualisation from "@/public/images/home/layer-wizualizacja.jpg";
 
 import styles from "./HomeHero.module.scss";
 
 // Bottom to top: the same four stages as in HomePipeline.
 const layers = [
-  { img: pointcloud, label: "Pozyskanie" },
-  { img: vector, label: "Przetwarzanie" },
-  { img: terrain, label: "Analiza" },
-  { img: dashboard, label: "Wizualizacja" },
+  { img: acquisition, label: "Pozyskanie" },
+  { img: processing, label: "Przetwarzanie" },
+  { img: analysis, label: "Analiza" },
+  { img: visualisation, label: "Wizualizacja" },
 ];
 
 export function HomeHero() {
   return (
     <section className={styles.hero} data-hero="">
+      <div className={styles.hero__art} aria-hidden="true" />
       <div className={styles.hero__contours} aria-hidden="true" />
       <div className={styles.hero__orb} aria-hidden="true" />
       <div className={styles.hero__inner}>

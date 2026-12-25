@@ -14,7 +14,8 @@ $nav-compact: 68.75rem;
     color: var(--clr-text);
 }
 
-@mixin inner($max: 78rem) {
+// The page column. Keep --page-max (theme.scss) equal to the default: the top bar uses it.
+@mixin inner($max: 100rem) {
     max-inline-size: $max;
     margin-inline: auto;
     padding-block: clamp(2.5em, 6cqi, 5em);
