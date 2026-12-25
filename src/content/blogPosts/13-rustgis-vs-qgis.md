@@ -12,7 +12,7 @@ keywords:
     - open source
 summary: "RustGIS 0.3 - darmowy GIS napisany w Ruście, z interfejsem wstążkowym, wersją w przeglądarce i asystentem AI. Funkcje, instalacja, wady, opinie i porównanie z QGIS 4.2"
 thumbnail: /images/blog/thumbnails/rustgis-vs-qgis-thumbnail.jpg
-thumbnailAlt: "globus 3D i panel asystenta AI w RustGIS miniaturka"
+thumbnailAlt: "okno programu z globusem obok koła zębatego miniaturka"
 ---
 
 **RustGIS 🦀** to kolejny nowy, darmowy program GIS od autora GeoLibre, tym razem napisany w całości w języku Rust. Instaluje się jako jeden plik o rozmiarze kilkudziesięciu megabajtów skompilowany do WebAssembly, ma interfejs wstążkowy znany z ArcGIS Pro i działa również w przeglądarce. Każdy przycisk interfejsu jest poleceniem, które można uruchomić z wiersza poleceń, z Pythona albo zlecić asystentowi AI.

@@ -26,7 +26,7 @@ keywords:
     - poradnik
 summary: "Druga część poradnika po świecie AI: kto obecnie tworzy modele sztucznej inteligencji, jakie modele oferuje, ile kosztują i jak wypadają w aktualnych rankingach. Do tego modele chińskie, modele uruchamiane lokalnie i nowa kategoria: modele decyzyjne."
 thumbnail: /images/blog/thumbnails/ai-models-providers-thumbnail.jpg
-thumbnailAlt: "kula ziemska otoczona kartami z logo dostawców AI: Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi i MiniMax miniaturka"
+thumbnailAlt: "kula ziemska otoczona kartami z nazwami dostawców AI: Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi i MiniMax miniaturka"
 ---
 
 **Modeli sztucznej inteligencji 🤖** przybywa praktycznie z dnia na dzień, a każdy dostawca nazywa je po swojemu: Fable, Astra, Carbon, Kimi, Qwen. Łatwo się w tym pogubić, zwłaszcza na początku przygody w świecie AI.
@@ -34,7 +34,7 @@ thumbnailAlt: "kula ziemska otoczona kartami z logo dostawców AI: Anthropic, Op
 W [pierwszej części poradnika](/blog/19-ai-basics-llm-agents) wyjaśniliśmy pojęcia  takiej jak: model, token, okno kontekstu, agent. Teraz przechodzimy do konkretów. Pokazujemy, kto dziś tworzy modele, co oferuje i ile to wszystko kosztuje. Opisujemy też modele chińskie, modele uruchamiane na własnym komputerze oraz zupełnie nową kategorię, czyli modele decyzyjne. Wszystkie ceny i wyniki podajemy według stanu na 14 grudnia 2026 r.
 
 ---
-![grafika ilustracyjna: kula ziemska na podium, a wokół niej karty z logo dostawców AI - Anthropic (Claude), OpenAI, Google (Gemini), DeepSeek, Qwen, Kimi i MiniMax - oraz karty Modele lokalne i Modele decyzyjne](/images/blog/images/20/ai-models-providers-hero.jpg "full")
+![grafika ilustracyjna: kula ziemska na podium, a wokół niej karty z nazwami dostawców AI - Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi i MiniMax - oraz karty Modele lokalne i Modele decyzyjne](/images/blog/images/20/ai-models-providers-hero.jpg "full")
 ________________________________________
 
 ### 🧭 Dostawca, model, aplikacja i API

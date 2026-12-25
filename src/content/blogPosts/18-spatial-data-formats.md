@@ -22,7 +22,7 @@ keywords:
     - gugik
 summary: "Ponad siedemdziesiąt formatów i baz danych przestrzennych w jednym miejscu: wektory, rastry, chmury punktów, kafle i bazy. Przy każdym zalety, wady, zastosowanie i programy, które go czytają, a do tego nasz pomiar rozmiaru i szybkości na danych GUGiK."
 thumbnail: /images/blog/thumbnails/spatial-data-formats-thumbnail.jpg
-thumbnailAlt: "ten sam fragment terenu jako mapa wektorowa, ortofotomapa i numeryczny model terenu miniaturka"
+thumbnailAlt: "ten sam teren jako dane wektorowe, raster i chmura punktów miniaturka"
 ---
 
 **Format danych przestrzennych 🗂️** decyduje o tym, czy plik otworzy się u odbiorcy, ile miejsca zajmie i czy za dziesięć lat ktoś go jeszcze przeczyta. W naszym teście te same budynki z bazy BDOT10k zajęły od 8 do 255 MB. Różnił je tylko format zapisu.

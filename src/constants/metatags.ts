@@ -13,7 +13,7 @@ export type ArticleMetadata = {
 const DEFAULT_SOCIAL_IMAGE = {
   url: company.logoPath,
   width: 1200,
-  height: 600,
+  height: 630,
   alt: company.name,
 };
 

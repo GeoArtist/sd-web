@@ -30,7 +30,7 @@ thumbnailAlt: "robot AI otoczony świecącymi kartami z pojęciami LLM, model, a
 Ten wpis otwiera nasz poradnik po świecie AI. Zaczynamy od podstaw: wyjaśniamy pojęcia i pokazujemy, czym jedno różni się od drugiego. W kolejnych publikacjach opiszemy konkretne modele i ich dostawców, orkiestrację oraz wiele, wiele więcej. 
 
 ---
-![robot AI w centrum, a wokół niego świecące karty z pojęciami: LLM, Model, Agent, Harness, Skills, Hooks, MCP, ACP i And More... - grafika ilustracyjna](/images/blog/images/19/ai-basics-hero.jpg "full")
+![robot AI w centrum, a wokół niego świecące karty z pojęciami: LLM, Model, Agent, Harness, Skills, Hooks, MCP i ACP - grafika ilustracyjna](/images/blog/images/19/ai-basics-hero.jpg "full")
 ________________________________________
 
 ### 🧠 Model, czyli LLM

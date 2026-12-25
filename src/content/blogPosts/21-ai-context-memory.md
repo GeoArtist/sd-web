@@ -29,7 +29,7 @@ thumbnailAlt: "robot przy laptopie otoczony kartami: okno kontekstu, cache, pami
 W [pierwszej części poradnika](/blog/19-ai-basics-llm-agents) wyjaśniliśmy pojęcia: token, okno kontekstu, agent, skill. W [drugiej](/blog/20-ai-models-providers) porównaliśmy modele i ich ceny. Teraz zaglądamy do środka rozmowy: z czego składa się kontekst, ile kosztuje, jak działa cache, kiedy model wczytuje wszystko od nowa i jak zarządzać kontekstem, żeby płacić mniej, a dostawać równie rzetelne odpowiedzi. Przykłady pokazujemy na Claude i Claude Code, bo to dziś jedno z najpopularniejszych narzędzi tego typu. Stan na 20 grudnia 2026 r.
 
 ---
-![grafika ilustracyjna: robot przy laptopie, a wokół niego karty Okno kontekstu, Cache 5 min - 1 h, Pamięć trwała, Mądre zarządzanie kontekstem (niższe koszty, lepsza jakość odpowiedzi, większa kontrola) oraz komendy /compact, /clear, /rewind i handoff](/images/blog/images/21/ai-context-memory-hero.jpg "full")
+![grafika ilustracyjna: robot przy laptopie, a wokół niego karty Okno kontekstu, Cache, Pamięć trwała oraz komendy /compact, /clear, /rewind i handoff](/images/blog/images/21/ai-context-memory-hero.jpg "full")
 ________________________________________
 
 ### 🧠 Model niczego nie pamięta. Pamięta kontekst

@@ -17,7 +17,7 @@ keywords:
     - qgis
 summary: "Piętnaście pakietów Python z organizacji opengeos w jednym miejscu: do czego służy każdy z nich, jak go zainstalować, ile waży, czy jest trudny i kiedy opłaca się sięgnąć po niego zamiast po QGIS."
 thumbnail: /images/blog/thumbnails/opengeos-python-thumbnail.jpg
-thumbnailAlt: "cieniowanie NMT z WhiteboxTools i budynki wykryte modelem SAM na ortofotomapie miniaturka"
+thumbnailAlt: "otwarty notatnik z mapą otoczony pakietami oprogramowania miniaturka"
 ---
 
 **Organizacja opengeos 🐍** to oprócz GeoLibre, RustGIS i terrio, które opisaliśmy w [poprzednim wpisie](/blog/15-qgis-geolibre-rustgis-terrio), także piętnaście pakietów Python: starszych i dojrzalszych, z leafmap i geemap liczącymi setki tysięcy pobrań rocznie i z kilkoma małymi narzędziami pomocniczymi. Wszystkie rozwija dr Qiusheng Wu z University of Tennessee, wszystkie są na licencji MIT (poza open-buildings na Apache 2.0) i wszystkie zakładają, że pracujesz w Jupyterze, a nie w okienku programu.

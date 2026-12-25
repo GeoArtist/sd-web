@@ -12,7 +12,7 @@ keywords:
     - webgis
 summary: "GeoLibre 3.4 - darmowy GIS w przeglądarce, na desktopie i telefonie. Funkcje, zastosowania, opinie i porównanie z QGIS 4.2"
 thumbnail: /images/blog/thumbnails/geolibre-vs-qgis-thumbnail.jpg
-thumbnailAlt: "trójwymiarowe budynki Manhattanu w GeoLibre miniaturka"
+thumbnailAlt: "trójwymiarowa mapa miasta w oknie przeglądarki miniaturka"
 ---
 
 **GeoLibre 🌍** to nowy, darmowy i otwarty program GIS, który uruchomisz w zwykłej karcie przeglądarki, bez instalacji i bez zakładania konta. Ten sam program działa też jako aplikacja na Windows, macOS i Linux, na telefonie z Androidem lub iOS oraz wewnątrz notatnika Jupyter. Pierwsza wersja pojawiła się w maju 2026 r., a projekt rozwija się bardzo szybko: w połowie października 2026 r. aktualna jest wersja **3.4.0**, a repozytorium ma ponad 8 tysięcy gwiazdek na GitHubie.

@@ -15,7 +15,7 @@ keywords:
     - porównanie
 summary: "QGIS 4.2.3, GeoLibre 3.5, RustGIS 0.4 i terrio 0.5 obok siebie: funkcje, zastosowania, szybkość w naszym teście, rozmiar instalacji, popularność i współpraca między programami. Przewodnik dla osoby pracującej w QGIS"
 thumbnail: /images/blog/thumbnails/qgis-vs-geolibre-rustgis-terrio-thumbnail.jpg
-thumbnailAlt: "cztery kafelki z QGIS 4.2, GeoLibre, RustGIS i terrio miniaturka"
+thumbnailAlt: "cztery okna programów z różnymi mapami połączone liniami miniaturka"
 ---
 
 **Cztery narzędzia GIS 🧭** w jednym zestawieniu: QGIS, czyli standard otwartego GIS-u na desktopie, oraz trzy projekty z organizacji opengeos, które w ciągu ostatnich miesięcy opisaliśmy osobno. Każdy z nich dostał właśnie nową wersję: RustGIS 0.4.0 wyszedł 25 października, terrio 0.5.0 dzień wcześniej, GeoLibre 3.5.2 28 października, a QGIS 4.4 był zapowiedziany na 30 października i w chwili pisania (31 października) jeszcze się nie pojawił.

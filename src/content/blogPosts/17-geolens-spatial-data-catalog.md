@@ -16,7 +16,7 @@ keywords:
     - open source
 summary: "GeoLens 1.31 to otwarty katalog danych przestrzennych i kreator map do postawienia na własnym serwerze. Zbiera pliki, tabele PostGIS, usługi i zasoby STAC w jednej wyszukiwarce, zapisuje pochodzenie każdego zbioru i pilnuje, czy źródło jest aktualne."
 thumbnail: /images/blog/thumbnails/geolens-catalog-thumbnail.jpg
-thumbnailAlt: "kreator map GeoLens z trójwymiarowymi budynkami Manhattanu miniaturka"
+thumbnailAlt: "karty zbiorów danych w katalogu i lupa nad trójwymiarową mapą miasta miniaturka"
 ---
 
 **GeoLens 🔎** to otwarty katalog danych przestrzennych połączony z kreatorem map, który stawia się na własnym serwerze. Odpowiada na pytanie znane każdemu zespołowi GIS: gdzie leży aktualna wersja tej warstwy, skąd ją mamy i kiedy ktoś ją ostatnio odświeżał?

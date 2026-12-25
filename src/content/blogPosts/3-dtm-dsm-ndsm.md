@@ -46,7 +46,7 @@ Wyróżniamy trzy podstawowe rodzaje modeli pokrycia terenu:
 
 Każdy z nich dostarcza unikalnych informacji, a ich wybór zależy od charakteru projektu i celu analizy.
 
-![porównanie modeli pokrycia terenu](/images/blog/images/3/compare_terrain_models.jpg)
+![porównanie trzech modeli: NMT (sam teren), NMPT (teren z budynkami i drzewami) i zNMPT (same budynki i drzewa na płaskiej podstawie)](/images/blog/images/3/compare_terrain_models.jpg)
 
 ________________________________________
 

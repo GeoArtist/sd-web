@@ -13,7 +13,7 @@ keywords:
     - lidar
 summary: "terrio 0.5 - darmowa biblioteka i narzędzie wiersza poleceń w czystym Ruście do czytania, konwersji i reprojekcji rastrów, wektorów i chmur punktów. Funkcje, instalacja, testy na polskich układach, wady i porównanie z QGIS"
 thumbnail: /images/blog/thumbnails/terrio-vs-qgis-thumbnail.jpg
-thumbnailAlt: "baner terrio z cieniowaną rzeźbą terenu miniaturka"
+thumbnailAlt: "okno terminala, z którego dane rastrowe, wektorowe i chmura punktów płyną do plików miniaturka"
 ---
 
 **terrio 🧰** to trzeci w ciągu dwóch tygodni projekt z tej samej stajni co [GeoLibre](/blog/12-geolibre-vs-qgis) i [RustGIS](/blog/13-rustgis-vs-qgis), ale zupełnie innego rodzaju. Nie jest programem z mapą i przyciskami. To **biblioteka i narzędzie wiersza poleceń do czytania, zapisu, konwersji i reprojekcji danych przestrzennych**: rastrów, wektorów i chmur punktów. Napisana w czystym Ruście, bez bibliotek w C, więc buduje się wszędzie tam, gdzie działa Rust, łącznie z przeglądarką.
