@@ -1,14 +1,10 @@
 import { TechnologyView } from "@/views/TechnologyView/TechnologyView";
 
-import { pagesMetadata } from "@/constants/metatags";
+import { pageMetadata } from "@/constants/metatags";
 import { Metadata } from "next/types";
 
-export const metadata: Metadata = pagesMetadata["technologie"];
+export const metadata: Metadata = pageMetadata("technologie");
 
 export default function TechnologyPage() {
-  return (
-    <>
-      <TechnologyView />
-    </>
-  );
+  return <TechnologyView />;
 }

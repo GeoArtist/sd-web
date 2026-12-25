@@ -1,13 +1,9 @@
 import { AboutUsView } from "@/views/AboutUsView/AboutUsView";
-import { pagesMetadata } from "@/constants/metatags";
+import { pageMetadata } from "@/constants/metatags";
 import { Metadata } from "next/types";
 
-export const metadata: Metadata = pagesMetadata["o-nas"];
+export const metadata: Metadata = pageMetadata("o-nas");
 
 export default function AboutUs() {
-  return (
-    <>
-      <AboutUsView />
-    </>
-  );
+  return <AboutUsView />;
 }

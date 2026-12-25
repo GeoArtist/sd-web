@@ -1,9 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useEffect } from "react";
-import { isCurrent, mainMenuLinks } from "@/constants/mainMenu";
+import {
+  ariaCurrent,
+  isCurrent,
+  mainMenuLinks,
+  MOBILE_MENU_ID,
+  MENU_TOGGLE_ID,
+} from "@/constants/mainMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
-import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
+import { useMenu } from "@/contexts/MenuContext";
 import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 
 import styles from "./MainMenu.module.scss";
@@ -14,29 +20,30 @@ const WIDE_VIEWPORT = "(width >= 68.75rem)";
 type MenuItemsProps = {
   /** Called after a link is chosen (the mobile menu closes itself). */
   onNavigate?: () => void;
-  withDropdown?: boolean;
+  /** Categories of the offer under its link: a dropdown, or a plain list. */
+  offer?: "dropdown" | "list";
 };
 
-function MenuItems({ onNavigate, withDropdown = false }: MenuItemsProps) {
+function MenuItems({ onNavigate, offer }: MenuItemsProps) {
   const currentPath = useCurrentPath();
 
   return (
     <ul>
       {mainMenuLinks.map((link) => {
-        const current = isCurrent(link, currentPath);
-        const dropdown = withDropdown && link.hasOfferDropdown;
+        const variant = link.hasOfferDropdown ? offer : undefined;
+        const dropdown = variant === "dropdown";
         return (
           <li key={link.href} className={dropdown ? styles.dropDown : ""}>
             <Link
               href={link.href}
-              className={current ? styles.active : ""}
-              aria-current={current ? "page" : undefined}
+              className={isCurrent(link, currentPath) ? styles.active : ""}
+              aria-current={ariaCurrent(link, currentPath)}
               onClick={onNavigate}
               prefetch={false}
             >
               {link.label}
             </Link>
-            {dropdown && <OfferDropdown />}
+            {variant && <OfferDropdown variant={variant} />}
           </li>
         );
       })}
@@ -48,35 +55,56 @@ function MenuItems({ onNavigate, withDropdown = false }: MenuItemsProps) {
 export function DesktopMenu() {
   return (
     <nav className={styles.desktopMenu} aria-label="Menu główne">
-      <MenuItems withDropdown />
+      <MenuItems offer="dropdown" />
     </nav>
   );
 }
 
 /** The panel that slides in from the right (narrow screens), opened by the hamburger. */
 export function MobileMenu() {
-  const open = useMenu();
-  const toggle = useMenuUpdate();
+  const { open, close } = useMenu();
 
   // The panel is hidden by CSS on wide viewports: close it there,
   // or it would come back open when the window narrows again.
   useEffect(() => {
     if (!open) return;
     const wide = window.matchMedia(WIDE_VIEWPORT);
-    const closeWhenWide = () => wide.matches && toggle();
+    const closeWhenWide = () => wide.matches && close();
     wide.addEventListener("change", closeWhenWide);
     return () => wide.removeEventListener("change", closeWhenWide);
-  }, [open, toggle]);
+  }, [open, close]);
+
+  // While the panel is open the page under the dim is out of reach, for the
+  // pointer and for Tab alike; Escape closes the panel and gives the focus back
+  // to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const covered = document.querySelectorAll<HTMLElement>("main, footer");
+    covered.forEach((element) => (element.inert = true));
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      document.getElementById(MENU_TOGGLE_ID)?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      covered.forEach((element) => (element.inert = false));
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open, close]);
 
   return (
     <nav
+      id={MOBILE_MENU_ID}
       className={`${styles.mobileMenu} ${open ? styles.open : ""}`}
       aria-label="Menu główne"
       inert={!open}
     >
       {/* dims the page; a click on it closes the menu */}
-      {open && <div className={styles.backdrop} onClick={toggle} />}
-      <MenuItems onNavigate={toggle} />
+      {open && <div className={styles.backdrop} onClick={close} />}
+      <MenuItems onNavigate={close} offer="list" />
     </nav>
   );
 }

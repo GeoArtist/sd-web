@@ -1,33 +1,27 @@
 ---
-title: "Analizy Przestrzenne"
-description: 
-- 'Analizy przestrzenne to procesy badawcze i narzędzia wykorzystywane do interpretacji danych geograficznych w celu zrozumienia relacji przestrzennych, wzorców i trendów. Oznacza to przetwarzanie informacji o lokalizacji i ich powiązaniu z cechami środowiska, infrastruktury czy społeczności.'
-- 'Analizy przestrzenne umożliwiają przekształcenie surowych danych geograficznych w praktyczne informacje, wspierające podejmowanie decyzji na różnych poziomach. Niezależnie od branży, ich zastosowanie przyczynia się do lepszego zrozumienia otaczającego nas świata i podejmowania bardziej świadomych decyzji. Dzięki analizom przestrzennym można osiągnąć przykładowe cele:'
-- '- **Lepsze planowanie** — pomoc w planowaniu miast, infrastruktury, czy transportu na podstawie rzeczywistych danych przestrzennych,'
-- '- **Identyfikacja problemów** — wykrywanie obszarów wymagających interwencji, takich jak rejony o wysokim ryzyku powodzi,'
-- '- **Optymalizacja zasobów** — zwiększenie efektywności wykorzystania zasobów, np. w rolnictwie czy logistyce,'
-- '- **Zarządzanie kryzysowe** — planowanie odpowiedzi na katastrofy naturalne i inne sytuacje kryzysowe,'
-- '- **Wsparcie w decyzjach biznesowych** — wybór lokalizacji inwestycji, analiza konkurencji i zrozumienie rynku.'
+title: "Analizy przestrzenne"
+description:
+- 'Analiza przestrzenna łączy informację o położeniu z cechami terenu, infrastruktury lub mieszkańców. Dzięki temu surowe dane zamieniają się w odpowiedź na konkretne pytanie: gdzie coś się znajduje, co z czym sąsiaduje i które miejsce najlepiej spełnia kryteria.'
+- 'W tym zakresie wykonujemy m.in.:'
+- '- **Analizy lokalizacyjne** — gdzie coś się znajduje i gdzie najlepiej to umieścić,'
+- '- **Analizy sieciowe** — optymalizacja tras i analiza połączeń, np. najkrótsza droga między punktami,'
+- '- **Analizy środowiskowe** — zależności między elementami środowiska naturalnego,'
+- '- **Analizy statystyczne i atrybutowe** — obliczenia na danych przestrzennych i cechach obiektów,'
+- '- **Modelowanie przestrzenne** — symulacje i prognozy na podstawie danych przestrzennych,'
+- '- **Analizy wielokryterialne** — wybór, w którym trzeba uwzględnić wiele czynników jednocześnie.'
 
-- 'Podstawowe rodzaje analiz przestrzennych:'
-- '- **Analizy lokalizacyjne** — odpowiadają na pytania typu: Gdzie coś się znajduje? Gdzie najlepiej coś zlokalizować?,'
-- '- **Analizy sieciowe** — skupiają się na optymalizacji tras i analizie połączeń,'
-- '- **Analizy środowiskowe** — dotyczą badania relacji między elementami środowiska naturalnego,'
-- '- **Analizy statystyczne** — opierają się na matematycznym podejściu do danych przestrzennych,'
-- '- **Modelowanie przestrzenne** — tworzenie symulacji i prognoz na podstawie danych przestrzennych,'
-- '- **Analizy wielokryterialne** — uwzględniają wiele czynników jednocześnie w celu podjęcia decyzji.'
+- 'Przykładowe opracowania:'
+- '- **Ukształtowanie terenu i woda** — mapy nachyleń i spadków, zlewni oraz terenów zalewowych,'
+- '- **Natężenie zjawisk** — mapy gęstości, mapy ciepła i mapy hałasu,'
+- '- **Dane statystyczne na mapie** — kartogramy i kartodiagramy,'
+- '- **Zasięgi** — mapy stref buforowych, czyli obszarów w określonej odległości od obiektu,'
+- '- **Mapy tyflograficzne** — mapy dla osób niewidomych i słabowidzących.'
 
-- 'Praktyczne zastosowanie analiz przestrzennych — przykłady opracowań:'
-- '- **Analizy najkrótszej drogi**,'
-- '- **Mapy stref buforowych**,'
-- '- **Mapy nachyleń/spadków**,'
-- '- **Mapy gęstości zjawisk**,'
-- '- **Kartogramy, Kartodiagram**,'
-- '- **Mapy hałasu**,'
-- '- **Mapy ciepła**,'
-- '- **Mapy tyflograficzne**,'
-- '- **Mapy zlewni, terenów zalewowych**,'
-- '- **Analizy atrybutowe**,'
-- '- itd.'
-
+- 'Do czego przydają się wyniki:'
+- '- **Planowanie** — miast, infrastruktury i transportu na podstawie rzeczywistych danych,'
+- '- **Wykrywanie problemów** — np. obszarów o wysokim ryzyku powodzi,'
+- '- **Lepsze wykorzystanie zasobów** — np. w rolnictwie i logistyce,'
+- '- **Zarządzanie kryzysowe** — przygotowanie na klęski żywiołowe i inne zagrożenia,'
+- '- **Decyzje biznesowe** — wybór lokalizacji inwestycji, analiza konkurencji i rynku.'
+time: "Wycena i termin indywidualnie."
 ---

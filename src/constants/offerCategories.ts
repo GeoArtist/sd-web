@@ -1,3 +1,4 @@
+import { categoryPath, offerCategoryNav } from "@/constants/offerNav";
 import { OfferCategory, OfferSubCategory } from "@/types/offerCategory";
 
 // IMAGES
@@ -58,7 +59,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "wznowienia-granic",
     mdFileName: "wznowienia",
-    navName: "Wznowienie / wyznaczenie granic",
+    navName: "Wznowienie i wyznaczenie granic",
     category: "geodezja",
     imgUrl: wznowienia,
     imgAlt:
@@ -103,7 +104,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "obiektowanie-map",
     mdFileName: "obiektowanie",
-    navName: "Obiektowanie Map",
+    navName: "Obiektowanie map",
     category: "geodezja",
     imgUrl: obiektowanie,
     imgAlt:
@@ -130,7 +131,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "analizy-przestrzenne",
     mdFileName: "analizyPrzestrzenne",
-    navName: "Analizy Przestrzenne",
+    navName: "Analizy przestrzenne",
     category: "gis",
     imgUrl: spatialAnalysis,
     imgAlt:
@@ -139,7 +140,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "przestrzenne-bazy-danych",
     mdFileName: "spatialDB",
-    navName: "Przestrzenne Bazy Danych",
+    navName: "Przestrzenne bazy danych",
     category: "gis",
     imgUrl: spatialDB,
     imgAlt:
@@ -167,7 +168,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "przetwarzanie-danych",
     mdFileName: "przetwarzanie",
-    navName: "Przetwarzanie Danych",
+    navName: "Przetwarzanie danych",
     category: "analiza-danych",
     imgUrl: przetwarzanie,
     imgAlt:
@@ -176,7 +177,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "harmonizacja-danych",
     mdFileName: "harmonizacja",
-    navName: "Harmonizacja Danych",
+    navName: "Harmonizacja danych",
     category: "analiza-danych",
     imgUrl: harmonizacja,
     imgAlt:
@@ -185,7 +186,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "wizualizacje-danych",
     mdFileName: "wizualizacje",
-    navName: "Wizualizacje Danych",
+    navName: "Wizualizacje danych",
     category: "analiza-danych",
     imgUrl: wizualizacje,
     imgAlt:
@@ -203,7 +204,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "duze-zbiory-i-czujniki",
     mdFileName: "duzeZbiory",
-    navName: "Duże zbiory i czujniki",
+    navName: "Duże zbiory i dane z czujników",
     category: "analiza-danych",
     imgUrl: duzeZbiory,
     imgAlt:
@@ -213,7 +214,7 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "strony-i-aplikacje",
     mdFileName: "stronyIAplikacje",
-    navName: "Strony i aplikacje",
+    navName: "Strony internetowe i aplikacje",
     category: "programowanie",
     imgUrl: stronyIAplikacje,
     imgAlt:
@@ -258,43 +259,11 @@ export const offerServices: OfferSubCategory[] = [
   },
 ];
 
-export const OfferCategories: OfferCategory[] = [
-  {
-    name: "Geodezja",
-    path: "/oferta/geodezja",
-    mainCategoryPage: "mapa-do-celow-projektowych",
-    subcategories: offerServices.filter(
-      (offer) => offer.category === "geodezja",
-    ),
-  },
-  {
-    name: "GIS",
-    path: "/oferta/gis",
-    mainCategoryPage: "opracowania-rastrowe",
-    subcategories: offerServices.filter((offer) => offer.category === "gis"),
-  },
-  {
-    name: "Analiza-Danych",
-    path: "/oferta/analiza-danych",
-    mainCategoryPage: "przetwarzanie-danych",
-    subcategories: offerServices.filter(
-      (offer) => offer.category === "analiza-danych",
-    ),
-  },
-  {
-    name: "Programowanie",
-    path: "/oferta/programowanie",
-    mainCategoryPage: "strony-i-aplikacje",
-    subcategories: offerServices.filter(
-      (offer) => offer.category === "programowanie",
-    ),
-  },
-  {
-    name: "Usługi AI",
-    path: "/oferta/uslugi-ai",
-    mainCategoryPage: "agenci-i-automatyzacja",
-    subcategories: offerServices.filter(
-      (offer) => offer.category === "uslugi-ai",
-    ),
-  },
-];
+export const OfferCategories: OfferCategory[] = offerCategoryNav.map(
+  ({ slug, name, firstService }) => ({
+    name,
+    path: categoryPath(slug),
+    mainCategoryPage: firstService,
+    subcategories: offerServices.filter((offer) => offer.category === slug),
+  }),
+);

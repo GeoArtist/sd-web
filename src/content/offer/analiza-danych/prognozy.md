@@ -13,7 +13,7 @@ description:
 - 'Jak pracujemy:'
 - '- **Pytanie** — zaczynamy od decyzji, którą wynik ma wesprzeć, a nie od wyboru narzędzia,'
 - '- **Dane** — sprawdzamy, czy dane wystarczają do odpowiedzi, i mówimy otwarcie, gdy nie wystarczają,'
-- '- **Model** — wybieramy najprostszy, który spełnia zadanie; modele AI stosujemy tam, gdzie dają mierzalnie lepszy wynik,'
+- '- **Model** — wybieramy najprostszy, który wystarcza do zadania; modele AI stosujemy tam, gdzie dają mierzalnie lepszy wynik,'
 - '- **Wynik** — raport, dashboard, arkusz lub aplikacja, z opisem ograniczeń.'
 time: "Wycena i termin indywidualnie."
 ---

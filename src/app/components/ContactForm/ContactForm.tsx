@@ -5,8 +5,9 @@ import { sendMail } from "@/api/send_email";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/Button/Button";
+import { company } from "@/constants/company";
 import { FormField } from "@/components/FormField/FormField";
 
 import styles from "./ContactForm.module.scss";
@@ -17,13 +18,15 @@ const emptyForm: ContactFormValues = {
   telephone: "",
   message: "",
   rodo_permission: false,
+  website: "",
 };
 
 export function ContactForm() {
-  const { register, handleSubmit, formState, getValues, reset } =
+  const { register, handleSubmit, formState, control, reset } =
     useForm<ContactFormValues>({
       resolver: zodResolver(contactFormSchema),
-      mode: "onChange",
+      // a field is checked when it is left, not on its first letter
+      mode: "onTouched",
       defaultValues: emptyForm,
     });
   const { errors, isDirty, isSubmitting } = formState;
@@ -47,15 +50,28 @@ export function ContactForm() {
         toast.success("Wiadomość została wysłana", { id });
         return;
       }
+      // too many messages: the server says what to do
+      if (response.status === 429) {
+        toast.error(response.message, { id });
+        return;
+      }
     } catch (error) {
       console.error("Contact form: the request failed", error);
     }
-    toast.error("Wysłanie wiadomości nie powiodło się", { id });
+    toast.error(
+      `Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na ${company.email}.`,
+      { id },
+    );
   }
 
-  const isEmailOrTelephone =
-    getValues("email")?.length == 0 && getValues("telephone")?.length == 0;
-  const contactError = isEmailOrTelephone && errors.telephoneOremail;
+  // neither an e-mail address nor a phone number: one of them is required
+  // (watched, so the message goes away as soon as one of them is filled in)
+  const [email, telephone] = useWatch({
+    control,
+    name: ["email", "telephone"],
+  });
+  const noContact = !email?.trim() && !telephone?.trim();
+  const contactError = noContact && errors.telephoneOremail;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
@@ -63,15 +79,19 @@ export function ContactForm() {
         id="name"
         label="Imię:"
         errors={[errors.name?.message]}
-        control={register("name")}
+        control={{ ...register("name"), autoComplete: "name" }}
       />
       <FormField
         id="email"
-        label="Email:"
+        label="E-mail:"
         errors={[errors.email?.message]}
         invalid={Boolean(contactError)}
         describedBy={contactError ? "telephone-error" : undefined}
-        control={register("email")}
+        control={{
+          ...register("email"),
+          type: "email",
+          autoComplete: "email",
+        }}
       />
       <FormField
         id="telephone"
@@ -80,7 +100,11 @@ export function ContactForm() {
           errors.telephone?.message,
           contactError ? errors.telephoneOremail?.message : undefined,
         ]}
-        control={register("telephone")}
+        control={{
+          ...register("telephone"),
+          type: "tel",
+          autoComplete: "tel",
+        }}
       />
       <FormField
         id="message"
@@ -89,6 +113,18 @@ export function ContactForm() {
         multiline
         control={register("message")}
       />
+
+      {/* Honeypot: hidden from people and from assistive tech; a bot fills it in */}
+      <div className={styles.form__trap} aria-hidden="true">
+        <label htmlFor="website">Strona WWW (pozostaw puste)</label>
+        <input
+          type="text"
+          id="website"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
 
       {/* RODO PERMISSIONS */}
       <div className={styles.form__rodo}>

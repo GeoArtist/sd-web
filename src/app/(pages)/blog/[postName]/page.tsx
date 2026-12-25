@@ -1,9 +1,11 @@
-import BlogPostView from "@/views/BlogPostView/BlogPostView";
+import { BlogPostView } from "@/views/BlogPostView/BlogPostView";
 import { getAllPostsMeta, getPost } from "@/utils/blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { BLOG_DESCRIPTION, blogPageHref } from "@/constants/blog";
 import { GenerateMetatags } from "@/constants/metatags";
-import BlogPostJsonLd from "@/components/BlogPostJsonLd/BlogPostJsonLd";
+import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
 
 // Only prerendered posts exist; any other slug is a 404
 export const dynamicParams = false;
@@ -22,13 +24,10 @@ export async function generateMetadata(
   const post = await getPost(postName);
   if (!post) notFound();
 
-  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "";
-
   return GenerateMetatags(
-    `Blog - ${post.title} | Soft-Data`,
-    post.summary ||
-      "Przeczytaj nasze najnowsze artykuły na blogu, aby być na bieżąco z trendami w geodezji, GIS oraz w świecie data-science.",
-    `${BASE_URL}/blog/${postName}`,
+    `${post.title} | Blog Soft-Data`,
+    post.summary || BLOG_DESCRIPTION,
+    `/blog/${postName}`,
     {
       publishedTime: post.addDate,
       modifiedTime: post.modifyDate,
@@ -50,7 +49,14 @@ export default async function BlogPost(props: PageProps<"/blog/[postName]">) {
 
   return (
     <>
-      <BlogPostJsonLd post={post} />
+      <JsonLd data={blogPostingJsonLd(post)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Strona główna", path: "/" },
+          { name: "Blog", path: blogPageHref(1) },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
       <BlogPostView post={post} />
     </>
   );

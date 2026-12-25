@@ -10,9 +10,5 @@ const DynamicMap = dynamic(
 );
 
 export function DynamicContactMap() {
-  return (
-    <>
-      <DynamicMap />
-    </>
-  );
+  return <DynamicMap />;
 }

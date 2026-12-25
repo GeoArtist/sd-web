@@ -1,18 +1,18 @@
 ---
-title: "Inne Opracowania"
-description: 
-- 'Firma Soft-Data wykonuje różnorodne, "niestandardowe" pomiary oraz opracowania geodezyjno-kartograficzne:' 
-- '- pomiary sytuacyjno-wysokościowe'
-- '- uzgodnienia branżowe'
-- '- mapy numeryczne, cyfrowe, tematyczne, specjalne'
-- '- pomiary, inwentaryzacje ogrodów, '
-- '- pomiary, inwentaryzacje drzewostanu (dendrologiczne),'
-- '- pomiary objętości mas ziemnych,'
-- '- sporządzanie numerycznego modelu terenu, numerycznego modelu pokrycia terenu,'
-- '- pomiary fotogrametryczne dronem (UAV),'
-- '- sporządzanie dokumentacji fotograficznej:  naziemnej oraz z powietrza - dron (UAV),'
-- '- inne pomiary i opracowania geodezyjno-kartograficzne,'
-- '- opracowania GiS'
-time: Czas realizacji zależny jest od rodzaju opracowania, wielkości obiektu
-legalBasis:
+title: "Inne opracowania"
+description:
+- 'Wykonujemy także pomiary i opracowania geodezyjno-kartograficzne, które nie mieszczą się w pozostałych pozycjach oferty. Zakres ustalamy z klientem.'
+- 'W tym zakresie wykonujemy m.in.:'
+- '- **Pomiary sytuacyjno-wysokościowe** — położenie i wysokość obiektów oraz ukształtowanie terenu,'
+- '- **Uzgodnienia branżowe**,'
+- '- **Mapy** — numeryczne, tematyczne i specjalne,'
+- '- **Inwentaryzacje zieleni** — pomiary ogrodów i drzewostanu (dendrologiczne),'
+- '- **Pomiary objętości mas ziemnych**,'
+- '- **Modele terenu** — numeryczny model terenu (NMT) oraz numeryczny model pokrycia terenu (NMPT), czyli z budynkami i roślinnością,'
+- '- **Pomiary fotogrametryczne dronem (UAV)** — wykonywane na podstawie zdjęć z powietrza,'
+- '- **Dokumentację fotograficzną** — naziemną i z drona,'
+- '- **Opracowania GIS**.'
+
+- 'Jeżeli potrzebnego opracowania nie ma na liście, zapytaj o nie.'
+time: "Wycena i termin indywidualnie — zależą od rodzaju opracowania i wielkości obiektu."
 ---

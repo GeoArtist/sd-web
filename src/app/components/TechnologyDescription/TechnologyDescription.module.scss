@@ -29,15 +29,9 @@
     margin-block-end: clamp(1.25em, 3cqi, 2.25em);
 }
 
-// Gradient text, as the titles of the offer; the box hugs the text so that the
-// gradient runs through the words, not through the whole panel.
 .group__title {
-    @include ui.subheading;
-    @include ui.brand-text;
+    @include ui.card-title;
     justify-self: center;
-    font-size: clamp(1.45em, 1.15em + 1.2cqi, 1.9em);
-    // gradient text needs room for descenders
-    padding-block-end: 0.1em;
     margin-inline: clamp(1rem, 4cqi, 1.75rem);
     text-align: center;
 }

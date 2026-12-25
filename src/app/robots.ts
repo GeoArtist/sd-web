@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/constants/site";
 
 // Served at /robots.txt
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/sitemap.xml`,
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

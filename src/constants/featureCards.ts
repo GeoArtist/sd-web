@@ -9,30 +9,29 @@ export const featureCards: FeatureCard[] = [
   {
     title: "Szybka realizacja",
     icon: clock,
-    description: "Oferujemy krótkie oraz rzeczywiste terminy realizacji",
+    description: "Podajemy realne terminy i ich dotrzymujemy.",
   },
   {
     title: "Wieloletnie doświadczenie",
     icon: experience,
     description:
-      "W pracy wykorzystujemy zdobyte przez lata doświadczenie branżowe",
+      "Od wielu lat pracujemy w geodezji, geoinformatyce i programowaniu.",
   },
   {
-    title: "Potwierdzona rzetelność",
+    title: "Rzetelność",
     icon: hand,
     description:
-      "Zlecenia zawsze realizujemy zgodnie z przepisami oraz standardami",
+      "Pracujemy zgodnie z przepisami i standardami technicznymi, a wyniki kontrolujemy.",
   },
   {
     title: "Elastyczność",
     icon: agile,
-    description:
-      "Nasze produkty i usługi dostosowujemy do indywidualnych potrzeb oraz wymagań klienta",
+    description: "Zakres prac i formę wyniku dopasowujemy do potrzeb klienta.",
   },
   {
     title: "Nowoczesne technologie",
     icon: software,
     description:
-      "W pracy wykorzystujemy zaawansowany sprzęt oraz najwydajniejsze rozwiązania",
+      "Łączymy pomiary satelitarne, drony, własne oprogramowanie i narzędzia AI.",
   },
 ];

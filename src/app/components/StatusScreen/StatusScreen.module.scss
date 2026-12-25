@@ -12,5 +12,12 @@
 }
 
 .status__title {
-    @include ui.heading;
+    @include ui.section-title;
+}
+
+.status__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
 }

@@ -3,63 +3,80 @@ import Link from "next/link";
 import { legalBasisLinks } from "@/constants/legalBasisLinks";
 import { MarkdownOfferContent } from "@/types/markdown";
 import { OfferSubCategory } from "@/types/offerCategory";
+import { groupDescriptionLines, TextPart } from "@/utils/offerText";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
 import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
 import styles from "./ServiceDescription.module.scss";
 
-/** `**text**` inside a line of the description is set in bold. */
-function withBold(line: string) {
-  return line
-    .split("**")
-    .map((part, index) =>
-      index % 2 === 1 ? <strong key={index}>{part}</strong> : part,
-    );
+/** Text with its bold parts. */
+function RichText({ parts }: { parts: TextPart[] }) {
+  return parts.map((part, index) =>
+    part.bold ? <strong key={index}>{part.text}</strong> : part.text,
+  );
 }
 
-/** A line of the description: a list item when it starts with a dash, a paragraph otherwise. */
-function DescriptionLine({ line }: { line: string }) {
-  const isListItem = line.startsWith("-");
-  return (
-    <p className={isListItem ? styles.listItem : styles.paragraph}>
-      {withBold(isListItem ? line.replace(/^-\s*/, "") : line)}
-    </p>
+/** The description of a service: paragraphs and lists of points. */
+function Description({ lines }: { lines: string[] }) {
+  return groupDescriptionLines(lines).map((block, index) =>
+    block.type === "list" ? (
+      <ul key={index} className={styles.list}>
+        {block.items.map((parts, item) => (
+          <li key={item}>
+            <RichText parts={parts} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p key={index} className={styles.paragraph}>
+        <RichText parts={block.parts} />
+      </p>
+    ),
   );
 }
 
 function LegalBasis({ acts }: { acts: string[] }) {
   return (
     <>
-      <h3 className={styles.service__label}>Podstawa prawna:</h3>
+      <h2 className={styles.service__label}>Podstawa prawna:</h2>
       <ul className={styles.service__acts}>
-        {acts.map((act) => (
-          <li key={act}>
-            <Link
-              href={legalBasisLinks.find((basis) => basis.name == act)!.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {act}
-            </Link>
-          </li>
-        ))}
+        {acts.map((act) => {
+          // an act without a known address is still named, as plain text
+          const link = legalBasisLinks.find(
+            (basis) => basis.name === act,
+          )?.link;
+          return (
+            <li key={act}>
+              {link ? (
+                <Link href={link} target="_blank" rel="noopener noreferrer">
+                  {act}
+                </Link>
+              ) : (
+                act
+              )}
+            </li>
+          );
+        })}
       </ul>
     </>
   );
 }
 
-export function ServiceDescription({
-  md_content,
-  offer,
-}: {
-  md_content: MarkdownOfferContent;
+type ServiceDescriptionProps = {
+  /** Text of the service, from its content file. */
+  content: MarkdownOfferContent;
   offer: OfferSubCategory;
-}) {
-  const { title, description, time, legalBasis } = md_content;
+};
+
+export function ServiceDescription({
+  content,
+  offer,
+}: ServiceDescriptionProps) {
+  const { title, description, time, legalBasis } = content;
 
   return (
-    <GlassCard as="article" light={false} solid className={styles.service}>
-      <h2 className={styles.service__title}>{title}</h2>
+    <GlassCard as="article" light={false} solid beam className={styles.service}>
+      <h1 className={styles.service__title}>{title}</h1>
       {offer.imgUrl && (
         <ImageZoom
           src={offer.imgUrl}
@@ -78,13 +95,11 @@ export function ServiceDescription({
         </ImageZoom>
       )}
       <div className={styles.service__body}>
-        <h3 className={styles.service__label}>Opis usługi:</h3>
-        {description.map((line, index) => (
-          <DescriptionLine key={index} line={line} />
-        ))}
+        <h2 className={styles.service__label}>Opis usługi:</h2>
+        <Description lines={description} />
         {time && (
           <>
-            <h3 className={styles.service__label}>Czas realizacji:</h3>
+            <h2 className={styles.service__label}>Czas realizacji:</h2>
             <p className={styles.paragraph}>{time}</p>
           </>
         )}

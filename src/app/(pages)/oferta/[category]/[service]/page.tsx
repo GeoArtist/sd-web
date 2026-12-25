@@ -1,9 +1,20 @@
-import { ServiceDescription } from "@/components/ServiceDescription/ServiceDescription";
-import { pagesMetadata } from "@/constants/metatags";
-import { offerServices } from "@/constants/offerCategories";
-
-import { getOfferContent } from "@/utils/markdownParser";
 import { Metadata } from "next/types";
+import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { ServiceDescription } from "@/components/ServiceDescription/ServiceDescription";
+import { pageMetadata } from "@/constants/metatags";
+import { OfferCategories, offerServices } from "@/constants/offerCategories";
+import { getOfferContent } from "@/utils/markdownParser";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/utils/structuredData";
+
+// Only the services of the offer exist; any other address is a 404
+export const dynamicParams = false;
+
+function findOffer(category: string, service: string) {
+  return offerServices.find(
+    (offer) => offer.path === service && offer.category === category,
+  );
+}
 
 export async function generateStaticParams() {
   return offerServices.map((service) => ({
@@ -12,37 +23,56 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ service: string; category: string }>;
-}): Promise<Metadata> {
-  const { service, category } = await params;
-  const categoryService = `${category}/${service}`;
-
-  return pagesMetadata[categoryService];
+export async function generateMetadata(
+  props: PageProps<"/oferta/[category]/[service]">,
+): Promise<Metadata> {
+  const { service, category } = await props.params;
+  if (!findOffer(category, service)) notFound();
+  return pageMetadata(`${category}/${service}`);
 }
 
 export default async function Offer(
   props: PageProps<"/oferta/[category]/[service]">,
 ) {
-  // Retrieve the category, service from the params
   const { service, category } = await props.params;
-
-  // Get the markdown file name from the service (query param)
-  const offer = offerServices.filter((offer) => offer.path === service)[0];
-
-  if (!offer) {
-    throw new Error("Service not found");
-  }
-  const md_content = await getOfferContent(
-    offer.mdFileName,
-    "offer/" + category,
+  const offer = findOffer(category, service);
+  const offerCategory = OfferCategories.find(
+    (item) => item.path === `/oferta/${category}`,
   );
+  if (!offer || !offerCategory) notFound();
+
+  const content = await getOfferContent(
+    offer.mdFileName,
+    `offer/${offer.category}`,
+  );
+  if (!content) notFound();
+
+  const path = `${offerCategory.path}/${offer.path}`;
+  const description =
+    pageMetadata(`${offer.category}/${offer.path}`).description ?? undefined;
 
   return (
     <>
-      <ServiceDescription md_content={md_content} offer={offer} />
+      <JsonLd
+        data={serviceJsonLd({
+          name: content.title,
+          description,
+          category: offerCategory.name,
+          path,
+          imagePath: offer.imgUrl?.src,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Strona główna", path: "/" },
+          {
+            name: `Oferta: ${offerCategory.name}`,
+            path: `${offerCategory.path}/${offerCategory.mainCategoryPage}`,
+          },
+          { name: content.title, path },
+        ])}
+      />
+      <ServiceDescription content={content} offer={offer} />
     </>
   );
 }

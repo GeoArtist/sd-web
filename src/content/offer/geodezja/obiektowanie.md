@@ -1,22 +1,15 @@
 ---
 title: "Obiektowanie map"
-description: 
-- 'Firma Soft-Data posiada wieloletnie doświadczenie w tworzeniu geodezyjnych, obiektowych map numerycznych w oprogramowaniach takich jak: ' 
-- '- Ewmapa (wszystkie wersje i standardy)'
-- '- TurboMAP-a (wszystkie wersje i standardy)'
-- '- C-GML'
+description:
+- 'Mapa obiektowa to mapa cyfrowa, na której budynek, sieć lub działka są osobnymi obiektami z atrybutami, a nie tylko zbiorem linii i symboli. Takie mapy tworzymy od wielu lat, dla każdego rodzaju prac geodezyjnych: map do celów projektowych i prawnych, inwentaryzacji, podziałów i wznowień, a także do innych celów, według potrzeb klienta.'
+- 'Przykładowe programy, z których korzystamy:'
+- '- **EWMAPA** — wszystkie wersje i standardy,'
+- '- **TurboMap** — wszystkie wersje i standardy,'
+- '- **C-GML**.'
 
-- 'Wynikiem obiektowania są zredagowane, uczytelnione mapy cyfrowe, zapisane w postaci cyfrowych plików w formatach tj.:'
-- '- gml'
-- '- kcd'
-- '- eob, eom, edz'
-- '- dxf, dwg, dgn'
-- '- shp'
-- '- pdf '
-
-- 'Mapy obiektowe przygotowywane są dla każdego rodzaju prac geodezyjnych: mapy do celów projektowych, prawnych, inwentaryzacje, podziały, wznowienia itd. Jak również dla każdego innego, dowolnego celu, zgodnie z określonymi potrzebami i wymaganiami.'
-- 'Każde opracowanie może zostać uzupełnione o dodatkową treść, wykraczającą poza zakres standardowych opracowań geodezyjno-kartograficznych.'
-- 'Mapy w postaci gotowych plików do wydruku, generowane są w ustalonym podziale arkuszowym oraz zdefiniowanym rozmiarze.'
-time: Czas realizacji od 1 dnia (zależnie od wielkości obiektu oraz dodatkowych wymagań).
-legalBasis:
+- 'Co dostajesz:'
+- '- **Zredagowaną, czytelną mapę cyfrową** — w formatach GML, KCD, EOB, EOM, EDZ, DXF, DWG, DGN, SHP lub PDF,'
+- '- **Pliki gotowe do wydruku** — w ustalonym podziale na arkusze i w uzgodnionym rozmiarze,'
+- '- **Dodatkową treść** — na życzenie, także spoza zakresu standardowych opracowań geodezyjno-kartograficznych.'
+time: "Od 1 dnia — zależnie od wielkości obiektu i dodatkowych wymagań."
 ---

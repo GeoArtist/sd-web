@@ -23,18 +23,18 @@ const groups = [
     logos: imgsTechTech,
   },
   {
-    title: "Wizualizacje",
+    title: "Strony, aplikacje i mapy",
     text: "Strony i aplikacje webowe, dashboardy oraz mapy interaktywne.",
     logos: imgsTechWeb,
   },
   {
-    title: "Analiza i Przetwarzanie Danych",
+    title: "Analiza i przetwarzanie danych",
     text: "Przetwarzanie danych przestrzennych i tabelarycznych, uczenie maszynowe.",
     logos: imgsTechData,
   },
   {
-    title: "Bazy Danych",
-    text: "Bazy relacyjne, przestrzenne, szeregi czasowe, bazy dokumentowe/nierelacyjne.",
+    title: "Bazy danych",
+    text: "Bazy relacyjne i przestrzenne, bazy szeregów czasowych oraz bazy nierelacyjne.",
     logos: imgsTechDb,
   },
   {

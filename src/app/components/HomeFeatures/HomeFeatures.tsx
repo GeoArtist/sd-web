@@ -1,4 +1,5 @@
 import { featureCards } from "@/constants/featureCards";
+import { MaskIcon } from "@/components/MaskIcon/MaskIcon";
 import { PointerLight } from "@/components/PointerLight/PointerLight";
 
 import styles from "./HomeFeatures.module.scss";
@@ -14,13 +15,7 @@ export function HomeFeatures() {
           {featureCards.map((card) => (
             <li key={card.title} className={styles.feature}>
               <PointerLight />
-              <span
-                className={styles.feature__icon}
-                style={
-                  { "--icon": `url(${card.icon.src})` } as React.CSSProperties
-                }
-                aria-hidden="true"
-              />
+              <MaskIcon icon={card.icon} />
               <h3 className={styles.feature__title}>{card.title}</h3>
               <p className={styles.feature__text}>{card.description}</p>
             </li>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BiMailSend } from "react-icons/bi";
 import { FaPhoneAlt } from "react-icons/fa";
+import { company } from "@/constants/company";
 
 import styles from "./ContactLinks.module.scss";
 
@@ -14,15 +15,15 @@ export function ContactLinks({ layout = "row" }: ContactLinksProps) {
   return (
     <ul className={`${styles.links} ${styles[layout]}`}>
       <li>
-        <Link href="tel:+48535154251" className={styles.link}>
+        <Link href={`tel:${company.phone}`} className={styles.link}>
           <FaPhoneAlt aria-hidden="true" />
-          +48 535 154 251
+          {company.phoneLabel}
         </Link>
       </li>
       <li>
-        <Link href="mailto:kontakt@soft-data.pl" className={styles.link}>
+        <Link href={`mailto:${company.email}`} className={styles.link}>
           <BiMailSend aria-hidden="true" />
-          kontakt@soft-data.pl
+          {company.email}
         </Link>
       </li>
     </ul>

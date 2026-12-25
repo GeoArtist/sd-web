@@ -3,12 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
+import { useCookieConsent } from "@/contexts/CookieConsentContext";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 
 import styles from "./FooterLinks.module.scss";
-
-const year = new Date().getFullYear();
 
 const links = [
   { href: "/kontakt", label: "Kontakt" },
@@ -18,8 +17,9 @@ const links = [
   })),
 ];
 
-export function FooterLinks() {
+export function FooterLinks({ year }: { year: number }) {
   const currentPath = useCurrentPath();
+  const { resetConsent } = useCookieConsent();
 
   return (
     <div className={styles.footer__wrapper}>
@@ -35,11 +35,16 @@ export function FooterLinks() {
             key={href}
             href={href}
             className={currentPath === href ? styles.active : ""}
+            aria-current={currentPath === href ? "page" : undefined}
             prefetch={false}
           >
             {label}
           </Link>
         ))}
+        {/* withdrawing a consent must be as easy as giving it: the banner asks again */}
+        <button type="button" onClick={resetConsent}>
+          Ustawienia cookies
+        </button>
       </section>
       <section className={styles.footer__socials}>
         {socialLinks.map((socialLink) => (

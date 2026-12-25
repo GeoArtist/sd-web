@@ -1,5 +1,5 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
-import BlogImage from "@/components/BlogMarkdown/BlogImage";
+import { BlogImage } from "@/components/BlogMarkdown/BlogImage";
 import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
 import styles from "./BlogImage.module.scss";

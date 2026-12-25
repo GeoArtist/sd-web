@@ -1,4 +1,5 @@
 // Typography and the focus ring.
+@use "flow";
 
 // Visible keyboard focus, the same everywhere.
 @mixin focus-ring($offset: 3px, $radius: null) {
@@ -29,6 +30,39 @@
     text-wrap: balance;
 }
 
+// --- Titles in the brand gradient -----------------------------------------
+// One rule for the whole site: the title of a page, of a section, of the content of
+// a page and of a card is gradient text; headings inside running text and names of
+// tiles in a list stay in the text colour.
+
+// Gradient text for a title: the box hugs the words, so the gradient runs through
+// them and not through the whole row, with room for descenders.
+@mixin gradient-title {
+    @include flow.brand-text;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-block-end: 0.12em;
+}
+
+// Title of a section of a page.
+@mixin section-title {
+    @include heading;
+    @include gradient-title;
+}
+
+// Title of the content of a page: a service, a blog post.
+@mixin content-title {
+    @include heading;
+    @include gradient-title;
+    font-size: clamp(1.5rem, 1rem + 2.4cqi, 2.5rem);
+}
+
+// Title of a card.
+@mixin card-title {
+    @include subheading;
+    @include gradient-title;
+}
+
 @mixin lead {
     color: var(--clr-muted);
     font-size: clamp(1rem, 0.9rem + 0.6cqi, 1.25rem);
@@ -55,7 +89,7 @@
 
 // Long-form text rendered from Markdown (regulations, blog posts, descriptions).
 @mixin prose {
-    color: var(--clr-muted);
+    color: var(--clr-copy);
     line-height: 1.7;
     text-wrap: pretty;
 

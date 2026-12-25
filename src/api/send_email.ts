@@ -1,10 +1,11 @@
 "use server";
-import dotenv from "dotenv";
+import { headers } from "next/headers";
 import nodemailer from "nodemailer";
+import { company } from "@/constants/company";
 import { contactFormSchema } from "@/schemas/contactForm";
 import { EmailResponse } from "@/types/email";
-import { escapeHtml } from "@/utils/escapeHtml";
-dotenv.config(); // Load environment variables from .env file
+import { buildContactMail } from "@/utils/contactMail";
+import { createRateLimiter } from "@/utils/rateLimit";
 
 const SMTP_SERVER_HOST = process.env.SMTP_SERVER_HOST;
 const SMTP_SERVER_USERNAME = process.env.SMTP_SERVER_USERNAME;
@@ -23,27 +24,46 @@ const transporter = nodemailer.createTransport({
   socketTimeout: 20_000,
 });
 
+// Limits against flooding the mailbox: per sender address, and for the whole site
+// (the address comes from a header that a client can forge when no proxy sets it).
+const allowSender = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
+const allowSite = createRateLimiter({ limit: 40, windowMs: 60 * 60_000 });
+
+const SENT: EmailResponse = {
+  status: 200,
+  message: "Wiadomość wysłana pomyślnie",
+};
+
+/** Address of the sender: the one a proxy reports, when there is a proxy. */
+async function senderAddress(): Promise<string> {
+  const requestHeaders = await headers();
+  const forwardedFor = requestHeaders.get("x-forwarded-for")?.split(",")[0];
+  return requestHeaders.get("x-real-ip") ?? forwardedFor?.trim() ?? "unknown";
+}
+
 // A server action is a public endpoint: the payload may not come from our form, so it is validated here again
 export async function sendMail(payload: unknown): Promise<EmailResponse> {
   const parsed = contactFormSchema.safeParse(payload);
   if (!parsed.success) {
     return { status: 400, message: "Nieprawidłowe dane formularza" };
   }
-  const { name, telephone, email, message } = parsed.data;
+  // The honeypot field is hidden from people: only a bot fills it in. It gets the
+  // answer of a sent message and learns nothing.
+  if (parsed.data.website) return SENT;
 
-  // Prepare email content
-  const sendDateTime = `${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`;
-  const subject = `Nowa wiadomość z formularza kontaktowego od ${name.replace(/\s+/g, " ")} z dnia ${sendDateTime}`;
-  const html = `Wiadomość od: <b>${escapeHtml(name)}</b> <br> Data wysłania: <b>${sendDateTime}</b> <br> Telefon: <b>${escapeHtml(telephone)}</b> <br> Email: <b>${escapeHtml(email)}</b> <br> Wiadomość:<br>&emsp;<b>${escapeHtml(message)}</b>`;
+  if (!allowSender(await senderAddress()) || !allowSite("site")) {
+    return {
+      status: 429,
+      message: `Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na ${company.email}.`,
+    };
+  }
 
-  // Send email
+  const mail = buildContactMail(parsed.data, new Date());
   try {
     await transporter.sendMail({
       from: SMTP_SERVER_USERNAME,
       to: SMTP_SERVER_USERNAME,
-      subject: subject,
-      html: html,
-      text: message,
+      ...mail,
     });
   } catch (error) {
     // Never log the SMTP credentials or the sender's personal data
@@ -57,5 +77,5 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
         "Błąd, nie udało się wysłać wiadomości. Spróbuj ponownie później",
     };
   }
-  return { status: 200, message: "Wiadomość wysłana pomyślnie" };
+  return SENT;
 }

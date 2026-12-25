@@ -1,13 +1,15 @@
 ---
 title: "Rozgraniczenie nieruchomości"
-description: 
-- Rozgraniczenie nieruchomości jest postępowaniem mającym na celu ustalenie granic nieruchomości, gdy stały się one sporne, lub kiedy nie można stwierdzić stanu prawnego. 
-- Rozgraniczenie być wykonywane w trybie administracyjnym lub sądowym, na wniosek zainteresowanych stron lub z urzędu. 
-- Czynności rozgraniczeniowe wykonuje upoważniony przez Wójta/Burmistrza/Prezydenta Miasta geodeta uprawniony, w obecności zainteresowanych stron postępowania. Na gruncie sporządzany jest protokół graniczny lub akt ugody. Procedurę rozgraniczeniową kończy wydanie decyzji Wójta/Burmistrza/Prezydenta Miasta lub przekazanie sprawy do rozpatrzenia przez sąd.
-- Firma Soft-Data posiada wieloletnie doświadczenia w przeprowadzaniu rozgraniczeń nieruchomości, jak i niezbędne uprawnienia geodezyjne.
+description:
+- 'Rozgraniczenie to postępowanie, w którym ustala się granice nieruchomości, gdy stały się sporne lub gdy nie można stwierdzić ich stanu prawnego. Prowadzi się je w trybie administracyjnym albo sądowym, na wniosek stron lub z urzędu.'
+- 'Jak przebiega rozgraniczenie w trybie administracyjnym:'
+- '- **Upoważnienie** — wójt, burmistrz lub prezydent miasta upoważnia geodetę uprawnionego do wykonania czynności,'
+- '- **Czynności na gruncie** — geodeta ustala przebieg granicy w obecności stron i sporządza protokół graniczny lub akt ugody,'
+- '- **Zakończenie** — wójt, burmistrz lub prezydent miasta wydaje decyzję albo przekazuje sprawę do rozpatrzenia przez sąd.'
 
-time: Czas realizacji zależny jest od ilości punktów granicznych oraz prac urzędów
+- 'Mamy uprawnienia geodezyjne i wieloletnie doświadczenie w rozgraniczaniu nieruchomości.'
+time: "Wycena i termin indywidualnie — zależą od liczby punktów granicznych i pracy urzędów."
 legalBasis:
-- Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne 
+- Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne
 - Rozporządzenie Ministrów Spraw Wewnętrznych i Administracji oraz Rolnictwa i Gospodarki Żywnościowej z dnia 14 kwietnia 1999 r. w sprawie rozgraniczania nieruchomości
 ---

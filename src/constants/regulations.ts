@@ -4,7 +4,7 @@ export const regulations: MarkdownPaths[] = [
   {
     path: "polityka-prywatnosci",
     mdFileName: "rodo",
-    navName: "Polityka Prywatności",
+    navName: "Polityka prywatności",
   },
   {
     path: "polityka-cookies",

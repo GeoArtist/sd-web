@@ -13,11 +13,7 @@
 }
 
 .blogPost__title {
-    @include ui.heading;
-    @include ui.brand-text;
-    font-size: clamp(1.5rem, 1rem + 2.6cqi, 2.6rem);
-    // gradient text needs room for descenders
-    padding-block-end: 0.1em;
+    @include ui.content-title;
     text-align: center;
 }
 

@@ -1,3 +1,4 @@
+import { company } from "@/constants/company";
 import { ContactLinks } from "@/components/ContactLinks/ContactLinks";
 
 import styles from "./CompanyInfo.module.scss";
@@ -14,11 +15,13 @@ export function CompanyInfo() {
       </section>
       {/* <address> may not contain headings: the name is its first line */}
       <address className={styles.company__block}>
-        <p className={styles.company__name}>SOFT-DATA Marek Szczepkowski</p>
-        <p>ul. Marii Dąbrowskiej 13/52</p>
-        <p>10-685 Olsztyn</p>
-        <p>NIP: 739-387-00-60</p>
-        <p>REGON: 281628752</p>
+        <p className={styles.company__name}>{company.legalName}</p>
+        <p>{company.street}</p>
+        <p>
+          {company.postalCode} {company.city}
+        </p>
+        <p>NIP: {company.nip}</p>
+        <p>REGON: {company.regon}</p>
       </address>
     </div>
   );

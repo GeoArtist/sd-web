@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 
+// 'unsafe-eval' is needed only by the development tooling of Next.js
+const scriptEval =
+  process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const cspHeader = `
               default-src 'self';
-              script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googlesyndication.com;
+              script-src 'self'${scriptEval} 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
               style-src 'self' 'unsafe-inline';
-              img-src 'self' blob: data: *.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com https://www.google.pl https://www.google.com https://www.googlesyndication.com https://www.gstatic.com https://stats.g.doubleclick.net;
+              img-src 'self' blob: data: *.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com https://www.google.pl https://www.google.com https://www.gstatic.com https://stats.g.doubleclick.net;
               font-src 'self';
-              connect-src 'self' https://www.google-analytics.com https://region1.analytics.google.com https://www.googletagmanager.com https://analytics.google.com https://stats.g.doubleclick.net;
+              connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net;
               object-src 'none';
               base-uri 'self';
               form-action 'self';
@@ -16,9 +20,24 @@ const cspHeader = `
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
+  poweredByHeader: false,
 
   async redirects() {
     return [
+      // The offer has no index pages: /oferta and a category open its first service.
+      // Temporary, so these addresses stay free for future landing pages.
+      ...[
+        ["/oferta", "geodezja/mapa-do-celow-projektowych"],
+        ["/oferta/geodezja", "geodezja/mapa-do-celow-projektowych"],
+        ["/oferta/gis", "gis/opracowania-rastrowe"],
+        ["/oferta/analiza-danych", "analiza-danych/przetwarzanie-danych"],
+        ["/oferta/programowanie", "programowanie/strony-i-aplikacje"],
+        ["/oferta/uslugi-ai", "uslugi-ai/agenci-i-automatyzacja"],
+      ].map(([source, service]) => ({
+        source,
+        destination: `/oferta/${service}`,
+        permanent: false,
+      })),
       // Old client-side pagination (/blog?page=N) -> prerendered pages; must precede the rule below
       {
         source: "/blog",
@@ -47,6 +66,16 @@ const nextConfig: NextConfig = {
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
+          },
+          // the tiles of OpenStreetMap need a referrer, so not "no-referrer"
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value:
+              "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
           {
             key: "Strict-Transport-Security",

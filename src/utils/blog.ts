@@ -17,13 +17,20 @@ const POSTS_DIR = getContentPath("blogPosts");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 // A broken frontmatter fails the build instead of rendering "undefined" or "Invalid Date"
-const frontmatterSchema = z.object({
+// YAML gives a Date for a bare date and a string for a quoted one. An empty value
+// (`addDate:`) is null: coerced, it would silently become 1 January 1970.
+const dateField = z
+  .union([z.date(), z.string().min(1)], {
+    error: "expected a date (YYYY-MM-DD)",
+  })
+  .pipe(z.coerce.date({ error: "expected a date (YYYY-MM-DD)" }));
+
+export const frontmatterSchema = z.object({
   id: z.number().int().optional(),
   title: z.string().min(1),
-  addDate: z.coerce.date({ error: "expected a date (YYYY-MM-DD)" }),
-  modifyDate: z.coerce
-    .date({ error: "expected a date (YYYY-MM-DD)" })
-    .optional(),
+  addDate: dateField,
+  // empty or absent: the post was not changed since it was added
+  modifyDate: dateField.nullish(),
   keywords: z.array(z.string()).default([]),
   summary: z.string().default(""),
   thumbnail: z.string().startsWith("/").optional(),

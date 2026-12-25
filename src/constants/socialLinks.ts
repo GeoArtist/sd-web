@@ -5,12 +5,12 @@ import { SocialLinks } from "@/types/socialLinks";
 export const socialLinks: SocialLinks[] = [
   {
     url: "https://www.facebook.com/profile.php?id=61568871523118",
-    alt: "facebook logo link",
+    alt: "Soft-Data na Facebooku",
     icon: fb,
   },
   {
     url: "https://www.linkedin.com/in/marekszczepkowski",
-    alt: "linkedin logo link",
+    alt: "Marek Szczepkowski na LinkedIn",
     icon: li,
   },
 ];

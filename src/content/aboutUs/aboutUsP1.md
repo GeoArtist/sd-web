@@ -7,7 +7,7 @@
 Zajmujemy się:
 - geodezją klasyczną i satelitarną,
 - mapami cyfrowymi (numerycznymi),
-- systemami informacji przestrzennej i geograficznej (GIS),
+- systemami informacji geograficznej (GIS),
 - bazami danych,
 - przetwarzaniem i harmonizacją danych,
 - analizą i wizualizacją danych,

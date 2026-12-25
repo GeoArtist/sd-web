@@ -52,12 +52,14 @@ export function LogoMarquee({ logos, reverse = false }: LogoMarqueeProps) {
                 className={styles.logo}
                 tabIndex={copy > 0 ? -1 : undefined}
               >
-                {/* Eager: a lazy image would pop in while its tile is already moving */}
+                {/* Eager: a lazy image would pop in while its tile is already moving.
+                    Low priority: the strip must not compete with the picture of the header. */}
                 <Image
                   src={logo.url}
                   alt={copy > 0 ? "" : logoName(logo.alt)}
                   sizes="108px"
                   loading="eager"
+                  fetchPriority="low"
                 />
               </Link>
             </li>

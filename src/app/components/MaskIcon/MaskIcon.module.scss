@@ -1,0 +1,17 @@
+// The icon is a mask over the brand gradient. At rest the gradient is three times
+// as wide as the icon, so only its cyan start shows; with `--icon-spread: 100%`
+// it shrinks to the icon and the pink comes in.
+.icon {
+    display: block;
+    inline-size: 3.75em;
+    aspect-ratio: 1;
+    background: var(--grad-brand) 0 0 / var(--icon-spread, 300%) 100% no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    transition: background-size 0.45s ease;
+
+    // forced colours replace backgrounds: without the opt-out a masked icon disappears
+    @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background: CanvasText;
+    }
+}

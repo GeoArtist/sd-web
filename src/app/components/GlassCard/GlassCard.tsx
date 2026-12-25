@@ -7,12 +7,13 @@ type GlassCardProps = React.HTMLAttributes<HTMLElement> & {
   as?: "div" | "article" | "li";
   /** Light that follows the pointer; off for cards that are not interactive. */
   light?: boolean;
-  /**
-   * A static, opaque surface for long documents and forms: no blurred backdrop and no
-   * colour beam, which would repaint for as long as the reader rests the pointer
-   * on the text or types in a field.
-   */
+  /** An opaque surface for long documents and forms: no blurred backdrop. */
   solid?: boolean;
+  /**
+   * The colour beam on hover. Off by default on a solid card: it would repaint for as
+   * long as the reader rests the pointer on the text or types in a field.
+   */
+  beam?: boolean;
 };
 
 /**
@@ -23,13 +24,14 @@ export function GlassCard({
   as: Tag = "div",
   light = true,
   solid = false,
+  beam = !solid,
   className = "",
   children,
   ...rest
 }: GlassCardProps) {
   return (
     <Tag
-      className={`${styles.card} ${solid ? styles.solid : ""} ${className}`}
+      className={`${styles.card} ${solid ? styles.solid : ""} ${beam ? "" : styles.still} ${className}`}
       {...rest}
     >
       {light && <PointerLight />}

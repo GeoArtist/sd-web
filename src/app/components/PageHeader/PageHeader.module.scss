@@ -79,6 +79,8 @@
     // gradient text is clipped to its box: room for descenders ("g", "y")
     padding-block-end: 0.14em;
     letter-spacing: -0.02em;
+    // every page title in capitals, whatever the case of its source
+    text-transform: uppercase;
     text-wrap: balance;
 
     &:hover {
@@ -90,4 +92,17 @@
     font-size: clamp(1.5em, 0.9em + 3cqi, 3em);
     font-stretch: 110%;
     line-height: 1.1;
+}
+
+// One line under the title: what the page is about.
+.header__tagline {
+    margin-block-start: 0.6em;
+    color: var(--clr-text);
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: clamp(1em, 0.8em + 1.2cqi, 1.5em);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
 }

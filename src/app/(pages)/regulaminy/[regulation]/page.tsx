@@ -1,10 +1,13 @@
 import { RegulationView } from "@/views/RegulationView/RegulationView";
-import { pagesMetadata } from "@/constants/metatags";
+import { pageMetadata } from "@/constants/metatags";
 import { regulations } from "@/constants/regulations";
 
 import { getSelectedContentHTML } from "@/utils/markdownParser";
 import { Metadata } from "next/types";
 import { notFound } from "next/navigation";
+
+// Only the listed documents exist; any other address is a 404
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return regulations.map((reg) => ({ regulation: reg.path }));
@@ -17,7 +20,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const regulation = (await params).regulation;
 
-  return pagesMetadata[regulation];
+  if (!regulations.some((item) => item.path === regulation)) notFound();
+  return pageMetadata(regulation);
 }
 
 /** The document opens with its title (`<h1>`): the page header shows it, the text follows. */
@@ -40,5 +44,5 @@ export default async function RegulationsPage(
   );
   const { title, body } = splitTitle(html, regulation.navName);
 
-  return <RegulationView title={title} md_contentHTML={body} />;
+  return <RegulationView title={title} html={body} />;
 }

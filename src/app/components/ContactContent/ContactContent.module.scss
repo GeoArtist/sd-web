@@ -22,7 +22,7 @@
 }
 
 .contact__heading {
-    @include ui.subheading;
+    @include ui.card-title;
 }
 
 // The form: the beam runs for the pointer only. Keyboard focus alone must not start

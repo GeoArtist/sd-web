@@ -1,20 +1,30 @@
+import acquire from "@/public/icons/pipeline/acquire.svg";
+import analyse from "@/public/icons/pipeline/analyse.svg";
+import process from "@/public/icons/pipeline/process.svg";
+import visualise from "@/public/icons/pipeline/visualise.svg";
+import { MaskIcon } from "@/components/MaskIcon/MaskIcon";
+
 import styles from "./HomePipeline.module.scss";
 
 const steps = [
   {
     title: "Pozyskanie",
-    text: "Pomiary GNSS w terenie, naloty dronem i dane z zasobów publicznych.",
+    icon: acquire,
+    text: "Pomiary satelitarne (GNSS) w terenie, zdjęcia z drona i dane z zasobów publicznych.",
   },
   {
     title: "Przetwarzanie",
-    text: "Porządkujemy, harmonizujemy i łączymy dane z wielu źródeł.",
+    icon: process,
+    text: "Porządkujemy, ujednolicamy i łączymy dane z wielu źródeł.",
   },
   {
     title: "Analiza",
+    icon: analyse,
     text: "Analizy przestrzenne, które odpowiadają na konkretne pytania.",
   },
   {
     title: "Wizualizacja",
+    icon: visualise,
     text: "Mapy, dashboardy i geoportale czytelne dla odbiorcy.",
   },
 ];
@@ -33,6 +43,7 @@ export function HomePipeline() {
               className={styles.step}
               style={{ "--i": index } as React.CSSProperties}
             >
+              <MaskIcon icon={step.icon} className={styles.step__icon} />
               <span className={styles.step__number} aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>

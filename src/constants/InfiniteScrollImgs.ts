@@ -141,7 +141,7 @@ export const imgsTechTech: ImgsLinks[] = [
   },
   {
     url: vscLogo,
-    alt: "vsc logo",
+    alt: "Visual Studio Code logo",
     href: "https://code.visualstudio.com/",
   },
   {
@@ -151,7 +151,7 @@ export const imgsTechTech: ImgsLinks[] = [
   },
   {
     url: nodeLogo,
-    alt: "node logo",
+    alt: "Node.js logo",
     href: "https://nodejs.org/en/",
   },
   {
@@ -161,7 +161,7 @@ export const imgsTechTech: ImgsLinks[] = [
   },
   {
     url: psLogo,
-    alt: "ps logo",
+    alt: "Adobe Photoshop logo",
     href: "https://www.adobe.com/pl/products/photoshop.html#modal-hash",
   },
 ];
@@ -185,7 +185,7 @@ export const imgsTechWeb: ImgsLinks[] = [
   },
   {
     url: jsTsLogo,
-    alt: "js-ts logo",
+    alt: "JavaScript i TypeScript logo",
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   },
   {
@@ -206,7 +206,7 @@ export const imgsTechWeb: ImgsLinks[] = [
   {
     url: flaskLogo,
     alt: "flask logo",
-    href: "https://flask.palletsprojects.com/en/2.0.x/",
+    href: "https://flask.palletsprojects.com/",
   },
   {
     url: streamlitLogo,

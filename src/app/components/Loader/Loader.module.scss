@@ -1,3 +1,5 @@
+@use "../../styles/ui";
+
 // Five orbs chasing each other around a square.
 @keyframes orbit {
     80%,
@@ -19,7 +21,10 @@
     position: absolute;
     inset: 0;
     opacity: calc(1 - 0.2 * var(--index));
-    animation: orbit ease-in-out 1.5s calc(var(--index) * 0.1s) infinite;
+
+    @include ui.motion-ok {
+        animation: orbit ease-in-out 1.5s calc(var(--index) * 0.1s) infinite;
+    }
 
     &::after {
         content: "";

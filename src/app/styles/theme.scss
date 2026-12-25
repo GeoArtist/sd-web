@@ -46,6 +46,8 @@
     --clr-surface-2: #101d38;
     --clr-text: #eaf3ff;
     --clr-muted: #a3b6d2;
+    // long copy (descriptions, articles, documents): a step brighter than the muted text
+    --clr-copy: color-mix(in oklab, var(--clr-text) 55%, var(--clr-muted));
     --clr-line: rgb(from var(--clr-cyan) r g b / 0.16);
     --clr-line-strong: rgb(from var(--clr-cyan) r g b / 0.4);
 

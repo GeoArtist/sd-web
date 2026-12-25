@@ -8,6 +8,7 @@
 
 .pipeline {
     @include ui.section;
+    @include ui.divider;
     @include ui.pattern(dots, 75% 85% at 50% 100%);
     background: var(--clr-bg);
 }
@@ -17,12 +18,7 @@
 }
 
 .pipeline__heading {
-    @include ui.heading;
-    // gradient text, as the titles of the subpages; the box hugs the words so the
-    // gradient runs through them, with room for descenders
-    @include ui.brand-text;
-    inline-size: fit-content;
-    padding-block-end: 0.12em;
+    @include ui.section-title;
     @include ui.reveal;
     margin-block-end: clamp(2rem, 5cqi, 4rem);
 }
@@ -36,7 +32,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.5rem, 3cqi, 2.5rem);
-    padding-inline-start: 1.75rem;
+    padding-inline-start: 2.25rem;
     view-timeline: --pipeline-steps;
 
     // The line that connects the stages; it draws itself while the list scrolls in.
@@ -65,7 +61,8 @@
         --_from: 0 1; // four columns: the line grows to the right
         grid-template-columns: repeat(4, minmax(0, 1fr));
         padding-inline-start: 0;
-        padding-block-start: 2rem;
+        // air between the line and the stages under it
+        padding-block-start: clamp(2.75rem, 4cqi, 4rem);
 
         &::before {
             inset-block: 0 auto;
@@ -87,6 +84,16 @@
         cover calc(8% + var(--i) * 5%),
         cover calc(24% + var(--i) * 5%)
     );
+}
+
+// MaskIcon: cyan at rest, the pink comes in while the stage is pointed at
+.step__icon {
+    inline-size: 3.25em;
+    margin-block-end: 0.35em;
+}
+
+.step:hover {
+    --icon-spread: 100%;
 }
 
 .step__number {

@@ -1,17 +1,10 @@
 ---
-title: "Przestrzenne Bazy Danych"
-description: 
-- 'Przestrzenne bazy danych to systemy zarządzania danymi, które przechowują oraz obsługują dane geoprzestrzenne (takie jak punkty, linie, wielokąty) wraz z ich wszystkimi danymi atrybutowymi. Pozwalają na efektywne przechowywanie, wyszukiwanie i analizę danych przestrzennych, co czyni je kluczowym narzędziem w analizach geoprzestrzennych, planowaniu i zarządzaniu przestrzenią.'
-- 'Przestrzenne bazy danych stanowią fundament współczesnych systemów GIS, pozwalając na szybkie i optymalne zarządzanie oraz analizę danych geoprzestrzennych. Przestrzenne bazy danych charakteryzują się również dużą lepszą kompresją zapisu niż tradycyjny systemem plików statycznych.'
+title: "Przestrzenne bazy danych"
+description:
+- 'Przestrzenna baza danych przechowuje punkty, linie i wielokąty razem z ich atrybutami. Pozwala szybko wyszukiwać i analizować dane według położenia, np. znaleźć wszystkie obiekty w wybranym obszarze. Na takich bazach opierają się współczesne systemy GIS, a korzysta się z nich także w planowaniu i zarządzaniu przestrzenią. Budujemy je i optymalizujemy zapytania, które trwają zbyt długo.'
 - 'Podstawowe rodzaje przestrzennych baz danych:'
-- '- **Bazy relacyjne z obsługą danych przestrzennych** – rozszerzenia klasycznych baz danych, takie jak PostGIS dla PostgreSQL czy SpatiaLite dla SQLite. Obsługują standardy OpenGIS, umożliwiając operacje na obiektach geoprzestrzennych (np. przecięcia, buforowania, analiza zawartości),'
-- '- **Specjalistyczne bazy NoSQL** – przeznaczone do pracy z dużymi zbiorami danych przestrzennych i nieustrukturyzowanymi, np. MongoDB z dodatkiem obsługi geolokalizacji,'
-- '- **Chmurowe bazy danych geoprzestrzennych** – Platformy takie jak Google BigQuery GIS czy AWS Aurora, które umożliwiają skalowalne przechowywanie i analizę danych przestrzennych w chmurze.'
-
-- 'Praktyczne przykłady przestrzennych baz danych'
-- '- **PostGIS (dla PostgreSQL)**,'
-- '- **SpatiaLite (dla SQLite)**,'
-- '- **MongoDB (NoSQL z obsługą geolokalizacji)**,'
-- '- **Google BigQuery GIS**,'
-- '- **Oracle Spatial**.'
+- '- **Bazy relacyjne z obsługą danych przestrzennych** — np. PostGIS dla PostgreSQL, SpatiaLite dla SQLite lub Oracle Spatial. Obsługują standardy OGC (Open Geospatial Consortium) i operacje na obiektach, takie jak przecięcia, strefy buforowe czy sprawdzanie, co leży wewnątrz obszaru,'
+- '- **Bazy NoSQL** — np. MongoDB z obsługą danych o położeniu, przeznaczone do dużych zbiorów i danych bez stałej struktury,'
+- '- **Bazy w chmurze** — np. Google BigQuery lub Amazon Aurora, w których moc obliczeniową i przestrzeń dopasowuje się do wielkości zbioru.'
+time: "Wycena i termin indywidualnie."
 ---

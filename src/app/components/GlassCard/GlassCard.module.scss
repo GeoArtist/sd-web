@@ -12,7 +12,10 @@
         color-mix(in oklab, var(--clr-pink) 15%, var(--clr-surface))
     );
     backdrop-filter: none;
+}
 
+// no colour beam
+.still {
     &::before,
     &::after {
         display: none;

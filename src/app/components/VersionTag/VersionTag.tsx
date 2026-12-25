@@ -1,20 +1,12 @@
-// pages/index.js
-import fs from "fs";
-import path from "path";
+import packageJson from "@/../package.json";
 
 import styles from "./VersionTag.module.scss";
 
-export async function VersionTag() {
-  const packageJson = JSON.parse(
-    fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8"),
-  );
-
-  // Odczytaj wersję
-  const version = packageJson.version;
-
+/** Version of the site (package.json, set from the Git tag before a build). */
+export function VersionTag() {
   return (
     <div className={styles.footer__version}>
-      <p>{version}</p>
+      <p>{packageJson.version}</p>
     </div>
   );
 }

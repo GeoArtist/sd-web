@@ -15,10 +15,7 @@ export function ServiceLayoutView({ children }: { children: React.ReactNode }) {
         </aside>
         <div className={styles.layout__content}>{children}</div>
       </PageSection>
-      <ContactCta
-        title="Jesteś zainteresowany naszą ofertą? Masz pytania?"
-        actionLabel="Skontaktuj się z nami!"
-      />
+      <ContactCta title="Masz pytania o ofertę?" />
     </>
   );
 }

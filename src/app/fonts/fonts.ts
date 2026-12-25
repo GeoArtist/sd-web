@@ -1,9 +1,10 @@
 import { Archivo, Roboto } from "next/font/google";
 
 export const roboto = Roboto({
-  weight: ["100", "400", "700"],
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["400", "700"],
+  // latin-ext carries the Polish letters: without it they arrive in a second request
+  subsets: ["latin", "latin-ext"],
+  style: ["normal"],
   display: "swap",
   variable: "--font-roboto",
   preload: true,

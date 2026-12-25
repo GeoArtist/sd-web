@@ -29,8 +29,9 @@
     // hairline that sets the bar apart from the header under it; the scroll
     // progress line is drawn over it
     box-shadow: inset 0 -1px 0 rgb(from var(--clr-cyan) r g b / 0.3);
-    // one clock for every travelling gradient in the bar: progress line, menu, logo
-    @include ui.flow-clock(3s);
+    // one clock for every travelling gradient in the bar: progress line, menu, logo;
+    // it runs only while the bar is in use
+    @include ui.flow-clock(3s, paused);
 
     // The glass is a pseudo-element: `backdrop-filter` (or any containment) on the bar
     // itself would turn it into the containing block of the fixed mobile menu.

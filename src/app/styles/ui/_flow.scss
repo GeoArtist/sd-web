@@ -67,11 +67,23 @@ $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 // Shared clock (--flow, 0..1 per lap): run it on one ancestor and everything
 // under it that reads `flow-x()` moves in the same phase.
-@mixin flow-clock($duration: 3s) {
+// With $rest: paused the clock stands still until the element is pointed at or holds
+// keyboard focus: an inherited property that changes every frame recalculates the
+// styles of everything under the element, also while nobody looks. A paused clock
+// keeps its phase, so the colours freeze where they were and never jump.
+@mixin flow-clock($duration: 3s, $rest: running) {
     @include keyframes.flow-clock;
 
     @include motion.motion-ok {
         animation: ui-flow-clock $duration linear infinite;
+
+        @if $rest == paused {
+            animation-play-state: paused;
+
+            &:is(:hover, :has(:focus-visible)) {
+                animation-play-state: running;
+            }
+        }
     }
 }
 

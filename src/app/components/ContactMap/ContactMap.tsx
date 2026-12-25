@@ -2,10 +2,11 @@ import { MapContainer, TileLayer, Marker, Popup, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { icon, LatLngExpression } from "leaflet";
 import feather from "@/public/icons/feather.svg";
+import { company } from "@/constants/company";
 
 import styles from "./ContactMap.module.scss";
 
-const homePosition: LatLngExpression = [53.7487, 20.51345];
+const homePosition: LatLngExpression = [...company.position];
 const sizeMarkerIcon = 50;
 const IconMarker = icon({
   iconUrl: feather.src,
@@ -15,13 +16,15 @@ const IconMarker = icon({
 });
 const popupDescription = (
   <>
-    <p className={styles.name}>SOFT-DATA Marek Szczepkowski</p>
-    <p>ul. Marii Dąbrowskiej 13/52</p>
-    <p>10-685 Olsztyn</p>
-    <p>tel. +48 535 154 251</p>
+    <p className={styles.name}>{company.legalName}</p>
+    <p>{company.street}</p>
+    <p>
+      {company.postalCode} {company.city}
+    </p>
+    <p>tel. {company.phoneLabel}</p>
     <span>
       {" "}
-      e-mail: <a href="mailto:kontakt@soft-data.pl">kontakt@soft-data.pl</a>
+      e-mail: <a href={`mailto:${company.email}`}>{company.email}</a>
     </span>
   </>
 );
@@ -32,13 +35,18 @@ export function ContactMap() {
       className={styles.map}
       center={homePosition}
       zoom={13}
-      scrollWheelZoom={true}
+      // the map spans the page: the wheel must keep scrolling the page over it
+      scrollWheelZoom={false}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Marker icon={IconMarker} position={homePosition}>
+      <Marker
+        icon={IconMarker}
+        position={homePosition}
+        alt={`Siedziba ${company.name}`}
+      >
         <Popup>{popupDescription}</Popup>
         <Tooltip
           className={styles.bold}

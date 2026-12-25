@@ -1,18 +1,20 @@
 "use client";
 import styles from "./Hamburger.module.scss";
-import { useMenu, useMenuUpdate } from "@/contexts/MenuContext";
+import { MENU_TOGGLE_ID, MOBILE_MENU_ID } from "@/constants/mainMenu";
+import { useMenu } from "@/contexts/MenuContext";
 
 export function Hamburger() {
-  const showMenu = useMenu();
-  const showMenuUpdate = useMenuUpdate();
+  const { open, toggle } = useMenu();
 
   return (
     <button
       type="button"
-      className={`${styles.hamburger__icon} ${showMenu ? styles.open : ""}`}
-      onClick={showMenuUpdate}
-      aria-label={showMenu ? "Zamknij menu" : "Otwórz menu"}
-      aria-expanded={showMenu}
+      id={MENU_TOGGLE_ID}
+      className={`${styles.hamburger__icon} ${open ? styles.open : ""}`}
+      onClick={toggle}
+      aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+      aria-expanded={open}
+      aria-controls={MOBILE_MENU_ID}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

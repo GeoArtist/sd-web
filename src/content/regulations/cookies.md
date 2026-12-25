@@ -2,7 +2,7 @@
 Niniejsza Polityka określa zasady przechowywania i uzyskiwania dostępu do informacji za pomocą plików cookies na urządzeniach użytkowników korzystających z witryny, w celu zapewnienia poprawnego działania usług oferowanych przez administratora.
 
 ## I. Definicje
-- Witryna – strona internetowa dostępna pod adresem [adres witryny].
+- Witryna – strona internetowa dostępna pod adresem https://soft-data.pl.
 - Administrator – podmiot zarządzający Witryną i odpowiadający za przechowywanie danych na urządzeniach użytkowników.
 - Użytkownik – osoba fizyczna lub prawna korzystająca z usług oferowanych przez Witrynę.
 - Urządzenie – dowolne urządzenie elektroniczne, za pomocą którego Użytkownik przegląda zawartość Witryny.

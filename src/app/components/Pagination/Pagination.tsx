@@ -1,41 +1,86 @@
-"use client";
-import ReactPaginate from "react-paginate";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { blogPageHref } from "@/constants/blog";
+import { paginationItems } from "@/utils/pagination";
+
 import styles from "./Pagination.module.scss";
 
-export default function Pagination({
-  currentPage,
-  totalPages,
-}: {
+type PaginationProps = {
   currentPage: number;
   totalPages: number;
-}) {
-  const router = useRouter();
+};
 
-  const handlePageClick = (data: { selected: number }) => {
-    router.push(blogPageHref(data.selected + 1));
-  };
+type StepProps = {
+  /** Page the arrow leads to; none at the end of the list. */
+  page: number | null;
+  rel: "prev" | "next";
+  label: string;
+  children: React.ReactNode;
+};
+
+/** Arrow to the previous or the next page; without a target it is shown faded. */
+function Step({ page, rel, label, children }: StepProps) {
+  if (page === null) {
+    return (
+      <li className={styles.pagination__disabled}>
+        <a role="link" aria-disabled="true" aria-label={label}>
+          {children}
+        </a>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <Link href={blogPageHref(page)} rel={rel} aria-label={label}>
+        {children}
+      </Link>
+    </li>
+  );
+}
+
+/** Pages of the blog list: plain links, so crawlers reach every page and no script is needed. */
+export function Pagination({ currentPage, totalPages }: PaginationProps) {
+  if (totalPages < 2) return null;
 
   return (
-    <div className={styles.pagination}>
-      <ReactPaginate
-        previousLabel={"<<"}
-        nextLabel={">>"}
-        breakLabel={"..."}
-        disableInitialCallback={true}
-        disabledClassName={styles.pagination__disabled}
-        pageCount={totalPages}
-        marginPagesDisplayed={2}
-        pageRangeDisplayed={2}
-        onPageChange={handlePageClick}
-        // Real hrefs so crawlers can reach every page; clicks still go through the router
-        hrefBuilder={(page) => blogPageHref(page)}
-        forcePage={currentPage - 1}
-        containerClassName={styles.pagination__container}
-        activeClassName={styles.pagination__active}
-        renderOnZeroPageCount={null}
-      />
-    </div>
+    <nav className={styles.pagination} aria-label="Strony bloga">
+      <ul className={styles.pagination__container}>
+        <Step
+          page={currentPage > 1 ? currentPage - 1 : null}
+          rel="prev"
+          label="Poprzednia strona"
+        >
+          «
+        </Step>
+        {paginationItems(currentPage, totalPages).map((item, index) =>
+          item === "gap" ? (
+            <li key={`gap-${index}`} className={styles.pagination__gap}>
+              …
+            </li>
+          ) : (
+            <li
+              key={item}
+              className={
+                item === currentPage ? styles.pagination__active : undefined
+              }
+            >
+              <Link
+                href={blogPageHref(item)}
+                aria-label={`Strona ${item}`}
+                aria-current={item === currentPage ? "page" : undefined}
+              >
+                {item}
+              </Link>
+            </li>
+          ),
+        )}
+        <Step
+          page={currentPage < totalPages ? currentPage + 1 : null}
+          rel="next"
+          label="Następna strona"
+        >
+          »
+        </Step>
+      </ul>
+    </nav>
   );
 }

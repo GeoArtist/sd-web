@@ -1,26 +1,42 @@
 "use client";
 import Link from "next/link";
-import { OfferCategories } from "@/constants/offerCategories";
+import {
+  categoryHref,
+  categoryPath,
+  offerCategoryNav,
+} from "@/constants/offerNav";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./OfferDropdown.module.scss";
 
-/** Dropdown of the top bar: the categories of the offer. */
-export function OfferDropdown() {
+type OfferDropdownProps = {
+  /** dropdown = opens under the link of the wide bar; list = always shown (mobile panel). */
+  variant?: "dropdown" | "list";
+};
+
+/** The categories of the offer, under the "Oferta" link of the main menu. */
+export function OfferDropdown({ variant = "dropdown" }: OfferDropdownProps) {
   const currentPath = useCurrentPath();
 
   return (
-    <ul className={styles.dropdown}>
-      {OfferCategories.map((category) => (
-        <li key={category.path}>
-          <Link
-            href={`${category.path}/${category.mainCategoryPage}`}
-            className={currentPath.includes(category.path) ? styles.active : ""}
-          >
-            {category.name.replace("-", " ")}
-          </Link>
-        </li>
-      ))}
+    <ul className={styles[variant]}>
+      {offerCategoryNav.map(({ slug, name }) => {
+        const href = categoryHref(slug);
+        const inCategory = currentPath.startsWith(`${categoryPath(slug)}/`);
+        return (
+          <li key={slug}>
+            <Link
+              href={href}
+              className={inCategory ? styles.active : ""}
+              aria-current={
+                currentPath === href ? "page" : inCategory ? "true" : undefined
+              }
+            >
+              {name}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

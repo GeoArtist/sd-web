@@ -1,6 +1,6 @@
 ## Technologie i produkty
 
-Pracujemy na nowoczesnych technologiach informatycznych – otwartoźródłowych i autorskich. Łączymy je z automatyzacją pracy oraz automatycznymi testami i kontrolami, dzięki czemu nasze produkty są rzetelne, wydajne i czytelne.
+Korzystamy z technologii otwartoźródłowych (open source) i własnych rozwiązań. Pracę wspieramy automatyzacją oraz automatycznymi testami i kontrolami, dzięki czemu nasze produkty są rzetelne, wydajne i czytelne.
 
 - **Jakość** Automatyczne testy i kontrole pilnują jakości każdego opracowania.
 - **Optymalizacja** Dbamy o to, by nasze rozwiązania były szybkie i lekkie – optymalizujemy zarówno kod, jak i sam sposób pracy.

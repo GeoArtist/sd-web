@@ -49,7 +49,7 @@ async function getMarkdownFile({
 export async function getOfferContent(
   fileName: string,
   subfolder?: string,
-): Promise<MarkdownOfferContent> {
+): Promise<MarkdownOfferContent | null> {
   const result = await getMarkdownFile({
     subfolder,
     slug: fileName,
@@ -57,7 +57,7 @@ export async function getOfferContent(
   });
 
   if (!result) {
-    return {} as MarkdownOfferContent;
+    return null;
   }
 
   return {

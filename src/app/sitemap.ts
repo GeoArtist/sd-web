@@ -2,9 +2,8 @@ import type { MetadataRoute } from "next";
 import { offerServices } from "@/constants/offerCategories";
 import { regulations } from "@/constants/regulations";
 import { blogPageHref } from "@/constants/blog";
+import { BASE_URL } from "@/constants/site";
 import { getAllPostsMeta, getBlogPage } from "@/utils/blog";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "";
 
 // Served at /sitemap.xml; regenerated on every build
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

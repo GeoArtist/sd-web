@@ -20,21 +20,19 @@
     text-align: center;
 }
 
+// heading and lead start at the left edge, as in the other sections of the page
 .tech__header {
     display: grid;
-    justify-items: center;
+    justify-self: stretch;
+    justify-items: start;
     gap: 1rem;
+    text-align: start;
 
     @include ui.reveal;
 }
 
 .tech__heading {
-    @include ui.heading;
-    // gradient text, as the titles of the subpages; the box hugs the words so the
-    // gradient runs through them, with room for descenders
-    @include ui.brand-text;
-    inline-size: fit-content;
-    padding-block-end: 0.12em;
+    @include ui.section-title;
 }
 
 .tech__lead {

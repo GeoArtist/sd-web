@@ -24,6 +24,23 @@
         box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
     }
 
+    // the text keeps clear of the close button, and the button of the ring
+    // (the selectors outweigh the rules of leaflet.css)
+    & :global(.leaflet-popup) :global(.leaflet-popup-content) {
+        margin: 1.1rem 2.25rem 1rem;
+    }
+
+    & :global(.leaflet-popup) :global(a.leaflet-popup-close-button) {
+        top: 0.4rem;
+        right: 0.45rem;
+        color: var(--clr-muted);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--clr-cyan);
+        }
+    }
+
     & :global(.leaflet-popup-content-wrapper) {
         border-radius: 1rem;
         text-align: center;

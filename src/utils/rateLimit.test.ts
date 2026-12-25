@@ -1,0 +1,33 @@
+import { describe, expect, test } from "vite-plus/test";
+import { createRateLimiter } from "./rateLimit";
+
+describe("createRateLimiter", () => {
+  test("allows calls up to the limit, then refuses", () => {
+    const isAllowed = createRateLimiter({ limit: 2, windowMs: 1000 });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("a", 10)).toBe(true);
+    expect(isAllowed("a", 20)).toBe(false);
+  });
+
+  test("counts each key on its own", () => {
+    const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("b", 0)).toBe(true);
+    expect(isAllowed("a", 1)).toBe(false);
+  });
+
+  test("allows again once the window has passed", () => {
+    const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("a", 999)).toBe(false);
+    expect(isAllowed("a", 1000)).toBe(true);
+  });
+
+  test("a refused call does not extend the block", () => {
+    const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("a", 900)).toBe(false);
+    // 1000 ms after the only call that counted
+    expect(isAllowed("a", 1000)).toBe(true);
+  });
+});

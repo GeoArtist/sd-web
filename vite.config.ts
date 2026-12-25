@@ -1,5 +1,7 @@
-// Vite+ runs only the formatter (`vp fmt`), the linter (`vp lint`) and the pre-commit checks (`vp staged`) here:
+// Vite+ runs the formatter (`vp fmt`), the linter (`vp lint`), the unit tests (`vp test`) and the pre-commit
+// checks (`vp staged`) here:
 // the app itself is still built and served by Next.js.
+import { fileURLToPath } from "node:url";
 import { defineConfig, type UserConfig } from "vite-plus";
 
 import oxfmtConfig from "./.oxfmtrc.json" with { type: "json" };
@@ -13,7 +15,24 @@ const { $schema: _lintSchema, ...lint } = oxlintConfig as NonNullable<
   UserConfig["lint"]
 > & { $schema?: string };
 
+// The path aliases of tsconfig.json, for the tests (the more specific ones first).
+const fromRoot = (path: string) =>
+  fileURLToPath(new URL(path, import.meta.url));
+const alias = [
+  { find: /^@\/public\//, replacement: fromRoot("./public/") },
+  { find: /^@\/components\//, replacement: fromRoot("./src/app/components/") },
+  { find: /^@\/views\//, replacement: fromRoot("./src/app/views/") },
+  { find: /^@\//, replacement: fromRoot("./src/") },
+];
+
 export default defineConfig({
+  resolve: { alias },
+  // Unit tests of the plain functions (`vp test`): no browser, no Next.js runtime.
+  test: {
+    include: ["src/**/*.test.ts"],
+    environment: "node",
+    env: { NEXT_PUBLIC_BASE_URL: "https://example.test" },
+  },
   // Check-only on the staged files (run by .vite-hooks/pre-commit): the hook never modifies files.
   staged: {
     "*.{js,mjs,cjs,jsx,ts,mts,tsx,json,md,yml,yaml,css,scss,html}":

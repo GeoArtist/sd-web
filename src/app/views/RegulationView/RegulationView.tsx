@@ -7,10 +7,10 @@ import styles from "./RegulationView.module.scss";
 
 type RegulationViewProps = {
   title: string;
-  md_contentHTML: string;
+  html: string;
 };
 
-export function RegulationView({ title, md_contentHTML }: RegulationViewProps) {
+export function RegulationView({ title, html }: RegulationViewProps) {
   return (
     <>
       <PageHeader title={title} long />
@@ -21,7 +21,7 @@ export function RegulationView({ title, md_contentHTML }: RegulationViewProps) {
           solid
           className={styles.regulation}
         >
-          <Prose html={md_contentHTML} />
+          <Prose html={html} />
         </GlassCard>
       </PageSection>
     </>

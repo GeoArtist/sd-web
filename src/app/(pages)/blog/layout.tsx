@@ -1,9 +1,9 @@
-import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { BlogHeader } from "@/views/BlogView/BlogHeader";
 
 export default function BlogLayout(props: LayoutProps<"/blog">) {
   return (
     <>
-      <PageHeader title="Blog" art="blog" />
+      <BlogHeader />
       {props.children}
     </>
   );

@@ -6,9 +6,9 @@ export function AboutUsView() {
   return (
     <>
       <PageHeader
-        title="GEODEZJA | GIS | GEOINFORMATYKA | PROGRAMOWANIE"
+        title="O nas"
+        tagline="Geodezja | GIS | Geoinformatyka | Programowanie | AI"
         art="o-nas"
-        long
       />
       <PageSection pattern="crosses">
         <AboutUsDescription />

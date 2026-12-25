@@ -2,17 +2,24 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useSyncExternalStore,
   ReactNode,
 } from "react";
+import { analyticsCookieNames, cookieDomains } from "@/utils/cookies";
 
-// Typ
+const STORAGE_KEY = "cookie_consent";
+const GTM_ID = "GTM-KP7FHG3C";
+const GTM_SCRIPT_ID = "gtm-script";
+
 interface CookieConsentContextType {
+  /** true = accepted, false = rejected, null = not decided yet. */
   consent: boolean | null;
   setConsent: (value: boolean) => void;
+  /** Forgets the decision, so the banner asks again (withdrawal of a consent). */
+  resetConsent: () => void;
 }
 
-// Context
 const CookieConsentContext = createContext<
   CookieConsentContextType | undefined
 >(undefined);
@@ -28,13 +35,64 @@ function subscribeConsent(listener: () => void) {
   };
 }
 
+function notifyConsentListeners() {
+  consentListeners.forEach((listener) => listener());
+}
+
+// A browser with site data blocked throws on any access to localStorage. The decision
+// then lives in memory, for this visit: the banner still works and the page still loads.
+let memoryConsent: string | null = null;
+
+function readStoredConsent(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? memoryConsent;
+  } catch {
+    return memoryConsent;
+  }
+}
+
+function storeConsent(value: string | null) {
+  memoryConsent = value;
+  try {
+    if (value === null) localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, value);
+  } catch {
+    // kept in memory only
+  }
+}
+
 function getConsentSnapshot(): boolean | null {
-  const stored = localStorage.getItem("cookie_consent");
+  const stored = readStoredConsent();
   return stored === "true" ? true : stored === "false" ? false : null;
 }
 
 function getServerConsentSnapshot(): boolean | null {
   return null;
+}
+
+/** Loads Google Tag Manager, once. Called only after the visitor has agreed. */
+function injectGTM() {
+  if (document.getElementById(GTM_SCRIPT_ID)) return;
+
+  const scope = window as typeof window & { dataLayer?: unknown[] };
+  scope.dataLayer = scope.dataLayer ?? [];
+  scope.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+
+  const script = document.createElement("script");
+  script.id = GTM_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(script);
+}
+
+/** Deletes the cookies Google Analytics has set, on the host and its parent domains. */
+function removeAnalyticsCookies() {
+  for (const name of analyticsCookieNames(document.cookie)) {
+    for (const domain of cookieDomains(location.hostname)) {
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+    }
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+  }
 }
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
@@ -44,22 +102,34 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     getServerConsentSnapshot,
   );
 
+  // analytics load only with a consent: given now, or stored on an earlier visit
+  useEffect(() => {
+    if (consent === true) injectGTM();
+  }, [consent]);
+
   const setConsent = (value: boolean) => {
-    localStorage.setItem("cookie_consent", String(value));
-    consentListeners.forEach((listener) => listener());
-    // updateHtmlConsentAttribute(value);
-    if (value === true) injectGTM();
-    console.log(value);
+    storeConsent(String(value));
+    notifyConsentListeners();
+  };
+
+  const resetConsent = () => {
+    storeConsent(null);
+    removeAnalyticsCookies();
+    // a script that has run cannot be unloaded: start the page anew without it
+    if (document.getElementById(GTM_SCRIPT_ID)) {
+      location.reload();
+      return;
+    }
+    notifyConsentListeners();
   };
 
   return (
-    <CookieConsentContext value={{ consent, setConsent }}>
+    <CookieConsentContext value={{ consent, setConsent, resetConsent }}>
       {children}
     </CookieConsentContext>
   );
 }
 
-// Hook
 export function useCookieConsent() {
   const context = useContext(CookieConsentContext);
   if (!context)
@@ -67,47 +137,4 @@ export function useCookieConsent() {
       "useCookieConsent must be used within a CookieConsentProvider",
     );
   return context;
-}
-
-// helper: dynamicznie wstrzykuje GTM
-export function injectGTM() {
-  if (document.getElementById("gtm-script")) return; // unikamy duplikatu
-
-  const script = document.createElement("script");
-  script.id = "gtm-script";
-  script.async = true;
-  script.innerHTML = `
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KP7FHG3C');
-  `;
-  document.head.appendChild(script);
-
-  // noscript fallback
-  const noscript = document.createElement("noscript");
-  noscript.innerHTML = `
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KP7FHG3C"
-height="0" width="0" style="display:none;visibility:hidden"></iframe>
-  `;
-  document.body.prepend(noscript);
-}
-
-export function updateHtmlConsentAttribute(consent: boolean | null) {
-  if (typeof document === "undefined") return;
-
-  if (consent === true) {
-    document.documentElement.setAttribute(
-      "data-google-analytics-opt-out",
-      "false",
-    );
-  } else if (consent === false) {
-    document.documentElement.setAttribute(
-      "data-google-analytics-opt-out",
-      "true",
-    );
-  } else {
-    document.documentElement.setAttribute("data-google-analytics-opt-out", "");
-  }
 }

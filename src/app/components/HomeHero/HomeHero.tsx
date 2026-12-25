@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import { ButtonLink } from "@/components/Button/Button";
 import acquisition from "@/public/images/home/layer-pozyskanie.jpg";
 import processing from "@/public/images/home/layer-przetwarzanie.jpg";
@@ -16,6 +17,10 @@ const layers = [
 ];
 
 export function HomeHero() {
+  // The background of the hero is set in CSS, where the browser finds it only
+  // after the stylesheet: ask for it early.
+  preload("/images/backgrounds/bg-home.webp", { as: "image" });
+
   return (
     <section className={styles.hero} data-hero="">
       <div className={styles.hero__art} aria-hidden="true" />
@@ -43,6 +48,10 @@ export function HomeHero() {
         <div className={styles.hero__stage} aria-hidden="true">
           <div className={styles.hero__stack}>
             {layers.map((layer, index) => {
+              // The bottom layer shows the most of its picture (the others cover
+              // one another): on a wide screen it is the largest picture of the
+              // first view, so it loads first. The top layer is in view at once too.
+              const isLargest = index === 0;
               const isTop = index === layers.length - 1;
               return (
                 <div
@@ -50,15 +59,12 @@ export function HomeHero() {
                   className={styles.hero__layer}
                   style={{ "--i": index } as React.CSSProperties}
                 >
-                  {/* The top layer covers the most pixels: it is the LCP candidate.
-                      The layers under it are mostly hidden, so they must not compete with it. */}
                   <Image
                     src={layer.img}
                     alt=""
                     sizes="(max-width: 640px) 75vw, 440px"
-                    loading={isTop ? "eager" : "lazy"}
-                    preload={isTop}
-                    fetchPriority={isTop ? "high" : undefined}
+                    loading={isLargest || isTop ? "eager" : "lazy"}
+                    fetchPriority={isLargest ? "high" : undefined}
                   />
                   <span className={styles.hero__label}>{layer.label}</span>
                 </div>

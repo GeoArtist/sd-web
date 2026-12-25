@@ -23,7 +23,7 @@ function displayWidth({ width, height, full }: BlogImageProps) {
     : `min(100%, ${width}px, calc(50vh * ${width / height}))`;
 }
 
-export default function BlogImage(props: BlogImageProps) {
+export function BlogImage(props: BlogImageProps) {
   const { src, alt, width, height, full = false } = props;
 
   return (

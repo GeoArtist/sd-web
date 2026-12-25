@@ -12,7 +12,7 @@ type BlogCardProps = {
   index: number;
 };
 
-export default function BlogCard({ post, index }: BlogCardProps) {
+export function BlogCard({ post, index }: BlogCardProps) {
   const href = `/blog/${post.slug}`;
 
   return (

@@ -54,6 +54,14 @@
     }
 }
 
+// the gap between two runs of page numbers
+.pagination__gap {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2rem;
+    color: var(--clr-muted);
+}
+
 .pagination__disabled a {
     opacity: 0.3;
     pointer-events: none;

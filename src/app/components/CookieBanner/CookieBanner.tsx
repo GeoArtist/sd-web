@@ -1,42 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import styles from "./CookieBanner.module.scss";
 import { Button } from "@/components/Button/Button";
 import { useCookieConsent } from "@/contexts/CookieConsentContext";
-import { injectGTM } from "@/contexts/CookieConsentContext";
 
-// CookieBanner component
+/** Asks for the consent to analytics cookies; hidden once the visitor has decided. */
 export function CookieBanner() {
   const { consent, setConsent } = useCookieConsent();
-  useEffect(() => {
-    if (consent === true) {
-      injectGTM(); // inject GTM only if consent exists
-    }
-  }, [consent]);
 
-  // Do not render the banner if loading or consent is already given
-  if (consent !== null) return null; // already accepted or rejected
+  if (consent !== null) return null;
   return (
-    <div className={styles.cookieBanner}>
+    <div
+      className={styles.cookieBanner}
+      role="region"
+      aria-label="Zgoda na pliki cookies"
+    >
       <div className={styles.cookieBanner__wrapper}>
         <div className={styles.cookieBanner__text}>
           <p className={styles.cookieBanner__title}>Pliki cookies</p>
           <p>
-            Serwis wykorzystuje pliki cookies. Korzystając ze strony wyrażasz
-            zgodę na ich wykorzystywanie.
+            Za Twoją zgodą używamy plików cookies do analizy ruchu na stronie.
+            Możesz je zaakceptować lub odrzucić.
           </p>
           <p>
             Więcej informacji znajdziesz w naszej{" "}
             <Link href="/regulaminy/polityka-prywatnosci">
               polityce prywatności
             </Link>{" "}
-            i{" "}
-            <Link href="/regulaminy/polityka-cookies">
-              polityce plików cookie
-            </Link>
-            .
+            i <Link href="/regulaminy/polityka-cookies">polityce cookies</Link>.
           </p>
         </div>
 

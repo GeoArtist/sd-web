@@ -7,12 +7,12 @@ import python from "@/public/logos/certificates/python_institute_logo.svg";
 import styles from "./CertificatesImage.module.scss";
 
 const certificates = [
-  { href: "https://www.gov.pl/web/gugik", logo: gugik, alt: "gugik logo" },
-  { href: "https://www.safe.com/", logo: fme, alt: "fme logo" },
+  { href: "https://www.gov.pl/web/gugik", logo: gugik, alt: "GUGiK" },
+  { href: "https://www.safe.com/", logo: fme, alt: "FME (Safe Software)" },
   {
     href: "https://pythoninstitute.org",
     logo: python,
-    alt: "python institute logo",
+    alt: "Python Institute",
   },
 ];
 

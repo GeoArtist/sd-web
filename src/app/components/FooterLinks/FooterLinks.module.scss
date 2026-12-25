@@ -10,7 +10,7 @@
     gap: 1rem 2rem;
     padding-inline: clamp(0rem, 5cqi - 5rem, 4rem);
 
-    & a {
+    & :is(a, button) {
         border-radius: 0.25rem;
 
         @include ui.focus-ring(3px);
@@ -47,13 +47,20 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 1.5rem;
-    // the clock of the travelling colours runs all the time: stopped on leaving,
-    // it would make the colours jump while the label and its line are still going out
-    @include ui.flow-clock(3s);
+    // the clock of the travelling colours runs while the links are in use; at rest it
+    // is paused, not removed, so the colours do not jump while a label and its line
+    // are still going out
+    @include ui.flow-clock(3s, paused);
 
     // Like the menu of the top bar: on hover a line of the travelling gradient draws
     // itself under the label, and the label takes the same colours in step with it.
-    & a {
+    // "Ustawienia cookies" is a button with the look of the links
+    & button {
+        border: 0;
+        font: inherit;
+    }
+
+    & :is(a, button) {
         position: relative;
         padding-block: 0.4rem;
         @include ui.wipe-text(var(--_ink, var(--clr-muted)));

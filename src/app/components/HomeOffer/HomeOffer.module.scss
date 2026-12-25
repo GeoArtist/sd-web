@@ -28,12 +28,7 @@
 }
 
 .offer__heading {
-    @include ui.heading;
-    // gradient text, as the titles of the subpages; the box hugs the words so the
-    // gradient runs through them, with room for descenders
-    @include ui.brand-text;
-    inline-size: fit-content;
-    padding-block-end: 0.12em;
+    @include ui.section-title;
     @include ui.reveal;
     margin-block-end: clamp(2rem, 4cqi, 3.5rem);
 }
@@ -87,11 +82,15 @@
     }
 }
 
+// MaskIcon: cyan at rest, the pink comes in on hover / keyboard focus of the tile.
 .tile__icon {
-    inline-size: 3.75em;
-    block-size: 3.75em;
-    object-fit: contain;
-    transition: translate 0.3s ease;
+    transition:
+        background-size 0.45s ease,
+        translate 0.3s ease;
+
+    .tile:is(:hover, :has(:focus-visible)) & {
+        --icon-spread: 100%;
+    }
 
     @include ui.motion-ok {
         .tile:hover & {

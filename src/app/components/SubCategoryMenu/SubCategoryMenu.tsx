@@ -29,7 +29,7 @@ export function SubCategoryMenu({
         aria-controls={listId}
         onClick={onToggle}
       >
-        {category.name.replace("-", " ")}
+        {category.name}
       </button>
       <ul id={listId} className={styles.services} inert={!open}>
         {category.subcategories.map((service) => {
