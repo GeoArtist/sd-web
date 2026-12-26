@@ -41,7 +41,7 @@ Między zapytaniami model nie przechowuje niczego. Dokumentacja Claude Code mów
 
 Dlatego kontekst to w praktyce **pamięć robocza** modelu. Czego w nim nie ma, tego model nie wie. A to, co w nim jest, kosztuje przy każdym pytaniu.
 
-![grafika ilustracyjna: cztery warstwy pamięci modelu AI - wagi modelu z wiedzą z treningu, okno kontekstu jako pamięć robocza, cache jako pamięć krótkotrwała na 5 minut lub godzinę oraz pliki pamięci trwałej CLAUDE.md, MEMORY.md i handoff - wizualizacja poglądowa](/images/blog/images/21/ai-memory-layers.jpg "full")
+![grafika ilustracyjna: cztery warstwy pamięci modelu AI - wagi modelu z wiedzą z treningu, okno kontekstu jako pamięć robocza, cache jako pamięć krótkotrwała na 5 minut lub godzinę oraz pliki pamięci trwałej CLAUDE.md, MEMORY.md i handoff - wizualizacja poglądowa](/images/blog/images/21/ai-memory-layers.jpg "full invert")
 ________________________________________
 
 ### 📏 Jak duże jest okno kontekstu?
@@ -70,7 +70,7 @@ Na starcie trafiają więc do okna tylko nazwy i opisy, a pełna treść dopiero
 
 Aktualne zajęcie okna pokazuje komenda **`/context`**: kolorowa siatka z podziałem na kategorie i podpowiedzi, co zajmuje najwięcej miejsca.
 
-![schemat okna kontekstu w Claude Code: na starcie prompt systemowy, CLAUDE.md, pamięć MEMORY.md, nazwy narzędzi MCP i opisy skilli, w trakcie pracy wiadomości, odpowiedzi, przeczytane pliki, wyniki narzędzi i podsumowania subagentów, a obok elementy doczytywane na żądanie: pełne opisy narzędzi MCP, treść skilla i CLAUDE.md z podfolderów - wizualizacja poglądowa, proporcje są przykładowe](/images/blog/images/21/ai-context-composition.jpg "full")
+![schemat okna kontekstu w Claude Code: na starcie prompt systemowy, CLAUDE.md, pamięć MEMORY.md, nazwy narzędzi MCP i opisy skilli, w trakcie pracy wiadomości, odpowiedzi, przeczytane pliki, wyniki narzędzi i podsumowania subagentów, a obok elementy doczytywane na żądanie: pełne opisy narzędzi MCP, treść skilla i CLAUDE.md z podfolderów - wizualizacja poglądowa, proporcje są przykładowe](/images/blog/images/21/ai-context-composition.jpg "full invert")
 ________________________________________
 
 ### 💸 Kontekst kosztuje: tokeny, ceny i limity
@@ -104,7 +104,7 @@ Prompt caching to mechanizm po stronie dostawcy, który sprawia, że wysyłanie 
 
 Pamiętaj: cache obniża cenę, ale **nie zmniejsza kontekstu**. Tokeny czytane z cache nadal zajmują miejsce w oknie i nadal podlegają context rot. Cache jest też odizolowany: różne organizacje nigdy nie dzielą cache, a w API Claude osobny cache ma też każdy workspace.
 
-![schemat czterech kolejnych zapytań w rozmowie: każde zawiera poprzednie plus nową wymianę na końcu; w drugim i trzecim zapytaniu wcześniejsza część jest czytana z cache, a przetwarzana od zera tylko nowa; w czwartym zmiana modelu powoduje, że całe zapytanie jest przetwarzane i zapisywane od nowa - wizualizacja poglądowa](/images/blog/images/21/ai-prompt-cache-requests.jpg "full")
+![schemat czterech kolejnych zapytań w rozmowie: każde zawiera poprzednie plus nową wymianę na końcu; w drugim i trzecim zapytaniu wcześniejsza część jest czytana z cache, a przetwarzana od zera tylko nowa; w czwartym zmiana modelu powoduje, że całe zapytanie jest przetwarzane i zapisywane od nowa - wizualizacja poglądowa](/images/blog/images/21/ai-prompt-cache-requests.jpg "full invert")
 ________________________________________
 
 ### 🔄 Kiedy wszystko wczytuje się od nowa, a kiedy z cache?
@@ -132,7 +132,7 @@ To najważniejsza część wpisu, jeśli chcesz oszczędzać. Wymienione niżej 
 
 Wniosek z dokumentacji: model i poziom wysiłku wybierz na początku sesji, a nie w połowie zadania.
 
-![zestawienie w dwóch kolumnach: po lewej sytuacje, w których Claude Code wczytuje całą rozmowę od nowa (zmiana modelu, zmiana effort w starszych modelach, tryb fast, kompakcja, /clear, przerwa dłuższa niż czas życia cache, zmiana serwerów MCP bez tool search, aktualizacja Claude Code), po prawej sytuacje, w których korzysta z cache (kolejna wiadomość, edycja plików i CLAUDE.md, tryb uprawnień, skills i komendy, /rewind, subagenci) - wizualizacja poglądowa](/images/blog/images/21/ai-cache-reset-vs-reuse.jpg "full")
+![zestawienie w dwóch kolumnach: po lewej sytuacje, w których Claude Code wczytuje całą rozmowę od nowa (zmiana modelu, zmiana effort w starszych modelach, tryb fast, kompakcja, /clear, przerwa dłuższa niż czas życia cache, zmiana serwerów MCP bez tool search, aktualizacja Claude Code), po prawej sytuacje, w których korzysta z cache (kolejna wiadomość, edycja plików i CLAUDE.md, tryb uprawnień, skills i komendy, /rewind, subagenci) - wizualizacja poglądowa](/images/blog/images/21/ai-cache-reset-vs-reuse.jpg "full invert")
 ________________________________________
 
 ### 🧹 Zarządzanie kontekstem: /context, /compact, /clear, /rewind
@@ -163,7 +163,7 @@ Przewaga nad **`/compact`**: streszczenie powstaje świadomie, w jednym przebieg
 
 **Polecamy:** jeśli chcesz wypróbować tę metodę u siebie, zacznij od [handoff-skill](https://github.com/simplybychris/handoff-skill). Jego autorem jest Krzysztof Bohaczyk. To gotowy skill do Claude Code na licencji MIT z dwiema komendami: **`/handoff`** zapisuje notatkę z sesji (podsumowanie, decyzje, stan prac, następny krok i czego nie robić), a **`/pickup`** w nowej sesji czyta tylko najnowszą notatkę i sprawdza ją ze stanem projektu. Instalacja to skopiowanie skilla i dwóch komend do katalogu `~/.claude`, po czym działają w każdym projekcie.
 
-![porównanie czterech sposobów: /compact streszcza rozmowę w tej samej sesji, /clear zaczyna od pustego okna, /rewind cofa rozmowę do wcześniejszego punktu z cache, a handoff z pickup zapisuje krótki plik i zaczyna nową sesję tylko od niego; przy każdym kiedy używać i co z cache - wizualizacja poglądowa](/images/blog/images/21/ai-compact-clear-rewind-handoff.jpg "full")
+![porównanie czterech sposobów: /compact streszcza rozmowę w tej samej sesji, /clear zaczyna od pustego okna, /rewind cofa rozmowę do wcześniejszego punktu z cache, a handoff z pickup zapisuje krótki plik i zaczyna nową sesję tylko od niego; przy każdym kiedy używać i co z cache - wizualizacja poglądowa](/images/blog/images/21/ai-compact-clear-rewind-handoff.jpg "full invert")
 ________________________________________
 
 ### 💾 Pamięć trwała: CLAUDE.md, pamięć automatyczna i pamięć w aplikacji

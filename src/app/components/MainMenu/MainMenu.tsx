@@ -43,7 +43,9 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
             >
               {link.label}
             </Link>
-            {variant && <OfferDropdown variant={variant} />}
+            {variant && (
+              <OfferDropdown variant={variant} onNavigate={onNavigate} />
+            )}
           </li>
         );
       })}

@@ -12,10 +12,15 @@ import styles from "./OfferDropdown.module.scss";
 type OfferDropdownProps = {
   /** dropdown = opens under the link of the wide bar; list = always shown (mobile panel). */
   variant?: "dropdown" | "list";
+  /** Called when a category is chosen, also the one already open (the mobile menu closes). */
+  onNavigate?: () => void;
 };
 
 /** The categories of the offer, under the "Oferta" link of the main menu. */
-export function OfferDropdown({ variant = "dropdown" }: OfferDropdownProps) {
+export function OfferDropdown({
+  variant = "dropdown",
+  onNavigate,
+}: OfferDropdownProps) {
   const currentPath = useCurrentPath();
 
   return (
@@ -28,6 +33,7 @@ export function OfferDropdown({ variant = "dropdown" }: OfferDropdownProps) {
             <Link
               href={href}
               className={inCategory ? styles.active : ""}
+              onClick={onNavigate}
               aria-current={
                 currentPath === href ? "page" : inCategory ? "true" : undefined
               }

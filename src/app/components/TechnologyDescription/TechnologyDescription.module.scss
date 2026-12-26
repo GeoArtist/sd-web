@@ -31,6 +31,9 @@
 
 .group__title {
     @include ui.card-title;
+    // larger than the title of an ordinary card: the panel holds little else, and
+    // the title names the whole strip of logos (cqi: the width of the panel)
+    font-size: clamp(1.4rem, 1rem + 2cqi, 2rem);
     justify-self: center;
     margin-inline: clamp(1rem, 4cqi, 1.75rem);
     text-align: center;

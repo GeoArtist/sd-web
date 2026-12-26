@@ -56,6 +56,7 @@ export function ImageZoom({
       type="button"
       className={`${styles.trigger} ${className}`}
       style={style}
+      data-invert={source.invert ? "" : undefined}
       aria-label={
         source.alt ? `Powiększ obraz: ${source.alt}` : "Powiększ obraz"
       }

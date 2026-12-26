@@ -24,21 +24,45 @@ const transporter = nodemailer.createTransport({
   socketTimeout: 20_000,
 });
 
-// Limits against flooding the mailbox: per sender address, and for the whole site
-// (the address comes from a header that a client can forge when no proxy sets it).
+// Limits against flooding the mailbox: per sender address, and for the whole site.
+// The second one also holds when the first is bypassed: by a sender with many
+// addresses, or by a forged header on a server without a proxy (see senderAddress).
 const allowSender = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
 const allowSite = createRateLimiter({ limit: 40, windowMs: 60 * 60_000 });
+
+// Refusals are worth a look in the server log, but a flood of them must not fill it
+// (the limiter is used as a throttle of the log line).
+const mayLog = createRateLimiter({ limit: 1, windowMs: 10 * 60_000 });
+
+function logOnce(reason: string) {
+  // never the content of the form: no personal data in the log
+  if (mayLog(reason)) console.warn(`Contact form: ${reason}`);
+}
 
 const SENT: EmailResponse = {
   status: 200,
   message: "Wiadomość wysłana pomyślnie",
 };
 
-/** Address of the sender: the one a proxy reports, when there is a proxy. */
+/**
+ * Address of the sender: the last entry of X-Forwarded-For. That is the address the
+ * nearest proxy saw; the entries before it, and X-Real-IP on a host that does not
+ * set it, are whatever the client chose to send.
+ *
+ * Vercel overwrites the header with the address of the client, so there it is one
+ * trusted entry. Elsewhere it can be trusted only behind exactly one reverse proxy
+ * that sets it: see README, "Deployment".
+ */
 async function senderAddress(): Promise<string> {
-  const requestHeaders = await headers();
-  const forwardedFor = requestHeaders.get("x-forwarded-for")?.split(",")[0];
-  return requestHeaders.get("x-real-ip") ?? forwardedFor?.trim() ?? "unknown";
+  const forwardedFor = (await headers()).get("x-forwarded-for");
+  return forwardedFor?.split(",").at(-1)?.trim() || "unknown";
+}
+
+function tooManyMessages(): EmailResponse {
+  return {
+    status: 429,
+    message: `Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na ${company.email}.`,
+  };
 }
 
 // A server action is a public endpoint: the payload may not come from our form, so it is validated here again
@@ -49,13 +73,19 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
   }
   // The honeypot field is hidden from people: only a bot fills it in. It gets the
   // answer of a sent message and learns nothing.
-  if (parsed.data.website) return SENT;
+  if (parsed.data.sd_confirm) {
+    logOnce("a message was dropped: the hidden field was filled in");
+    return SENT;
+  }
 
-  if (!allowSender(await senderAddress()) || !allowSite("site")) {
-    return {
-      status: 429,
-      message: `Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na ${company.email}.`,
-    };
+  if (!allowSender(await senderAddress())) {
+    return tooManyMessages();
+  }
+  if (!allowSite("site")) {
+    logOnce(
+      "the limit of the whole site is used up: the form refuses everyone",
+    );
+    return tooManyMessages();
   }
 
   const mail = buildContactMail(parsed.data, new Date());

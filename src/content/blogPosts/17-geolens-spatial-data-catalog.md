@@ -36,7 +36,7 @@ Składa się z trzech części:
 
 Projekt jest na licencji Apache 2.0, nie wysyła telemetrii i działa w Docker Compose. Pierwsza wersja 1.0.0 wyszła 3 maja 2026 r., a od tego czasu wydań było ponad sześćdziesiąt.
 
-![schemat w trzech kolumnach: źródła danych (pliki, tabele PostGIS, usługi, katalogi STAC), GeoLens (katalog, kreator map, otwarte API) i odbiorcy (przeglądarka, programy GIS, kod, agenci AI) - wizualizacja poglądowa](/images/blog/images/17/geolens-architecture-diagram.jpg "full")
+![schemat w trzech kolumnach: źródła danych (pliki, tabele PostGIS, usługi, katalogi STAC), GeoLens (katalog, kreator map, otwarte API) i odbiorcy (przeglądarka, programy GIS, kod, agenci AI) - wizualizacja poglądowa](/images/blog/images/17/geolens-architecture-diagram.jpg "full invert")
 ________________________________________
 
 ### 📥 Skąd bierze dane

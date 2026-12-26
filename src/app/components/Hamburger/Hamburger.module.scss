@@ -8,6 +8,9 @@
     }
 
     inline-size: 3rem;
+    // 1rem from the edge of the window, whatever the padding of the bar: over the
+    // menu panel, which opens flush with that edge
+    margin-inline-end: calc(1rem - var(--topbar-pad, 1rem));
     border: 0;
     border-radius: 0.5rem;
     background: none;

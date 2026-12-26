@@ -14,7 +14,9 @@ import { BlogImageSizes } from "@/types/blogPost";
 export function createBlogMdxComponents(images: BlogImageSizes): MDXComponents {
   return {
     // Local images go through next/image with build-time dimensions
-    // The Markdown title doubles as a size hint: `![alt](src "full")` lifts the height cap
+    // The Markdown title holds display hints, separated by spaces:
+    // `![alt](src "full")` lifts the height cap, `"invert"` shows a light diagram
+    // or table in dark colours (see BlogImage)
     img: ({ src, alt, ...props }) => {
       const size = typeof src === "string" ? images[src] : undefined;
       if (!size) {
@@ -27,11 +29,13 @@ export function createBlogMdxComponents(images: BlogImageSizes): MDXComponents {
           </ImageZoom>
         );
       }
+      const hints = String(props.title ?? "").split(/\s+/);
       return (
         <BlogImage
           src={src as string}
           alt={alt ?? ""}
-          full={props.title === "full"}
+          full={hints.includes("full")}
+          invert={hints.includes("invert")}
           {...size}
         />
       );

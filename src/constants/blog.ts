@@ -1,4 +1,5 @@
-export const POSTS_PER_PAGE = 8;
+// a multiple of three: the list has three columns on a wide screen
+export const POSTS_PER_PAGE = 9;
 
 // Every list page, including the first, is prerendered under /blog/strona/<n>; /blog redirects to page 1
 export function blogPageHref(page: number): string {

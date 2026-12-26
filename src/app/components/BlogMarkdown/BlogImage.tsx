@@ -10,6 +10,8 @@ type BlogImageProps = {
   height: number;
   /** Skip the 50vh height cap. */
   full?: boolean;
+  /** A dark-on-light diagram or table: shown with inverted lightness, to suit the dark page. */
+  invert?: boolean;
 };
 
 /**
@@ -24,7 +26,7 @@ function displayWidth({ width, height, full }: BlogImageProps) {
 }
 
 export function BlogImage(props: BlogImageProps) {
-  const { src, alt, width, height, full = false } = props;
+  const { src, alt, width, height, full = false, invert = false } = props;
 
   return (
     <ImageZoom
@@ -32,6 +34,7 @@ export function BlogImage(props: BlogImageProps) {
       alt={alt}
       width={width}
       height={height}
+      invert={invert}
       className={styles.zoom}
       watchArrival
       style={{ width: displayWidth(props) }}

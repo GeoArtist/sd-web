@@ -23,6 +23,26 @@ describe("createRateLimiter", () => {
     expect(isAllowed("a", 1000)).toBe(true);
   });
 
+  test("refuses a new key when the memory is full of keys in use", () => {
+    const isAllowed = createRateLimiter({
+      limit: 1,
+      windowMs: 1000,
+      maxKeys: 2,
+    });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("b", 0)).toBe(true);
+    expect(isAllowed("c", 1)).toBe(false);
+    // "a" and "b" went quiet: there is room again
+    expect(isAllowed("c", 1000)).toBe(true);
+  });
+
+  test("treats keys that differ only past the length limit as one", () => {
+    const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
+    const long = "x".repeat(100);
+    expect(isAllowed(`${long}a`, 0)).toBe(true);
+    expect(isAllowed(`${long}b`, 1)).toBe(false);
+  });
+
   test("a refused call does not extend the block", () => {
     const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
     expect(isAllowed("a", 0)).toBe(true);

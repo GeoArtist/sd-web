@@ -6,6 +6,8 @@ export type ZoomSource = {
   alt: string;
   width?: number;
   height?: number;
+  /** A dark-on-light diagram: shown with inverted lightness, in the page and enlarged. */
+  invert?: boolean;
 };
 
 const ZOOM_EVENT = "sd:image-zoom";

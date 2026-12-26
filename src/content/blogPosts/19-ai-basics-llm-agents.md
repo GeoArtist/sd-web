@@ -48,7 +48,7 @@ Kilka pojęć, które od razu się z tym wiążą:
 Do dalszej lektury wystarczy zapamiętać, że **sam model niczego nie uruchamia**. Nie otworzy pliku, nie wyśle maila i nie pamięta poprzedniej rozmowy. Dostaje tekst i oddaje tekst. Wszystko, co wygląda jak „działanie”, robi program wokół modelu.
 
 
-![najpierw zdanie „Geodeta mierzy działkę” podzielone na siedem tokenów, potem pasek okna kontekstu podzielony na prompt systemowy, instrukcje projektu, opisy narzędzi i skills, historię rozmowy, wyniki narzędzi i wolne miejsce - wizualizacja poglądowa, podział i proporcje są przykładowe](/images/blog/images/19/ai-tokens-context-window.jpg "full")
+![najpierw zdanie „Geodeta mierzy działkę” podzielone na siedem tokenów, potem pasek okna kontekstu podzielony na prompt systemowy, instrukcje projektu, opisy narzędzi i skills, historię rozmowy, wyniki narzędzi i wolne miejsce - wizualizacja poglądowa, podział i proporcje są przykładowe](/images/blog/images/19/ai-tokens-context-window.jpg "full invert")
 ________________________________________
 
 ### 💬 Czat i agent
@@ -62,7 +62,7 @@ Anthropic dzieli takie systemy na dwie grupy:
 
 Granica między czatem a agentem dziś się zaciera, bo aplikacje czatowe też potrafią szukać w sieci czy uruchamiać kod. Różnica jest w tym, kto prowadzi: w czacie Ty robisz kolejny krok, w agencie robi go model.
 
-![porównanie: w czacie pytanie idzie do modelu, a odpowiedź tekstem wraca do użytkownika, który sam ją wykonuje; w agencie cel trafia do pętli w harnessie, gdzie model wywołuje narzędzie, wynik wraca do kontekstu i pętla powtarza się aż do gotowych zmian z raportem - wizualizacja poglądowa](/images/blog/images/19/ai-chat-vs-agent-loop.jpg "full")
+![porównanie: w czacie pytanie idzie do modelu, a odpowiedź tekstem wraca do użytkownika, który sam ją wykonuje; w agencie cel trafia do pętli w harnessie, gdzie model wywołuje narzędzie, wynik wraca do kontekstu i pętla powtarza się aż do gotowych zmian z raportem - wizualizacja poglądowa](/images/blog/images/19/ai-chat-vs-agent-loop.jpg "full invert")
 ________________________________________
 
 ### 🛠️ Harness, czyli program wokół modelu
@@ -71,7 +71,7 @@ Skoro model tylko generuje tekst, ktoś musi zamienić ten tekst w działania. R
 - pilnuje **uprawnień**: pyta Cię o zgodę, zanim agent usunie plik albo uruchomi polecenie,
 - zarządza oknem kontekstu: dokłada instrukcje projektu, a gdy okno się zapełnia, streszcza starszą część rozmowy.
 
-![schemat trzech warstw: w środku model LLM, który tylko przewiduje kolejne tokeny, wokół niego harness z oknem kontekstu, instrukcjami projektu i uprawnieniami, na zewnątrz aplikacja (czat, terminal, edytor); po prawej rozszerzenia podłączane do harnessu: narzędzia, serwery MCP, skills, hooki i subagenci, razem tworzące plugin - wizualizacja poglądowa](/images/blog/images/19/ai-layers-model-harness-app.jpg "full")
+![schemat trzech warstw: w środku model LLM, który tylko przewiduje kolejne tokeny, wokół niego harness z oknem kontekstu, instrukcjami projektu i uprawnieniami, na zewnątrz aplikacja (czat, terminal, edytor); po prawej rozszerzenia podłączane do harnessu: narzędzia, serwery MCP, skills, hooki i subagenci, razem tworzące plugin - wizualizacja poglądowa](/images/blog/images/19/ai-layers-model-harness-app.jpg "full invert")
 
 Dobry przykład to Claude Code. Jego dokumentacja mówi wprost: Claude Code to harness, a Claude to model w środku. Anthropic udostępnia ten sam harness programistom jako Claude Agent SDK. Inne znane harnessy to Codex CLI od OpenAI, Gemini CLI od Google, Cursor i GitHub Copilot.
 
@@ -99,7 +99,7 @@ Harness można rozbudować. Tu pada najwięcej podobnie brzmiących nazw. Rozsze
 
 Najprościej zapamiętać tak: **skill to wiedza, którą model sięga, kiedy uzna za stosowne. Hook to automat, który działa zawsze. Plugin tylko pakuje to wszystko razem.** Pamiętaj też, że plugin i serwer MCP uruchamiają kod z Twoimi uprawnieniami, więc instaluj je tylko ze źródeł, którym ufasz.
 
-![tabela: narzędzie, serwer MCP, skill, hook, subagent, komenda, AGENTS.md i plugin - czym są, kto decyduje o ich użyciu (model, harness zawsze albo użytkownik) i przykład dla każdego - zestawienie na podstawie dokumentacji, stan z 30 listopada 2026 r.](/images/blog/images/19/ai-agent-extensions-table.jpg "full")
+![tabela: narzędzie, serwer MCP, skill, hook, subagent, komenda, AGENTS.md i plugin - czym są, kto decyduje o ich użyciu (model, harness zawsze albo użytkownik) i przykład dla każdego - zestawienie na podstawie dokumentacji, stan z 30 listopada 2026 r.](/images/blog/images/19/ai-agent-extensions-table.jpg "full invert")
 ________________________________________
 
 ### 🔌 Protokoły: MCP, ACP i A2A
@@ -124,7 +124,7 @@ Protokoły się uzupełniają: zakładając sesję przez ACP, edytor może poda�
 - **Bezpieczniejsze logowanie** - zaostrzono zasady autoryzacji, czyli sprawdzania, kto i z jakimi uprawnieniami łączy się z serwerem.
 
 
-![schemat: w środku agent (harness i model); po lewej edytor połączony z nim przez ACP, po prawej inny agent połączony przez A2A, na dole pliki, bazy, QGIS, GitHub i usługi połączone przez MCP, a na górze repozytorium z AGENTS.md i skills, które agent wczytuje jako pliki, bez protokołu - wizualizacja poglądowa, stan z 30 listopada 2026 r.](/images/blog/images/19/ai-protocols-mcp-acp-a2a.jpg "full")
+![schemat: w środku agent (harness i model); po lewej edytor połączony z nim przez ACP, po prawej inny agent połączony przez A2A, na dole pliki, bazy, QGIS, GitHub i usługi połączone przez MCP, a na górze repozytorium z AGENTS.md i skills, które agent wczytuje jako pliki, bez protokołu - wizualizacja poglądowa, stan z 30 listopada 2026 r.](/images/blog/images/19/ai-protocols-mcp-acp-a2a.jpg "full invert")
 ________________________________________
 
 ### 📚 Inne pojęcia, które warto znać
@@ -157,7 +157,7 @@ Ułóżmy te pojęcia w jedną scenę. Otwierasz edytor i prosisz agenta o popra
 
 Agent działa w edytorze dzięki ACP albo dzięki wtyczce producenta, a skills, hooki i serwer MCP mogły trafić do Ciebie razem, w jednym pluginie.
 
-![ściągawka w czterech kolumnach: fundament (LLM, token, okno kontekstu, prompt, halucynacja, provider i API, ANI/AGI/ASI), jak z tego korzystasz (czat, agent, harness, CLI i IDE, workflow, second brain), rozszerzenia (narzędzie, serwer MCP, skill, hook, subagent, AGENTS.md, plugin) oraz protokoły i bezpieczeństwo (MCP, ACP, A2A, uprawnienia, sandbox, prompt injection)](/images/blog/images/19/ai-glossary-cheatsheet.jpg "full")
+![ściągawka w czterech kolumnach: fundament (LLM, token, okno kontekstu, prompt, halucynacja, provider i API, ANI/AGI/ASI), jak z tego korzystasz (czat, agent, harness, CLI i IDE, workflow, second brain), rozszerzenia (narzędzie, serwer MCP, skill, hook, subagent, AGENTS.md, plugin) oraz protokoły i bezpieczeństwo (MCP, ACP, A2A, uprawnienia, sandbox, prompt injection)](/images/blog/images/19/ai-glossary-cheatsheet.jpg "full invert")
 ________________________________________
 
 ### Podsumowanie 🎯

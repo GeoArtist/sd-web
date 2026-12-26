@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { onZoomRequest, ZoomSource } from "./zoomEvent";
 
@@ -28,6 +29,13 @@ export function Lightbox() {
     [],
   );
 
+  // The dialog lives in the root layout: without this, the Back button would change
+  // the page under a picture that stays open.
+  const pathname = usePathname();
+  useEffect(() => {
+    dialog.current?.close();
+  }, [pathname]);
+
   const src =
     source && (typeof source.src === "string" ? source.src : source.src.src);
 
@@ -54,7 +62,7 @@ export function Lightbox() {
             width={source.width}
             height={source.height}
             sizes="96vw"
-            className={styles.lightbox__image}
+            className={`${styles.lightbox__image} ${source.invert ? styles.inverted : ""}`}
             // An explicit size, as large as the viewport allows. The natural size
             // would not do: the optimizer never upscales, so on a HiDPI screen the
             // largest srcset candidate is smaller than declared and the picture shrinks.

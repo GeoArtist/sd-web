@@ -1,8 +1,14 @@
 // Cards share the rows of the list (see BlogCard): titles, images and summaries line up.
 .blogList {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: clamp(1rem, 2.5cqi, 2rem);
+    --gap: clamp(1rem, 2.5cqi, 2rem);
+    // At most three columns, however wide the page: a column is never narrower than
+    // a third of the list, and never narrower than 19rem.
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, max(19rem, (100% - 2 * var(--gap)) / 3)), 1fr)
+    );
+    gap: var(--gap);
 
     // While one card is pointed at, the others step back, slowly: the card just
     // left fades out while the next one lights up.

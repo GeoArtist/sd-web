@@ -30,8 +30,15 @@ const consentListeners = new Set<() => void>();
 
 function subscribeConsent(listener: () => void) {
   consentListeners.add(listener);
+  // a decision made or withdrawn in another tab (the event fires only there);
+  // key null = the whole storage was cleared
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) listener();
+  };
+  window.addEventListener("storage", onStorage);
   return () => {
     consentListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -41,11 +48,13 @@ function notifyConsentListeners() {
 
 // A browser with site data blocked throws on any access to localStorage. The decision
 // then lives in memory, for this visit: the banner still works and the page still loads.
+// Only then: with a working storage the copy in memory would outlive a consent
+// withdrawn in another tab.
 let memoryConsent: string | null = null;
 
 function readStoredConsent(): string | null {
   try {
-    return localStorage.getItem(STORAGE_KEY) ?? memoryConsent;
+    return localStorage.getItem(STORAGE_KEY);
   } catch {
     return memoryConsent;
   }
@@ -102,9 +111,16 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     getServerConsentSnapshot,
   );
 
-  // analytics load only with a consent: given now, or stored on an earlier visit
+  // Analytics load only with a consent: given now, or stored on an earlier visit.
+  // Without one (withdrawn here or in another tab) a script that has run cannot
+  // be unloaded: its cookies go and the page starts anew without it.
   useEffect(() => {
-    if (consent === true) injectGTM();
+    if (consent === true) {
+      injectGTM();
+    } else if (document.getElementById(GTM_SCRIPT_ID)) {
+      removeAnalyticsCookies();
+      location.reload();
+    }
   }, [consent]);
 
   const setConsent = (value: boolean) => {
@@ -115,11 +131,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const resetConsent = () => {
     storeConsent(null);
     removeAnalyticsCookies();
-    // a script that has run cannot be unloaded: start the page anew without it
-    if (document.getElementById(GTM_SCRIPT_ID)) {
-      location.reload();
-      return;
-    }
+    // the effect above reloads the page when the analytics script has run
     notifyConsentListeners();
   };
 

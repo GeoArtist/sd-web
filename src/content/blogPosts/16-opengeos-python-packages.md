@@ -24,7 +24,7 @@ thumbnailAlt: "otwarty notatnik z mapą otoczony pakietami oprogramowania miniat
 
 W tym wpisie omawiamy każdy z nich: do czego służy, jak go zainstalować, co potrafi w pracy analityka przestrzennego i czym różni się od QGIS. Trzy najważniejsze (leafmap, whitebox i segment-geospatial) przetestowaliśmy na danych GUGiK: zmierzyliśmy czasy WhiteboxTools względem GDAL i SAGA z QGIS oraz puściliśmy model SAM na ortofotomapie Kazimierza Dolnego.
 
-![piętnaście pakietów opengeos w czterech grupach: mapy w Jupyterze, teren i hydrologia, AI i obrazy, instalatory i dane - wizualizacja poglądowa](/images/blog/images/16/opengeos-packages-map.jpg "full")
+![piętnaście pakietów opengeos w czterech grupach: mapy w Jupyterze, teren i hydrologia, AI i obrazy, instalatory i dane - wizualizacja poglądowa](/images/blog/images/16/opengeos-packages-map.jpg "full invert")
 ________________________________________
 
 ### 🗺️ Mapy w Jupyterze: leafmap, geemap, anymap, mapwidget
@@ -61,7 +61,7 @@ Na NMT GUGiK 1 m z okolic Kazimierza Dolnego (wąwozy lessowe, idealny teren do 
 
 Pakiet whitebox najłatwiej porównać z QGIS, bo QGIS liczy teren narzędziami GDAL i SAGA. Zmierzyliśmy więc te same operacje w trzech silnikach (mediana z trzech uruchomień, Ryzen 7 5700X, Windows 11), na wycinku 4 na 4 km i 8 na 8 km:
 
-![wykres słupkowy z czasami cieniowania, spadków, wypełniania zagłębień i akumulacji spływu w WhiteboxTools, GDAL i SAGA dla NMT 4000 i 8000 pikseli - nasz pomiar](/images/blog/images/16/whitebox-benchmark.jpg "full")
+![wykres słupkowy z czasami cieniowania, spadków, wypełniania zagłębień i akumulacji spływu w WhiteboxTools, GDAL i SAGA dla NMT 4000 i 8000 pikseli - nasz pomiar](/images/blog/images/16/whitebox-benchmark.jpg "full invert")
 
 Co z tego wynika:
 - **Cieniowanie i spadki: GDAL i Whitebox na równi.** Przy 16 milionach komórek oba mieszczą się w pół sekundy, przy 64 milionach GDAL jest szybszy w cieniowaniu (0,9 s wobec 1,9 s), a w spadkach wynik jest identyczny (1,5 s). SAGA potrzebowała 4,3 s i 7,6 s.
@@ -101,7 +101,7 @@ ________________________________________
 ### 📈 Kto tego używa
 Liczby z 31 października 2026 r.:
 
-![dwa wykresy: pobrania z PyPI w ostatnim miesiącu i gwiazdki na GitHubie dla piętnastu pakietów opengeos - dane pypistats i GitHub](/images/blog/images/16/opengeos-popularity.jpg "full")
+![dwa wykresy: pobrania z PyPI w ostatnim miesiącu i gwiazdki na GitHubie dla piętnastu pakietów opengeos - dane pypistats i GitHub](/images/blog/images/16/opengeos-popularity.jpg "full invert")
 
 Rozkład jest wyraźny: geemap, whitebox, leafmap i whiteboxgui mają po kilkadziesiąt tysięcy pobrań miesięcznie (część to automaty CI i instalacje przez metapakiety, bo whiteboxgui jest zależnością leafmapa). Pakiety AI mają po kilka tysięcy pobrań, ale najwięcej gwiazdek, czyli zainteresowania. Reszta to narzędzia niszowe lub porzucone. Dla porównania: QGIS ma około 14 700 gwiazdek, a GeoLibre z tej samej organizacji 8300.
 ________________________________________

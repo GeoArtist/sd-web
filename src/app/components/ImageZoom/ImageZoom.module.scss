@@ -58,6 +58,14 @@ $magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     }
 }
 
+// A dark-on-light diagram or table on the dark page: lightness is inverted, and the
+// hues are turned back, so that colours keep their meaning (green stays green).
+// Not full inversion: white becomes a dark grey close to the page, not pure black.
+.trigger[data-invert] img,
+.inverted {
+    filter: invert(0.94) hue-rotate(180deg);
+}
+
 // `display` only while open: set unconditionally it would show the closed dialog.
 // Fills the viewport through `inset`, not 100vw: that would include the scrollbar of
 // the page and push the close button under it.

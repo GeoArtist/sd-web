@@ -42,8 +42,12 @@ export const contactFormSchema = z
     rodo_permission: z
       .boolean()
       .refine((data) => data === true, { message: "Zgoda jest wymagana" }),
-    /** Honeypot: hidden from people, so only a bot fills it in (see send_email). */
-    website: z.string().max(200).optional(),
+    /**
+     * Honeypot: hidden from people, so only a bot fills it in (see send_email).
+     * The name means nothing on purpose: browsers and password managers fill in
+     * fields they recognise ("website", "url", "company"), also hidden ones.
+     */
+    sd_confirm: z.string().max(200).optional(),
   })
   .refine((data) => data.telephone || data.email, {
     message: "Podaj adres e-mail lub numer telefonu",

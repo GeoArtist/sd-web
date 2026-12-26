@@ -96,8 +96,11 @@ describe("contactFormSchema", () => {
   });
 
   test("lets the honeypot field through, so the server can act on it", () => {
-    const result = contactFormSchema.safeParse({ ...valid, website: "spam" });
-    expect(result.data?.website).toBe("spam");
+    const result = contactFormSchema.safeParse({
+      ...valid,
+      sd_confirm: "spam",
+    });
+    expect(result.data?.sd_confirm).toBe("spam");
   });
 
   test("refuses a payload that is not a form", () => {

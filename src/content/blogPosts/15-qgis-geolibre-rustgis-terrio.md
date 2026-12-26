@@ -88,7 +88,7 @@ ________________________________________
 ### ⚡ Szybkość: nasz test GDAL kontra terrio
 Z czterech narzędzi tylko terrio da się uczciwie zmierzyć w taki sam sposób jak QGIS, bo QGIS do przetwarzania używa GDAL. Porównaliśmy więc **GDAL 3.9.3 z instalacji QGIS 3.40.2** (z PROJ 9.5.0) z **terrio 0.5.0** na komputerze z procesorem Ryzen 7 5700X (16 wątków), dyskiem SSD i Windows 11. GDAL dostał wielowątkowość (`-multi`, `NUM_THREADS=ALL_CPUS`), każde polecenie uruchomiliśmy trzy razy i wzięliśmy medianę. Dane: wycinek sceny Sentinel-2 nad Warszawą (2398 na 2339 pikseli, trzy pasma) z naszego testu we wpisie nr 14 oraz warstwa Natural Earth z granicami jednostek administracyjnych świata (4596 poligonów, 36 MB w Shapefile).
 
-![wykres słupkowy z czasami ośmiu operacji w GDAL i terrio: warp, konwersja do COG, konwersje Shapefile do GeoPackage i GeoParquet oraz info - nasz pomiar](/images/blog/images/15/gdal-vs-terrio-benchmark.jpg "full")
+![wykres słupkowy z czasami ośmiu operacji w GDAL i terrio: warp, konwersja do COG, konwersje Shapefile do GeoPackage i GeoParquet oraz info - nasz pomiar](/images/blog/images/15/gdal-vs-terrio-benchmark.jpg "full invert")
 
 Co z tego wynika:
 - **Rastry: terrio szybsze o 50-120 procent.** Warp do PL-1992 najbliższym sąsiadem 0,26 s zamiast 0,40 s, konwersja do COG 0,17 s zamiast 0,38 s. Wyniki warpu najbliższym sąsiadem i COG były **identyczne co do piksela** (sprawdzone sumami kontrolnymi `gdalinfo -checksum`). Jedyna różnica w COG: piramidy terrio mają o jeden piksel inne wymiary.
@@ -107,7 +107,7 @@ ________________________________________
 ### 📦 Rozmiar i instalacja
 Dla administratora i dla kogoś z wolnym łączem to ma znaczenie:
 
-![wykres słupkowy z rozmiarami instalatorów na Windows: QGIS 610 MB, GeoLibre 45 MB, RustGIS 33 MB, terrio 16 MB - dane z serwerów pobierania](/images/blog/images/15/installer-sizes.jpg)
+![wykres słupkowy z rozmiarami instalatorów na Windows: QGIS 610 MB, GeoLibre 45 MB, RustGIS 33 MB, terrio 16 MB - dane z serwerów pobierania](/images/blog/images/15/installer-sizes.jpg "invert")
 
 - **QGIS 4.2.3** - instalator MSI dla Windows ma 610 MB, obraz DMG dla macOS 1,6 GB, a po instalacji program zajmuje około 2,9 GB (zmierzyliśmy dla QGIS 3.40.2). W środku są Python, Qt, GDAL, GRASS i SAGA, dzięki czemu po instalacji „umie wszystko”.
 - **GeoLibre 3.5.2** - instalator na Windows 45 MB, aplikacja na Androida 55 MB, a wersja webowa nie wymaga pobierania niczego. Część narzędzi (konwersje, segmentacja AI, PostGIS) korzysta na desktopie z opcjonalnego procesu w Pythonie.

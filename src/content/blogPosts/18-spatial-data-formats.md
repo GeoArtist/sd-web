@@ -45,7 +45,7 @@ Trzy pojęcia wracają w całym tekście:
 - **GDAL** - otwarta biblioteka, przez którą pliki czytają QGIS, GeoPandas i wiele innych programów. Jeśli GDAL ma sterownik do formatu, zwykle otworzy go także QGIS.
 - **Format chmurowy (cloud-native)** - plik ułożony tak, że program pobiera przez sieć tylko potrzebny fragment, a nie całość. Służą do tego zapytania HTTP o zakres bajtów.
 
-![schemat pięciu rodzin formatów opisanych we wpisie: wektor, raster, chmury punktów i 3D, kafle oraz bazy danych, każda z podziałem na formaty klasyczne i nowoczesne, chmurowe - wizualizacja poglądowa](/images/blog/images/18/spatial-formats-map.jpg "full")
+![schemat pięciu rodzin formatów opisanych we wpisie: wektor, raster, chmury punktów i 3D, kafle oraz bazy danych, każda z podziałem na formaty klasyczne i nowoczesne, chmurowe - wizualizacja poglądowa](/images/blog/images/18/spatial-formats-map.jpg "full invert")
 ________________________________________
 
 ### 📁 Klasyczne formaty wektorowe
@@ -114,7 +114,7 @@ ________________________________________
 ### 🧪 Nasz test: te same budynki w dwunastu formatach
 Wzięliśmy warstwę budynków BDOT10k powiatu puławskiego: 60 453 poligony z 19 atrybutami, w układzie PL-1992. Zapisaliśmy ją w dwunastu formatach i zmierzyliśmy rozmiar oraz czas wczytania (mediana z trzech odczytów w GeoPandas).
 
-![dwa wykresy słupkowe dla dwunastu formatów wektorowych: rozmiar na dysku od 8,1 MB dla GeoParquet do 255,1 MB dla MapInfo TAB oraz czas wczytania całej warstwy od 0,07 s dla Feather do 5,58 s dla KML - nasz pomiar](/images/blog/images/18/vector-formats-benchmark.jpg "full")
+![dwa wykresy słupkowe dla dwunastu formatów wektorowych: rozmiar na dysku od 8,1 MB dla GeoParquet do 255,1 MB dla MapInfo TAB oraz czas wczytania całej warstwy od 0,07 s dla Feather do 5,58 s dla KML - nasz pomiar](/images/blog/images/18/vector-formats-benchmark.jpg "full invert")
 
 Co z tego wynika:
 - **Rozmiar różni się ponad trzydziestokrotnie.** GeoParquet zajął 8,1 MB, File Geodatabase 22,7 MB, GeoPackage 34,6 MB, GeoJSON 67,6 MB, Shapefile 113,9 MB, a MapInfo TAB 255,1 MB.
@@ -170,7 +170,7 @@ ________________________________________
 ### 🧪 Nasz test: ten sam raster w kilkunastu wariantach
 Pobraliśmy z GUGiK dwa arkusze o tym samym godle: NMT 1 m w formacie ASCII GRID i ortofotomapę 25 cm. Każdy zapisaliśmy w kilkunastu formatach i kompresjach.
 
-![dwa wykresy słupkowe z rozmiarem plików: arkusz NMT od 171,7 MB w ASCII XYZ do 3,6 MB w GeoTIFF z kompresją LERC oraz arkusz ortofotomapy od 269 MB bez kompresji do 14 MB w GeoTIFF z kompresją JPEG 85 - nasz pomiar](/images/blog/images/18/raster-formats-benchmark.jpg "full")
+![dwa wykresy słupkowe z rozmiarem plików: arkusz NMT od 171,7 MB w ASCII XYZ do 3,6 MB w GeoTIFF z kompresją LERC oraz arkusz ortofotomapy od 269 MB bez kompresji do 14 MB w GeoTIFF z kompresją JPEG 85 - nasz pomiar](/images/blog/images/18/raster-formats-benchmark.jpg "full invert")
 
 - **Tekst kosztuje najwięcej.** Arkusz NMT w ASCII GRID ma 43,2 MB, a w ASCII XYZ 171,7 MB. Ten sam arkusz jako GeoTIFF bez kompresji zajmuje 26,2 MB, z kompresją ZSTD 8,2 MB, z LERC 6,8 MB, a jako Zarr 6,7 MB. Wszystkie te warianty oddają identyczne wartości.
 - **Odczyt różni się jeszcze bardziej.** Cały arkusz z ASCII GRID wczytuje się 1,14 s, z GeoTIFF ZSTD 0,08 s, a z ASCII XYZ ponad 20 s. Okno 512 na 512 komórek: 0,71 s wobec 0,013 s.

@@ -83,7 +83,7 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 
 Poniżej te same dane w jednej tabeli. Podział na poziomy jest nasz: dostawcy sami tak swoich modeli nie zestawiają.
 
-![tabela: modele Anthropic, OpenAI i Google na czterech poziomach (najmocniejszy, flagowy na co dzień, szybki i tańszy, mały) z cenami API w USD za milion tokenów, oknem kontekstu i cenami planów płatnych w aplikacjach - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-big-three-models-prices-table.jpg "full")
+![tabela: modele Anthropic, OpenAI i Google na czterech poziomach (najmocniejszy, flagowy na co dzień, szybki i tańszy, mały) z cenami API w USD za milion tokenów, oknem kontekstu i cenami planów płatnych w aplikacjach - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-big-three-models-prices-table.jpg "full invert")
 ________________________________________
 
 ### 🌍 Pozostali dostawcy z USA i Europy
@@ -122,7 +122,7 @@ ________________________________________
 ### 💻 Modele w chmurze a modele lokalne
 Wszystko, co opisaliśmy wyżej, działa „klasycznie”, czyli w chmurze: model pracuje na serwerach dostawcy, a Ty łączysz się z nim przez aplikację albo API. **Model lokalny** to plik z wagami, który pobierasz i uruchamiasz na własnym komputerze.
 
-![tabela porównująca model w chmurze i model lokalny: gdzie działa, czego wymaga, koszt, co dzieje się z danymi, praca bez internetu, jakość i przykłady - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-cloud-vs-local-table.jpg "full")
+![tabela porównująca model w chmurze i model lokalny: gdzie działa, czego wymaga, koszt, co dzieje się z danymi, praca bez internetu, jakość i przykłady - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-cloud-vs-local-table.jpg "full invert")
 
 **Czego wymaga model w chmurze?** Konta, internetu i płatności (abonament albo opłata za tokeny). Twoje pytania i pliki trafiają na serwery dostawcy.
 
@@ -131,7 +131,7 @@ Wszystko, co opisaliśmy wyżej, działa „klasycznie”, czyli w chmurze: mode
 - **Pamięci.** Model musi się zmieścić w pamięci karty graficznej (VRAM) albo w pamięci RAM. Komputery Apple z procesorami M mają pamięć wspólną dla procesora i grafiki, więc dobrze się do tego nadają. Bez karty graficznej mały model generuje kilka tokenów na sekundę zamiast kilkudziesięciu.
 - **Kwantyzacji.** To „kompresja” modelu: wagi zapisuje się z mniejszą precyzją, np. na 4 bitach zamiast 16. Plik jest około trzy razy mniejszy, a jakość spada nieznacznie. Najczęściej używa się wariantu Q4_K_M w formacie GGUF.
 
-![tabela: ile pamięci potrzebuje model lokalny - od modeli 7-8 mld parametrów (plik około 5 GB, karta graficzna 8 GB) przez 26-32 mld (18-20 GB, karta 24 GB) po modele 500 mld i większe, które wymagają sprzętu serwerowego - zestawienie poglądowe](/images/blog/images/20/ai-local-models-hardware-table.jpg "full")
+![tabela: ile pamięci potrzebuje model lokalny - od modeli 7-8 mld parametrów (plik około 5 GB, karta graficzna 8 GB) przez 26-32 mld (18-20 GB, karta 24 GB) po modele 500 mld i większe, które wymagają sprzętu serwerowego - zestawienie poglądowe](/images/blog/images/20/ai-local-models-hardware-table.jpg "full invert")
 
 Lokalnie uruchamia się dziś najczęściej modele Gemma 4 (Google), Qwen (Alibaba), gpt-oss (OpenAI, licencja Apache 2.0), starsze Llama 3.1 i DeepSeek-R1 oraz nowsze Muse Glimmer i Mistral Small 4.
 
@@ -179,7 +179,7 @@ Nie ma jednej tabeli, która powie, który model jest „najlepszy”. Każdy ra
 
 Liderzy różnią się w zależności od rankingu. W indeksie Artificial Analysis prowadzi Claude Fable 5.2, w głosowaniu Arena na tekst Gemini 4 Carbon, a w zadaniach biurowych GDPval-AA Claude Opus 5.5, tuż przed otwartym Kimi K3.1 Pro.
 
-![tabela: kto prowadzi w którym rankingu - Artificial Analysis Intelligence Index, Arena tekst i WebDev, ARC-AGI-3, GDPval-AA i METR - z opisem, co każdy ranking mierzy, trzema najlepszymi wynikami i datą stanu - zestawienie poglądowe](/images/blog/images/20/ai-benchmarks-leaders-table.jpg "full")
+![tabela: kto prowadzi w którym rankingu - Artificial Analysis Intelligence Index, Arena tekst i WebDev, ARC-AGI-3, GDPval-AA i METR - z opisem, co każdy ranking mierzy, trzema najlepszymi wynikami i datą stanu - zestawienie poglądowe](/images/blog/images/20/ai-benchmarks-leaders-table.jpg "full invert")
 
 Trzy rzeczy, o których warto pamiętać, czytając takie tabele:
 - **Benchmarki się starzeją.** SWE-bench Verified, przez lata główny test programowania, jest „nasycony”: najlepsze modele przekroczyły w nim 95%, więc przestał je różnicować i serwis Vals AI przeniósł go do archiwum. Podobnie ARC-AGI-1, w którym ponad dziesięć modeli ma dokładnie 98,5%.
@@ -194,7 +194,7 @@ Na koniec wszyscy dostawcy tekstowych modeli z tego wpisu w jednej tabeli: flago
 
 ![mapa dostawców modeli AI w trzech kolumnach: USA (Anthropic, OpenAI, Google, Meta, xAI, Microsoft i Amazon), Europa (Mistral AI, Black Forest Labs) i Chiny (DeepSeek, Alibaba, Moonshot AI, MiniMax, Z.ai), a pośrodku ramki modele lokalne i modele decyzyjne - wizualizacja poglądowa](/images/blog/images/20/ai-providers-map.jpg "full")
 
-![tabela zbiorcza: dwunastu dostawców (Anthropic, OpenAI, Google, Meta, xAI, Amazon, Mistral AI, Moonshot AI, MiniMax, Alibaba, Z.ai, DeepSeek) z krajem, flagowym modelem, rodzajem wag, ceną API za milion tokenów i wynikiem w Artificial Analysis Intelligence Index - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-providers-summary-table.jpg "full")
+![tabela zbiorcza: dwunastu dostawców (Anthropic, OpenAI, Google, Meta, xAI, Amazon, Mistral AI, Moonshot AI, MiniMax, Alibaba, Z.ai, DeepSeek) z krajem, flagowym modelem, rodzajem wag, ceną API za milion tokenów i wynikiem w Artificial Analysis Intelligence Index - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-providers-summary-table.jpg "full invert")
 
 **Od czego zacząć?** Jeśli dopiero poznajesz AI, wystarczy darmowy plan w jednej z aplikacji: Claude, ChatGPT albo Gemini. Do pracy z poufnymi danymi rozważ model lokalny, pamiętając o jego ograniczeniach. A jeśli budujesz automatyzację, w której liczą się tysiące prostych decyzji, przyjrzyj się modelom decyzyjnym.
 ________________________________________

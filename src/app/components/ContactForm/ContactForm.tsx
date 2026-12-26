@@ -18,7 +18,7 @@ const emptyForm: ContactFormValues = {
   telephone: "",
   message: "",
   rodo_permission: false,
-  website: "",
+  sd_confirm: "",
 };
 
 export function ContactForm() {
@@ -116,13 +116,13 @@ export function ContactForm() {
 
       {/* Honeypot: hidden from people and from assistive tech; a bot fills it in */}
       <div className={styles.form__trap} aria-hidden="true">
-        <label htmlFor="website">Strona WWW (pozostaw puste)</label>
+        <label htmlFor="sd-confirm">Pozostaw to pole puste</label>
         <input
           type="text"
-          id="website"
+          id="sd-confirm"
           tabIndex={-1}
           autoComplete="off"
-          {...register("website")}
+          {...register("sd_confirm")}
         />
       </div>
 

@@ -36,7 +36,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
             alt={post.thumbnail.alt}
             width={post.thumbnail.width}
             height={post.thumbnail.height}
-            sizes="(max-width: 700px) 100vw, 360px"
+            sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
             className={styles.blogCard__image}
           />
         </Link>
