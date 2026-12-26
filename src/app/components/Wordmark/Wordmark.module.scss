@@ -1,34 +1,3 @@
-@use "../../styles/ui";
-
-// Feather (a mask) and name share one gradient field: the name is shifted by
-// the width of the icon plus the gap, so the colours run through both as one piece.
-@mixin -size($icon, $gap, $font-size, $period) {
-    gap: $gap;
-    font-size: $font-size;
-
-    & .wordmark__icon {
-        inline-size: $icon;
-        block-size: $icon;
-        @include ui.wordmark-fill(0rem, $period);
-    }
-
-    & .wordmark__text {
-        @include ui.wordmark-fill($icon + $gap, $period);
-        background-clip: text;
-    }
-
-    // the colours travel while the link around the logo is hovered or focused
-    :is(a:hover, a:focus-visible) > & {
-        & .wordmark__icon {
-            background-position-x: ui.wordmark-x(0rem, $period);
-        }
-
-        & .wordmark__text {
-            background-position-x: ui.wordmark-x($icon + $gap, $period);
-        }
-    }
-}
-
 .wordmark {
     display: inline-flex;
     align-items: center;
@@ -37,7 +6,9 @@
     white-space: nowrap;
 }
 
+// the feather is a mask: its colour is the background
 .wordmark__icon {
+    background: var(--clr-cyan);
     mask: url("/icons/feather.svg") center / contain no-repeat;
 
     @media (forced-colors: active) {
@@ -45,21 +16,25 @@
     }
 }
 
-.wordmark__text {
-    color: transparent;
+// sizes of the feather and of the gap follow the size of the letters
+.md {
+    gap: 0.26em;
+    font-size: 1.95em;
+    letter-spacing: -0.01em;
 
-    @media (forced-colors: active) {
-        background: none;
-        color: CanvasText;
+    & .wordmark__icon {
+        inline-size: 1.54em;
+        block-size: 1.54em;
     }
 }
 
-.md {
-    @include -size(3rem, 0.5rem, 1.95rem, 28rem);
-    letter-spacing: -0.01em;
-}
-
 .sm {
-    @include -size(2.5rem, 0.5rem, 1.55rem, 23rem);
+    gap: 0.32em;
+    font-size: 1.55em;
     letter-spacing: 0.02em;
+
+    & .wordmark__icon {
+        inline-size: 1.61em;
+        block-size: 1.61em;
+    }
 }

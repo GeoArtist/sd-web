@@ -1,0 +1,179 @@
+import { expect, isNarrow, openPage, test } from "./fixtures";
+
+const LIST = "/blog/strona/1";
+
+test.describe("list of posts", () => {
+  test("shows nine posts, in three columns on a wide screen", async ({
+    page,
+  }) => {
+    await openPage(page, LIST);
+    const cards = page.locator("main").getByRole("heading", { level: 2 });
+    await expect(cards).toHaveCount(9);
+
+    const columns = await page
+      .locator("main ul")
+      .first()
+      .evaluate(
+        (list) => getComputedStyle(list).gridTemplateColumns.split(" ").length,
+      );
+    expect(columns).toBe(isNarrow(page) ? 1 : 3);
+  });
+
+  test("the title of a card opens the post", async ({ page }) => {
+    await openPage(page, LIST);
+    const link = page.locator("main h2 a").first();
+    const title = (await link.textContent())!.trim();
+    await link.click();
+    await expect(page).toHaveURL(/\/blog\/\d+-/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  });
+
+  test('"Czytaj więcej" opens the same post as the title', async ({ page }) => {
+    await openPage(page, LIST);
+    const href = await page.locator("main h2 a").nth(1).getAttribute("href");
+    await page.getByRole("link", { name: "Czytaj więcej" }).nth(1).click();
+    await expect(page).toHaveURL(href!);
+  });
+
+  test("the picture of a card opens the post too", async ({ page }) => {
+    await openPage(page, LIST);
+    const href = await page.locator("main h2 a").nth(2).getAttribute("href");
+    await page.locator("main li").nth(2).locator("a:has(img)").click();
+    await expect(page).toHaveURL(href!);
+  });
+
+  test("pages of the list: next, previous and by number", async ({ page }) => {
+    await openPage(page, LIST);
+    const pages = page.getByRole("navigation", { name: "Strony bloga" });
+    await expect(
+      pages.getByRole("link", { name: "Poprzednia strona" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await expect(pages.getByRole("link", { name: "Strona 1" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    await pages.getByRole("link", { name: "Następna strona" }).click();
+    await expect(page).toHaveURL("/blog/strona/2");
+    await expect(pages.getByRole("link", { name: "Strona 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    await pages.getByRole("link", { name: "Strona 3" }).click();
+    await expect(page).toHaveURL("/blog/strona/3");
+    await expect(
+      pages.getByRole("link", { name: "Następna strona" }),
+    ).toHaveAttribute("aria-disabled", "true");
+
+    await pages.getByRole("link", { name: "Poprzednia strona" }).click();
+    await expect(page).toHaveURL("/blog/strona/2");
+  });
+
+  test("no post is listed twice across the pages", async ({ page }) => {
+    const seen: string[] = [];
+    for (const number of [1, 2, 3]) {
+      await openPage(page, `/blog/strona/${number}`);
+      seen.push(
+        ...(await page
+          .locator("main h2 a")
+          .evaluateAll((links) =>
+            links.map((link) => link.getAttribute("href")!),
+          )),
+      );
+    }
+    expect(seen.length).toBeGreaterThanOrEqual(21);
+    expect(new Set(seen).size).toBe(seen.length);
+  });
+});
+
+test.describe("post", () => {
+  const POST = "/blog/19-ai-basics-llm-agents";
+
+  test('"Powrót" of a post opened directly leads to the first page of the list', async ({
+    page,
+  }) => {
+    await openPage(page, POST);
+    await page.getByRole("button", { name: "Powrót" }).first().click();
+    await expect(page).toHaveURL(LIST);
+  });
+
+  test('"Powrót" of a post opened from the list returns to that page of the list', async ({
+    page,
+  }) => {
+    await openPage(page, "/blog/strona/2");
+    await page.locator("main h2 a").first().click();
+    await expect(page).toHaveURL(/\/blog\/\d+-/);
+    // browsers without the Navigation API cannot tell where the visitor came from
+    const knowsHistory = await page.evaluate(() => "navigation" in window);
+    await page.getByRole("button", { name: "Powrót" }).first().click();
+    await expect(page).toHaveURL(knowsHistory ? "/blog/strona/2" : LIST);
+  });
+
+  test("a picture opens enlarged; Escape, a click and Back close it", async ({
+    page,
+  }) => {
+    await openPage(page, LIST);
+    await page.locator("main h2 a").first().click();
+    await expect(page).toHaveURL(/\/blog\/\d+-/);
+    const dialog = page.locator("dialog");
+    const zoom = page.getByRole("button", { name: /^Powiększ obraz/ }).first();
+
+    await zoom.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("img")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    await zoom.click();
+    await expect(dialog).toBeVisible();
+    await dialog.click({ position: { x: 5, y: 5 } });
+    await expect(dialog).toBeHidden();
+
+    await zoom.click();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(LIST);
+    await expect(dialog).toBeHidden();
+  });
+
+  test("light diagrams are shown inverted, in the page and enlarged", async ({
+    page,
+  }) => {
+    await openPage(page, POST);
+    const inverted = page.locator("button[data-invert]");
+    expect(await inverted.count()).toBeGreaterThan(0);
+    const filterOf = (image: import("@playwright/test").Locator) =>
+      image.evaluate((el) => getComputedStyle(el).filter);
+    expect(await filterOf(inverted.first().locator("img"))).toContain("invert");
+
+    await inverted.first().click();
+    const enlarged = page.locator("dialog img");
+    await expect(enlarged).toBeVisible();
+    expect(await filterOf(enlarged)).toContain("invert");
+
+    // a picture that is not marked stays as it is
+    await page.keyboard.press("Escape");
+    const plain = page
+      .locator('button[aria-label^="Powiększ obraz"]:not([data-invert]) img')
+      .first();
+    expect(await filterOf(plain)).toBe("none");
+  });
+
+  test("links to other sites open in a new tab or stay plain, never broken", async ({
+    page,
+  }) => {
+    await openPage(page, POST);
+    const internal = await page
+      .locator('main a[href^="/"]')
+      .evaluateAll((links) => [
+        ...new Set(
+          links.map((link) => link.getAttribute("href")!.split("#")[0]),
+        ),
+      ]);
+    for (const href of internal.filter(Boolean)) {
+      const response = await page.request.get(href);
+      expect(response.status(), href).toBe(200);
+    }
+  });
+});

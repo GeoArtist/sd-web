@@ -1,0 +1,30 @@
+@use "../../styles/ui";
+
+// One period of the colours is twice as wide as the name, so at rest the name shows
+// its first half: cyan at the very start, pink at the very end, and the change
+// between them over the three quarters in the middle. The second half leads back to cyan,
+// which lets the colours travel in a loop without a seam.
+.name {
+    background: linear-gradient(
+            to right in oklch,
+            var(--clr-cyan) 6%,
+            var(--clr-pink) 44%,
+            var(--clr-pink) 56%,
+            var(--clr-cyan) 94%
+        )
+        0 0 / 200% 100% repeat-x;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+
+    // the colours travel while the name, or the link it stands in, is pointed at
+    &:hover,
+    :is(a:hover, a:focus-visible) & {
+        @include ui.flow-run;
+    }
+
+    @media (forced-colors: active) {
+        background: none;
+        color: CanvasText;
+    }
+}

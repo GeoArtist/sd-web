@@ -26,9 +26,15 @@
     }
 }
 
+// Centred, in the plain face of the copy: the wide display face made a long title
+// a dense block. The lines are balanced, so no line ends with a single word.
 .blogCard__title {
-    @include ui.subheading;
-    font-size: 1.15rem;
+    padding-block: 0.25em 0.1em;
+    font-weight: var(--fw-bold);
+    font-size: clamp(1.25em, 1em + 0.9cqi, 1.5em);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
 
     & a {
         @include ui.focus-ring(3px, 0.25em);
@@ -40,7 +46,7 @@
 }
 
 .blogCard__date {
-    justify-self: start;
+    justify-self: center;
     padding: 0.15em 0.7em;
     border-radius: 999px;
     background: rgb(from var(--clr-cyan) r g b / 0.14);

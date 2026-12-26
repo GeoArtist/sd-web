@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+// Zod speeds parsing up with generated code and first checks whether it may run
+// one (`new Function`). The policy of the site forbids that (no 'unsafe-eval'), and
+// the browser reports even the attempt as a violation: skip the attempt.
+z.config({ jitless: true });
+
 const PHONE_CHARACTERS = /^\+?[\d\s()-]+$/;
 const MIN_PHONE_DIGITS = 9;
 

@@ -1,3 +1,4 @@
+import { BrandName } from "@/components/BrandName/BrandName";
 import { MapContainer, TileLayer, Marker, Popup, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { icon, LatLngExpression } from "leaflet";
@@ -55,7 +56,7 @@ export function ContactMap() {
           opacity={1}
           permanent
         >
-          SOFT-DATA
+          <BrandName />
         </Tooltip>
       </Marker>
     </MapContainer>

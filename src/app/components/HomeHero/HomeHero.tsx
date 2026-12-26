@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { preload } from "react-dom";
+import { BrandName } from "@/components/BrandName/BrandName";
 import { ButtonLink } from "@/components/Button/Button";
 import acquisition from "@/public/images/home/layer-pozyskanie.jpg";
 import processing from "@/public/images/home/layer-przetwarzanie.jpg";
@@ -28,7 +29,9 @@ export function HomeHero() {
       <div className={styles.hero__orb} aria-hidden="true" />
       <div className={styles.hero__inner}>
         <div className={styles.hero__copy}>
-          <h1 className={styles.hero__title}>SOFT-DATA</h1>
+          <h1 className={styles.hero__title}>
+            <BrandName />
+          </h1>
           <p className={styles.hero__slogan}>więcej niż dane</p>
           <p className={styles.hero__lead}>
             <span>Geodezja, GIS, analiza danych i oprogramowanie.</span>

@@ -22,18 +22,43 @@
     padding-block: clamp(1rem, 4cqi, 1.75rem) clamp(0.5rem, 2cqi, 1rem);
 }
 
-// Opening line of the page, above the panels.
+// Opening of the page, above the panels: centred like the panels under it, with
+// links that jump to each group.
 .intro {
-    @include ui.lead;
     @include ui.enter;
-    margin-block-end: clamp(1.25em, 3cqi, 2.25em);
+    display: grid;
+    justify-items: center;
+    gap: 0.75em;
+    margin-block-end: clamp(1.5em, 4cqi, 3em);
+    text-align: center;
+}
+
+.intro__lead {
+    font-family: var(--ff-display);
+    font-weight: 300;
+    font-size: clamp(1.4em, 1em + 2.2cqi, 2.4em);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.intro__text {
+    @include ui.lead;
+    text-wrap: balance;
+}
+
+.intro__groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em;
+    margin-block-start: 0.75em;
 }
 
 .group__title {
     @include ui.card-title;
     // larger than the title of an ordinary card: the panel holds little else, and
     // the title names the whole strip of logos (cqi: the width of the panel)
-    font-size: clamp(1.4rem, 1rem + 2cqi, 2rem);
+    font-size: clamp(1.5em, 1em + 2.4cqi, 2.25em);
     justify-self: center;
     margin-inline: clamp(1rem, 4cqi, 1.75rem);
     text-align: center;

@@ -1,15 +1,18 @@
+import { BrandName } from "@/components/BrandName/BrandName";
+
 import styles from "./Wordmark.module.scss";
 
 /**
- * The logo: feather + name, painted with one gradient that travels through both
- * while the link around it is hovered or focused.
- * Needs the shared flow clock on an ancestor (see ui.flow-clock).
+ * The logo in a row: feather + name. The feather stands at the start of the
+ * name and has its colour (see BrandName for the colours of the name).
  */
 export function Wordmark({ size = "md" }: { size?: "sm" | "md" }) {
   return (
     <span className={`${styles.wordmark} ${styles[size]}`}>
       <span className={styles.wordmark__icon} />
-      <span className={styles.wordmark__text}>SOFT-DATA</span>
+      <span className={styles.wordmark__text}>
+        <BrandName />
+      </span>
     </span>
   );
 }

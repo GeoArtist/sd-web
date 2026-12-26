@@ -14,7 +14,11 @@
     "lint": "vp fmt . && vp lint --fix",
     "lint-no-fix": "vp fmt --check . && vp lint",
     "test": "vp test",
-    "optimize:images": "node scripts/optimize-blog-images.mjs"
+    "test:coverage": "vp test --coverage",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "optimize:images": "node scripts/optimize-blog-images.mjs",
+    "brand:assets": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -36,11 +40,13 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/leaflet": "^1.9.22",
-    "@types/nodemailer": "^8.0.2",
     "@types/node": "^26.6.3",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.0.4",
     "sass": "^1.105.0",
     "typescript": "^7",
     "vite-plus": "1.2.0"

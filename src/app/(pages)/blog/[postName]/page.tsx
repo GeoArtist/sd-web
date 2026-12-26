@@ -7,8 +7,9 @@ import { BLOG_DESCRIPTION, blogPageHref } from "@/constants/blog";
 import { GenerateMetatags } from "@/constants/metatags";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
 
-// Only prerendered posts exist; any other slug is a 404
-export const dynamicParams = false;
+// Every post is prerendered. Any other slug is rendered on request and ends in
+// `notFound()`: that shows the 404 page of the blog (not-found.tsx beside the
+// layout), which `dynamicParams = false` would skip for the 404 page of the site.
 
 export async function generateStaticParams() {
   const posts = await getAllPostsMeta();

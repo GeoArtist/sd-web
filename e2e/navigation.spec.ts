@@ -1,0 +1,263 @@
+import { expect, isNarrow, openPage, test } from "./fixtures";
+
+const MENU = [
+  ["STRONA GŁÓWNA", "/"],
+  ["OFERTA", "/oferta/geodezja/mapa-do-celow-projektowych"],
+  ["O NAS", "/o-nas"],
+  ["TECHNOLOGIE", "/technologie"],
+  ["KONTAKT", "/kontakt"],
+  ["BLOG", "/blog/strona/1"],
+] as const;
+
+const CATEGORIES = [
+  ["Geodezja", "/oferta/geodezja/mapa-do-celow-projektowych"],
+  ["GIS", "/oferta/gis/opracowania-rastrowe"],
+  ["Analiza danych", "/oferta/analiza-danych/przetwarzanie-danych"],
+  ["Programowanie", "/oferta/programowanie/strony-i-aplikacje"],
+  ["Usługi AI", "/oferta/uslugi-ai/agenci-i-automatyzacja"],
+] as const;
+
+test.describe("menu of the top bar (wide screen)", () => {
+  test.beforeEach(({ page }) => {
+    test.skip(isNarrow(page), "the narrow layout has the hamburger instead");
+  });
+
+  test("every link opens its page and is marked as the current one", async ({
+    page,
+  }) => {
+    await openPage(page, "/regulaminy/polityka-cookies");
+    const menu = page.getByRole("banner").getByRole("navigation", {
+      name: "Menu główne",
+    });
+    for (const [label, path] of MENU) {
+      await menu.getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(
+        menu.getByRole("link", { name: label, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+    }
+  });
+
+  test("the offer link opens a list of categories, each leads to its first service", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const menu = page.getByRole("banner").getByRole("navigation", {
+      name: "Menu główne",
+    });
+    for (const [name, path] of CATEGORIES) {
+      await menu.getByRole("link", { name: "OFERTA", exact: true }).hover();
+      await menu.getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.locator("h1")).toHaveCount(1);
+      // the pointer leaves the bar, so the list closes before the next round
+      await page.mouse.move(5, 500);
+    }
+  });
+
+  test("the hamburger is hidden", async ({ page }) => {
+    await openPage(page, "/");
+    await expect(page.locator("#menu-toggle")).toBeHidden();
+  });
+});
+
+test.describe("menu of the top bar (narrow screen)", () => {
+  test.beforeEach(({ page }) => {
+    test.skip(!isNarrow(page), "the wide layout has the row of links instead");
+  });
+
+  const toggle = (page: import("@playwright/test").Page) =>
+    page.locator("#menu-toggle");
+  const panel = (page: import("@playwright/test").Page) =>
+    page.locator("#mobile-menu");
+
+  test("opens and closes with the button", async ({ page }) => {
+    await openPage(page, "/");
+    await expect(toggle(page)).toHaveAccessibleName("Otwórz menu");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAccessibleName("Zamknij menu");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      panel(page).getByRole("link", { name: "KONTAKT" }),
+    ).toBeVisible();
+    // the page under the menu is out of reach
+    await expect(page.locator("main")).toHaveAttribute("inert", "");
+
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+  });
+
+  test("every link opens its page and closes the menu", async ({ page }) => {
+    await openPage(page, "/regulaminy/polityka-cookies");
+    for (const [label, path] of MENU) {
+      await toggle(page).click();
+      await panel(page).getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    }
+  });
+
+  test("lists the categories of the offer", async ({ page }) => {
+    await openPage(page, "/");
+    for (const [name, path] of CATEGORIES) {
+      await toggle(page).click();
+      await panel(page).getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    }
+  });
+
+  test("closes when the category of the current page is chosen", async ({
+    page,
+  }) => {
+    await openPage(page, CATEGORIES[0][1]);
+    await toggle(page).click();
+    await panel(page)
+      .getByRole("link", { name: "Geodezja", exact: true })
+      .click();
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(page).toHaveURL(CATEGORIES[0][1]);
+  });
+
+  test("Escape closes it and gives the focus back to the button", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    await toggle(page).click();
+    await page.keyboard.press("Escape");
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle(page)).toBeFocused();
+  });
+
+  test("a tap beside the panel closes it", async ({ page }) => {
+    await openPage(page, "/");
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
+    await page.mouse.click(20, 400);
+    await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test.describe("logo and footer", () => {
+  test("the logo of the top bar leads home", async ({ page }) => {
+    await openPage(page, "/kontakt");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Soft-Data" })
+      .click();
+    await expect(page).toHaveURL("/");
+  });
+
+  test("the name in the logo is a gradient of the brand colours that travels on hover", async ({
+    page,
+    isMobile,
+  }) => {
+    // the suite runs with reduced motion, which keeps the colours still
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const logo = page
+      .getByRole("banner")
+      .getByRole("link", { name: "Soft-Data" });
+    const name = logo.getByText("SOFT-DATA", { exact: true });
+    const style = (property: "backgroundImage" | "animationName") =>
+      name.evaluate((el, key) => getComputedStyle(el)[key], property);
+
+    expect(await style("backgroundImage")).toContain("linear-gradient");
+    expect(await style("backgroundImage")).toContain("rgb(63, 225, 255)");
+    expect(await style("backgroundImage")).toContain("rgb(254, 171, 253)");
+    expect(await style("animationName")).toBe("none");
+
+    test.skip(isMobile, "a touch screen has no hover");
+    await logo.hover();
+    expect(await style("animationName")).not.toBe("none");
+  });
+
+  test("footer links open their pages", async ({ page }) => {
+    const footer = page.getByRole("contentinfo");
+    for (const [name, path] of [
+      ["Kontakt", "/kontakt"],
+      ["Polityka prywatności", "/regulaminy/polityka-prywatnosci"],
+      ["Polityka cookies", "/regulaminy/polityka-cookies"],
+    ]) {
+      await openPage(page, "/o-nas");
+      await footer.getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(
+        footer.getByRole("link", { name, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+    }
+  });
+
+  test("the logo of the footer leads home", async ({ page }) => {
+    await openPage(page, "/o-nas");
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "SOFT-DATA", exact: true })
+      .click();
+    await expect(page).toHaveURL("/");
+  });
+
+  test("links to social media open in a new tab, without access to this one", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const links = page.getByRole("contentinfo").locator('a[target="_blank"]');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", /^https:\/\//);
+      await expect(link).toHaveAttribute("rel", /noopener/);
+    }
+  });
+});
+
+test.describe("home page", () => {
+  test('"Zobacz ofertę" scrolls to the offer', async ({ page }) => {
+    await openPage(page, "/");
+    await page.getByRole("link", { name: "Zobacz ofertę" }).click();
+    await expect(page).toHaveURL("/#oferta");
+    await expect(
+      page.getByRole("heading", { name: "Czym się zajmujemy" }),
+    ).toBeInViewport();
+  });
+
+  test('"Napisz do nas" opens the contact page', async ({ page }) => {
+    await openPage(page, "/");
+    await page.getByRole("link", { name: "Napisz do nas" }).first().click();
+    await expect(page).toHaveURL("/kontakt");
+  });
+
+  test("every tile of the offer leads to a page of a service", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const tiles = page.locator("#oferta").getByRole("link");
+    const hrefs = await tiles.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")!),
+    );
+    expect(hrefs.length).toBeGreaterThanOrEqual(5);
+    for (const href of hrefs) {
+      const response = await page.request.get(href);
+      expect(response.status(), href).toBe(200);
+    }
+    await tiles.first().click();
+    await expect(page).toHaveURL(new RegExp(`${hrefs[0]}$`));
+  });
+
+  test("every link of the page leads somewhere", async ({ page }) => {
+    await openPage(page, "/");
+    const hrefs = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((links) => [
+        ...new Set(
+          links.map((link) => link.getAttribute("href")!.split("#")[0]),
+        ),
+      ]);
+    for (const href of hrefs.filter(Boolean)) {
+      const response = await page.request.get(href);
+      expect(response.status(), href).toBe(200);
+    }
+  });
+});

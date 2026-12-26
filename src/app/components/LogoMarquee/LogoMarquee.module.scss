@@ -76,7 +76,7 @@
 }
 
 .logo {
-    @include ui.logo-tile;
+    @include ui.logo-tile($dim: true);
     @include ui.focus-ring(2px);
     display: block;
     inline-size: var(--_size);

@@ -7,7 +7,7 @@ import styles from "./TopBar.module.scss";
 
 export function TopBar() {
   return (
-    <div className={styles.topbar}>
+    <header className={styles.topbar}>
       <div className={styles.topbar__wrapper}>
         <Link href="/" className={styles.topbar__home} aria-label="Soft-Data">
           <Wordmark />
@@ -16,6 +16,6 @@ export function TopBar() {
           <Navbar />
         </MenuProvider>
       </div>
-    </div>
+    </header>
   );
 }

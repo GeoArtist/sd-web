@@ -1,0 +1,172 @@
+import { expect, sitemapPaths, test } from "./fixtures";
+
+test.describe("every page", () => {
+  test("of the sitemap opens, with one h1, a title, a description and no overflow", async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    const paths = await sitemapPaths(page);
+    // 4 static pages + offer + regulations + blog list + posts
+    expect(paths.length).toBeGreaterThan(50);
+
+    for (const path of paths) {
+      await test.step(path, async () => {
+        const response = await page.goto(path);
+        expect.soft(response?.status(), `${path}: status`).toBe(200);
+        await expect.soft(page.locator("h1"), `${path}: one h1`).toHaveCount(1);
+        expect.soft(await page.title(), `${path}: title`).toMatch(/\S/);
+        await expect
+          .soft(
+            page.locator('meta[name="description"]'),
+            `${path}: description`,
+          )
+          .toHaveAttribute("content", /\S/);
+        await expect
+          .soft(page.locator('link[rel="canonical"]'), `${path}: canonical`)
+          .toHaveAttribute(
+            "href",
+            new RegExp(`${path === "/" ? "" : path}/?$`),
+          );
+        // nothing is wider than the window
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+        expect
+          .soft(overflow, `${path}: horizontal overflow`)
+          .toBeLessThanOrEqual(1);
+      });
+    }
+  });
+
+  test("has every image of its first view loaded", async ({ page }) => {
+    for (const path of ["/", "/o-nas", "/technologie", "/blog/strona/1"]) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const broken = await page.evaluate(() =>
+        [...document.images]
+          .filter((image) => image.complete && image.naturalWidth === 0)
+          .map((image) => image.currentSrc || image.src),
+      );
+      expect(broken, `${path}: broken images`).toEqual([]);
+    }
+  });
+});
+
+test.describe("addresses that are not pages", () => {
+  test("an unknown address is a 404 with a way back home", async ({
+    page,
+    problems,
+  }) => {
+    problems.ignore(/404/);
+    const response = await page.goto("/nie-ma-takiej-strony");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Strony nie znaleziono",
+    );
+    await page.getByRole("link", { name: "Powrót do strony głównej" }).click();
+    await expect(page).toHaveURL("/");
+  });
+
+  test("an unknown post is a 404 with a way back to the blog", async ({
+    page,
+    problems,
+  }) => {
+    problems.ignore(/404/);
+    const response = await page.goto("/blog/nie-ma-takiego-wpisu");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Wpisu nie znaleziono",
+    );
+    await page.getByRole("link", { name: "Powrót do bloga" }).click();
+    await expect(page).toHaveURL("/blog/strona/1");
+  });
+
+  for (const [from, to] of [
+    ["/blog", "/blog/strona/1"],
+    ["/blog?page=2", "/blog/strona/2"],
+    ["/blog/strona/99", "/blog/strona/3"],
+    ["/oferta", "/oferta/geodezja/mapa-do-celow-projektowych"],
+    ["/oferta/gis", "/oferta/gis/opracowania-rastrowe"],
+    ["/oferta/analiza-danych", "/oferta/analiza-danych/przetwarzanie-danych"],
+    ["/oferta/programowanie", "/oferta/programowanie/strony-i-aplikacje"],
+    ["/oferta/uslugi-ai", "/oferta/uslugi-ai/agenci-i-automatyzacja"],
+  ]) {
+    test(`${from} redirects to ${to}`, async ({ page }) => {
+      await page.goto(from);
+      await expect(page).toHaveURL(new RegExp(`${to}(\\?.*)?$`));
+      await expect(page.locator("h1")).toHaveCount(1);
+    });
+  }
+
+  for (const path of [
+    "/blog/strona/abc",
+    "/blog/strona/04",
+    "/blog/strona/0",
+  ]) {
+    test(`${path} is a 404`, async ({ page, problems }) => {
+      problems.ignore(/404/);
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(404);
+    });
+  }
+});
+
+test.describe("what the server sends", () => {
+  test("security headers on a page", async ({ page }) => {
+    // asked for outside the page: exactly what the server sent
+    const headers = (await page.request.get("/")).headers();
+    expect(headers["content-security-policy"]).toContain("default-src 'self'");
+    expect(headers["content-security-policy"]).toContain(
+      "upgrade-insecure-requests",
+    );
+    expect(headers["content-security-policy"]).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(headers["content-security-policy"]).not.toContain("unsafe-eval");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["strict-transport-security"]).toContain("max-age=");
+    expect(headers["x-powered-by"]).toBeUndefined();
+  });
+
+  test("robots.txt names the sitemap", async ({ page }) => {
+    const robots = await (await page.request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Allow: \//);
+    expect(robots).toMatch(/Sitemap: https?:\/\/\S+\/sitemap\.xml/);
+  });
+
+  test("structured data of the home page is valid JSON", async ({ page }) => {
+    await page.goto("/");
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const block of blocks) {
+      expect(JSON.parse(block)["@context"]).toBe("https://schema.org");
+    }
+  });
+
+  test("the picture of link previews exists", async ({ page }) => {
+    await page.goto("/");
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .first()
+      .getAttribute("content");
+    expect(image).toBeTruthy();
+    const response = await page.request.get(new URL(image!).pathname);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/");
+  });
+
+  test("the image optimizer refuses pictures from other sites", async ({
+    page,
+  }) => {
+    const response = await page.request.get(
+      "/_next/image?url=https%3A%2F%2Fexample.com%2Fx.png&w=640&q=75",
+    );
+    expect(response.status()).toBe(400);
+  });
+});

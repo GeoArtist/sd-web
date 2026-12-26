@@ -5,13 +5,17 @@
 // Easing of a line that draws itself and of the label coloured with it.
 $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-// The periodic brand gradient: cyan leads, pink only closes the first half.
+// The periodic brand gradient. An element shows its first half at rest: cyan at the
+// start, pink at the end, and one long, even change between them, so the two colours
+// meet in the middle of the text.
 @function -brand-wave() {
     @return linear-gradient(
         to right in oklch,
         var(--clr-cyan),
-        var(--clr-cyan) 19%,
-        var(--clr-pink) 50%,
+        var(--clr-cyan) 3%,
+        var(--clr-pink) 47%,
+        var(--clr-pink) 53%,
+        var(--clr-cyan) 97%,
         var(--clr-cyan)
     );
 }
@@ -106,16 +110,4 @@ $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     @include motion.motion-ok {
         animation: ui-flow $duration linear infinite;
     }
-}
-
-// Logo = feather + name. Both parts are painted with one gradient field of a fixed
-// period, the name shifted by its distance from the feather ($offset), so the colours
-// run through the feather and the letters as one piece.
-@mixin wordmark-fill($offset: 0rem, $period: 23rem) {
-    background: -brand-wave() calc(-1 * #{$offset}) 0 / #{$period} 100% repeat-x;
-}
-
-// Position of that field while the colours travel (shared clock).
-@function wordmark-x($offset: 0rem, $period: 23rem) {
-    @return calc(var(--flow) * #{$period} - #{$offset});
 }

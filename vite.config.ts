@@ -32,6 +32,13 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     environment: "node",
     env: { NEXT_PUBLIC_BASE_URL: "https://example.test" },
+    // `npm run test:coverage`: the plain modules; components and pages are
+    // exercised by the end-to-end tests (`npm run e2e`), which this does not count
+    coverage: {
+      include: ["src/**/*.ts"],
+      exclude: ["src/**/*.test.ts"],
+      reporter: ["text", "html"],
+    },
   },
   // Check-only on the staged files (run by .vite-hooks/pre-commit): the hook never modifies files.
   staged: {

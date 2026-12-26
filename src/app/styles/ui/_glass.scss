@@ -81,18 +81,30 @@
 // Light, slightly tinted tile for a logo, with the beam ring on hover. Logo files carry
 // their own white background: `multiply` lets it take the colour of the tile.
 // No glow: such tiles usually sit in a strip that clips them.
-@mixin logo-tile($radius: 1rem, $width: 2.5px) {
-    @include beam.beam-border(
-        $radius,
-        $width,
-        linear-gradient(
-            135deg in oklab,
-            color-mix(in oklab, var(--clr-cyan) 16%, #fff),
-            color-mix(in oklab, var(--clr-pink) 20%, #fff)
-        ),
-        $surface-image: true
+// An almost white tile: logos are drawn for a white page. `multiply` lets a white
+// background of a logo take the faint tint of the tile.
+// $dim: the tile is slightly darkened at rest, so a row of them does not glare on
+// the dark page, and comes to full brightness when pointed at or focused.
+@mixin logo-tile($radius: 1rem, $width: 2.5px, $dim: false) {
+    $surface: linear-gradient(
+        135deg in oklab,
+        color-mix(in oklab, var(--clr-cyan) 16%, #fff),
+        color-mix(in oklab, var(--clr-pink) 20%, #fff)
     );
-    transition: scale 0.2s ease;
+
+    @include beam.beam-border($radius, $width, $surface, $surface-image: true);
+    transition:
+        scale 0.2s ease,
+        filter 0.2s ease;
+
+    @if $dim {
+        filter: brightness(0.9);
+
+        &:hover,
+        &:focus-visible {
+            filter: none;
+        }
+    }
 
     &::after {
         display: none;

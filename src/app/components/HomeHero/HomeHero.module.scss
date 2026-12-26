@@ -181,11 +181,6 @@ $scroll-range: 0 70vh;
     white-space: nowrap;
     line-height: 0.95;
     letter-spacing: -0.02em;
-    @include ui.brand-text;
-
-    &:hover {
-        @include ui.flow-run;
-    }
 }
 
 .hero__slogan {

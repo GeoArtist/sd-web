@@ -11,18 +11,27 @@ const SMTP_SERVER_HOST = process.env.SMTP_SERVER_HOST;
 const SMTP_SERVER_USERNAME = process.env.SMTP_SERVER_USERNAME;
 const SMTP_SERVER_PASSWORD = process.env.SMTP_SERVER_PASSWORD;
 
-const transporter = nodemailer.createTransport({
-  host: SMTP_SERVER_HOST,
-  port: 465,
-  secure: true,
-  auth: {
-    user: SMTP_SERVER_USERNAME,
-    pass: SMTP_SERVER_PASSWORD,
-  },
-  connectionTimeout: 10_000,
-  greetingTimeout: 10_000,
-  socketTimeout: 20_000,
-});
+// MAIL_TRANSPORT=json: nothing is sent, the message is only built. For the
+// end-to-end tests (see playwright.config.ts); never set it on the real site.
+const MAIL_IS_STUBBED = process.env.MAIL_TRANSPORT === "json";
+if (MAIL_IS_STUBBED) {
+  console.warn("Contact form: MAIL_TRANSPORT=json, no e-mail will be sent");
+}
+
+const transporter = MAIL_IS_STUBBED
+  ? nodemailer.createTransport({ jsonTransport: true })
+  : nodemailer.createTransport({
+      host: SMTP_SERVER_HOST,
+      port: 465,
+      secure: true,
+      auth: {
+        user: SMTP_SERVER_USERNAME,
+        pass: SMTP_SERVER_PASSWORD,
+      },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
+    });
 
 // Limits against flooding the mailbox: per sender address, and for the whole site.
 // The second one also holds when the first is bypassed: by a sender with many
