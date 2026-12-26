@@ -5,7 +5,7 @@ import {
   categoryPath,
   offerCategoryNav,
 } from "@/constants/offerNav";
-import { useCurrentPath } from "@/contexts/CurrentPathContext";
+import { opensAtTop, useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./OfferDropdown.module.scss";
 
@@ -32,6 +32,7 @@ export function OfferDropdown({
           <li key={slug}>
             <Link
               href={href}
+              {...opensAtTop(href)}
               className={inCategory ? styles.active : ""}
               onClick={onNavigate}
               aria-current={

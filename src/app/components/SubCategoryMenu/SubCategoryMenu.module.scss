@@ -85,10 +85,12 @@
         @include ui.focus-ring(-2px);
     }
 
-    // current service: a gradient bar on its left edge
+    // current service: a gradient bar on its left edge, on the tint and in the colour
+    // of a hovered link, so it looks the same however the page was opened
     & .active {
         position: relative;
-        color: var(--clr-text);
+        background-color: rgb(from var(--clr-cyan) r g b / 0.12);
+        color: var(--clr-cyan);
         font-weight: var(--fw-bold);
 
         &::before {

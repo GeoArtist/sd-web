@@ -85,8 +85,11 @@
         @include ui.focus-ring(-2px, 999px);
     }
 
+    // the category that is open: underlined, so it is not marked by colour alone
     & .active {
         color: var(--clr-cyan);
         font-weight: var(--fw-bold);
+        text-decoration: underline 2px;
+        text-underline-offset: 0.35em;
     }
 }

@@ -8,7 +8,7 @@ import {
   MOBILE_MENU_ID,
   MENU_TOGGLE_ID,
 } from "@/constants/mainMenu";
-import { useCurrentPath } from "@/contexts/CurrentPathContext";
+import { opensAtTop, useCurrentPath } from "@/contexts/CurrentPathContext";
 import { useMenu } from "@/contexts/MenuContext";
 import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 
@@ -41,6 +41,7 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
           <li key={link.href} className={variant ? groupClass[variant] : ""}>
             <Link
               href={link.href}
+              {...opensAtTop(link.href)}
               className={isCurrent(link, currentPath) ? styles.active : ""}
               aria-current={ariaCurrent(link, currentPath)}
               onClick={onNavigate}
