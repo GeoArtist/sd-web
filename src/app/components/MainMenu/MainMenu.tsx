@@ -24,6 +24,12 @@ type MenuItemsProps = {
   offer?: "dropdown" | "list";
 };
 
+/** The class of the menu item that holds the offer categories, per variant. */
+const groupClass = {
+  dropdown: styles.dropDown,
+  list: styles.offerGroup,
+};
+
 function MenuItems({ onNavigate, offer }: MenuItemsProps) {
   const currentPath = useCurrentPath();
 
@@ -31,9 +37,8 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
     <ul>
       {mainMenuLinks.map((link) => {
         const variant = link.hasOfferDropdown ? offer : undefined;
-        const dropdown = variant === "dropdown";
         return (
-          <li key={link.href} className={dropdown ? styles.dropDown : ""}>
+          <li key={link.href} className={variant ? groupClass[variant] : ""}>
             <Link
               href={link.href}
               className={isCurrent(link, currentPath) ? styles.active : ""}

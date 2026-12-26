@@ -235,6 +235,18 @@ $items: 6;
         @include ui.focus-ring(-2px, 999px);
     }
 
+    // "Oferta" and its categories are one card: the link is the heading of the card,
+    // the list (OfferDropdown) fills the rest. The radius follows the pill of the link.
+    & > ul > li.offerGroup {
+        border-radius: 1.35em;
+        background: rgb(from var(--clr-cyan) r g b / 0.07);
+        box-shadow: inset 0 0 0 1px var(--clr-line);
+
+        @media (forced-colors: active) {
+            outline: 1px solid CanvasText;
+        }
+    }
+
     // Current page: the same pill as in the wide bar, gradient label in a cyan ring.
     & .active {
         font-weight: var(--fw-bold);
