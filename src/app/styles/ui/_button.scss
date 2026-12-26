@@ -1,6 +1,6 @@
-// Pill buttons. One behaviour for all of them: a visible ring at rest; on hover / focus
-// the colour beam runs around the pill, the ring gets thicker, the label turns cyan
-// and the pill comes forward. Only the fill tells the variants apart.
+// Pill buttons. One behaviour for all of them: a visible ring at rest (2px); on hover /
+// focus the colour beam runs around the pill, as wide as on a card (2.5px), the label
+// turns cyan and the pill comes forward. Only the fill tells the variants apart.
 @use "beam";
 @use "motion";
 @use "type";
@@ -46,7 +46,7 @@
         color: var(--button-ink, var(--clr-cyan));
 
         &::before {
-            border-width: 3.5px;
+            border-width: 2.5px;
         }
 
         @include motion.motion-ok {

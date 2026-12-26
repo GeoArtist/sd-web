@@ -25,6 +25,9 @@ $speed: 2.8s;
     }
 }
 
+// One thickness for the whole site: a 2px ring at rest (see glass.rest-ring and the
+// buttons), a 2.5px beam on hover. Pass 2.5px as $width; only the size of the glow
+// and the time of a lap grow with the size of the element.
 // Border with the beam. `::before` is the surface plus the ring (the beam shows in its
 // transparent border), `::after` is the same beam, blurred: a soft glow that leaks
 // outside of the element. The beam turns through a registered custom property, so the

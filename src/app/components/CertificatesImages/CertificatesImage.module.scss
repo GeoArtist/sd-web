@@ -8,10 +8,10 @@
 }
 
 .certificate {
-    @include ui.logo-tile($width: 3px);
+    @include ui.logo-tile;
     @include ui.focus-ring;
-    // ring at rest, as wide as the beam that replaces it on hover
-    box-shadow: inset 0 0 0 3px rgb(from var(--clr-cyan) r g b / 0.55);
+    // ring at rest, as on every card: 2px, replaced by the 2.5px beam on hover
+    box-shadow: inset 0 0 0 2px rgb(from var(--clr-cyan) r g b / 0.55);
     display: grid;
     place-items: center;
     inline-size: clamp(9rem, 22cqi, 14rem);

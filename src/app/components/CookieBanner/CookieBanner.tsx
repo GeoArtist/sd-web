@@ -21,10 +21,12 @@ export function CookieBanner() {
           <p className={styles.cookieBanner__title}>Pliki cookies</p>
           <p>
             Za Twoją zgodą używamy plików cookies do analizy ruchu na stronie.
+            <br />
             Możesz je zaakceptować lub odrzucić.
           </p>
           <p>
-            Więcej informacji znajdziesz w naszej{" "}
+            Więcej informacji znajdziesz w naszej
+            <br />
             <Link href="/regulaminy/polityka-prywatnosci">
               polityce prywatności
             </Link>{" "}

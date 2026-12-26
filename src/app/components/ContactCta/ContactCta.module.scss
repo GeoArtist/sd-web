@@ -37,7 +37,7 @@
 // A big glass card of its own size: slower beam, wider glow, and a soft light around it,
 // so it does not sit flat on the picture.
 .contact__card {
-    @include ui.glass-card(1.75rem, 2px, 8s, 1rem, 6rem);
+    @include ui.glass-card(1.75rem, 2.5px, 8s, 1rem, 6rem);
     @include ui.reveal;
     display: grid;
     justify-items: center;
