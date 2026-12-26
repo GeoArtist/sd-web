@@ -1,4 +1,4 @@
-import { expect, openPage, test } from "./fixtures";
+import { expect, isNarrow, openPage, test } from "./fixtures";
 
 const FIRST = "/oferta/geodezja/mapa-do-celow-projektowych";
 
@@ -45,6 +45,85 @@ test.describe("offer", () => {
     // a second click closes it
     await gis.click();
     await expect(gis).toHaveAttribute("aria-expanded", "false");
+  });
+
+  // On a phone the text of a service lies below the menu: every service chosen
+  // there brings its title into view, just under the top bar. Beside the menu
+  // (wide screen) the text is in view already and the page stays where it is.
+  test("a service chosen in the menu is marked and its text is brought into view", async ({
+    page,
+  }) => {
+    await openPage(page, FIRST);
+    const menu = page.getByRole("navigation", { name: "Oferta" });
+    const services = menu.locator("#offer-menu-geodezja").getByRole("link");
+    const count = await services.count();
+    expect(count).toBeGreaterThanOrEqual(5);
+    const barBottom = async () =>
+      (await page.getByRole("banner").boundingBox())!.height;
+
+    for (let index = count - 1; index >= 0; index--) {
+      const service = services.nth(index);
+      const href = await service.getAttribute("href");
+      const name = (await service.textContent())!.trim();
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" }),
+      );
+      await service.scrollIntoViewIfNeeded();
+      const before = await page.evaluate(() => window.scrollY);
+
+      await service.click();
+      await expect(page).toHaveURL(href!);
+      await expect(service).toHaveAttribute("aria-current", "page");
+      await expect(menu.locator('a[aria-current="page"]')).toHaveCount(1);
+      await expect(service).toHaveCSS("color", "rgb(63, 225, 255)");
+      // the scroll comes after the new page is shown
+      await page.waitForTimeout(500);
+
+      const title = page.locator("h1");
+      await expect(title, name).toBeInViewport({ ratio: 1 });
+      const top = (await title.boundingBox())!.y;
+      expect(
+        top,
+        `${name}: the title is not under the top bar`,
+      ).toBeGreaterThan(await barBottom());
+      if (isNarrow(page)) {
+        expect(top, `${name}: the title is near the top`).toBeLessThan(
+          page.viewportSize()!.height / 2,
+        );
+      } else if (before === 0) {
+        // the text was in view beside the menu: nothing moved
+        expect(await page.evaluate(() => window.scrollY), name).toBe(0);
+      }
+    }
+  });
+
+  test("a service chosen deep in the text of another opens at its title", async ({
+    page,
+  }) => {
+    test.skip(isNarrow(page), "below the text the menu is out of reach");
+    await openPage(page, FIRST);
+    const service = page
+      .getByRole("navigation", { name: "Oferta" })
+      .locator("#offer-menu-geodezja")
+      .getByRole("link")
+      .nth(2);
+    // the link sits just under the top bar: the title of the service is above it
+    await service.evaluate((link) => {
+      const bar = document.querySelector("header")!.getBoundingClientRect();
+      window.scrollBy({
+        top: link.getBoundingClientRect().top - bar.bottom - 20,
+        behavior: "instant",
+      });
+    });
+    await expect(page.locator("h1")).not.toBeInViewport({ ratio: 1 });
+
+    await service.click();
+    await expect(page).toHaveURL((await service.getAttribute("href"))!);
+    await page.waitForTimeout(500);
+    await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
+    expect((await page.locator("h1").boundingBox())!.y).toBeGreaterThan(
+      (await page.getByRole("banner").boundingBox())!.height,
+    );
   });
 
   test("every service of every category is in the menu and opens", async ({

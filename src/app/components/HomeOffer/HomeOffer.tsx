@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TopLink } from "@/components/TopLink/TopLink";
 import { offerTiles } from "@/constants/homeOfferTiles";
 import { MaskIcon } from "@/components/MaskIcon/MaskIcon";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
@@ -22,9 +22,9 @@ export function HomeOffer() {
               <GlassCard as="article" className={styles.tile}>
                 <MaskIcon icon={tile.icon} className={styles.tile__icon} />
                 <h3 className={styles.tile__title}>
-                  <Link href={tile.href} className={styles.tile__link}>
+                  <TopLink href={tile.href} className={styles.tile__link}>
                     {tile.title}
-                  </Link>
+                  </TopLink>
                 </h3>
                 <p className={styles.tile__text}>{tile.text}</p>
               </GlassCard>

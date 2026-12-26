@@ -1,5 +1,6 @@
 import { ContactCta } from "@/components/ContactCta/ContactCta";
 import { OfferMenu } from "@/components/OfferMenu/OfferMenu";
+import { OFFER_CONTENT_ID } from "@/constants/offerNav";
 import { PageSection } from "@/components/PageSection/PageSection";
 
 import { OfferHeader } from "./OfferHeader";
@@ -13,7 +14,9 @@ export function ServiceLayoutView({ children }: { children: React.ReactNode }) {
         <aside className={styles.layout__menu}>
           <OfferMenu />
         </aside>
-        <div className={styles.layout__content}>{children}</div>
+        <div id={OFFER_CONTENT_ID} className={styles.layout__content}>
+          {children}
+        </div>
       </PageSection>
       <ContactCta title="Masz pytania o ofertę?" />
     </>

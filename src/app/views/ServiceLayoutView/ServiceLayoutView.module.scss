@@ -29,4 +29,6 @@
 // keeps its height while the next service loads, so the page does not jump
 .layout__content {
     min-block-size: 24rem;
+    // the offer menu scrolls here: the text starts clear of the top bar
+    scroll-margin-block-start: calc(var(--navbar-height) + 1em);
 }

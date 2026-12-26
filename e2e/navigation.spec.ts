@@ -17,6 +17,27 @@ const CATEGORIES = [
   ["Usługi AI", "/oferta/uslugi-ai/agenci-i-automatyzacja"],
 ] as const;
 
+/**
+ * The page of a service is open, scrolled to its very top, and the menu of the
+ * offer marks that service: in view, in the colour of the current item.
+ */
+async function expectOfferPageAtTop(
+  page: import("@playwright/test").Page,
+  path: string,
+) {
+  await expect(page).toHaveURL(path);
+  const current = page
+    .getByRole("navigation", { name: "Oferta" })
+    .locator('a[aria-current="page"]');
+  await expect(current).toHaveAttribute("href", path);
+  await expect(page.locator("h1")).toHaveCount(1);
+  // a scroll made by the router comes after the new page is shown
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(current).toBeInViewport();
+  await expect(current).toHaveCSS("color", "rgb(63, 225, 255)");
+}
+
 test.describe("menu of the top bar (wide screen)", () => {
   test.beforeEach(({ page }) => {
     test.skip(isNarrow(page), "the narrow layout has the hamburger instead");
@@ -120,6 +141,50 @@ test.describe("menu of the top bar (narrow screen)", () => {
       .click();
     await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
     await expect(page).toHaveURL(CATEGORIES[0][1]);
+  });
+
+  // On a phone the text of a service lies below the header of the offer and its
+  // menu. The page must open at its top, not scrolled down to that text, and the
+  // menu of the offer must show which service is open.
+  for (const [from, scrolled] of [
+    ["/", 700],
+    ["/oferta/gis/opracowania-rastrowe", 900],
+    ["/blog/strona/1", 600],
+  ] as const) {
+    test(`a category chosen on ${from} opens at the top of its page, its first service marked`, async ({
+      page,
+    }) => {
+      await openPage(page, from);
+      await page.evaluate(
+        (top) => window.scrollTo({ top, behavior: "instant" }),
+        scrolled,
+      );
+      await toggle(page).click();
+      await panel(page)
+        .getByRole("link", { name: "Programowanie", exact: true })
+        .click();
+      await expectOfferPageAtTop(page, CATEGORIES[3][1]);
+
+      // the menu of the top bar marks the category as well
+      await toggle(page).click();
+      await expect(
+        panel(page).getByRole("link", { name: "Programowanie", exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+      await expect(
+        panel(page).getByRole("link", { name: "OFERTA", exact: true }),
+      ).toHaveAttribute("aria-current", "true");
+    });
+  }
+
+  test("a tile of the home page opens its page at the top", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    await page
+      .locator("#oferta")
+      .getByRole("link", { name: "GIS", exact: true })
+      .click();
+    await expectOfferPageAtTop(page, CATEGORIES[1][1]);
   });
 
   test("Escape closes it and gives the focus back to the button", async ({

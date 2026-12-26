@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useCurrentPath } from "@/contexts/CurrentPathContext";
+import { OFFER_CONTENT_ID } from "@/constants/offerNav";
+import { opensAt, useCurrentPath } from "@/contexts/CurrentPathContext";
 import { OfferCategory } from "@/types/offerCategory";
 
 import styles from "./SubCategoryMenu.module.scss";
@@ -39,6 +40,9 @@ export function SubCategoryMenu({
             <li key={service.path}>
               <Link
                 href={href}
+                // A chosen service is there to be read: where its text is out of
+                // view (on a phone it lies below this menu) the page moves to it.
+                {...opensAt(href, OFFER_CONTENT_ID)}
                 className={active ? styles.active : ""}
                 aria-current={active ? "page" : undefined}
               >

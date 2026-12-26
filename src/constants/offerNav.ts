@@ -25,6 +25,9 @@ export const offerCategoryNav = [
   },
 ] as const;
 
+/** Id of the block that holds the text of a service: the offer menu scrolls to it. */
+export const OFFER_CONTENT_ID = "offer-content";
+
 export type CategorySlug = (typeof offerCategoryNav)[number]["slug"];
 
 /** Address of the section of a category: its pages start with it. */
