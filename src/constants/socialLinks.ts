@@ -10,8 +10,8 @@ export const socialLinks: SocialLinks[] = [
     shape: "circle",
   },
   {
-    url: "https://www.linkedin.com/in/marekszczepkowski",
-    alt: "Marek Szczepkowski na LinkedIn",
+    url: "https://www.linkedin.com/company/soft-data-pl/",
+    alt: "Soft-Data na LinkedIn",
     icon: li,
     shape: "square",
   },
