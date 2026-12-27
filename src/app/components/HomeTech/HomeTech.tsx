@@ -1,18 +1,8 @@
-import {
-  imgsTechAi,
-  imgsTechData,
-  imgsTechDb,
-  imgsTechWeb,
-} from "@/constants/InfiniteScrollImgs";
+import { technologiesMixed } from "@/constants/technologies";
 import { ButtonLink } from "@/components/Button/Button";
-import { LogoMarquee } from "@/components/LogoMarquee/LogoMarquee";
+import { LogoStrip } from "@/components/LogoStrip/LogoStrip";
 
 import styles from "./HomeTech.module.scss";
-
-const rows = [
-  [...imgsTechWeb, ...imgsTechDb],
-  [...imgsTechAi, ...imgsTechData],
-];
 
 export function HomeTech() {
   return (
@@ -26,14 +16,11 @@ export function HomeTech() {
             Aplikacje webowe, bazy danych, analiza danych i narzędzia AI.
           </p>
         </div>
-        <div className={styles.tech__panel}>
-          {rows.map((logos, index) => (
-            <LogoMarquee key={index} logos={logos} reverse={index % 2 === 1} />
-          ))}
-        </div>
-        <ButtonLink href="/technologie" size="lg">
-          Wszystkie technologie
-        </ButtonLink>
+        <LogoStrip items={technologiesMixed}>
+          <ButtonLink href="/technologie" size="lg">
+            Wszystkie technologie
+          </ButtonLink>
+        </LogoStrip>
       </div>
     </section>
   );

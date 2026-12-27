@@ -1,0 +1,114 @@
+@use "../../styles/ui";
+
+// Scroll distance over which the planes move apart.
+$scroll-range: 0 85vh;
+
+@keyframes plane-in {
+    from {
+        opacity: 0;
+        scale: 0.86;
+    }
+}
+
+// Each plane travels its own way (--to-x, --to-y): the difference is the parallax.
+@keyframes plane-drift {
+    to {
+        translate: var(--to-x, 0) var(--to-y, 0);
+        rotate: var(--turn, 0deg);
+    }
+}
+
+.scene {
+    container-type: inline-size;
+    position: relative;
+    inline-size: min(100%, 46em);
+    aspect-ratio: 1 / 0.94;
+    margin-inline: auto;
+    pointer-events: none;
+
+    // the whole scene leans towards the pointer as well
+    @include ui.motion-ok {
+        transform: perspective(70em) rotateX(calc(var(--pointer-y, 0) * -7deg))
+            rotateY(calc(var(--pointer-x, 0) * 10deg));
+        transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+}
+
+.plane {
+    position: absolute;
+
+    @include ui.scroll-driven {
+        animation: plane-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: $scroll-range;
+    }
+}
+
+// a pixel of the pointer moves the near planes further than the far ones
+.plane__image {
+    inline-size: 100%;
+    block-size: auto;
+
+    @include ui.motion-ok {
+        translate: calc(var(--pointer-x, 0) * var(--depth) * -2.2em)
+            calc(var(--pointer-y, 0) * var(--depth) * -1.5em);
+        transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+        animation: plane-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)
+            calc(var(--i) * 140ms + 100ms) backwards;
+    }
+}
+
+// far away: falls behind the page
+.satellite {
+    --to-x: 14cqi;
+    --to-y: 58cqi;
+    --turn: 14deg;
+    inset-block-start: 0;
+    inset-inline-end: 2%;
+    inline-size: 36%;
+    opacity: 0.85;
+}
+
+.terrain {
+    --to-y: 22cqi;
+    inset-block-end: 2%;
+    inset-inline: 0;
+}
+
+// in front of the terrain: flies off to the left
+.drone {
+    --to-x: -30cqi;
+    --to-y: -30cqi;
+    --turn: -14deg;
+    inset-block-start: 9%;
+    inset-inline-start: 15%;
+    inline-size: 41%;
+}
+
+// nearest: leaves faster than the page
+.window {
+    --to-x: 6cqi;
+    --to-y: -78cqi;
+    inset-block-end: 0;
+    inset-inline-end: 8%;
+    inline-size: 39%;
+    border-radius: 1em;
+    filter: drop-shadow(0 1.2em 1.6em rgb(0 0 0 / 0.6));
+
+    // a dark pane behind the light lines, so the terrain does not show through the map
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 6% 3%;
+        border-radius: 1em;
+        background: rgb(from var(--clr-bg) r g b / 0.75);
+        clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 88%);
+        translate: calc(var(--pointer-x, 0) * var(--depth) * -2.2em)
+            calc(var(--pointer-y, 0) * var(--depth) * -1.5em);
+
+        @include ui.motion-ok {
+            transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+    }
+}

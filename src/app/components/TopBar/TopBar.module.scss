@@ -1,14 +1,7 @@
 @use "../../styles/ui";
 
-// Sticky top bar. At the top of the page it is a faint pane with a hairline under it
-// (the page header runs under it), it turns into tinted glass once the page moves,
-// and its bottom line shows how far the page has been scrolled.
-
-@keyframes topbar-glass {
-    from {
-        opacity: 0.3;
-    }
-}
+// Sticky top bar: a dark pane with a faint gradient line under it, over which a bright
+// one shows how far the page has been scrolled.
 
 @keyframes topbar-progress {
     from {
@@ -26,62 +19,41 @@
     // menu labels are not text to select
     cursor: default;
     user-select: none;
-    // hairline that sets the bar apart from the header under it; the scroll
-    // progress line is drawn over it
-    box-shadow: inset 0 -1px 0 rgb(from var(--clr-cyan) r g b / 0.3);
-    // one clock for every travelling gradient in the bar: progress line, menu, logo;
-    // it runs only while the bar is in use
-    @include ui.flow-clock(3s, paused);
 
-    // The glass is a pseudo-element: `backdrop-filter` (or any containment) on the bar
-    // itself would turn it into the containing block of the fixed mobile menu.
+    // the pane is a pseudo-element: the mobile menu slides in between it and the page
     &::before {
         content: "";
         position: absolute;
         z-index: -3;
         inset: 0;
-        background: linear-gradient(
-            100deg in oklab,
-            rgb(from var(--clr-bg) r g b / 0.82),
-            color-mix(in oklab, var(--clr-cyan) 16%, var(--clr-bg)) 55%,
-            color-mix(in oklab, var(--clr-pink) 22%, var(--clr-bg))
-        );
-        backdrop-filter: blur(14px) saturate(1.5);
-        box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.45);
-
-        // How soon the glass is full depends on what lies under the bar:
-        // a page that starts with its content needs it almost at once,
-        @include ui.scroll-driven {
-            animation: topbar-glass linear both;
-            animation-timeline: scroll(root block);
-            animation-range: 0 5em;
-
-            // the tall hero of the home page lets it come slowly,
-            :global(:root:has([data-hero])) & {
-                animation-range: 0 45vh;
-            }
-
-            // and over a page header it is full when the header has gone under
-            // the bar (the timeline of the header, see PageHeader and reset.scss).
-            :global(:root:has([data-page-header])) & {
-                animation-timeline: --page-header;
-                animation-range: exit 0% exit calc(100% - var(--navbar-height));
-            }
-        }
+        background:
+            linear-gradient(
+                    to right in oklab,
+                    rgb(from var(--clr-cyan) r g b / 0.12),
+                    rgb(from var(--clr-cyan) r g b / 0.6) 30%,
+                    rgb(from var(--clr-pink) r g b / 0.6) 70%,
+                    rgb(from var(--clr-pink) r g b / 0.12)
+                )
+                bottom / 100% 1.5px no-repeat,
+            var(--clr-bg);
     }
 
-    // scroll progress: its colours travel on the clock of the bar, in step with the menu
     &::after {
         content: "";
         position: absolute;
         inset-inline: 0;
         inset-block-end: 0;
-        block-size: 2px;
-        @include ui.flow-line;
-        background-position: ui.flow-x() 0;
+        block-size: 2.5px;
+        // the line lies over the menu: the pointer on its way to the offer list must not
+        // leave the menu item there
+        pointer-events: none;
+        background: var(--grad-brand);
         transform-origin: 0 50%;
+        // without scroll-driven animations there is nothing to show
+        scale: 0 1;
 
         @include ui.scroll-driven {
+            scale: none;
             animation: topbar-progress linear both;
             animation-timeline: scroll(root block);
         }
@@ -106,7 +78,10 @@
     // so it stands in the middle of the bar
     display: inline-flex;
     align-items: center;
-    border-radius: 0.5em;
+    // room for the focus ring; the margin keeps the logo in line with the page
+    margin-inline: -0.75em;
+    padding-inline: 0.75em;
+    border-radius: 0.6em;
     transition: scale 0.3s ease;
 
     &:hover,
@@ -114,5 +89,5 @@
         scale: 1.04;
     }
 
-    @include ui.focus-ring(4px);
+    @include ui.focus-ring(1px);
 }

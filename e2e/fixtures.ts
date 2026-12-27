@@ -102,6 +102,11 @@ export const test = base.extend<Fixtures>({
 
       const found: string[] = [];
       const ignored: RegExp[] = [];
+      // Next.js loads the pages behind the links in advance. When a test moves on, the
+      // browser drops these requests, and WebKit reports each one as a page error.
+      if (browserName === "webkit") ignored.push(/^page error: Load failed$/);
+      // The same for the worker that computes the terrain of the home page, in Firefox.
+      if (browserName === "firefox") ignored.push(/NS_BINDING_ABORTED/);
       page.on("pageerror", (error) =>
         found.push(`page error: ${error.message}`),
       );

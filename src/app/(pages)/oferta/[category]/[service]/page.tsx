@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Metadata } from "next/types";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
@@ -52,27 +53,30 @@ export default async function Offer(
     pageMetadata(`${offer.category}/${offer.path}`).description ?? undefined;
 
   return (
-    <>
-      <JsonLd
-        data={serviceJsonLd({
-          name: content.title,
-          description,
-          category: offerCategory.name,
-          path,
-          imagePath: offer.imgUrl?.src,
-        })}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Strona główna", path: "/" },
-          {
-            name: `Oferta: ${offerCategory.name}`,
-            path: `${offerCategory.path}/${offerCategory.mainCategoryPage}`,
-          },
-          { name: content.title, path },
-        ])}
-      />
-      <ServiceDescription content={content} offer={offer} />
-    </>
+    // The text of one service gives way to the next; the menu beside it stays.
+    <ViewTransition key={path} enter="service" exit="service" default="none">
+      <div>
+        <ServiceDescription content={content} offer={offer} />
+        <JsonLd
+          data={serviceJsonLd({
+            name: content.title,
+            description,
+            category: offerCategory.name,
+            path,
+            imagePath: offer.imgUrl?.src,
+          })}
+        />
+        <JsonLd
+          data={breadcrumbJsonLd([
+            { name: "Strona główna", path: "/" },
+            {
+              name: `Oferta: ${offerCategory.name}`,
+              path: `${offerCategory.path}/${offerCategory.mainCategoryPage}`,
+            },
+            { name: content.title, path },
+          ])}
+        />
+      </div>
+    </ViewTransition>
   );
 }

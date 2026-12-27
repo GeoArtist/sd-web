@@ -1,34 +1,96 @@
 @use "../../styles/ui";
 
-.blogPost {
-    @include ui.enter;
+@keyframes heading-chosen {
+    from {
+        background-color: rgb(from var(--clr-cyan) r g b / 0.35);
+        box-shadow: 0 0 0 0.4em rgb(from var(--clr-cyan) r g b / 0.35);
+    }
+}
+
+// The text with its contents beside it; on a narrow screen the contents fold into one
+// line above the text.
+.layout {
     display: grid;
-    // minmax(0, ...): wide images and long words must not stretch the card
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: clamp(1.25rem, 3cqi, 2rem);
-    padding: clamp(1.25rem, 4cqi, 3rem);
-    // an article may be selected and copied
-    user-select: text;
+    gap: 1.5em clamp(2em, 4cqi, 4.5em);
+
+    @container (min-width: 62em) {
+        grid-template-columns: minmax(0, 1fr) 18em;
+    }
+}
+
+.contents {
+    order: -1;
+
+    @container (min-width: 62em) {
+        position: sticky;
+        inset-block-start: calc(var(--navbar-height) + 2em);
+        order: 0;
+        align-self: start;
+        max-block-size: calc(100dvh - var(--navbar-height) - 4em);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+.blogPost {
+    display: grid;
+    // minmax(0, ...): wide images and long words must not stretch the column
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1em;
 }
 
 .blogPost__title {
     @include ui.content-title;
-    text-align: center;
+    font-size: clamp(1.75em, 1.1em + 2.5cqi, 3em);
+}
+
+.blogPost__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1.4em;
+    color: var(--clr-copy);
+    font-variant-numeric: tabular-nums;
+}
+
+.blogPost__cover {
+    border-radius: 1em;
+
+    & img {
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: 1em;
+    }
 }
 
 .blogPost__content {
     justify-self: stretch;
-    font-size: clamp(1rem, 0.95rem + 0.3cqi, 1.1rem);
+    margin-block: 0.5em 1em;
+    font-size: clamp(1em, 0.95em + 0.3cqi, 1.12em);
     overflow-wrap: break-word;
-    // pictures slide in from the right (see BlogImage): they come out from behind
-    // the edge of the text column and never show outside the card
+    // pictures rise from behind the edge of the text column (see BlogImage)
     overflow-x: clip;
 
     // section headings of a post
     & h3 {
-        font-size: clamp(1.15em, 1em + 0.8cqi, 1.4em);
+        inline-size: fit-content;
         margin-block-start: 2em;
+        border-radius: 0.2em;
+        color: var(--clr-cyan);
+        font-size: clamp(1.25em, 1.05em + 0.9cqi, 1.6em);
+        scroll-margin-block-start: calc(var(--navbar-height) + 1.5rem);
+
+        &:focus {
+            outline: none;
+        }
+
+        // chosen in the contents: lights up while the page arrives there
+        @include ui.motion-ok {
+            &[data-chosen] {
+                animation: heading-chosen 1.6s ease-out 0.35s backwards;
+            }
+        }
     }
 
     // images are centred; the size itself is set by BlogImage

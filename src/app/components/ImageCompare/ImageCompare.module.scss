@@ -1,0 +1,217 @@
+@use "../../styles/ui";
+
+.compare {
+    display: grid;
+    gap: 0.9em;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+}
+
+.controls__lens {
+    margin-inline-start: auto;
+
+    &[aria-pressed="true"] {
+        --button-fill: #{ui.solid(
+                color-mix(in oklab, var(--clr-cyan) 24%, var(--clr-bg))
+            )};
+        color: var(--clr-cyan);
+    }
+}
+
+// Set like the buttons beside it; the slider wears the colours of the brand.
+.controls__size {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    color: var(--clr-text);
+    font-weight: 700;
+    font-size: 0.85rem;
+
+    & input {
+        appearance: none;
+        inline-size: 11em;
+        block-size: 2em;
+        background: none;
+        cursor: pointer;
+
+        @include ui.focus-ring(2px, 999px);
+    }
+
+    // each engine needs a rule of its own: a list with an unknown selector is dropped
+    & input::-webkit-slider-runnable-track {
+        block-size: 0.45em;
+        border-radius: 999px;
+        background: var(--grad-brand);
+    }
+
+    & input::-moz-range-track {
+        block-size: 0.45em;
+        border-radius: 999px;
+        background: var(--grad-brand);
+    }
+
+    & input::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: 1.5em;
+        block-size: 1.5em;
+        margin-block-start: -0.525em;
+        border: var(--ring-control) solid var(--clr-cyan);
+        border-radius: 50%;
+        background: var(--clr-bg);
+    }
+
+    & input::-moz-range-thumb {
+        box-sizing: border-box;
+        inline-size: 1.5em;
+        block-size: 1.5em;
+        border: var(--ring-control) solid var(--clr-cyan);
+        border-radius: 50%;
+        background: var(--clr-bg);
+    }
+}
+
+.box {
+    // half of the magnifier: a share of the width, chosen with the slider
+    --lens-size: calc(var(--lens-share) * 1cqi);
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.1em;
+    @include ui.frame-ring;
+
+    &:hover {
+        @include ui.frame-ring-on;
+    }
+    overflow: clip;
+    user-select: none;
+
+    // tall enough to see something on a phone
+    @container (max-width: 40em) {
+        aspect-ratio: 4 / 3;
+    }
+
+    &[data-mode="lens"] {
+        cursor: none;
+        // a finger moves the magnifier sideways and scrolls the page up and down
+        touch-action: pan-y;
+    }
+
+    &:has(.range:focus-visible) {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 4px;
+    }
+}
+
+.picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.result {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+
+    .box[data-mode="lens"] & {
+        clip-path: circle(var(--lens-size) at var(--lens-x) var(--lens-y));
+    }
+}
+
+// the edge of the magnifier: centred on the same point as the circle above
+.ring {
+    position: absolute;
+    inset-block-start: var(--lens-y);
+    inset-inline-start: var(--lens-x);
+    inline-size: calc(2 * var(--lens-size));
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 2.5px solid var(--clr-cyan);
+    border-radius: 50%;
+    box-shadow:
+        0 0 1.5em rgb(from var(--clr-cyan) r g b / 0.45),
+        inset 0 0 1em rgb(from var(--clr-bg) r g b / 0.6);
+    pointer-events: none;
+}
+
+.divider {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--split);
+    inline-size: 2.5px;
+    translate: -50%;
+    background: var(--clr-cyan);
+    box-shadow: 0 0 1em var(--clr-cyan);
+    pointer-events: none;
+}
+
+.handle {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: 3em;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 2px solid var(--clr-cyan);
+    border-radius: 50%;
+    background: rgb(from var(--clr-bg) r g b / 0.92);
+
+    & svg {
+        inline-size: 1.6em;
+        fill: none;
+        stroke: var(--clr-cyan);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+// the native slider covers the pictures: it is dragged anywhere, not only by the handle
+.range {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+}
+
+.badge {
+    position: absolute;
+    inset-block-start: 0.9em;
+    padding: 0.35em 0.85em;
+    border-radius: 999px;
+    background: rgb(from var(--clr-bg) r g b / 0.85);
+    box-shadow: inset 0 0 0 var(--ring-frame) var(--clr-ring-frame);
+    font-weight: 700;
+    font-size: clamp(0.75em, 0.6em + 0.8cqi, 0.95em);
+    pointer-events: none;
+}
+
+.badgeResult {
+    inset-inline-start: 0.9em;
+    color: var(--clr-pink);
+
+    // the result is then inside the magnifier, not on the left
+    .box[data-mode="lens"] & {
+        display: none;
+    }
+}
+
+.badgeSource {
+    inset-inline-end: 0.9em;
+    color: var(--clr-cyan);
+}
+
+.hint {
+    color: var(--clr-muted);
+    font-size: 0.92em;
+}

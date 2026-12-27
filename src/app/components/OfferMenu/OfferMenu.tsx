@@ -1,18 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { OfferCategories } from "@/constants/offerCategories";
 import { SubCategoryMenu } from "@/components/SubCategoryMenu/SubCategoryMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./OfferMenu.module.scss";
 
-/** Side menu of the offer pages: every category with its services, one open at a time. */
+const LIST_ID = "offer-menu";
+
+/**
+ * Side menu of the offer pages: every category with its services, one open at a time.
+ * On a narrow screen it folds into one button that names the open service.
+ */
 export function OfferMenu() {
   const currentPath = useCurrentPath();
-  const currentCategory =
-    OfferCategories.find((category) =>
-      currentPath.startsWith(`${category.path}/`),
-    )?.path ?? null;
+  const current = OfferCategories.find((category) =>
+    currentPath.startsWith(`${category.path}/`),
+  );
+  const service = current?.subcategories.find(
+    ({ path }) => currentPath === `${current.path}/${path}`,
+  );
 
   // The category of the current page is open; a click overrides that until the path changes
   const [toggled, setToggled] = useState<{
@@ -20,18 +27,46 @@ export function OfferMenu() {
     category: string | null;
   } | null>(null);
   const openCategory =
-    toggled?.path === currentPath ? toggled.category : currentCategory;
+    toggled?.path === currentPath ? toggled.category : (current?.path ?? null);
+
+  // unfolded on this page only: a chosen service folds the menu again
+  const [unfoldedOn, setUnfoldedOn] = useState<string | null>(null);
+  const unfolded = unfoldedOn === currentPath;
+  const button = useRef<HTMLButtonElement>(null);
 
   return (
-    <nav aria-label="Oferta" className={styles.menu}>
-      <ul className={styles.menu__list}>
+    <nav
+      aria-label="Oferta"
+      className={styles.menu}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !unfolded) return;
+        setUnfoldedOn(null);
+        button.current?.focus();
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        className={styles.menu__button}
+        aria-expanded={unfolded}
+        aria-controls={LIST_ID}
+        onClick={() => setUnfoldedOn(unfolded ? null : currentPath)}
+      >
+        <span>
+          <small>{current?.name ?? "Oferta"}</small>
+          {service?.navName ?? "Wybierz usługę"}
+        </span>
+      </button>
+      <ul
+        id={LIST_ID}
+        className={`${styles.menu__list} ${unfolded ? styles.unfolded : ""}`}
+      >
         {OfferCategories.map((category) => {
           const open = category.path === openCategory;
           return (
             <SubCategoryMenu
               category={category}
               key={category.path}
-              isCurrent={category.path === currentCategory}
               open={open}
               onToggle={() =>
                 setToggled({
@@ -39,6 +74,7 @@ export function OfferMenu() {
                   category: open ? null : category.path,
                 })
               }
+              onChoose={() => setUnfoldedOn(null)}
             />
           );
         })}

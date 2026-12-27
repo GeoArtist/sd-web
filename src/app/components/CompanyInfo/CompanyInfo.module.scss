@@ -1,26 +1,43 @@
+@use "../../styles/ui";
+
 .company {
     display: grid;
-    gap: 1.75em;
-    // the details may be selected and copied
-    user-select: text;
-}
-
-.company__block {
-    display: grid;
-    gap: 0.4em;
-    color: var(--clr-muted);
+    gap: 1em;
     font-style: normal;
-    line-height: 1.5;
 }
 
-.company__label {
-    font-size: 1rem;
-    font-weight: var(--fw-regular);
-}
-
-// the name of the company in cyan, as in the popup of the map
 .company__name {
     color: var(--clr-cyan);
-    font-size: 1.1rem;
+    font-family: var(--ff-display);
+    font-stretch: 108%;
     font-weight: var(--fw-bold);
+    font-size: 1.25em;
+}
+
+.company__list {
+    display: grid;
+    gap: 0.7em;
+    color: var(--clr-copy);
+    font-size: 1.05em;
+    line-height: 1.5;
+
+    & > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.5em;
+    }
+
+    & dt {
+        color: var(--clr-text);
+        font-weight: var(--fw-bold);
+    }
+
+    & a {
+        @include ui.link;
+    }
+}
+
+// "·" between two entries that share a line
+.company__second::before {
+    content: "· " / "";
 }

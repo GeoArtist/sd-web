@@ -1,32 +1,72 @@
+import { ViewTransition } from "react";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
+import Image from "next/image";
 import remarkGfm from "remark-gfm";
+import { postTransition } from "@/constants/transitions";
 import { BlogPost } from "@/types/blogPost";
+import { formatDate } from "@/utils/formatDate";
+import { outlinePost, remarkSectionIds } from "@/utils/postSections";
 import { createBlogMdxComponents } from "@/components/BlogMarkdown/BlogMdxComponents";
 import { BlogBackButton } from "@/components/BlogBackButton/BlogBackButton";
-import { GlassCard } from "@/components/GlassCard/GlassCard";
+import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 import { PageSection } from "@/components/PageSection/PageSection";
 import { Prose } from "@/components/Prose/Prose";
+import { TableOfContents } from "@/components/TableOfContents/TableOfContents";
 
 import styles from "./BlogPostView.module.scss";
 
 // Server component: the post is compiled and rendered to HTML at build time.
 // No onError: a broken .mdx post fails the build instead of shipping an error box.
 export function BlogPostView({ post }: { post: BlogPost }) {
+  const { title, addDate, cover, slug } = post;
+  const { sections, minutes } = outlinePost(post.content);
+
   return (
-    <PageSection pattern="dots" width="post">
-      <GlassCard as="article" light={false} solid className={styles.blogPost}>
-        <h1 className={styles.blogPost__title}>{post.title}</h1>
+    <PageSection className={styles.layout}>
+      <article className={styles.blogPost}>
+        <h1 className={styles.blogPost__title}>{title}</h1>
+        <p className={styles.blogPost__meta}>
+          <time dateTime={addDate.toISOString().slice(0, 10)}>
+            {formatDate(addDate)}
+          </time>
+          <span>{minutes} min czytania</span>
+        </p>
+        {cover && (
+          <ImageZoom {...cover} className={styles.blogPost__cover}>
+            <ViewTransition
+              name={postTransition(slug)}
+              share="morph"
+              default="none"
+            >
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                width={cover.width}
+                height={cover.height}
+                sizes="(max-width: 62em) 92vw, 64em"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </ViewTransition>
+          </ImageZoom>
+        )}
         <Prose className={styles.blogPost__content}>
           <MDXRemote
             source={post.content}
             options={{
-              mdxOptions: { format: post.format, remarkPlugins: [remarkGfm] },
+              mdxOptions: {
+                format: post.format,
+                remarkPlugins: [remarkGfm, remarkSectionIds],
+              },
             }}
             components={createBlogMdxComponents(post.images)}
           />
         </Prose>
         <BlogBackButton />
-      </GlassCard>
+      </article>
+      <aside className={styles.contents}>
+        <TableOfContents sections={sections} />
+      </aside>
     </PageSection>
   );
 }

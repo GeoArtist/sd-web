@@ -18,7 +18,7 @@
     & :global(.leaflet-popup-content-wrapper),
     & :global(.leaflet-popup-tip),
     & :global(.leaflet-tooltip) {
-        border: 1px solid var(--clr-line-strong);
+        border: var(--ring-frame) solid var(--clr-ring-frame);
         background: var(--clr-surface);
         color: var(--clr-text);
         box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
@@ -87,6 +87,25 @@
                     border-box;
             box-shadow: 0 0 1.25em rgb(from var(--clr-cyan) r g b / 0.75);
         }
+    }
+
+    // the focus ring of the site instead of the one of the browser
+    &:focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: -5px;
+    }
+
+    &
+        :global(
+            :is(.leaflet-marker-icon, .leaflet-control-zoom a)
+        ):focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 2px;
+    }
+
+    & :global(.leaflet-control-attribution a):focus-visible {
+        outline: 2px solid var(--clr-cyan);
+        outline-offset: 0;
     }
 
     & :global(.leaflet-control-attribution) {

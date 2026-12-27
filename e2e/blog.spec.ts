@@ -110,6 +110,51 @@ test.describe("post", () => {
     await expect(page).toHaveURL(knowsHistory ? "/blog/strona/2" : LIST);
   });
 
+  test("the contents list the sections and lead to them", async ({ page }) => {
+    await openPage(page, POST);
+    if (isNarrow(page)) await page.locator("summary").click();
+    const contents = page.getByRole("navigation", { name: "W tym wpisie" });
+    const links = contents.getByRole("link");
+    const count = await links.count();
+    expect(count).toBe(await page.locator("article h3[id]").count());
+
+    const link = links.nth(3);
+    const href = (await link.getAttribute("href"))!;
+    await link.click();
+    const heading = page.locator(href);
+    await expect(heading).toBeInViewport();
+    await expect(heading).toBeFocused();
+    await expect(page).toHaveURL(`${POST}${href}`);
+    // the section being read is marked (the folded list of a phone is closed by now)
+    await expect(
+      page
+        .locator(
+          `nav[aria-label="W tym wpisie"] a[href="${href}"], nav a[href="${href}"]`,
+        )
+        .first(),
+    ).toHaveAttribute("aria-current", "true");
+  });
+
+  test("the cover is not repeated in the text", async ({ page }) => {
+    await openPage(page, "/blog/21-ai-context-memory");
+    await expect(
+      page.locator('article img[alt*="robot przy laptopie"]'),
+    ).toHaveCount(1);
+  });
+
+  test("shows the date, the time of reading and the picture of the post", async ({
+    page,
+  }) => {
+    await openPage(page, POST);
+    const article = page.locator("article");
+    await expect(article.locator("time")).toHaveAttribute(
+      "datetime",
+      /^\d{4}-\d{2}-\d{2}$/,
+    );
+    await expect(article.getByText(/^\d+ min czytania$/)).toBeVisible();
+    await expect(article.locator("img").first()).toBeVisible();
+  });
+
   test("a picture opens enlarged; Escape, a click and Back close it", async ({
     page,
   }) => {

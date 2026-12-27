@@ -1,0 +1,46 @@
+@use "../../styles/ui";
+
+.aiGis {
+    @include ui.section;
+    @include ui.divider;
+    background:
+        ui.clouds(
+            (50% 40% at 90% 10%, --clr-pink, 0.12),
+            (50% 40% at 5% 95%, --clr-cyan, 0.12)
+        ),
+        var(--clr-bg);
+}
+
+.aiGis__inner {
+    @include ui.inner;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5em, 3.5cqi, 2.5em);
+}
+
+.aiGis__header {
+    display: grid;
+    justify-items: start;
+    gap: 0.9em;
+
+    @include ui.reveal;
+}
+
+.aiGis__label {
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    background: rgb(from var(--clr-pink) r g b / 0.14);
+    color: var(--clr-pink);
+    font-weight: 700;
+    font-size: 0.9em;
+}
+
+.aiGis__heading {
+    @include ui.section-title;
+}
+
+.aiGis__lead {
+    @include ui.lead;
+    max-inline-size: 70ch;
+    color: var(--clr-copy);
+}

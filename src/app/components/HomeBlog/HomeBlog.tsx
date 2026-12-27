@@ -1,0 +1,60 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ViewTransition } from "react";
+import { blogPageHref } from "@/constants/blog";
+import { postTransition } from "@/constants/transitions";
+import type { BlogPostMeta } from "@/types/blogPost";
+import { formatDate } from "@/utils/formatDate";
+import { ButtonLink } from "@/components/Button/Button";
+
+import styles from "./HomeBlog.module.scss";
+
+/** Number of posts the bento grid holds. */
+export const HOME_POSTS = 5;
+
+/** The newest posts of the blog as a bento grid: the first one is the largest. */
+export function HomeBlog({ posts }: { posts: BlogPostMeta[] }) {
+  return (
+    <section className={styles.blog} aria-labelledby="home-blog">
+      <div className={styles.blog__inner}>
+        <div className={styles.blog__header}>
+          <h2 id="home-blog" className={styles.blog__heading}>
+            Ostatnio na blogu
+          </h2>
+          <ButtonLink href={blogPageHref(1)}>Wszystkie wpisy</ButtonLink>
+        </div>
+        <ul className={styles.bento}>
+          {posts.map(({ slug, title, summary, addDate, thumbnail }) => (
+            <li key={slug} className={styles.tile}>
+              {thumbnail && (
+                <ViewTransition
+                  name={postTransition(slug)}
+                  share="morph"
+                  default="none"
+                >
+                  <Image
+                    src={thumbnail.src}
+                    alt=""
+                    width={thumbnail.width}
+                    height={thumbnail.height}
+                    sizes="(max-width: 48em) 92vw, 50vw"
+                    className={styles.tile__image}
+                  />
+                </ViewTransition>
+              )}
+              <div className={styles.tile__text}>
+                <p className={styles.tile__date}>{formatDate(addDate)}</p>
+                <h3 className={styles.tile__title}>
+                  <Link href={`/blog/${slug}`} className={styles.tile__link}>
+                    {title}
+                  </Link>
+                </h3>
+                <p className={styles.tile__summary}>{summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

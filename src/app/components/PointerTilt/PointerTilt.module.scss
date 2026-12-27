@@ -1,0 +1,11 @@
+@use "../../styles/ui";
+
+.tilt {
+    border-radius: inherit;
+
+    @include ui.motion-ok {
+        transform: perspective(60em) rotateX(calc(var(--tilt-y, 0) * -14deg))
+            rotateY(calc(var(--tilt-x, 0) * 18deg));
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+}

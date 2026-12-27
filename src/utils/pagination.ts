@@ -1,5 +1,5 @@
 /** A page number, or a gap between two runs of page numbers. */
-export type PaginationItem = number | "gap";
+type PaginationItem = number | "gap";
 
 /** Up to this many pages every page number is shown. */
 const SHOW_ALL = 7;

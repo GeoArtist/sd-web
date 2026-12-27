@@ -1,53 +1,200 @@
+import type { Page } from "@playwright/test";
 import { expect, openPage, test } from "./fixtures";
 
-const GROUPS = [
-  ["AI", "ai"],
-  ["Narzędzia", "narzedzia"],
-  ["Strony, aplikacje i mapy", "strony-aplikacje-mapy"],
-  ["Analiza i przetwarzanie danych", "analiza-danych"],
-  ["Bazy danych", "bazy-danych"],
-  ["Geodezja", "geodezja"],
-] as const;
+const technologyList = (page: Page) =>
+  page.getByRole("region", { name: /^Narzędzia dobieramy/ });
 
 test.describe("technologies", () => {
-  test("the links under the introduction jump to each group", async ({
+  test("every tile is a safe link to the page of the tool", async ({
     page,
   }) => {
     await openPage(page, "/technologie");
-    const jumps = page.getByRole("navigation", { name: "Grupy technologii" });
-    for (const [name, id] of GROUPS) {
-      await jumps.getByRole("link", { name, exact: true }).click();
-      await expect(page).toHaveURL(`/technologie#${id}`);
-      await expect(
-        page.getByRole("heading", { level: 2, name, exact: true }),
-      ).toBeInViewport();
+    const links = technologyList(page).getByRole("link");
+    expect(await links.count()).toBeGreaterThanOrEqual(40);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", /^https:\/\//);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveText(/\S/);
     }
   });
 
-  test("every group shows its logos, each a safe link to the home page of the tool", async ({
+  test("a filter leaves the tools of one group", async ({ page }) => {
+    await openPage(page, "/technologie");
+    const section = technologyList(page);
+    const all = await section.getByRole("listitem").count();
+
+    const filter = section.getByRole("button", { name: "Bazy danych" });
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expect(section.getByRole("listitem")).toHaveCount(6);
+    await expect(section.getByRole("link", { name: "PostGIS" })).toBeVisible();
+
+    await section.getByRole("button", { name: "Wszystkie" }).click();
+    await expect(section.getByRole("listitem")).toHaveCount(all);
+  });
+});
+
+test.describe("home page: from a measurement to a map", () => {
+  test("one step of the path is open at a time and says what happens in it", async ({
     page,
   }) => {
-    await openPage(page, "/technologie");
-    for (const [, id] of GROUPS) {
-      // the copies that make the strip endless are hidden from assistive tech
-      const logos = page.locator(`#${id} li:not([aria-hidden]) a`);
-      expect(await logos.count(), id).toBeGreaterThanOrEqual(5);
-      for (const logo of await logos.all()) {
-        await expect(logo).toHaveAttribute("href", /^https:\/\//);
-        await expect(logo).toHaveAttribute("target", "_blank");
-        await expect(logo).toHaveAttribute("rel", /noopener/);
-        await expect(logo.locator("img")).toHaveAttribute("alt", /\S/);
-      }
+    await openPage(page, "/");
+    const path = page.getByRole("region", { name: /^Od pomiaru/ });
+    const step = (name: string) => path.getByRole("button", { name });
+    await expect(step("Pozyskanie")).toHaveAttribute("aria-expanded", "true");
+    await expect(path.getByText(/GNSS/)).toBeVisible();
+
+    await step("Przetwarzanie").click();
+    await expect(step("Pozyskanie")).toHaveAttribute("aria-expanded", "false");
+    await expect(path.getByText(/Porządkujemy/)).toBeInViewport();
+
+    // the controls of a closed step are out of reach: Playwright still finds them by
+    // role, as it does not look at `inert`
+    const layers = path.getByRole("checkbox");
+    const closedLayers = path.locator("[inert]").getByRole("checkbox");
+    await expect(layers).toHaveCount(4);
+    await expect(closedLayers).toHaveCount(4);
+    await step("Wizualizacja").press("Enter");
+    await expect(closedLayers).toHaveCount(0);
+    await expect(layers).toHaveCount(4);
+  });
+
+  test("shows a picture of every stage where WebGL is missing", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (
+        this: HTMLCanvasElement,
+        ...args: Parameters<typeof original>
+      ) {
+        return args[0] === "webgl2" ? null : original.apply(this, args);
+      } as typeof original;
+    });
+    await openPage(page, "/");
+    for (const name of [
+      "Przetwarzanie",
+      "Analiza",
+      "Wizualizacja",
+      "Pozyskanie",
+    ]) {
+      await page.getByRole("button", { name }).click();
+      const picture = page.locator('img[src^="/images/home/terrain-"]');
+      await expect(picture).toHaveAttribute(
+        "src",
+        `/images/home/terrain-${name.toLowerCase()}.webp`,
+      );
+      await expect
+        .poll(() =>
+          picture.evaluate((image: HTMLImageElement) => image.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
+  });
+});
+
+test.describe("home page: AI in GIS", () => {
+  const box = (page: Page) =>
+    page.getByRole("region", { name: /^AI w GIS/ }).locator("[data-mode]");
+
+  test("the slider moves the border between the pictures", async ({ page }) => {
+    await openPage(page, "/");
+    const slider = page.getByRole("slider", { name: /Podział/ });
+    await expect(slider).toHaveValue("50");
+    await slider.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(slider).toHaveValue("51");
+    await page.getByRole("button", { name: "Więcej wyniku" }).click();
+    await expect(slider).toHaveValue("88");
+  });
+
+  test("the centre of the magnifier is the pointer, also after a scroll", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await openPage(page, "/");
+    await page.getByRole("button", { name: "Lupa" }).click();
+    for (const scroll of [0, 160]) {
+      await page.evaluate(
+        (top) => window.scrollBy({ top, behavior: "instant" }),
+        scroll,
+      );
+      const area = (await box(page).boundingBox())!;
+      // whole pixels: some browsers report no others
+      const x = Math.round(area.x + area.width * 0.4);
+      const y = Math.round(Math.max(area.y, 100) + 60);
+      await page.mouse.move(x - 10, y - 10);
+      await page.mouse.move(x, y);
+      const ring = (await box(page)
+        .locator('span[aria-hidden="true"]')
+        .boundingBox())!;
+      expect(ring.x + ring.width / 2).toBeCloseTo(x, 0);
+      expect(ring.y + ring.height / 2).toBeCloseTo(y, 0);
     }
   });
 
-  test("logos keep their own colours", async ({ page }) => {
-    await openPage(page, "/technologie");
-    const filter = await page
-      .locator("#ai li:not([aria-hidden]) img")
-      .first()
-      .evaluate((image) => getComputedStyle(image).filter);
-    expect(filter).toBe("none");
+  test("the size of the magnifier can be changed", async ({ page }) => {
+    await openPage(page, "/");
+    const size = page.getByRole("slider", { name: "Wielkość lupy" });
+    await expect(size).toHaveCount(0);
+    await page.getByRole("button", { name: "Lupa" }).click();
+    const width = async () =>
+      (await box(page).locator('span[aria-hidden="true"]').boundingBox())!
+        .width;
+    const before = await width();
+    await size.focus();
+    await page.keyboard.press("End");
+    expect(await width()).toBeGreaterThan(before * 1.8);
+  });
+
+  test("leads to the service in the offer", async ({ page }) => {
+    await openPage(page, "/");
+    await page.getByRole("link", { name: "Zobacz usługę AI w GIS" }).click();
+    await expect(page).toHaveURL("/oferta/gis/ai-w-gis");
+  });
+});
+
+test.describe("home page: strip of technologies", () => {
+  test("stops under the pointer, can be dragged, and a drag opens nothing", async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const strip = page
+      .getByRole("region", { name: /^Technologie/ })
+      .locator("ul");
+    await strip.scrollIntoViewIfNeeded();
+    const offset = () =>
+      strip.evaluate((list) => parseFloat(getComputedStyle(list).translate));
+
+    const start = await offset();
+    await expect.poll(offset).not.toBe(start);
+
+    const area = (await strip.locator("..").boundingBox())!;
+    const y = area.y + area.height / 2;
+    await page.mouse.move(area.x + area.width / 2, y);
+    await expect
+      .poll(async () => {
+        const before = await offset();
+        await page.waitForTimeout(150);
+        return Math.abs((await offset()) - before);
+      })
+      .toBeLessThan(0.5);
+
+    const before = await offset();
+    await page.mouse.down();
+    await page.mouse.move(area.x + area.width / 2 - 150, y, { steps: 6 });
+    await page.mouse.up();
+    // the strip takes its new place with the next frame
+    await expect
+      .poll(async () => Math.abs((await offset()) - before))
+      .toBeGreaterThan(120);
+    expect(context.pages()).toHaveLength(1);
   });
 });
 
@@ -59,7 +206,13 @@ test.describe("home page sections", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "SOFT-DATA",
     );
-    for (const name of ["Czym się zajmujemy"]) {
+    for (const name of [
+      "Od pomiaru do gotowych odpowiedzi",
+      "Czym się zajmujemy",
+      /^AI w GIS/,
+      "Ostatnio na blogu",
+      "Technologie, z którymi pracujemy",
+    ]) {
       await expect(page.getByRole("heading", { name })).toBeVisible();
     }
     expect(

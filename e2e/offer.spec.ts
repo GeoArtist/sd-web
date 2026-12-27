@@ -1,20 +1,30 @@
+import type { Page } from "@playwright/test";
 import { expect, isNarrow, openPage, test } from "./fixtures";
 
 const FIRST = "/oferta/geodezja/mapa-do-celow-projektowych";
+
+const offerMenu = (page: Page) =>
+  page.getByRole("navigation", { name: "Oferta" });
+
+/** On a narrow screen the menu is folded into one button that names the service. */
+async function unfoldMenu(page: Page) {
+  const button = offerMenu(page).locator('[aria-controls="offer-menu"]');
+  if (isNarrow(page)) await button.click();
+}
 
 test.describe("offer", () => {
   test("the side menu opens the category of the current page", async ({
     page,
   }) => {
     await openPage(page, FIRST);
-    const menu = page.getByRole("navigation", { name: "Oferta" });
+    await unfoldMenu(page);
+    const menu = offerMenu(page);
     await expect(
-      menu.getByRole("button", { name: "Geodezja" }),
+      menu.getByRole("button", { name: "Geodezja", exact: true }),
     ).toHaveAttribute("aria-expanded", "true");
-    await expect(menu.getByRole("button", { name: "GIS" })).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    await expect(
+      menu.getByRole("button", { name: "GIS", exact: true }),
+    ).toHaveAttribute("aria-expanded", "false");
     await expect(menu.locator('a[aria-current="page"]')).toHaveCount(1);
   });
 
@@ -22,13 +32,14 @@ test.describe("offer", () => {
     page,
   }) => {
     await openPage(page, FIRST);
-    const menu = page.getByRole("navigation", { name: "Oferta" });
-    const gis = menu.getByRole("button", { name: "GIS" });
+    await unfoldMenu(page);
+    const menu = offerMenu(page);
+    const gis = menu.getByRole("button", { name: "GIS", exact: true });
 
     await gis.click();
     await expect(gis).toHaveAttribute("aria-expanded", "true");
     await expect(
-      menu.getByRole("button", { name: "Geodezja" }),
+      menu.getByRole("button", { name: "Geodezja", exact: true }),
     ).toHaveAttribute("aria-expanded", "false");
 
     const service = menu.locator("#offer-menu-gis").getByRole("link").nth(1);
@@ -40,6 +51,7 @@ test.describe("offer", () => {
       href!,
     );
     // the category of the new page stays open
+    await unfoldMenu(page);
     await expect(gis).toHaveAttribute("aria-expanded", "true");
 
     // a second click closes it
@@ -47,15 +59,16 @@ test.describe("offer", () => {
     await expect(gis).toHaveAttribute("aria-expanded", "false");
   });
 
-  // On a phone the text of a service lies below the menu: every service chosen
-  // there brings its title into view, just under the top bar. Beside the menu
+  // On a phone the menu folds again when a service is chosen, and its title is in
+  // view, just under the button of the menu. Beside the menu
   // (wide screen) the text is in view already and the page stays where it is.
   test("a service chosen in the menu is marked and its text is brought into view", async ({
     page,
   }) => {
     await openPage(page, FIRST);
-    const menu = page.getByRole("navigation", { name: "Oferta" });
-    const services = menu.locator("#offer-menu-geodezja").getByRole("link");
+    await unfoldMenu(page);
+    const menu = offerMenu(page);
+    const services = menu.locator("#offer-menu-geodezja a");
     const count = await services.count();
     expect(count).toBeGreaterThanOrEqual(5);
     const barBottom = async () =>
@@ -68,6 +81,7 @@ test.describe("offer", () => {
       await page.evaluate(() =>
         window.scrollTo({ top: 0, behavior: "instant" }),
       );
+      if (!(await service.isVisible())) await unfoldMenu(page);
       await service.scrollIntoViewIfNeeded();
       const before = await page.evaluate(() => window.scrollY);
 

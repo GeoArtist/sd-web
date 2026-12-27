@@ -5,7 +5,7 @@ import { categoryHref } from "@/constants/offerNav";
 export const MENU_TOGGLE_ID = "menu-toggle";
 export const MOBILE_MENU_ID = "mobile-menu";
 
-export type MainMenuLink = {
+type MainMenuLink = {
   label: string;
   href: string;
   /** Start of the paths that belong to this item; the item itself matches exactly when omitted. */
@@ -15,17 +15,17 @@ export type MainMenuLink = {
 };
 
 export const mainMenuLinks: MainMenuLink[] = [
-  { label: "STRONA GŁÓWNA", href: "/" },
+  { label: "Strona główna", href: "/" },
   {
-    label: "OFERTA",
+    label: "Oferta",
     href: categoryHref("geodezja"),
     section: "/oferta",
     hasOfferDropdown: true,
   },
-  { label: "O NAS", href: "/o-nas" },
-  { label: "TECHNOLOGIE", href: "/technologie" },
-  { label: "KONTAKT", href: "/kontakt" },
-  { label: "BLOG", href: blogPageHref(1), section: "/blog" },
+  { label: "O nas", href: "/o-nas" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "Kontakt", href: "/kontakt" },
+  { label: "Blog", href: blogPageHref(1), section: "/blog" },
 ];
 
 export function isCurrent(link: MainMenuLink, path: string) {

@@ -3,6 +3,7 @@ import styles from "./Hamburger.module.scss";
 import { MENU_TOGGLE_ID, MOBILE_MENU_ID } from "@/constants/mainMenu";
 import { useMenu } from "@/contexts/MenuContext";
 
+/** Opens and closes the menu on narrow screens: a word and two lines that cross. */
 export function Hamburger() {
   const { open, toggle } = useMenu();
 
@@ -10,55 +11,14 @@ export function Hamburger() {
     <button
       type="button"
       id={MENU_TOGGLE_ID}
-      className={`${styles.hamburger__icon} ${open ? styles.open : ""}`}
+      className={`${styles.toggle} ${open ? styles.open : ""}`}
       onClick={toggle}
       aria-label={open ? "Zamknij menu" : "Otwórz menu"}
       aria-expanded={open}
       aria-controls={MOBILE_MENU_ID}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="54"
-        height="54"
-        viewBox="0 0 200 200"
-      >
-        <g strokeWidth="8.5" strokeLinecap="round">
-          <path
-            d="M72 82.286h28.75"
-            fill="currentColor"
-            fillRule="evenodd"
-            stroke="currentColor"
-          />
-          <path
-            d="M100.75 103.714l72.482-.143c.043 39.398-32.284 71.434-72.16 71.434-39.878 0-72.204-32.036-72.204-71.554"
-            fill="none"
-            stroke="currentColor"
-          />
-          <path
-            d="M72 125.143h28.75"
-            fill="currentColor"
-            fillRule="evenodd"
-            stroke="currentColor"
-          />
-          <path
-            d="M100.75 103.714l-71.908-.143c.026-39.638 32.352-71.674 72.23-71.674 39.876 0 72.203 32.036 72.203 71.554"
-            fill="none"
-            stroke="currentColor"
-          />
-          <path
-            d="M100.75 82.286h28.75"
-            fill="currentColor"
-            fillRule="evenodd"
-            stroke="currentColor"
-          />
-          <path
-            d="M100.75 125.143h28.75"
-            fill="currentColor"
-            fillRule="evenodd"
-            stroke="currentColor"
-          />
-        </g>
-      </svg>
+      {open ? "Zamknij" : "Menu"}
+      <span className={styles.toggle__lines} />
     </button>
   );
 }

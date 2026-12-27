@@ -1,0 +1,103 @@
+// The change from one page to another (view transitions). React names the parts that
+// take part, with the classes used here (see PageTransition, constants/transitions.ts);
+// the top bar and the page header carry names of their own.
+
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+@keyframes page-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes page-rise {
+    from {
+        translate: 0 1.5em;
+    }
+}
+
+// links work while the animation runs
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.42s;
+    animation-timing-function: $ease;
+}
+
+// --- Parts that stay ---------------------------------------------------------
+
+::view-transition-group(top-bar) {
+    z-index: 5;
+}
+
+::view-transition-group(top-bar),
+::view-transition-group(page-header),
+::view-transition-new(top-bar),
+::view-transition-new(page-header):not(:only-child) {
+    animation: none;
+}
+
+::view-transition-old(top-bar),
+::view-transition-old(page-header):not(:only-child) {
+    display: none;
+}
+
+// --- Pages and services ------------------------------------------------------
+
+::view-transition-old(.page) {
+    animation: page-out 0.14s ease-in both;
+}
+
+::view-transition-new(.page) {
+    animation:
+        page-in 0.3s 0.1s $ease both,
+        page-rise 0.42s 0.1s $ease both;
+}
+
+::view-transition-old(.service) {
+    animation: page-out 0.12s ease-in both;
+}
+
+::view-transition-new(.service) {
+    animation: page-in 0.3s 0.1s $ease both;
+}
+
+// --- A picture that becomes the picture of the next page -----------------------
+
+::view-transition-group(.morph) {
+    z-index: 4;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+    block-size: 100%;
+    border-radius: 1em;
+    object-fit: cover;
+    overflow: clip;
+}
+
+// --- Tiles of a filtered list --------------------------------------------------
+
+::view-transition-old(.tile):only-child {
+    animation: page-out 0.16s ease-in both;
+}
+
+::view-transition-new(.tile):only-child {
+    animation: page-in 0.25s 0.12s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

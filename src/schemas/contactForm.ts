@@ -44,9 +44,6 @@ export const contactFormSchema = z
       .trim()
       .min(1, "Wprowadź treść wiadomości")
       .max(5000, "Wiadomość może mieć najwyżej 5000 znaków"),
-    rodo_permission: z
-      .boolean()
-      .refine((data) => data === true, { message: "Zgoda jest wymagana" }),
     /**
      * Honeypot: hidden from people, so only a bot fills it in (see send_email).
      * The name means nothing on purpose: browsers and password managers fill in

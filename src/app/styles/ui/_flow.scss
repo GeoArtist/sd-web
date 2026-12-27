@@ -40,18 +40,6 @@ $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     background: flow-wave() 0 0 / 200% $height repeat-x;
 }
 
-// A label in the travelling colours, moved by the shared clock.
-@mixin flow-text {
-    background: flow-wave() flow-x() 0 / 200% 100% repeat-x;
-    background-clip: text;
-    color: transparent;
-
-    @media (forced-colors: active) {
-        background: none;
-        color: LinkText;
-    }
-}
-
 // A label that takes the travelling colours from left to right, in step with a line
 // drawn under it: --wipe (0%..100%) is the share already in colour, the rest stays
 // $ink. Set `--wipe: 100%` in the state in which the label is coloured.

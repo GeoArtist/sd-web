@@ -3,7 +3,7 @@ import { company } from "@/constants/company";
 import { absoluteUrl } from "@/constants/site";
 import { MetaTagsCollection } from "@/types/metatags";
 
-export type ArticleMetadata = {
+type ArticleMetadata = {
   publishedTime: Date;
   modifiedTime: Date;
   keywords?: string[];

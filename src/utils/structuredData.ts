@@ -37,7 +37,7 @@ export function organizationJsonLd() {
   };
 }
 
-export type Crumb = { name: string; path: string };
+type Crumb = { name: string; path: string };
 
 /** The way from the home page to the page that is open. */
 export function breadcrumbJsonLd(crumbs: Crumb[]) {

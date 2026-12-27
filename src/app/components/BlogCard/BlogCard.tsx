@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import { postTransition } from "@/constants/transitions";
 import { BlogPostMeta } from "@/types/blogPost";
+import { formatDate } from "@/utils/formatDate";
 import { ButtonLink } from "@/components/Button/Button";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
 
@@ -24,21 +27,24 @@ export function BlogCard({ post, index }: BlogCardProps) {
       <h2 className={styles.blogCard__title}>
         <Link href={href}>{post.title}</Link>
       </h2>
-      <p className={styles.blogCard__date}>
-        {/* Frontmatter dates are UTC midnight; UTC keeps the day the same everywhere */}
-        {post.addDate.toLocaleDateString("pl-PL", { timeZone: "UTC" })}
-      </p>
+      <p className={styles.blogCard__date}>{formatDate(post.addDate)}</p>
       {/* the image repeats the link of the title: skipped by Tab and by assistive tech */}
       {post.thumbnail && (
         <Link href={href} tabIndex={-1} aria-hidden="true">
-          <Image
-            src={post.thumbnail.src}
-            alt={post.thumbnail.alt}
-            width={post.thumbnail.width}
-            height={post.thumbnail.height}
-            sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
-            className={styles.blogCard__image}
-          />
+          <ViewTransition
+            name={postTransition(post.slug)}
+            share="morph"
+            default="none"
+          >
+            <Image
+              src={post.thumbnail.src}
+              alt={post.thumbnail.alt}
+              width={post.thumbnail.width}
+              height={post.thumbnail.height}
+              sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
+              className={styles.blogCard__image}
+            />
+          </ViewTransition>
         </Link>
       )}
       <p className={styles.blogCard__summary}>{post.summary}</p>

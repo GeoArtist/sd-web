@@ -15,6 +15,7 @@
 .tech__inner {
     @include ui.inner;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: clamp(1.5rem, 3.5cqi, 2.5rem);
     text-align: center;
@@ -37,23 +38,4 @@
 
 .tech__lead {
     @include ui.lead;
-}
-
-// The logos run inside a glass panel of limited width, not across the whole page.
-// Hovered anywhere, the colour beam runs around the whole panel.
-.tech__panel {
-    @include ui.glass-card(1.5rem, 2.5px, 9s, 0.9rem, 5rem);
-    container-type: inline-size;
-    display: grid;
-    // minmax(0, ...): the max-content wide strips must not stretch the panel
-    // (each strip clips itself; the panel must not, or its glow would be cut off)
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-    inline-size: min(100%, 60rem);
-    padding-block: clamp(0.75rem, 2cqi, 1.25rem);
-
-    // wide screens (section of 1400px and more): the strip takes the full content width
-    @container (min-width: 87.5rem) {
-        inline-size: 100%;
-    }
 }

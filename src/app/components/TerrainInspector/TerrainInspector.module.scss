@@ -1,0 +1,280 @@
+@use "../../styles/ui";
+
+.inspector {
+    container-type: inline-size;
+    padding: clamp(0.85em, 2cqi, 1.6em);
+    border-radius: 1.25em;
+    background: linear-gradient(
+        150deg in oklab,
+        rgb(from var(--clr-surface-2) r g b / 0.72),
+        rgb(from var(--clr-bg) r g b / 0.9)
+    );
+    box-shadow:
+        inset 0 0 0 var(--ring-frame) var(--clr-ring-frame),
+        0 1.4em 3.5em rgb(0 0 0 / 0.45);
+}
+
+// The model with the path of its stages under it, or beside it where there is room.
+.inspector__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4em;
+
+    @container (min-width: 60em) {
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: 2.5em;
+    }
+}
+
+// --- The terrain -----------------------------------------------------------
+
+.stage {
+    position: relative;
+    block-size: clamp(16em, 68cqi, 27em);
+
+    @container (min-width: 60em) {
+        block-size: clamp(27em, 40cqi, 36em);
+    }
+
+    border-radius: 0.85em;
+    background: radial-gradient(
+        75% 75% at 50% 50% in oklab,
+        rgb(from var(--clr-cyan) r g b / 0.09),
+        rgb(from var(--clr-bg) r g b / 0.85) 75%
+    );
+    @include ui.frame-ring;
+    overflow: clip;
+}
+
+.stage__model,
+.stage__overlay,
+.stage__still {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.stage__still {
+    object-fit: contain;
+}
+
+.stage__model {
+    // dragged sideways the model turns; up and down a finger scrolls the page
+    touch-action: pan-y;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    .stage[data-pick] & {
+        cursor: crosshair;
+    }
+}
+
+.stage__overlay {
+    pointer-events: none;
+}
+
+// --- The path of the stages --------------------------------------------------
+
+// Four numbered steps on one line; the way walked so far is in colour. The space is kept
+// for the longest step, so the page under the panel does not move.
+.steps {
+    --_number: 2.6em;
+    display: grid;
+    align-content: start;
+    min-block-size: 27.5em;
+
+    @container (min-width: 34em) {
+        min-block-size: 24em;
+    }
+
+    @container (min-width: 60em) {
+        align-content: center;
+    }
+}
+
+.step {
+    position: relative;
+    padding-block-end: 1.1em;
+
+    // the line from the number of this step to the next one
+    &:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-block: var(--_number) 0;
+        inset-inline-start: calc(var(--_number) / 2 - 1px);
+        inline-size: 2px;
+        background: var(--clr-line-strong);
+        transition: background-color 0.5s ease;
+    }
+
+    &[data-state="passed"]::before {
+        background: var(--clr-cyan);
+    }
+}
+
+.step__button {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    // a pill around the number and the name, for the focus ring
+    padding: 0 1.2em 0 0;
+    border: 0;
+    background: none;
+    color: var(--clr-text);
+    text-align: start;
+
+    @include ui.focus-ring(4px, 999px);
+}
+
+.step__number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--_number);
+    aspect-ratio: 1;
+    border: var(--ring-control) solid var(--clr-ring-control);
+    border-radius: 50%;
+    background: var(--clr-surface);
+    font-weight: 700;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+
+    .step[data-state="passed"] & {
+        border-color: var(--clr-cyan);
+        color: var(--clr-cyan);
+    }
+
+    .step[data-state="open"] & {
+        border-color: var(--clr-cyan);
+        background: var(--clr-cyan);
+        color: var(--clr-bg);
+    }
+}
+
+.step__title {
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: clamp(1.25em, 1em + 1cqi, 1.75em);
+    line-height: 1.15;
+    transition: color 0.3s ease;
+
+    .step[data-state="open"] &,
+    .step__button:hover & {
+        color: var(--clr-cyan);
+    }
+}
+
+// Closed: no height. Where `interpolate-size` (set on body) is supported the height
+// animates to `auto`; elsewhere the step opens at once.
+.step__panel {
+    block-size: 0;
+    margin-inline-start: calc(var(--_number) + 0.9em);
+    opacity: 0;
+    overflow: clip;
+    // the rings of the controls inside are not cut off
+    overflow-clip-margin: 6px;
+
+    @include ui.motion-ok {
+        transition:
+            block-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+            opacity 0.4s ease;
+    }
+
+    .step[data-state="open"] & {
+        block-size: auto;
+        opacity: 1;
+    }
+}
+
+.step__content {
+    display: grid;
+    justify-items: start;
+    gap: 0.7em;
+    padding-block: 0.5em 0.6em;
+}
+
+.step__text {
+    color: var(--clr-copy);
+    font-size: clamp(1em, 0.9em + 0.35cqi, 1.12em);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 1.3em;
+    margin-block-start: 0.35em;
+    color: var(--clr-copy);
+
+    & li {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+    }
+
+    & span {
+        inline-size: 0.75em;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
+}
+
+.ground {
+    background: var(--clr-cyan);
+}
+
+.trees {
+    background: var(--clr-pink);
+}
+
+.houses {
+    background: #fff;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 1.1em;
+    margin-block-start: 0.25em;
+    color: var(--clr-copy);
+}
+
+.layers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    border: 0;
+
+    & legend {
+        margin-block-end: 0.45em;
+        color: var(--clr-muted);
+        font-size: 0.92em;
+    }
+
+    & label {
+        @include ui.choice-pill(":has(:checked)", $filled: false);
+        min-block-size: 2.6em;
+        padding: 0.25em 0.95em;
+        font-weight: 400;
+
+        &:has(:focus-visible) {
+            outline: 2px solid var(--clr-cyan);
+            outline-offset: 3px;
+        }
+    }
+
+    & input {
+        inline-size: 1.1em;
+        block-size: 1.1em;
+        accent-color: var(--clr-cyan);
+    }
+}

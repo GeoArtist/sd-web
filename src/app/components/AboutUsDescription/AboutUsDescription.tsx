@@ -1,9 +1,10 @@
 import Image from "next/image";
-import aboutUs from "@/public/images/about-us-v3-min.jpg";
+import aboutUs from "@/public/images/about-us-v5-min.jpg";
 import { getSelectedContentHTML } from "@/utils/markdownParser";
 import { CertificatesImage } from "@/components/CertificatesImages/CertificatesImage";
 import { GlassCard } from "@/components/GlassCard/GlassCard";
 import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
+import { PointerTilt } from "@/components/PointerTilt/PointerTilt";
 import { Prose } from "@/components/Prose/Prose";
 
 import styles from "./AboutUsDescription.module.scss";
@@ -19,22 +20,22 @@ export async function AboutUsDescription() {
     <div className={styles.about}>
       {/* as tall as the card beside it: the photo travels down this column */}
       <div className={styles.about__media}>
-        <div className={styles.about__frame}>
+        <PointerTilt className={styles.about__frame}>
           <ImageZoom
             src={aboutUs}
-            alt="świecące pióro nad modelem terenu z warstwic, w tle tachimetr i monitor"
+            alt="ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
             width={aboutUs.width}
             height={aboutUs.height}
           >
             <Image
               src={aboutUs}
-              alt="świecące pióro nad modelem terenu z warstwic, w tle tachimetr i monitor"
+              alt="ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
               className={styles.about__image}
               sizes="(max-width: 60rem) 100vw, 620px"
               placeholder="blur"
             />
           </ImageZoom>
-        </div>
+        </PointerTilt>
       </div>
       <GlassCard className={styles.about__card}>
         <Prose html={aboutCompany} />

@@ -10,7 +10,7 @@
     --_accent: var(--clr-cyan);
     gap: 0.75em;
     padding: 1em 1.15em;
-    border: 1.5px solid rgb(from var(--_accent) r g b / 0.55);
+    border: var(--ring-frame) solid rgb(from var(--_accent) r g b / 0.55);
     border-radius: 1em;
     background: linear-gradient(
         135deg in oklab,

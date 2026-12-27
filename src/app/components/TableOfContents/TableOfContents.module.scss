@@ -1,0 +1,92 @@
+@use "../../styles/ui";
+
+// Beside the text on a wide screen, folded above it on a narrow one.
+.beside {
+    display: none;
+
+    @container (min-width: 62em) {
+        display: block;
+    }
+}
+
+.folded {
+    border-radius: 0.8em;
+    background: var(--clr-surface-2);
+    box-shadow: inset 0 0 0 var(--ring-frame) var(--clr-ring-frame);
+
+    @container (min-width: 62em) {
+        display: none;
+    }
+
+    & summary {
+        padding: 0.85em 1.1em;
+        color: var(--clr-cyan);
+        font-family: var(--ff-display);
+        font-weight: 700;
+        cursor: pointer;
+
+        @include ui.focus-ring(2px, 0.8em);
+    }
+
+    & nav {
+        padding: 0 1.1em 1em;
+    }
+}
+
+.heading {
+    margin-block-end: 0.8em;
+    color: var(--clr-cyan);
+    font-family: var(--ff-display);
+    font-stretch: 112%;
+    font-size: 1.1em;
+}
+
+.list {
+    position: relative;
+    isolation: isolate;
+    border-inline-start: 2px solid var(--clr-line);
+
+    // the marker of the section being read: glides from one item to the next
+    @supports (position-anchor: --a) {
+        &:has([aria-current])::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            position-anchor: --current-section;
+            inset-block: anchor(top) anchor(bottom);
+            inset-inline: -2px 0;
+            border-inline-start: 2px solid var(--clr-cyan);
+            border-start-end-radius: 0.5em;
+            border-end-end-radius: 0.5em;
+            background: rgb(from var(--clr-cyan) r g b / 0.1);
+
+            @include ui.motion-ok {
+                transition: inset 0.35s ui.$wipe-ease;
+            }
+        }
+    }
+
+    & a {
+        display: block;
+        padding: 0.45em 0.6em 0.45em 1.1em;
+        color: var(--clr-muted);
+        line-height: 1.35;
+        transition: color 0.2s ease;
+
+        &:is(:hover, :focus-visible) {
+            color: var(--clr-cyan);
+        }
+
+        @include ui.focus-ring(-2px, 0.4em);
+    }
+
+    & a[aria-current] {
+        color: var(--clr-cyan);
+        font-weight: 700;
+        anchor-name: --current-section;
+
+        @supports not (position-anchor: --a) {
+            box-shadow: inset 2px 0 0 var(--clr-cyan);
+        }
+    }
+}

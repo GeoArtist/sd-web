@@ -1,0 +1,23 @@
+@use "../../styles/ui";
+
+.terrain {
+    @include ui.section;
+    @include ui.divider;
+    @include ui.pattern(grid, 70% 80% at 60% 50%);
+    background:
+        ui.clouds(
+            (45% 60% at 95% 20%, --clr-pink, 0.1),
+            (50% 60% at 0% 90%, --clr-cyan, 0.12)
+        ),
+        var(--clr-bg);
+}
+
+.terrain__inner {
+    @include ui.inner;
+}
+
+.terrain__heading {
+    @include ui.section-title;
+    @include ui.reveal;
+    margin-block-end: 0.7em;
+}

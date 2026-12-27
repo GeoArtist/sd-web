@@ -1,0 +1,119 @@
+@use "../../styles/ui";
+
+.strip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1em;
+    inline-size: 100%;
+}
+
+.window {
+    inline-size: 100%;
+    overflow: clip;
+    // room for the hovered tile to grow without being clipped
+    padding-block: 0.85em;
+    // dragged sideways by a finger; up and down the page scrolls
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        cursor: auto;
+        mask-image: none;
+    }
+}
+
+.track {
+    position: relative;
+    display: flex;
+    gap: clamp(0.6em, 1.6cqi, 1em);
+    inline-size: max-content;
+    will-change: translate;
+
+    // reduced motion: a plain wrapped list
+    @media (prefers-reduced-motion: reduce) {
+        flex-wrap: wrap;
+        justify-content: center;
+        inline-size: auto;
+        will-change: auto;
+    }
+}
+
+.item {
+    flex: none;
+}
+
+.logo {
+    @include ui.logo-tile($dim: true);
+    @include ui.focus-ring(2px);
+    display: block;
+    inline-size: clamp(4.75em, 3.25em + 5.5cqi, 7em);
+    aspect-ratio: 1;
+    padding: 0.7em;
+    cursor: pointer;
+
+    .window:active & {
+        cursor: grabbing;
+    }
+
+    & img {
+        border-radius: 0.5em;
+        pointer-events: none;
+    }
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    margin-block-start: 0.5em;
+}
+
+// a quiet companion of the button beside it
+.pause {
+    display: grid;
+    place-items: center;
+    inline-size: 3em;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg in oklab,
+        rgb(from var(--clr-cyan) r g b / 0.32),
+        rgb(from var(--clr-pink) r g b / 0.28)
+    );
+    box-shadow: inset 0 0 0 var(--ring-control) var(--clr-ring-control);
+    color: var(--clr-text);
+    transition:
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        color: var(--clr-cyan);
+        box-shadow: inset 0 0 0 var(--ring-on) var(--clr-cyan);
+    }
+
+    @include ui.focus-ring(3px, 50%);
+
+    & svg {
+        inline-size: 1.4em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}

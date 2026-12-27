@@ -27,7 +27,7 @@ type MenuItemsProps = {
 /** The class of the menu item that holds the offer categories, per variant. */
 const groupClass = {
   dropdown: styles.dropDown,
-  list: styles.offerGroup,
+  list: "",
 };
 
 function MenuItems({ onNavigate, offer }: MenuItemsProps) {
@@ -45,7 +45,6 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
               className={isCurrent(link, currentPath) ? styles.active : ""}
               aria-current={ariaCurrent(link, currentPath)}
               onClick={onNavigate}
-              prefetch={false}
             >
               {link.label}
             </Link>

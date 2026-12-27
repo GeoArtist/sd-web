@@ -1,52 +1,52 @@
+"use client";
 import { preload } from "react-dom";
+import { pageHeaderFor } from "@/constants/pageHeaders";
+import { PAGE_HEADER_TRANSITION } from "@/constants/transitions";
+import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./PageHeader.module.scss";
 
 type PageHeaderProps = {
-  title: string;
-  /**
-   * Element of the title. `p` on pages whose heading is the title of their content
-   * (a service, a blog post): a page has one `h1`.
-   */
-  as?: "h1" | "p";
-  /** One line under the title. */
-  tagline?: string;
-  /** For titles of several words: a smaller size, so they fit in two lines. */
-  long?: boolean;
-  /** Picture on the right side of the header, behind the title. */
-  art?:
-    | "oferta"
-    | "oferta-gis"
-    | "oferta-analiza-danych"
-    | "oferta-programowanie"
-    | "oferta-uslugi-ai"
-    | "o-nas"
-    | "technologie"
-    | "kontakt"
-    | "blog";
+  /** Addresses of all services of the offer. */
+  servicePages: string[];
 };
 
-/** Header of a subpage: the page title on the contour background of the home hero. */
-export function PageHeader({
-  title,
-  as: Title = "h1",
-  tagline,
-  long,
-  art,
-}: PageHeaderProps) {
-  // The contour background is the largest picture of the first screen and is set in
-  // CSS, where the browser finds it only after the stylesheet: ask for it early.
-  preload("/images/home/contours.svg", { as: "image", fetchPriority: "high" });
+/**
+ * Header of the subpages. It stands in the layout and stays when the page changes:
+ * behind every title lies one map, and each page is another place on it, so opening
+ * a page moves the map there.
+ */
+export function PageHeader({ servicePages }: PageHeaderProps) {
+  const header = pageHeaderFor(useCurrentPath(), servicePages);
+  if (!header) return null;
+
+  // the map is set in CSS, where the browser finds it only after the stylesheet
+  preload("/images/home/terrain-map.svg", {
+    as: "image",
+    fetchPriority: "high",
+  });
+
+  const { title, tagline, long, art, isHeading, place } = header;
+  const Title = isHeading ? "h1" : "p";
 
   return (
-    <header className={styles.header} data-page-header="">
+    <header
+      className={styles.header}
+      style={{ viewTransitionName: PAGE_HEADER_TRANSITION }}
+    >
+      <div
+        className={styles.header__map}
+        style={{ "--x": place[0], "--y": place[1] } as React.CSSProperties}
+        aria-hidden="true"
+      />
       {art && (
         <div
+          key={art}
           className={`${styles.header__art} ${styles[`art--${art}`]}`}
           aria-hidden="true"
         />
       )}
-      <div className={styles.header__inner}>
+      <div key={title} className={styles.header__inner}>
         <Title
           className={`${styles.header__title} ${long ? styles["header__title--long"] : ""}`}
         >

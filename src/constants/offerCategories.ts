@@ -2,31 +2,31 @@ import { categoryPath, offerCategoryNav } from "@/constants/offerNav";
 import { OfferCategory, OfferSubCategory } from "@/types/offerCategory";
 
 // IMAGES
-import mdcp from "@/public/images/offer/mdcp-v2-min.jpg";
-import tyczenia from "@/public/images/offer/tyczenia-v2-min.jpg";
-import inwentaryzacje from "@/public/images/offer/inwentaryzacje-v2-min.jpg";
-import wznowienia from "@/public/images/offer/wznowienia-v3-min.jpg";
-import podzialy from "@/public/images/offer/podzialy-v3-min.jpg";
-import rozgraniczenie from "@/public/images/offer/rozgraniczenia-v2-min.jpg";
-import prawne from "@/public/images/offer/prawne-v2-min.jpg";
-import inne from "@/public/images/offer/inne-v2-min.jpg";
-import obiektowanie from "@/public/images/offer/obiektowanie-v2-min.jpg";
-import raster from "@/public/images/offer/rastrowe-v2-min.jpg";
-import vector from "@/public/images/offer/wektorowe-v2-min.jpg";
-import spatialAnalysis from "@/public/images/offer/analizy-przestrzenne-v2-min.jpg";
-import spatialDB from "@/public/images/offer/spatial-db-v2-min.jpg";
-import geoportale from "@/public/images/offer/geoportale-v2-min.jpg";
-import aiWGis from "@/public/images/offer/ai-w-gis-v2-min.jpg";
-import przetwarzanie from "@/public/images/offer/przetwarzanie-v2-min.jpg";
-import harmonizacja from "@/public/images/offer/harmonizacja-v2-min.jpg";
-import wizualizacje from "@/public/images/offer/wizualizacje-v2-min.jpg";
-import prognozy from "@/public/images/offer/prognozy-min.jpg";
-import duzeZbiory from "@/public/images/offer/duze-zbiory-min.jpg";
-import stronyIAplikacje from "@/public/images/offer/strony-i-aplikacje-min.jpg";
-import integracjeAi from "@/public/images/offer/integracje-ai-min.jpg";
-import agenci from "@/public/images/offer/agenci-min.jpg";
-import bazaWiedzy from "@/public/images/offer/baza-wiedzy-min.jpg";
-import doradztwo from "@/public/images/offer/doradztwo-min.jpg";
+import mdcp from "@/public/images/offer/mdcp-v4-min.jpg";
+import tyczenia from "@/public/images/offer/tyczenia-v4-min.jpg";
+import inwentaryzacje from "@/public/images/offer/inwentaryzacje-v4-min.jpg";
+import wznowienia from "@/public/images/offer/wznowienia-v4-min.jpg";
+import podzialy from "@/public/images/offer/podzialy-v4-min.jpg";
+import rozgraniczenie from "@/public/images/offer/rozgraniczenia-v4-min.jpg";
+import prawne from "@/public/images/offer/prawne-v4-min.jpg";
+import inne from "@/public/images/offer/inne-v4-min.jpg";
+import obiektowanie from "@/public/images/offer/obiektowanie-v4-min.jpg";
+import raster from "@/public/images/offer/rastrowe-v4-min.jpg";
+import vector from "@/public/images/offer/wektorowe-v4-min.jpg";
+import spatialAnalysis from "@/public/images/offer/analizy-przestrzenne-v4-min.jpg";
+import spatialDB from "@/public/images/offer/spatial-db-v4-min.jpg";
+import geoportale from "@/public/images/offer/geoportale-v4-min.jpg";
+import aiWGis from "@/public/images/offer/ai-w-gis-v4-min.jpg";
+import przetwarzanie from "@/public/images/offer/przetwarzanie-v4-min.jpg";
+import harmonizacja from "@/public/images/offer/harmonizacja-v4-min.jpg";
+import wizualizacje from "@/public/images/offer/wizualizacje-v4-min.jpg";
+import prognozy from "@/public/images/offer/prognozy-v4-min.jpg";
+import duzeZbiory from "@/public/images/offer/duze-zbiory-v4-min.jpg";
+import stronyIAplikacje from "@/public/images/offer/strony-i-aplikacje-v4-min.jpg";
+import integracjeAi from "@/public/images/offer/integracje-ai-v4-min.jpg";
+import agenci from "@/public/images/offer/agenci-v4-min.jpg";
+import bazaWiedzy from "@/public/images/offer/baza-wiedzy-v4-min.jpg";
+import doradztwo from "@/public/images/offer/doradztwo-v4-min.jpg";
 
 export const offerServices: OfferSubCategory[] = [
   {

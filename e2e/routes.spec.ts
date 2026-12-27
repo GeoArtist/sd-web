@@ -104,6 +104,8 @@ test.describe("addresses that are not pages", () => {
     "/blog/strona/abc",
     "/blog/strona/04",
     "/blog/strona/0",
+    "/oferta/gis/nie-ma-takiej-uslugi",
+    "/oferta/nie-ma/geoportale",
   ]) {
     test(`${path} is a 404`, async ({ page, problems }) => {
       problems.ignore(/404/);

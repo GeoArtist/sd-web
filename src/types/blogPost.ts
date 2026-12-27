@@ -24,4 +24,6 @@ export type BlogPost = BlogPostMeta & {
   content: string; // raw Markdown/MDX body
   format: "md" | "mdx"; // from the file extension
   images: BlogImageSizes;
+  /** Picture under the title. */
+  cover?: BlogPostThumbnail;
 };

@@ -11,6 +11,7 @@ import {
   BlogPostMeta,
   BlogPostThumbnail,
 } from "@/types/blogPost";
+import { isSamePicture, leadPicture } from "@/utils/postCover";
 import { POSTS_PER_PAGE } from "@/constants/blog";
 
 const POSTS_DIR = getContentPath("blogPosts");
@@ -95,6 +96,27 @@ async function readThumbnail(
   };
 }
 
+/**
+ * The picture under the title and the text without it. Many posts open with the same
+ * picture as their thumbnail: that one, larger and better described, becomes the cover
+ * and leaves the text, or the reader would see it twice.
+ */
+async function readCover(
+  slug: string,
+  content: string,
+  thumbnail: BlogPostThumbnail | undefined,
+): Promise<Pick<BlogPost, "content" | "cover">> {
+  const lead = leadPicture(content);
+  if (!lead || !thumbnail || !(await isSamePicture(thumbnail.src, lead.src))) {
+    return { content, cover: thumbnail };
+  }
+  const size = await readImageSize(slug, lead.src);
+  return {
+    content: content.replace(lead.markdown, ""),
+    cover: { src: lead.src, alt: lead.alt || thumbnail.alt, ...size },
+  };
+}
+
 const readPost = cache(
   async (slug: string): Promise<(BlogPost & { draft: boolean }) | null> => {
     // Only known file names: the slug comes from the URL and must not become an arbitrary path
@@ -110,6 +132,7 @@ const readPost = cache(
       );
     }
     const frontmatter = parsed.data;
+    const thumbnail = await readThumbnail(slug, frontmatter);
 
     return {
       slug,
@@ -119,9 +142,9 @@ const readPost = cache(
       modifyDate: frontmatter.modifyDate ?? frontmatter.addDate,
       keywords: frontmatter.keywords,
       summary: frontmatter.summary,
-      thumbnail: await readThumbnail(slug, frontmatter),
+      thumbnail,
       draft: frontmatter.draft,
-      content,
+      ...(await readCover(slug, content, thumbnail)),
       format: file.format,
       images: await readBodyImages(slug, content),
     };
@@ -152,6 +175,7 @@ export const getAllPostsMeta = cache(async (): Promise<BlogPostMeta[]> => {
         content: _content,
         format: _format,
         images: _images,
+        cover: _cover,
         draft: _draft,
         ...meta
       }) => meta,

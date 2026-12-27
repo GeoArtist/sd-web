@@ -1,15 +1,89 @@
 @use "../../styles/ui";
 
-// A glass panel; on wide layouts it stays in view while the service text scrolls.
 .menu {
-    @include ui.glass-card($speed: 7s);
-    @include ui.enter;
-    padding: 0.5rem;
+    position: relative;
     // menu labels are not text to select
     user-select: none;
 }
 
+.menu__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    inline-size: 100%;
+    min-block-size: 3.4em;
+    padding: 0.45em 1.2em 0.45em 1.1em;
+    border: var(--ring-control) solid var(--clr-ring-control);
+    border-radius: 0.8em;
+    background: var(--clr-surface-2);
+    box-shadow: 0 0.6em 1.5em rgb(0 0 0 / 0.4);
+    color: var(--clr-text);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: start;
+
+    & small {
+        display: block;
+        color: var(--clr-cyan);
+        font-weight: 400;
+        font-size: 0.85em;
+    }
+
+    // arrow
+    &::after {
+        content: "";
+        flex: none;
+        inline-size: 0.55em;
+        aspect-ratio: 1;
+        border-inline-end: 2px solid var(--clr-cyan);
+        border-block-end: 2px solid var(--clr-cyan);
+        rotate: 45deg;
+
+        @include ui.motion-ok {
+            transition: rotate 0.25s ease;
+        }
+    }
+
+    &[aria-expanded="true"]::after {
+        rotate: -135deg;
+    }
+
+    @include ui.focus-ring;
+
+    @container (min-width: 62em) {
+        display: none;
+    }
+}
+
+// Narrow: a panel that opens under the button, over the text.
 .menu__list {
-    display: grid;
-    gap: 0.25rem;
+    position: absolute;
+    inset-block-start: calc(100% + 0.4em);
+    inset-inline: 0;
+    display: none;
+    max-block-size: calc(100dvh - var(--navbar-height) - 5.5em);
+    padding: 0.35em 1.1em;
+    border-radius: 0.8em;
+    background: var(--clr-surface-2);
+    box-shadow:
+        inset 0 0 0 var(--ring-frame) var(--clr-ring-frame),
+        0 1.25em 3em rgb(0 0 0 / 0.6);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+
+    &.unfolded {
+        display: block;
+    }
+
+    @container (min-width: 62em) {
+        position: static;
+        display: block;
+        max-block-size: none;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        overflow: visible;
+    }
 }

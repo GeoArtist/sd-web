@@ -1,34 +1,42 @@
-// Menu above the service; from 62rem of section width the menu stands beside it.
+// Menu above the service; from 62em of section width the menu stands beside it.
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: clamp(1rem, 2.5cqi, 2rem);
+    gap: 1.5em clamp(1.5em, 4cqi, 4em);
 
-    @container (min-width: 62rem) {
-        grid-template-columns: 19rem minmax(0, 1fr);
+    @container (min-width: 62em) {
+        grid-template-columns: 18em minmax(0, 1fr);
     }
 }
 
-// Beside the service the menu stays in view, but only in a window tall enough to show
-// it whole: in a low one its end would be out of reach until the section ends.
+// Above the service the menu is one button that stays under the top bar. Beside it the
+// whole menu stays in view, but only in a window tall enough to show it whole: in a low
+// one its end would be out of reach until the section ends.
 .layout__menu {
-    // above the service: a list of short labels does not need the whole row
-    max-inline-size: 24em;
+    position: sticky;
+    z-index: 5;
+    inset-block-start: calc(var(--navbar-height) + 0.5em);
 
-    @container (min-width: 62rem) {
-        max-inline-size: none;
+    @container (min-width: 62em) {
+        position: static;
 
         @media (height >= 48rem) {
             position: sticky;
-            inset-block-start: calc(var(--navbar-height) + 1.5rem);
+            inset-block-start: calc(var(--navbar-height) + 1.5em);
         }
     }
 }
 
 // keeps its height while the next service loads, so the page does not jump
 .layout__content {
-    min-block-size: 24rem;
-    // the offer menu scrolls here: the text starts clear of the top bar
-    scroll-margin-block-start: calc(var(--navbar-height) + 1em);
+    min-inline-size: 0;
+    min-block-size: 24em;
+    // the offer menu scrolls here: the text starts clear of the top bar and of the
+    // button of the menu under it
+    scroll-margin-block-start: calc(var(--navbar-height) + 5em);
+
+    @container (min-width: 62em) {
+        scroll-margin-block-start: calc(var(--navbar-height) + 1.5em);
+    }
 }

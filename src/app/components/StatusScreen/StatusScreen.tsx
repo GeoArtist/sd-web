@@ -28,8 +28,3 @@ export function StatusScreen({ title, action, retry }: StatusScreenProps) {
     </div>
   );
 }
-
-/** Centres a loader (or anything else) in the same space. */
-export function StatusFrame({ children }: { children: React.ReactNode }) {
-  return <div className={styles.status}>{children}</div>;
-}

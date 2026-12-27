@@ -1,6 +1,6 @@
 export type TextPart = { text: string; bold: boolean };
 
-export type DescriptionLine = {
+type DescriptionLine = {
   /** A line that starts with a dash is an item of a list. */
   isListItem: boolean;
   parts: TextPart[];
@@ -21,7 +21,7 @@ export function parseDescriptionLine(line: string): DescriptionLine {
   return { isListItem, parts };
 }
 
-export type DescriptionBlock =
+type DescriptionBlock =
   | { type: "paragraph"; parts: TextPart[] }
   | { type: "list"; items: TextPart[][] };
 

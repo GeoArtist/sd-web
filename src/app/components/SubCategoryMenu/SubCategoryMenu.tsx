@@ -9,23 +9,24 @@ import styles from "./SubCategoryMenu.module.scss";
 /** One category of the offer menu: a button that opens the list of its services. */
 export function SubCategoryMenu({
   category,
-  isCurrent,
   open,
   onToggle,
+  onChoose,
 }: {
   category: OfferCategory;
-  isCurrent: boolean;
   open: boolean;
   onToggle: () => void;
+  /** Called when a service is chosen. */
+  onChoose: () => void;
 }) {
   const currentPath = useCurrentPath();
   const listId = `offer-menu-${category.path.split("/").pop()}`;
 
   return (
-    <li>
+    <li className={styles.category}>
       <button
         type="button"
-        className={`${styles.category__button} ${isCurrent ? styles.current : ""}`}
+        className={styles.category__button}
         aria-expanded={open}
         aria-controls={listId}
         onClick={onToggle}
@@ -43,6 +44,7 @@ export function SubCategoryMenu({
                 // A chosen service is there to be read: where its text is out of
                 // view (on a phone it lies below this menu) the page moves to it.
                 {...opensAt(href, OFFER_CONTENT_ID)}
+                onClick={onChoose}
                 className={active ? styles.active : ""}
                 aria-current={active ? "page" : undefined}
               >

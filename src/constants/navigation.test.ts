@@ -76,12 +76,6 @@ describe("counts shared with the styles", () => {
       )?.[1],
     );
 
-  test("the top bar menu", () => {
-    expect(
-      sassNumber("src/app/components/MainMenu/MainMenu.module.scss", "items"),
-    ).toBe(mainMenuLinks.length);
-  });
-
   test("the feature cards of the home page", () => {
     expect(
       sassNumber(

@@ -51,6 +51,14 @@
     --clr-line: rgb(from var(--clr-cyan) r g b / 0.16);
     --clr-line-strong: rgb(from var(--clr-cyan) r g b / 0.4);
 
+    // rings: one width and colour per group. Frames are cards, tiles, panels and
+    // pictures; controls are everything that is pressed.
+    --ring-frame: 1.5px;
+    --ring-control: 2px;
+    --ring-on: 2.5px;
+    --clr-ring-frame: rgb(from var(--clr-cyan) r g b / 0.4);
+    --clr-ring-control: rgb(from var(--clr-cyan) r g b / 0.6);
+
     // feedback
     --clr-danger: #ff6b7d;
     --clr-success: #4fd9a0;
@@ -58,7 +66,6 @@
     // type
     --ff-default: var(--font-roboto), Arial, sans-serif;
     --ff-display: var(--font-display), var(--ff-default);
-    --fw-regular: 400;
     --fw-bold: 700;
 
     // layout

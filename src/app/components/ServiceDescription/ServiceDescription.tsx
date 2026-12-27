@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import { serviceTransition } from "@/constants/transitions";
 import { legalBasisLinks } from "@/constants/legalBasisLinks";
 import { MarkdownOfferContent } from "@/types/markdown";
 import { OfferSubCategory } from "@/types/offerCategory";
 import { groupDescriptionLines, TextPart } from "@/utils/offerText";
-import { GlassCard } from "@/components/GlassCard/GlassCard";
 import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
 import styles from "./ServiceDescription.module.scss";
@@ -75,7 +76,7 @@ export function ServiceDescription({
   const { title, description, time, legalBasis } = content;
 
   return (
-    <GlassCard as="article" light={false} solid beam className={styles.service}>
+    <article className={styles.service}>
       <h1 className={styles.service__title}>{title}</h1>
       {offer.imgUrl && (
         <ImageZoom
@@ -85,13 +86,19 @@ export function ServiceDescription({
           height={offer.imgUrl.height}
           className={styles.service__zoom}
         >
-          <Image
-            src={offer.imgUrl}
-            alt={offer.imgAlt ?? ""}
-            placeholder="blur"
-            sizes="(max-width: 62rem) 100vw, 1200px"
-            className={styles.service__image}
-          />
+          <ViewTransition
+            name={serviceTransition(offer.path)}
+            share="morph"
+            default="none"
+          >
+            <Image
+              src={offer.imgUrl}
+              alt={offer.imgAlt ?? ""}
+              placeholder="blur"
+              sizes="(max-width: 62rem) 100vw, 1200px"
+              className={styles.service__image}
+            />
+          </ViewTransition>
         </ImageZoom>
       )}
       <div className={styles.service__body}>
@@ -105,6 +112,6 @@ export function ServiceDescription({
         )}
         {legalBasis && <LegalBasis acts={legalBasis} />}
       </div>
-    </GlassCard>
+    </article>
   );
 }

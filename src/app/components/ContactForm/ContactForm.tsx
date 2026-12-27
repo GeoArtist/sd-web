@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendMail } from "@/api/send_email";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";
@@ -17,7 +18,6 @@ const emptyForm: ContactFormValues = {
   email: "",
   telephone: "",
   message: "",
-  rodo_permission: false,
   sd_confirm: "",
 };
 
@@ -126,21 +126,16 @@ export function ContactForm() {
         />
       </div>
 
-      {/* RODO PERMISSIONS */}
-      <div className={styles.form__rodo}>
-        <label htmlFor="rodo-permission">
-          <input
-            type="checkbox"
-            id="rodo-permission"
-            {...register("rodo_permission")}
-          />
-          Wyrażam zgodę na przetwarzanie danych osobowych do celów
-          marketingowych
-        </label>
-        <p className={styles.form__error} aria-live="polite">
-          {errors.rodo_permission?.message}
-        </p>
-      </div>
+      <p className={styles.form__note}>
+        Podane dane wykorzystamy wyłącznie do udzielenia odpowiedzi lub
+        przygotowania wyceny.
+        <br />
+        Administrator danych: {company.legalName}.
+        <br />
+        <Link href="/regulaminy/polityka-prywatnosci">
+          Polityka prywatności
+        </Link>
+      </p>
 
       <Button
         type="submit"

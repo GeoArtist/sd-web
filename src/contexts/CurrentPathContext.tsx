@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect } from "react";
+import { createContext, useContext, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const CurrentPath = createContext("/");
@@ -67,7 +67,9 @@ export const CurrentPathProvider = ({
 }) => {
   const currentPath = usePathname();
 
-  useEffect(() => {
+  // before the first frame of the new page: the change of pages is animated from the
+  // place the page opens at, not from where the old one was
+  useLayoutEffect(() => {
     afterNavigation?.();
     afterNavigation = null;
   }, [currentPath]);

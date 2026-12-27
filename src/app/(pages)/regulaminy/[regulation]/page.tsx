@@ -24,13 +24,6 @@ export async function generateMetadata({
   return pageMetadata(regulation);
 }
 
-/** The document opens with its title (`<h1>`): the page header shows it, the text follows. */
-function splitTitle(html: string, fallback: string) {
-  const heading = /<h1>([\s\S]*?)<\/h1>/.exec(html);
-  if (!heading) return { title: fallback, body: html };
-  return { title: heading[1], body: html.replace(heading[0], "") };
-}
-
 export default async function RegulationsPage(
   props: PageProps<"/regulaminy/[regulation]">,
 ) {
@@ -42,7 +35,6 @@ export default async function RegulationsPage(
     regulation.mdFileName,
     "regulations",
   );
-  const { title, body } = splitTitle(html, regulation.navName);
-
-  return <RegulationView title={title} html={body} />;
+  // the document opens with its title, which the header of the page already shows
+  return <RegulationView html={html.replace(/<h1>[\s\S]*?<\/h1>/, "")} />;
 }

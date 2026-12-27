@@ -1,12 +1,13 @@
+import type { Page } from "@playwright/test";
 import { expect, isNarrow, openPage, test } from "./fixtures";
 
 const MENU = [
-  ["STRONA GŁÓWNA", "/"],
-  ["OFERTA", "/oferta/geodezja/mapa-do-celow-projektowych"],
-  ["O NAS", "/o-nas"],
-  ["TECHNOLOGIE", "/technologie"],
-  ["KONTAKT", "/kontakt"],
-  ["BLOG", "/blog/strona/1"],
+  ["Strona główna", "/"],
+  ["Oferta", "/oferta/geodezja/mapa-do-celow-projektowych"],
+  ["O nas", "/o-nas"],
+  ["Technologie", "/technologie"],
+  ["Kontakt", "/kontakt"],
+  ["Blog", "/blog/strona/1"],
 ] as const;
 
 const CATEGORIES = [
@@ -21,22 +22,36 @@ const CATEGORIES = [
  * The page of a service is open, scrolled to its very top, and the menu of the
  * offer marks that service: in view, in the colour of the current item.
  */
-async function expectOfferPageAtTop(
-  page: import("@playwright/test").Page,
-  path: string,
-) {
+async function expectOfferPageAtTop(page: Page, path: string) {
   await expect(page).toHaveURL(path);
-  const current = page
-    .getByRole("navigation", { name: "Oferta" })
-    .locator('a[aria-current="page"]');
+  const menu = page.getByRole("navigation", { name: "Oferta" });
+  const current = menu.locator('a[aria-current="page"]');
   await expect(current).toHaveAttribute("href", path);
   await expect(page.locator("h1")).toHaveCount(1);
   // a scroll made by the router comes after the new page is shown
   await page.waitForTimeout(700);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(current).toBeInViewport();
+  if (isNarrow(page)) {
+    // the menu is folded into a button that names the service
+    await expect(menu.getByRole("button").first()).toContainText(
+      (await current.textContent())!,
+    );
+    await expect(page.locator("h1")).toBeInViewport();
+  } else {
+    await expect(current).toBeInViewport();
+  }
   await expect(current).toHaveCSS("color", "rgb(63, 225, 255)");
 }
+
+/** Whether the list under "Oferta" is open: closed it is transparent, not hidden. */
+const offerListIsOpen = (page: Page) =>
+  page
+    .getByRole("banner")
+    .getByRole("link", { name: "Geodezja", exact: true })
+    .first()
+    .evaluate(
+      (link) => getComputedStyle(link.closest("ul")!).pointerEvents === "auto",
+    );
 
 test.describe("menu of the top bar (wide screen)", () => {
   test.beforeEach(({ page }) => {
@@ -67,13 +82,65 @@ test.describe("menu of the top bar (wide screen)", () => {
       name: "Menu główne",
     });
     for (const [name, path] of CATEGORIES) {
-      await menu.getByRole("link", { name: "OFERTA", exact: true }).hover();
+      await menu.getByRole("link", { name: "Oferta", exact: true }).hover();
       await menu.getByRole("link", { name, exact: true }).click();
       await expect(page).toHaveURL(path);
       await expect(page.locator("h1")).toHaveCount(1);
       // the pointer leaves the bar, so the list closes before the next round
       await page.mouse.move(5, 500);
     }
+  });
+
+  test("the list of the offer stays open on the way down to it", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    // the progress line of the bar is on the way only on a scrolled page
+    await page.evaluate(() =>
+      window.scrollTo({ top: 900, behavior: "instant" }),
+    );
+    const menu = page.getByRole("banner").getByRole("navigation", {
+      name: "Menu główne",
+    });
+    const item = (await menu
+      .getByRole("link", { name: "Oferta", exact: true })
+      .boundingBox())!;
+    const first = menu.getByRole("link", { name: "Geodezja", exact: true });
+    for (const share of [0.05, 0.5, 0.95]) {
+      await page.mouse.move(5, 500);
+      const x = item.x + item.width * share;
+      const start = item.y + item.height / 2;
+      await page.mouse.move(x, start);
+      await expect.poll(() => offerListIsOpen(page)).toBe(true);
+      const end = (await first.boundingBox())!.y + 10;
+      for (let y = start; y <= end; y += 2) {
+        await page.mouse.move(x, y);
+        expect(await offerListIsOpen(page), `closed at ${x}, ${y}`).toBe(true);
+      }
+    }
+  });
+
+  test("the list of the offer can be reached with the keyboard", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName === "webkit",
+      "Safari tabs to links only with a system setting",
+    );
+    await openPage(page, "/kontakt");
+    const menu = page.getByRole("banner").getByRole("navigation", {
+      name: "Menu główne",
+    });
+    await menu.getByRole("link", { name: "Oferta", exact: true }).focus();
+    for (const [name] of CATEGORIES) {
+      await page.keyboard.press("Tab");
+      await expect(menu.getByRole("link", { name, exact: true })).toBeFocused();
+      expect(await offerListIsOpen(page)).toBe(true);
+    }
+    await page.keyboard.press("Tab");
+    await expect(menu.getByRole("link", { name: "O nas" })).toBeFocused();
+    expect(await offerListIsOpen(page)).toBe(false);
   });
 
   test("the hamburger is hidden", async ({ page }) => {
@@ -87,10 +154,8 @@ test.describe("menu of the top bar (narrow screen)", () => {
     test.skip(!isNarrow(page), "the wide layout has the row of links instead");
   });
 
-  const toggle = (page: import("@playwright/test").Page) =>
-    page.locator("#menu-toggle");
-  const panel = (page: import("@playwright/test").Page) =>
-    page.locator("#mobile-menu");
+  const toggle = (page: Page) => page.locator("#menu-toggle");
+  const panel = (page: Page) => page.locator("#mobile-menu");
 
   test("opens and closes with the button", async ({ page }) => {
     await openPage(page, "/");
@@ -101,7 +166,7 @@ test.describe("menu of the top bar (narrow screen)", () => {
     await expect(toggle(page)).toHaveAccessibleName("Zamknij menu");
     await expect(toggle(page)).toHaveAttribute("aria-expanded", "true");
     await expect(
-      panel(page).getByRole("link", { name: "KONTAKT" }),
+      panel(page).getByRole("link", { name: "Kontakt" }),
     ).toBeVisible();
     // the page under the menu is out of reach
     await expect(page.locator("main")).toHaveAttribute("inert", "");
@@ -171,7 +236,7 @@ test.describe("menu of the top bar (narrow screen)", () => {
         panel(page).getByRole("link", { name: "Programowanie", exact: true }),
       ).toHaveAttribute("aria-current", "page");
       await expect(
-        panel(page).getByRole("link", { name: "OFERTA", exact: true }),
+        panel(page).getByRole("link", { name: "Oferta", exact: true }),
       ).toHaveAttribute("aria-current", "true");
     });
   }
@@ -180,10 +245,7 @@ test.describe("menu of the top bar (narrow screen)", () => {
     page,
   }) => {
     await openPage(page, "/");
-    await page
-      .locator("#oferta")
-      .getByRole("link", { name: "GIS", exact: true })
-      .click();
+    await page.locator("#oferta").getByRole("link", { name: /^GIS/ }).click();
     await expectOfferPageAtTop(page, CATEGORIES[1][1]);
   });
 

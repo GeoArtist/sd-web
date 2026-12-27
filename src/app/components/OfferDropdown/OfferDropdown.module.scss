@@ -1,29 +1,19 @@
 @use "../../styles/ui";
 
-@keyframes dropdown-in {
-    from {
-        opacity: 0;
-        translate: 0 -0.5rem;
-    }
-}
-
 .dropdown {
     position: absolute;
-    inset-block-start: calc(100% + 0.35rem);
-    inset-inline-start: 0;
-    // `display` is set by the menu item that owns the dropdown (MainMenu.module.scss)
+    inset-block-start: calc(100% + 0.3em);
+    // wider than the menu item on both sides: a pointer that goes straight down from its
+    // edge must not miss the list at a rounded corner
+    inset-inline-start: -1.25em;
+    // shown and hidden by the menu item that owns it (MainMenu.module.scss)
+    display: grid;
     inline-size: 13.5rem;
     padding: 0.4rem;
-    border: 1px solid transparent;
+    border: var(--ring-frame) solid var(--clr-ring-frame);
     border-radius: 1rem;
-    background:
-        ui.solid(rgb(from var(--clr-surface) r g b / 0.94)) padding-box,
-        var(--grad-brand) border-box;
+    background: rgb(from var(--clr-surface) r g b / 0.96);
     box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.55);
-
-    @include ui.motion-ok {
-        animation: dropdown-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
 
     // bridges the gap to the menu item, so the pointer can travel down without closing it
     &::before {
@@ -31,7 +21,7 @@
         position: absolute;
         inset-inline: 0;
         inset-block-end: 100%;
-        block-size: 0.6rem;
+        block-size: 1em;
     }
 
     & li {
@@ -58,31 +48,26 @@
     }
 }
 
-// The same links as a list in the mobile panel. They share one card with the "Oferta"
-// link (the card is drawn by MainMenu.module.scss): that link is the heading,
-// and the categories follow, smaller and muted.
+// The same links as a list in the mobile panel, set off by a line from the link above.
 .list {
-    display: grid;
-    gap: 0.1em;
-    padding: 0.25em 0.4em 0.45em;
-    font-size: 0.88em;
+    margin-block: 0.1em 0.5em;
+    margin-inline-start: 0.35em;
+    padding-inline-start: 1em;
+    border-inline-start: 2px solid var(--clr-line-strong);
 
     & a {
         display: block;
-        padding: 0.45em 0.8em;
-        border-radius: 999px;
-        text-align: center;
-        color: var(--clr-muted);
-        transition:
-            background-color 0.2s ease,
-            color 0.2s ease;
+        padding: 0.5em 0;
+        color: var(--clr-copy);
+        font-size: 1.05em;
+        line-height: 1.3;
+        transition: color 0.2s ease;
 
         &:is(:hover, :focus-visible) {
-            background-color: rgb(from var(--clr-cyan) r g b / 0.14);
             color: var(--clr-cyan);
         }
 
-        @include ui.focus-ring(-2px, 999px);
+        @include ui.focus-ring(-2px, 0.3em);
     }
 
     // the category that is open: underlined, so it is not marked by colour alone

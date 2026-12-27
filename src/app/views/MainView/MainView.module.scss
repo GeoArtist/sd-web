@@ -1,8 +1,0 @@
-// The home page is presentation copy, not a document: no text cursor and no accidental
-// selection over headings, tiles and cards. Contact details stay selectable (ContactLinks).
-.home {
-    // the hero runs under the transparent top bar
-    margin-block-start: calc(-1 * var(--navbar-height));
-    cursor: default;
-    user-select: none;
-}

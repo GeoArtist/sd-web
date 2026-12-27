@@ -1,4 +1,5 @@
-// The colour beam that runs around a border on hover / keyboard focus.
+// The colour beam that runs around a border on hover / keyboard focus. Buttons and logos only:
+// every other frame has a plain cyan ring (see glass.scss).
 @use "keyframes";
 @use "motion";
 
@@ -25,8 +26,7 @@ $speed: 2.8s;
     }
 }
 
-// One thickness for the whole site: a 2px ring at rest (see glass.rest-ring and the
-// buttons), a 2.5px beam on hover. Pass 2.5px as $width; only the size of the glow
+// One thickness for the whole site: a 2px ring at rest, a 2.5px beam on hover. Pass 2.5px as $width; only the size of the glow
 // and the time of a lap grow with the size of the element.
 // Border with the beam. `::before` is the surface plus the ring (the beam shows in its
 // transparent border), `::after` is the same beam, blurred: a soft glow that leaks
@@ -98,33 +98,5 @@ $speed: 2.8s;
         &::after {
             @include beam-run($speed);
         }
-    }
-}
-
-// Variant for see-through elements (see glass.scss). Neither layer of the beam may then
-// cover the inside: the ring is cut down to the border width, and the blurred glow is
-// cut out of the inside. The glow layer is larger than the element by $far on every
-// side; its content box is the element again, with the same rounded corners (radius
-// minus padding), and that shape is the hole of the mask. Masking runs after the blur,
-// so the glow stays soft outside and never enters the pane.
-@mixin beam-hollow($radius: 1.25rem, $width: 1.5px, $far: 4rem) {
-    &::before {
-        padding: $width;
-        border: 0;
-        background: beam-image();
-        mask:
-            linear-gradient(#000 0 0) content-box exclude,
-            linear-gradient(#000 0 0);
-    }
-
-    &::after {
-        inset: -$far;
-        padding: $far;
-        border-radius: calc(#{$far} + #{$radius});
-        background-origin: content-box;
-        background-clip: content-box;
-        mask:
-            linear-gradient(#000 0 0) content-box exclude,
-            linear-gradient(#000 0 0);
     }
 }

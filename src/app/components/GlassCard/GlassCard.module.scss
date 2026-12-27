@@ -13,11 +13,3 @@
     );
     backdrop-filter: none;
 }
-
-// no colour beam
-.still {
-    &::before,
-    &::after {
-        display: none;
-    }
-}

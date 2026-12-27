@@ -20,7 +20,6 @@ async function fillForm(page: Page, message = "Wiadomość z testu end-to-end.")
   await page.getByLabel("E-mail:").fill("e2e@example.com");
   await page.getByLabel("Telefon:").fill("+48 123 456 789");
   await page.getByLabel("Wiadomość:").fill(message);
-  await page.getByLabel(/Wyrażam zgodę/).check();
 }
 
 const send = (page: Page) => page.getByRole("button", { name: "Wyślij" });
@@ -65,18 +64,15 @@ test.describe("contact form", () => {
     );
   });
 
-  test("needs an e-mail address or a phone number, and the consent", async ({
-    page,
-  }) => {
+  test("needs an e-mail address or a phone number", async ({ page }) => {
     await openForm(page);
     await page.getByLabel("Imię:").fill("Test E2E");
-    await page.getByLabel("Wiadomość:").fill("Bez kontaktu i bez zgody.");
+    await page.getByLabel("Wiadomość:").fill("Bez kontaktu.");
     await send(page).click();
 
     await expect(page.locator("#telephone-error")).toContainText(
       "Podaj adres e-mail lub numer telefonu",
     );
-    await expect(page.getByText("Zgoda jest wymagana")).toBeVisible();
     await expect(page.getByText("Wiadomość została wysłana")).toBeHidden();
 
     // one of the two is enough
@@ -94,7 +90,6 @@ test.describe("contact form", () => {
     await expect(page.getByText("Wiadomość została wysłana")).toBeVisible();
     await expect(page.getByLabel("Imię:")).toHaveValue("");
     await expect(page.getByLabel("Wiadomość:")).toHaveValue("");
-    await expect(page.getByLabel(/Wyrażam zgodę/)).not.toBeChecked();
     await expect(send(page)).toBeDisabled();
   });
 
@@ -159,6 +154,16 @@ test.describe("contact form", () => {
 });
 
 test.describe("contact page", () => {
+  test("asks for no consent and says what the data is for", async ({
+    page,
+  }) => {
+    await openForm(page);
+    await expect(page.locator('form input[type="checkbox"]')).toHaveCount(0);
+    await expect(
+      page.locator("form").getByRole("link", { name: "Polityka prywatności" }),
+    ).toHaveAttribute("href", "/regulaminy/polityka-prywatnosci");
+  });
+
   test("phone and e-mail are links that call and write", async ({ page }) => {
     await openPage(page, "/kontakt");
     await expect(page.locator('main a[href^="tel:+48"]').first()).toBeVisible();

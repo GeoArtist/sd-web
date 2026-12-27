@@ -1,20 +1,50 @@
 @use "../../styles/ui";
 
+@keyframes art-in {
+    from {
+        opacity: 0;
+    }
+}
+
 .header {
     @include ui.section;
-    @include ui.pattern(contours, 90% 120% at 50% 0%);
-    // the transparent top bar lies over the header, as over the home hero
-    margin-block-start: calc(-1 * var(--navbar-height));
-    background:
-        ui.clouds(
-            (60% 90% at 85% 0%, --clr-cyan, 0.2),
-            (50% 80% at 0% 100%, --clr-pink, 0.08)
-        ),
-        var(--clr-bg);
+    position: relative;
+    isolation: isolate;
+    background: var(--clr-bg);
     overflow: clip;
-    cursor: default;
-    // the top bar turns into full glass while the header leaves the screen (see TopBar)
-    view-timeline: --page-header block;
+
+    // the title stands on a calm background
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        background: linear-gradient(
+            90deg in oklab,
+            var(--clr-bg) 5%,
+            rgb(from var(--clr-bg) r g b / 0.45) 40%,
+            transparent 65%
+        );
+    }
+}
+
+// The map: a square far larger than the header. The place of the page (--x, --y)
+// lies in the middle of the free part of the header.
+.header__map {
+    --_size: max(150cqi, 90em);
+    position: absolute;
+    z-index: -3;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--_size);
+    aspect-ratio: 1;
+    background: url("/images/home/terrain-map.svg") center / 100% 100%;
+    opacity: 0.6;
+    translate: calc(var(--x) * -100%) calc(var(--y) * -100%);
+
+    @include ui.motion-ok {
+        transition: translate 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+    }
 }
 
 // Picture of the page on the right side of the header. Decorative. The box has the
@@ -23,8 +53,7 @@
 .header__art {
     position: absolute;
     z-index: -1;
-    // under the top bar, not behind it
-    inset-block: var(--navbar-height) 0;
+    inset-block: 0;
     inset-inline-end: 0;
     aspect-ratio: 21 / 9;
     background: center / cover no-repeat;
@@ -32,8 +61,12 @@
         linear-gradient(to right, transparent, #000 45%),
         linear-gradient(to bottom, #000 70%, transparent);
     mask-composite: intersect;
-    opacity: 0.85;
+    opacity: 0.9;
     pointer-events: none;
+
+    @include ui.motion-ok {
+        animation: art-in 0.7s ease;
+    }
 
     // on a narrow header the picture lies under the title: keep it faint
     @container (max-width: 48em) {
@@ -64,8 +97,7 @@
 .header__inner {
     @include ui.inner;
     @include ui.enter;
-    padding-block: calc(var(--navbar-height) + clamp(2.5em, 6cqi, 6em))
-        clamp(2.5em, 6cqi, 6em);
+    padding-block: clamp(2.5em, 6cqi, 6em);
 }
 
 .header__title {
@@ -79,8 +111,6 @@
     // gradient text is clipped to its box: room for descenders ("g", "y")
     padding-block-end: 0.14em;
     letter-spacing: -0.02em;
-    // every page title in capitals, whatever the case of its source
-    text-transform: uppercase;
     text-wrap: balance;
 
     &:hover {

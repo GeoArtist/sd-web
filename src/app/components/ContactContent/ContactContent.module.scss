@@ -24,17 +24,3 @@
 .contact__heading {
     @include ui.card-title;
 }
-
-// The form: the beam runs for the pointer only. Keyboard focus alone must not start
-// it, or it would turn (and repaint) for as long as the visitor types in a field.
-.contact__form:focus-within:not(:hover) {
-    &::before {
-        --beam-on: 0;
-        animation: none;
-    }
-
-    &::after {
-        opacity: 0;
-        animation: none;
-    }
-}

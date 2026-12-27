@@ -1,106 +1,117 @@
 @use "../../styles/ui";
 
+.category:not(:first-child) {
+    border-block-start: 1px solid var(--clr-line-strong);
+}
+
 .category__button {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.75em;
     inline-size: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.7em 0.15em;
     border: 0;
-    border-radius: 0.85rem;
     background: none;
     color: var(--clr-text);
     font-family: var(--ff-display);
     font-stretch: 112%;
     font-weight: var(--fw-bold);
-    font-size: 1.1rem;
+    font-size: 1.15em;
     text-align: start;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+    transition: color 0.2s ease;
 
-    // arrow: points down, turns up when the list is open
-    &::after {
+    // arrow: points right, turns down when the list is open
+    &::before {
         content: "";
-        inline-size: 0.55em;
+        inline-size: 0.5em;
         aspect-ratio: 1;
-        // a fixed colour: the label of the current category is gradient text (transparent)
         border-inline-end: 2px solid var(--clr-cyan);
         border-block-end: 2px solid var(--clr-cyan);
-        rotate: 45deg;
-        translate: 0 -0.15em;
-        transition:
-            rotate 0.3s ease,
-            translate 0.3s ease;
+        rotate: -45deg;
+
+        @include ui.motion-ok {
+            transition: rotate 0.25s ease;
+        }
     }
 
-    &[aria-expanded="true"]::after {
-        rotate: -135deg;
-        translate: 0 0.15em;
+    &[aria-expanded="true"] {
+        color: var(--clr-cyan);
+
+        &::before {
+            rotate: 45deg;
+        }
     }
 
-    &:hover,
-    &:focus-visible {
-        background-color: rgb(from var(--clr-cyan) r g b / 0.12);
+    &:is(:hover, :focus-visible) {
         color: var(--clr-cyan);
     }
 
-    @include ui.focus-ring(-2px);
-}
-
-// the category of the page that is open
-.current {
-    @include ui.brand-text;
+    @include ui.focus-ring(-2px, 0.4em);
 }
 
 // Closed: no height. Where `interpolate-size` (set on body) is supported the height
 // animates to `auto`; elsewhere the list opens at once.
 .services {
+    position: relative;
+    isolation: isolate;
     display: grid;
     block-size: 0;
     overflow: clip;
-    transition: block-size 0.4s ease;
+
+    @include ui.motion-ok {
+        transition: block-size 0.35s ui.$wipe-ease;
+    }
 
     .category__button[aria-expanded="true"] + & {
         block-size: auto;
     }
 
+    // One marker for the whole list: it glides to the service that was chosen.
+    @supports (position-anchor: --a) {
+        &:has(.active)::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            position-anchor: --current-service;
+            inset-block: anchor(top) anchor(bottom);
+            inset-inline: 0;
+            border-radius: 0.6em;
+            background: rgb(from var(--clr-cyan) r g b / 0.14);
+            box-shadow: inset 3px 0 0 var(--clr-cyan);
+
+            @include ui.motion-ok {
+                transition: inset 0.35s ui.$wipe-ease;
+            }
+        }
+    }
+
+    & > li:last-child {
+        padding-block-end: 0.7em;
+    }
+
     & a {
         display: block;
-        padding: 0.5rem 1rem 0.5rem 1.5rem;
-        border-radius: 0.65rem;
-        color: var(--clr-muted);
+        padding: 0.5em 1em;
+        color: var(--clr-copy);
         line-height: 1.35;
-        transition:
-            background-color 0.2s ease,
-            color 0.2s ease;
+        transition: color 0.2s ease;
 
-        &:hover,
-        &:focus-visible {
-            background-color: rgb(from var(--clr-cyan) r g b / 0.12);
+        &:is(:hover, :focus-visible) {
             color: var(--clr-cyan);
         }
 
-        @include ui.focus-ring(-2px);
+        @include ui.focus-ring(-2px, 0.6em);
     }
 
-    // current service: a gradient bar on its left edge, on the tint and in the colour
-    // of a hovered link, so it looks the same however the page was opened
     & .active {
-        position: relative;
-        background-color: rgb(from var(--clr-cyan) r g b / 0.12);
         color: var(--clr-cyan);
         font-weight: var(--fw-bold);
+        anchor-name: --current-service;
 
-        &::before {
-            content: "";
-            position: absolute;
-            inset-block: 0.45rem;
-            inset-inline-start: 0.5rem;
-            inline-size: 3px;
-            border-radius: 3px;
-            background: var(--grad-brand);
+        @supports not (position-anchor: --a) {
+            border-radius: 0.6em;
+            background: rgb(from var(--clr-cyan) r g b / 0.14);
+            box-shadow: inset 3px 0 0 var(--clr-cyan);
         }
     }
 }

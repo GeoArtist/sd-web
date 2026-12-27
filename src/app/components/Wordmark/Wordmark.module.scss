@@ -16,13 +16,15 @@
     }
 }
 
-// sizes of the feather and of the gap follow the size of the letters
+// The file of the feather has empty margins, a quarter of its width on the left: the
+// logo starts where the feather does. Sizes of the feather and of the gap follow the size of the letters
 .md {
     gap: 0.26em;
     font-size: 1.95em;
     letter-spacing: -0.01em;
 
     & .wordmark__icon {
+        margin-inline-start: -0.38em;
         inline-size: 1.54em;
         block-size: 1.54em;
     }
@@ -34,6 +36,7 @@
     letter-spacing: 0.02em;
 
     & .wordmark__icon {
+        margin-inline-start: -0.4em;
         inline-size: 1.61em;
         block-size: 1.61em;
     }

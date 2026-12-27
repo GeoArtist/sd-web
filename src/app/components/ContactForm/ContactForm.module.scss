@@ -1,36 +1,19 @@
+@use "../../styles/ui";
+
 .form {
     display: grid;
     gap: 0.5em;
 }
 
-.form__rodo {
-    display: grid;
-    gap: 0.35em;
+.form__note {
     margin-block: 0.25em 0.75em;
     color: var(--clr-muted);
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: 0.92em;
+    line-height: 1.5;
 
-    & label {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 0.7em;
-        align-items: start;
-        cursor: pointer;
+    & a {
+        @include ui.link;
     }
-
-    & input {
-        inline-size: 1.25em;
-        block-size: 1.25em;
-        margin-block-start: 0.1em;
-        accent-color: var(--clr-cyan);
-    }
-}
-
-.form__error {
-    min-block-size: 1.3em;
-    color: var(--clr-danger);
-    font-size: 0.85rem;
 }
 
 .form__submit {

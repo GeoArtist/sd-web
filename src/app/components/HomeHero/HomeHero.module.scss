@@ -1,32 +1,12 @@
 @use "../../styles/ui";
 
-// Scroll distance over which the hero effects play.
+// Scroll distance over which the parallax plays.
 $scroll-range: 0 70vh;
 
-@keyframes drop-in {
-    from {
-        opacity: 0;
-        scale: 0.86;
-    }
-}
-
-@keyframes explode {
-    to {
-        translate: 0 0 calc(var(--i) * var(--_gap) * 3.8);
-    }
-}
-
-// Each depth plane travels its own distance: that difference is the parallax.
+// Each plane travels its own distance: that difference is the parallax.
 @keyframes drift-far {
     to {
         translate: 0 42%;
-    }
-}
-
-@keyframes drift-stage {
-    to {
-        translate: 0 34%;
-        scale: 1.12;
     }
 }
 
@@ -34,12 +14,6 @@ $scroll-range: 0 70vh;
     to {
         translate: var(--_dx) -70vh;
         scale: 1.6;
-    }
-}
-
-@keyframes tilt {
-    to {
-        transform: translateY(14%) rotateX(48deg) rotateZ(-18deg);
     }
 }
 
@@ -63,8 +37,6 @@ $scroll-range: 0 70vh;
     position: relative;
     isolation: isolate;
     overflow: clip;
-    // headline and labels are not editable text: no I-beam over them
-    cursor: default;
     background:
         radial-gradient(
             110% 80% at 85% 0%,
@@ -99,10 +71,18 @@ $scroll-range: 0 70vh;
 .hero__contours {
     position: absolute;
     z-index: -1;
-    inset: -12% 0;
+    inset: -12% -4%;
     background: url("/images/home/contours.svg") center / cover no-repeat;
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
     opacity: 0.55;
+
+    @include ui.motion-ok {
+        transform: translate(
+            calc(var(--pointer-x, 0) * 2.4em),
+            calc(var(--pointer-y, 0) * 1.8em)
+        );
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
 
     @include ui.scroll-driven {
         animation: drift-far linear both;
@@ -138,17 +118,15 @@ $scroll-range: 0 70vh;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: clamp(1rem, 4cqi, 3rem);
-    max-inline-size: 100rem;
-    min-block-size: min(100svh, 62rem);
+    gap: clamp(2em, 4cqi, 4em);
+    max-inline-size: var(--page-max);
+    min-block-size: min(100svh - var(--navbar-height), 60em);
     margin-inline: auto;
-    // the hero starts under the transparent top bar
-    padding-block: calc(var(--navbar-height) + clamp(2rem, 5cqi, 4rem))
-        clamp(2.5rem, 6cqi, 5rem);
+    padding-block: clamp(2em, 4cqi, 3.5em) clamp(2.5em, 5cqi, 4em);
     padding-inline: clamp(1.25rem, 5cqi, 4rem);
 
-    @container (min-width: 60rem) {
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    @container (min-width: 62rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
 }
 
@@ -160,7 +138,7 @@ $scroll-range: 0 70vh;
     gap: clamp(0.5rem, 1.5cqi, 1rem);
 
     @include ui.motion-ok {
-        animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     }
 
     @include ui.scroll-driven {
@@ -208,95 +186,4 @@ $scroll-range: 0 70vh;
     flex-wrap: wrap;
     gap: 1em;
     margin-block-start: 1.5em;
-}
-
-// --- The layer stack -------------------------------------------------------
-
-.hero__stage {
-    container-type: inline-size;
-    inline-size: min(100%, 36em);
-    aspect-ratio: 1;
-    margin-inline: auto;
-
-    // from about 690px of hero width the picture may grow further
-    @container (min-width: 43em) {
-        inline-size: min(100%, 46em);
-    }
-
-    // two columns: it also reaches a little past its column, into the gap and the side padding
-    @container (min-width: 60rem) {
-        inline-size: 122%;
-        margin-inline: -11%;
-    }
-
-    @include ui.scroll-driven {
-        // falls behind the page a little: the parallax
-        animation: drift-stage linear both;
-        animation-timeline: scroll(root block);
-        animation-range: $scroll-range;
-    }
-}
-
-.hero__stack {
-    position: relative;
-    block-size: 100%;
-    transform-style: preserve-3d;
-    transform: translateY(14%) rotateX(58deg) rotateZ(-40deg);
-
-    @include ui.scroll-driven {
-        // the whole stack turns towards the viewer while it comes apart
-        animation: tilt linear both;
-        animation-timeline: scroll(root block);
-        animation-range: $scroll-range;
-    }
-}
-
-.hero__layer {
-    --_gap: 9cqi;
-    position: absolute;
-    inset: 16% 6%;
-    translate: 0 0 calc(var(--i) * var(--_gap));
-    border: 2px solid transparent;
-    border-radius: 3cqi;
-    background:
-        linear-gradient(var(--clr-surface), var(--clr-surface)) padding-box,
-        var(--grad-brand) border-box;
-    box-shadow:
-        0 0 4cqi rgb(from var(--clr-cyan) r g b / 0.35),
-        -3cqi 4cqi 6cqi rgb(0 0 0 / 0.55);
-    overflow: clip;
-
-    & img {
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-    }
-
-    @include ui.motion-ok {
-        animation: drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        animation-delay: calc(var(--i) * 160ms + 150ms);
-    }
-
-    @include ui.scroll-driven {
-        // on load the layers land one by one; on scroll they move apart
-        animation:
-            drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
-            explode linear both;
-        animation-delay: calc(var(--i) * 160ms + 150ms), 0s;
-        animation-timeline: auto, scroll(root block);
-        animation-range: normal, $scroll-range;
-    }
-}
-
-.hero__label {
-    position: absolute;
-    inset-block-end: 3cqi;
-    inset-inline-start: 3cqi;
-    padding: 1.2cqi 3cqi;
-    border-radius: 999px;
-    background: rgb(from var(--clr-bg) r g b / 0.82);
-    color: var(--clr-text);
-    font-family: var(--ff-display);
-    font-weight: 700;
-    font-size: clamp(0.85em, 4.6cqi, 1.7em);
 }

@@ -37,8 +37,14 @@
 
 // Gradient text for a title: the box hugs the words, so the gradient runs through
 // them and not through the whole row, with room for descenders.
+// Under the pointer the colours travel through the words.
 @mixin gradient-title {
     @include flow.brand-text;
+
+    &:hover {
+        @include flow.flow-run;
+    }
+
     inline-size: fit-content;
     max-inline-size: 100%;
     padding-block-end: 0.12em;

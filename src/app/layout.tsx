@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./styles/theme.scss";
 import "./styles/reset.scss";
+import "./styles/transitions.scss";
 import { archivo, roboto } from "./fonts/fonts";
 import { Layout } from "@/components/Layout/Layout";
 import { Toasts } from "@/components/Toasts/Toasts";

@@ -1,0 +1,86 @@
+import { remark } from "remark";
+import remarkGfm from "remark-gfm";
+
+/** A part of a post that starts with a `###` heading. */
+export type PostSection = { id: string; title: string };
+
+type Node = {
+  type: string;
+  depth?: number;
+  value?: string;
+  children?: Node[];
+  data?: { hProperties?: Record<string, unknown> };
+};
+
+const WORDS_PER_MINUTE = 200;
+
+const textOf = (node: Node): string =>
+  node.value ?? (node.children ?? []).map(textOf).join("");
+
+/** The heading without the emoji most of them carry. */
+const titleOf = (heading: Node) =>
+  textOf(heading)
+    .replace(
+      /[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}]/gu,
+      "",
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** "Bazy danych: ściąga" -> "bazy-danych-sciaga" */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replaceAll("ł", "l")
+    .normalize("NFD")
+    .replace(/[^a-z0-9]+/g, (match) => (/^\p{M}+$/u.test(match) ? "" : "-"))
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Every `###` heading of a parsed post with its title and an id unique in the post. */
+function findSections(tree: Node): (PostSection & { heading: Node })[] {
+  const taken = new Map<string, number>();
+  return (tree.children ?? [])
+    .filter((node) => node.type === "heading" && node.depth === 3)
+    .map((heading) => {
+      const title = titleOf(heading);
+      const slug = slugify(title) || "rozdzial";
+      const count = (taken.get(slug) ?? 0) + 1;
+      taken.set(slug, count);
+      return { heading, title, id: count > 1 ? `${slug}-${count}` : slug };
+    });
+}
+
+/** Remark plugin: gives the headings the ids that the table of contents links to. */
+export function remarkSectionIds() {
+  return (tree: Node) => {
+    for (const { heading, id } of findSections(tree)) {
+      heading.data = {
+        ...heading.data,
+        // focusable: a link of the table of contents moves the focus there
+        hProperties: { ...heading.data?.hProperties, id, tabIndex: -1 },
+      };
+    }
+  };
+}
+
+/** The table of contents of a post and the time its text takes to read. */
+export function outlinePost(content: string): {
+  sections: PostSection[];
+  minutes: number;
+} {
+  const tree = remark().use(remarkGfm).parse(content) as Node;
+  const words = textOf({
+    type: "root",
+    children: (tree.children ?? []).flatMap((node) => [
+      node,
+      { type: "text", value: " " },
+    ]),
+  })
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return {
+    sections: findSections(tree).map(({ id, title }) => ({ id, title })),
+    minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+  };
+}

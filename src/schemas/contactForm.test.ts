@@ -6,7 +6,6 @@ const valid = {
   telephone: "+48 123 456 789",
   email: "jan@example.com",
   message: "Dzień dobry",
-  rodo_permission: true,
 };
 
 /** Messages of the issues found in `data`, by field. */
@@ -67,16 +66,10 @@ describe("contactFormSchema", () => {
     ]);
   });
 
-  test("requires the name, the message and the consent", () => {
-    const errors = errorsOf({
-      ...valid,
-      name: "   ",
-      message: "",
-      rodo_permission: false,
-    });
+  test("requires the name and the message", () => {
+    const errors = errorsOf({ ...valid, name: "   ", message: "" });
     expect(errors.name).toEqual(["Podaj swoje imię"]);
     expect(errors.message).toEqual(["Wprowadź treść wiadomości"]);
-    expect(errors.rodo_permission).toEqual(["Zgoda jest wymagana"]);
   });
 
   test("limits the length of every text field", () => {
