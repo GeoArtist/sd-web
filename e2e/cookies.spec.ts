@@ -251,6 +251,34 @@ test.describe("consent to cookies", () => {
     }
   });
 
+  test("the message field reached with Tab is not under the banner", async ({
+    page,
+  }) => {
+    const message = page.getByLabel("Wiadomość:");
+    for (const [width, height] of [
+      [390, 844],
+      [360, 640],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await openPage(page, "/kontakt");
+      await expect(banner(page)).toBeVisible();
+      // from the top of the page, as a visitor goes: a field focused by a script
+      // is scrolled to the middle of the window
+      await expect(async () => {
+        await page.keyboard.press("Tab");
+        await expect(message).toBeFocused({ timeout: 50 });
+      }).toPass({ intervals: [0] });
+      const space = () =>
+        message.evaluate(
+          (field) =>
+            document.querySelector("#cookie-banner")!.getBoundingClientRect()
+              .top - field.getBoundingClientRect().bottom,
+        );
+      await expect.poll(space, `${width}x${height}`).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   test("the open menu covers the banner", async ({ page }) => {
     test.skip(!isNarrow(page), "the wide layout has no menu panel");
     await openPage(page, "/");

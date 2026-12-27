@@ -15,6 +15,17 @@ type FormFieldProps = {
     React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 };
 
+/**
+ * Reached with Tab, a text area is scrolled by the browser only as far as its first
+ * line, and the rest may stay under the consent banner. This shows the whole of it, clear
+ * of the banner (`scroll-padding` in reset.scss). A click or a tap moves nothing.
+ */
+function showWhole(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+  if (event.key === "Tab") {
+    event.currentTarget.scrollIntoView({ block: "nearest" });
+  }
+}
+
 /** A labelled text control of a form, with its validation messages. */
 export function FormField({
   id,
@@ -41,7 +52,11 @@ export function FormField({
       <label htmlFor={id} className={styles.field__label}>
         {label}
       </label>
-      {multiline ? <textarea {...shared} /> : <input type="text" {...shared} />}
+      {multiline ? (
+        <textarea onKeyUp={showWhole} {...shared} />
+      ) : (
+        <input type="text" {...shared} />
+      )}
       <p id={errorId} className={styles.field__error} aria-live="polite">
         {messages.join(" ")}
       </p>
