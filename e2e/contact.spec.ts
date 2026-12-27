@@ -251,6 +251,33 @@ test.describe("contact page", () => {
     ).toBeVisible();
   });
 
+  test("the popup of the map stays on a narrow screen with large text", async ({
+    page,
+  }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await openPage(page, "/kontakt");
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = "32px";
+      });
+      const map = page.locator(".leaflet-container");
+      await map.locator(".leaflet-marker-icon").click();
+      const close = map.getByRole("button", { name: "Zamknij dymek" });
+      // the map moves until the popup is inside
+      await expect
+        .poll(async () => {
+          const popup = (await map.locator(".leaflet-popup").boundingBox())!;
+          const cross = (await close.boundingBox())!;
+          return (
+            popup.x >= 0 &&
+            popup.x + popup.width <= width &&
+            cross.x + cross.width <= width
+          );
+        }, `${width}px`)
+        .toBe(true);
+    }
+  });
+
   test("the map shows the office, named after the company", async ({
     page,
   }) => {

@@ -64,6 +64,15 @@ describe("blogPostingJsonLd", () => {
     summary: "",
   };
 
+  test("a headline of over 110 characters gives way to the short title", () => {
+    const headline = (length: number, seoTitle?: string) =>
+      blogPostingJsonLd({ ...post, title: "x".repeat(length), seoTitle })
+        .headline;
+    expect(headline(110, "Krótki")).toBe("x".repeat(110));
+    expect(headline(111, "Krótki")).toBe("Krótki");
+    expect(headline(111)).toBe("x".repeat(111));
+  });
+
   test("fills the dates, keywords and URL of the post", () => {
     const data = blogPostingJsonLd(post);
     expect(data.url).toBe(`${BASE}/blog/1-test`);
@@ -73,11 +82,6 @@ describe("blogPostingJsonLd", () => {
   });
 
   test("leaves out what the post does not have", () => {
-    const long = { ...post, title: "x".repeat(111), seoTitle: "Krótki" };
-    expect(blogPostingJsonLd(long).headline).toBe("Krótki");
-    expect(blogPostingJsonLd({ ...post, seoTitle: "y" }).headline).toBe(
-      post.title,
-    );
     const cover = { src: "/images/cover.jpg", alt: "", width: 1, height: 1 };
     expect(blogPostingJsonLd({ ...post, cover }).image).toBe(
       "https://example.test/images/cover.jpg",

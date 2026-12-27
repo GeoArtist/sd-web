@@ -37,6 +37,7 @@ function Banner() {
 
   // Brought back by the button of the footer: the page moves to its end, where the banner
   // stands in its strip and not over the footer, and the focus moves to the banner.
+  // Every press of the button counts, also while the banner is there.
   useEffect(() => {
     if (!askedAgain) return;
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
@@ -58,6 +59,7 @@ function Banner() {
       ref={banner}
       id={COOKIE_BANNER_ID}
       tabIndex={-1}
+      data-asked={askedAgain > 0 || undefined}
       className={styles.cookieBanner}
       style={{ viewTransitionName: COOKIE_BANNER_TRANSITION }}
       role="region"

@@ -69,7 +69,8 @@ button {
 
 // SCROLLBAR
 *::-webkit-scrollbar {
-    width: 1.2em;
+    // the same for every scrolled element, whatever its text
+    width: 19px;
 }
 
 ::-webkit-scrollbar-corner,

@@ -30,7 +30,10 @@
     // (the selectors outweigh the rules of leaflet.css)
     & :global(.leaflet-popup) :global(.leaflet-popup-content) {
         // narrower on a phone with enlarged text, or the popup would leave the screen
-        margin: 1.35em min(2.75em, 9vw) 1.25em;
+        --_side: min(2.75em, 9vw);
+        max-inline-size: calc(100vw - 2 * var(--_side) - 1.5em);
+        margin: 1.35em var(--_side) 1.25em;
+        overflow-wrap: anywhere;
     }
 
     & :global(.leaflet-popup) :global(a.leaflet-popup-close-button) {

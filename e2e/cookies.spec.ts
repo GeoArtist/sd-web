@@ -96,29 +96,65 @@ test.describe("consent to cookies", () => {
     await expect(analyticsScript(page)).toHaveCount(1);
   });
 
-  test("brought back from the footer it leaves the footer in sight and takes the focus", async ({
+  // after "Zaakceptuj" the page is loaded anew, without the analytics script
+  for (const first of ["Odrzuć", "Zaakceptuj"]) {
+    test(`brought back after "${first}" it leaves the footer in sight and takes the focus`, async ({
+      page,
+    }) => {
+      for (const path of ["/o-nas", "/kontakt"]) {
+        await openPage(page, path);
+        await banner(page).getByRole("button", { name: first }).click();
+        await expect(banner(page)).toBeHidden();
+        if (first === "Zaakceptuj") {
+          await expect(analyticsScript(page)).toHaveCount(1);
+        }
+        const settings = page.getByRole("button", {
+          name: "Ustawienia cookies",
+        });
+        await settings.focus();
+        await page.keyboard.press("Enter");
+        await expect(analyticsScript(page)).toHaveCount(0);
+        await expect(banner(page)).toBeFocused();
+        const covered = () =>
+          settings.evaluate((button) => {
+            const box = button.getBoundingClientRect();
+            const strip = document
+              .querySelector("#cookie-banner")!
+              .getBoundingClientRect();
+            return box.bottom > strip.top;
+          });
+        await expect.poll(covered).toBe(false);
+
+        // pressed once more it takes the focus again
+        await settings.focus();
+        await page.keyboard.press("Enter");
+        await expect(banner(page)).toBeFocused();
+
+        // the answer gives the focus back
+        await banner(page).getByRole("button", { name: "Odrzuć" }).focus();
+        await page.keyboard.press("Enter");
+        await expect(banner(page)).toBeHidden();
+        await expect(settings).toBeFocused();
+        await page.evaluate(() => localStorage.clear());
+      }
+    });
+  }
+
+  test("answered on another page than it was asked for, it leaves that page alone", async ({
     page,
   }) => {
     await openPage(page, "/o-nas");
     await banner(page).getByRole("button", { name: "Odrzuć" }).click();
-    const settings = page.getByRole("button", { name: "Ustawienia cookies" });
-    await settings.focus();
-    await page.keyboard.press("Enter");
-    await expect(banner(page)).toBeFocused();
-    const covered = () =>
-      settings.evaluate((button) => {
-        const box = button.getBoundingClientRect();
-        const strip = document
-          .querySelector("#cookie-banner")!
-          .getBoundingClientRect();
-        return box.bottom > strip.top;
-      });
-    await expect.poll(covered).toBe(false);
-    // the answer gives the focus back
-    await banner(page).getByRole("button", { name: "Odrzuć" }).focus();
-    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Ustawienia cookies" }).click();
+    await banner(page).getByRole("link", { name: "polityce cookies" }).click();
+    await expect(page).toHaveURL("/regulaminy/polityka-cookies");
+    await banner(page).getByRole("button", { name: "Odrzuć" }).click();
     await expect(banner(page)).toBeHidden();
-    await expect(settings).toBeFocused();
+    await expect(
+      page.getByRole("button", { name: "Ustawienia cookies" }),
+    ).not.toBeFocused();
+    // still at its top (Safari reports a pixel or two)
+    expect(await page.evaluate(() => window.scrollY)).toBeLessThan(10);
   });
 
   test("on a first visit it does not take the focus", async ({ page }) => {

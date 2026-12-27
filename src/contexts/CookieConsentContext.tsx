@@ -7,11 +7,14 @@ import {
   useSyncExternalStore,
   ReactNode,
 } from "react";
+import { useCurrentPath } from "@/contexts/CurrentPathContext";
 import { analyticsCookieNames, cookieDomains } from "@/utils/cookies";
 
 const STORAGE_KEY = "cookie_consent";
 const GTM_ID = "GTM-KP7FHG3C";
 const GTM_SCRIPT_ID = "gtm-script";
+/** Set for the moment of a reload: the visitor asked for the banner before it. */
+const ASKED_KEY = "cookie_banner_asked";
 
 interface CookieConsentContextType {
   /**
@@ -22,8 +25,11 @@ interface CookieConsentContextType {
   setConsent: (value: boolean) => void;
   /** Forgets the decision, so the banner asks again (withdrawal of a consent). */
   resetConsent: () => void;
-  /** The banner is there because the visitor asked for it, not on a first visit. */
-  askedAgain: boolean;
+  /**
+   * How many times the visitor has asked for the banner on this page; 0 when it is there
+   * on its own, as on a first visit.
+   */
+  askedAgain: number;
 }
 
 const CookieConsentContext = createContext<
@@ -85,6 +91,32 @@ function getServerConsentSnapshot() {
   return undefined;
 }
 
+/** The page is about to start anew: it must know that the banner was asked for. */
+function rememberAsked() {
+  try {
+    sessionStorage.setItem(ASKED_KEY, "1");
+  } catch {
+    // without storage the banner comes back as on a first visit
+  }
+}
+
+function wasAsked(): boolean {
+  try {
+    return sessionStorage.getItem(ASKED_KEY) !== null;
+  } catch {
+    // no storage, or the server
+    return false;
+  }
+}
+
+function forgetAsked() {
+  try {
+    sessionStorage.removeItem(ASKED_KEY);
+  } catch {
+    // nothing was stored
+  }
+}
+
 /** Loads Google Tag Manager, once. Called only after the visitor has agreed. */
 function injectGTM() {
   if (document.getElementById(GTM_SCRIPT_ID)) return;
@@ -117,7 +149,20 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     getServerConsentSnapshot,
   );
 
-  const [askedAgain, setAskedAgain] = useState(false);
+  const path = useCurrentPath();
+  // Asked for before the reload that took the analytics script away: it does not differ
+  // from the server HTML, as there is no banner in it before the page is hydrated.
+  const [request, setRequest] = useState(() =>
+    wasAsked() ? { path, count: 1 } : null,
+  );
+  useEffect(forgetAsked, []);
+
+  // A request is over with an answer, also one given in another tab, and on another page
+  const answered = typeof consent === "boolean";
+  if (request && (answered || request.path !== path)) setRequest(null);
+
+  const ask = () =>
+    setRequest((current) => ({ path, count: (current?.count ?? 0) + 1 }));
 
   // Analytics load only with a consent: given now, or stored on an earlier visit.
   // Without one (withdrawn here or in another tab) a script that has run cannot
@@ -127,19 +172,23 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       injectGTM();
     } else if (document.getElementById(GTM_SCRIPT_ID)) {
       removeAnalyticsCookies();
-      location.reload();
+      // Asked for here, the banner moves the page to its end. After a reload the browser
+      // would move it back to where it was, sometimes only once the page has loaded; the
+      // same address opened anew has no place to return to.
+      if (wasAsked()) location.replace(location.pathname + location.search);
+      else location.reload();
     }
   }, [consent]);
 
   const setConsent = (value: boolean) => {
     storeConsent(String(value));
-    setAskedAgain(false);
     notifyConsentListeners();
   };
 
   const resetConsent = () => {
     storeConsent(null);
-    setAskedAgain(true);
+    if (document.getElementById(GTM_SCRIPT_ID)) rememberAsked();
+    else ask();
     removeAnalyticsCookies();
     // the effect above reloads the page when the analytics script has run
     notifyConsentListeners();
@@ -147,7 +196,12 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   return (
     <CookieConsentContext
-      value={{ consent, setConsent, resetConsent, askedAgain }}
+      value={{
+        consent,
+        setConsent,
+        resetConsent,
+        askedAgain: request?.count ?? 0,
+      }}
     >
       {children}
     </CookieConsentContext>

@@ -45,6 +45,11 @@ $stacked: 36em;
 
     @include ui.motion-ok {
         animation: cookie-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+
+        // asked for: at once, as it takes the focus
+        &[data-asked] {
+            animation-delay: 0s;
+        }
     }
 }
 

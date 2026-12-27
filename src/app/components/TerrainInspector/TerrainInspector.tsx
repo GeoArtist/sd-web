@@ -74,7 +74,11 @@ export function TerrainInspector() {
             overlay.current,
             terrain,
             window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-            () => setFailed(true),
+            () => {
+              view.current?.destroy();
+              view.current = null;
+              setFailed(true);
+            },
           );
           setReady(true);
         })

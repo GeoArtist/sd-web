@@ -441,6 +441,20 @@ test.describe("logo and footer", () => {
     await expect(page.getByRole("contentinfo")).toContainText("© 2031");
   });
 
+  test("the icons of the footer have a border only when pointed at", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await openPage(page, "/o-nas");
+    const icons = page.getByRole("contentinfo").locator('a[target="_blank"]');
+    for (const icon of await icons.all()) {
+      await expect(icon).toHaveCSS("box-shadow", "none");
+      await icon.hover();
+      await expect(icon).not.toHaveCSS("box-shadow", "none");
+    }
+  });
+
   test("the logo of the footer leads home", async ({ page }) => {
     await openPage(page, "/o-nas");
     await page
