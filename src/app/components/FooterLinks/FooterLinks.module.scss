@@ -118,8 +118,12 @@
 
     // The files have empty margins: the mark is made larger by them, up to the border
     // (2.5px on each side, half a pixel of it covered, so no gap shows).
+    // Its empty padding reaches past the box: a finger hits 44px, nothing looks larger.
     & img {
-        inline-size: calc((100% - 4px) * var(--_file));
+        --_size: calc((2.15em - 4px) * var(--_file));
+        box-sizing: content-box;
+        inline-size: var(--_size);
+        padding: calc((2.8em - var(--_size)) / 2);
         max-inline-size: none;
         block-size: auto;
         opacity: 0.85;

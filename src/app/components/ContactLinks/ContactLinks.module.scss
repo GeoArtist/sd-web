@@ -25,7 +25,9 @@
         text-decoration-color 0.2s ease;
 
     & svg {
-        color: var(--clr-cyan);
+        inline-size: 1em;
+        block-size: 1em;
+        fill: var(--clr-cyan);
     }
 
     &:hover {

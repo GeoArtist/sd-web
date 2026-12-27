@@ -464,6 +464,30 @@ test.describe("logo and footer", () => {
     await expect(page).toHaveURL("/");
   });
 
+  test("a finger hits the icons of the footer in 44px", async ({ page }) => {
+    await openPage(page, "/o-nas");
+    const footer = page.getByRole("contentinfo");
+    for (const name of [/Facebook/, /LinkedIn/]) {
+      const link = footer.getByRole("link", { name });
+      await link.scrollIntoViewIfNeeded();
+      const missed = await link.evaluate((icon) => {
+        const box = icon.getBoundingClientRect();
+        const x = box.x + box.width / 2;
+        const y = box.y + box.height / 2;
+        return [
+          [-21.5, 0],
+          [21.5, 0],
+          [0, -21.5],
+          [0, 21.5],
+        ].filter(
+          ([dx, dy]) =>
+            !icon.contains(document.elementFromPoint(x + dx, y + dy)),
+        );
+      });
+      expect(missed, String(name)).toEqual([]);
+    }
+  });
+
   test("links to social media open in a new tab, without access to this one", async ({
     page,
   }) => {
