@@ -2,7 +2,7 @@
 
 .regulation {
     @include ui.enter;
-    padding: clamp(1.25rem, 4cqi, 3rem);
+    padding: clamp(1.25em, 4cqi, 3em);
 
     & h2:first-of-type {
         margin-block-start: 0.6em;

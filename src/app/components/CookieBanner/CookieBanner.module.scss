@@ -17,7 +17,8 @@ $stacked: 36em;
     position: fixed;
     // over the page, under the top bar (10) and the mobile menu that belongs to it
     z-index: 9;
-    inset-block-end: 0.85em;
+    // the space around it in the strip of the footer (see reset.scss)
+    inset-block-end: 1.35em;
     inset-inline: clamp(0.75em, 3vi, 2em);
     display: flex;
     align-items: center;
@@ -30,7 +31,7 @@ $stacked: 36em;
     background: rgb(from var(--clr-surface) r g b / 0.95);
     backdrop-filter: blur(0.85em);
     box-shadow: 0 0.6em 2em rgb(0 0 0 / 0.5);
-    font-size: 0.875rem;
+    font-size: 0.875em;
 
     @media (width < $stacked) {
         flex-direction: column;

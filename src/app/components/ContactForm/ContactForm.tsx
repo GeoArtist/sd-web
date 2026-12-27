@@ -93,9 +93,6 @@ export function ContactForm() {
       className={styles.form}
       noValidate
     >
-      <p className={styles.form__hint}>
-        Podaj imię i wiadomość oraz e-mail albo telefon.
-      </p>
       <FormField
         id="name"
         label="Imię:"

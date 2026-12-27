@@ -15,21 +15,6 @@
     initial-value: 0;
 }
 
-// Shared clock of the travelling gradients (0..1 per lap), see ui/_flow.scss.
-// Inherited: it is animated on one ancestor and read by everything under it.
-@property --flow {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
-}
-
-// Share of a label already painted in the travelling colours, see ui/_flow.scss.
-@property --wipe {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 0%;
-}
-
 :root {
     // brand
     --clr-cyan: #3fe1ff;
@@ -71,7 +56,7 @@
     // layout
     --navbar-height: 60px;
     // the page column (same as the default of ui.inner); the top bar follows it
-    --page-max: 100rem;
+    --page-max: 100em;
 
     color-scheme: dark;
 }

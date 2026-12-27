@@ -39,7 +39,7 @@
 }
 
 // Glass card: pane + ring.
-@mixin glass-card($radius: 1.25rem) {
+@mixin glass-card($radius: 1.25em) {
     position: relative;
     isolation: isolate;
     border-radius: $radius;
@@ -91,7 +91,7 @@
 // background of a logo take the faint tint of the tile.
 // $dim: the tile is slightly darkened at rest, so a row of them does not glare on
 // the dark page, and comes to full brightness when pointed at or focused.
-@mixin logo-tile($radius: 1rem, $dim: false) {
+@mixin logo-tile($radius: 1em, $dim: false) {
     $surface: linear-gradient(
         135deg in oklab,
         color-mix(in oklab, var(--clr-cyan) 16%, #fff),

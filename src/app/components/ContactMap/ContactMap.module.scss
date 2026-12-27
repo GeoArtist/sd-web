@@ -1,7 +1,9 @@
 // The map closes the contact page, full width, between two gradient hairlines.
+// Lengths are counted from the text of leaflet, 12px (13px in the popup). Its size on
+// the page is that of MapPlace.module.scss.
 .map {
     z-index: 1;
-    block-size: clamp(20rem, 60vh, 32rem);
+    block-size: clamp(26.67em, 60vh, 42.67em);
     border-block: 2px solid transparent;
     border-image: var(--grad-brand) 1;
     background: var(--clr-surface);
@@ -21,18 +23,18 @@
         border: var(--ring-frame) solid var(--clr-ring-frame);
         background: var(--clr-surface);
         color: var(--clr-text);
-        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+        box-shadow: 0 0.65em 2em rgb(0 0 0 / 0.5);
     }
 
     // the text keeps clear of the close button, and the button of the ring
     // (the selectors outweigh the rules of leaflet.css)
     & :global(.leaflet-popup) :global(.leaflet-popup-content) {
-        margin: 1.1rem 2.25rem 1rem;
+        margin: 1.35em 2.75em 1.25em;
     }
 
     & :global(.leaflet-popup) :global(a.leaflet-popup-close-button) {
-        top: 0.4rem;
-        right: 0.45rem;
+        top: 0.4em;
+        right: 0.45em;
         color: var(--clr-muted);
 
         &:hover,
@@ -42,7 +44,7 @@
     }
 
     & :global(.leaflet-popup-content-wrapper) {
-        border-radius: 1rem;
+        border-radius: 1.3em;
         text-align: center;
         line-height: 1.5;
 
@@ -56,7 +58,7 @@
     }
 
     & :global(.leaflet-tooltip) {
-        margin-block-start: 0.75rem;
+        margin-block-start: 1em;
         padding: 0.1em 0.5em;
         border-radius: 999px;
         color: var(--clr-cyan);
@@ -68,7 +70,7 @@
 
     // the feather marker on a light disc, so it stands out on the dark map
     & :global(.leaflet-marker-icon) {
-        padding: 0.35rem;
+        padding: 0.47em;
         border-radius: 50%;
         // disc and ring are two layers of the background: the ring (the border)
         // is cyan at rest and takes the colours of the logo on hover. The size and

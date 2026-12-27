@@ -1,8 +1,8 @@
-// Travelling gradients: lines and labels whose colours move from left to right.
+// The brand gradient on text, and its movement from left to right.
 @use "keyframes";
 @use "motion";
 
-// Easing of a line that draws itself and of the label coloured with it.
+// Easing of a line that draws itself and of a marker that glides.
 $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 // The periodic brand gradient. An element shows its first half at rest: cyan at the
@@ -20,65 +20,6 @@ $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     );
 }
 
-// Horizontal position of a `flow-line` / `brand-text` image, driven by the shared clock.
-@function flow-x() {
-    @return calc(var(--flow) * -200%);
-}
-
-// cyan -> pink -> cyan: one period of a travelling line or label.
-@function flow-wave() {
-    @return linear-gradient(
-        to right in oklch,
-        var(--clr-cyan),
-        var(--clr-pink),
-        var(--clr-cyan)
-    );
-}
-
-// A line of the brand colours, two boxes wide (move it with `flow-x` or `flow-run`).
-@mixin flow-line($height: 2px) {
-    background: flow-wave() 0 0 / 200% $height repeat-x;
-}
-
-// A label that takes the travelling colours from left to right, in step with a line
-// drawn under it: --wipe (0%..100%) is the share already in colour, the rest stays
-// $ink. Set `--wipe: 100%` in the state in which the label is coloured.
-@mixin wipe-text($ink: var(--clr-text), $time: 0.3s) {
-    background:
-        linear-gradient(to right, transparent var(--wipe), #{$ink} 0),
-        flow-wave() flow-x() 0 / 200% 100% repeat-x;
-    background-clip: text;
-    color: transparent;
-    transition: --wipe $time $wipe-ease;
-
-    @media (forced-colors: active) {
-        background: none;
-        color: LinkText;
-    }
-}
-
-// Shared clock (--flow, 0..1 per lap): run it on one ancestor and everything
-// under it that reads `flow-x()` moves in the same phase.
-// With $rest: paused the clock stands still until the element is pointed at or holds
-// keyboard focus: an inherited property that changes every frame recalculates the
-// styles of everything under the element, also while nobody looks. A paused clock
-// keeps its phase, so the colours freeze where they were and never jump.
-@mixin flow-clock($duration: 3s, $rest: running) {
-    @include keyframes.flow-clock;
-
-    @include motion.motion-ok {
-        animation: ui-flow-clock $duration linear infinite;
-
-        @if $rest == paused {
-            animation-play-state: paused;
-
-            &:is(:hover, :has(:focus-visible)) {
-                animation-play-state: running;
-            }
-        }
-    }
-}
-
 // Gradient text in the brand colours. At rest the first half of the wave shows.
 @mixin brand-text {
     background: -brand-wave() 0 0 / 200% 100% repeat-x;
@@ -91,7 +32,7 @@ $wipe-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 }
 
-// The colours of a `brand-text` / `flow-line` element travel on their own (no shared clock).
+// The colours of a `brand-text` element travel.
 @mixin flow-run($duration: 3s) {
     @include keyframes.flow;
 

@@ -1,6 +1,7 @@
 ---
 id: 13
 title: RustGIS - lekki desktopowy GIS w Ruście. Co potrafi i czym różni się od QGIS?
+seoTitle: "RustGIS a QGIS - lekki GIS na komputer"
 addDate: 2026-10-21
 modifyDate: 2026-10-21
 keywords:

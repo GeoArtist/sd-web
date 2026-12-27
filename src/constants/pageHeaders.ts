@@ -73,28 +73,21 @@ const pages: Record<string, PageHeaderContent> = {
   ),
 };
 
-/** A page of the blog list, or a post; anything deeper does not exist. */
-const BLOG_PAGE = /^\/blog\/(?:(strona\/[1-9]\d*)|strona\/[^/]+|[^/]+)$/;
-
-/**
- * The header of a subpage; none on the home page and on unknown addresses. The 404 page
- * of the offer is built once for all addresses, without a header: showing one in the
- * browser would not match it, so `servicePages` lists the addresses that exist.
- */
-export function pageHeaderFor(
-  path: string,
-  servicePages: string[],
-): PageHeaderContent | undefined {
-  if (servicePages.includes(path)) {
-    const category = path.split("/")[2] as CategorySlug;
-    return { title: "Oferta", isHeading: false, ...offerHeaders[category] };
+/** The header of a subpage; none on the home page. Only for addresses that exist. */
+export function pageHeaderFor(path: string): PageHeaderContent | undefined {
+  const [, section, part] = path.split("/");
+  if (section === "oferta") {
+    return {
+      title: "Oferta",
+      isHeading: false,
+      ...offerHeaders[part as CategorySlug],
+    };
   }
-  const blogPage = BLOG_PAGE.exec(path);
-  if (blogPage) {
+  if (section === "blog") {
     return {
       title: "Blog",
       art: "blog",
-      isHeading: blogPage[1] !== undefined,
+      isHeading: part === "strona",
       place: [0.44, 0.27],
     };
   }

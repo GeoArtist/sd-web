@@ -1,6 +1,7 @@
 ---
 id: 15
 title: QGIS, GeoLibre, RustGIS i terrio - cztery narzędzia GIS w jednym zestawieniu. Co wybrać do jakiej pracy?
+seoTitle: "QGIS, GeoLibre, RustGIS i terrio - porównanie"
 addDate: 2026-10-31
 modifyDate: 2026-11-29
 keywords:

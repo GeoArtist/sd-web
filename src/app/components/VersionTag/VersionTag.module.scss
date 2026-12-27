@@ -3,19 +3,19 @@
     &__version {
         grid-column: 3;
         justify-self: end;
-        margin-inline-end: 1.25rem;
-        padding: 0.1rem 0.5rem;
+        margin-inline-end: 1.9em;
+        padding: 0.15em 0.77em;
         border: 1.5px solid rgb(from var(--clr-cyan) r g b / 0.6);
         border-radius: 999px;
         color: var(--clr-cyan);
-        font-size: 0.65rem;
+        font-size: 0.65em;
         font-weight: var(--fw-bold);
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.04em;
         line-height: 1.4;
 
         // narrow, one-column footer: centred under the rest
-        @container (max-width: 56rem) {
+        @container (max-width: 56em) {
             grid-column: 1 / -1;
             justify-self: center;
             margin-inline-end: 0;

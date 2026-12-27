@@ -17,7 +17,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: clamp(1.5rem, 3.5cqi, 2.5rem);
+    gap: clamp(1.5em, 3.5cqi, 2.5em);
     text-align: center;
 }
 
@@ -26,7 +26,7 @@
     display: grid;
     justify-self: stretch;
     justify-items: start;
-    gap: 1rem;
+    gap: 1em;
     text-align: start;
 
     @include ui.reveal;

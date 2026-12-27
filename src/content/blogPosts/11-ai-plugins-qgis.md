@@ -1,6 +1,7 @@
 ---
 id: 11
 title: Sztuczna inteligencja w QGIS - przegląd wtyczek AI
+seoTitle: "Wtyczki AI do QGIS - przegląd"
 addDate: 2026-10-08
 modifyDate: 2026-10-08
 keywords:

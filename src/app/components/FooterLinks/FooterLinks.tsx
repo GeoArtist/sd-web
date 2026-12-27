@@ -5,6 +5,7 @@ import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
 import { useCookieConsent } from "@/contexts/CookieConsentContext";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
+import { CurrentYear } from "@/components/CurrentYear/CurrentYear";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 
 import styles from "./FooterLinks.module.scss";
@@ -27,7 +28,9 @@ export function FooterLinks({ year }: { year: number }) {
         <Link href="/" prefetch={false} className={styles.footer__brand}>
           <Wordmark size="sm" />
         </Link>
-        <p>© {year}</p>
+        <p>
+          © <CurrentYear built={year} />
+        </p>
       </section>
       <section className={styles.footer__links}>
         {links.map(({ href, label }) => (
@@ -53,6 +56,7 @@ export function FooterLinks({ year }: { year: number }) {
             target="_blank"
             rel="noopener noreferrer"
             key={socialLink.url}
+            className={`${styles.social} ${styles[`social--${socialLink.shape}`]}`}
           >
             <Image src={socialLink.icon} alt={socialLink.alt} />
           </Link>

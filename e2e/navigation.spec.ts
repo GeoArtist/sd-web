@@ -94,6 +94,8 @@ test.describe("menu of the top bar (wide screen)", () => {
   test("the list of the offer stays open on the way down to it", async ({
     page,
   }) => {
+    // some hundred moves of the pointer, each one checked
+    test.slow();
     await openPage(page, "/");
     // the progress line of the bar is on the way only on a scrolled page
     await page.evaluate(() =>
@@ -429,6 +431,14 @@ test.describe("logo and footer", () => {
         footer.getByRole("link", { name, exact: true }),
       ).toHaveAttribute("aria-current", "page");
     }
+  });
+
+  test("the footer shows the year of the visit, not of the build", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date("2031-01-02T12:00:00"));
+    await page.goto("/o-nas");
+    await expect(page.getByRole("contentinfo")).toContainText("© 2031");
   });
 
   test("the logo of the footer leads home", async ({ page }) => {

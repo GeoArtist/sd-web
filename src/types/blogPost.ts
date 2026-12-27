@@ -10,6 +10,8 @@ export type BlogPostMeta = {
   slug: string; // file name without .md, used as the URL segment
   id?: number;
   title: string;
+  /** Shorter title for search engines and the browser tab, when `title` is long. */
+  seoTitle?: string;
   addDate: Date;
   modifyDate: Date;
   keywords: string[];

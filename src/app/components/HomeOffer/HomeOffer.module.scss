@@ -17,10 +17,12 @@
 
 .offer__inner {
     @include ui.inner;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(2em, 4cqi, 3.5em);
 }
 
 .offer__heading {
     @include ui.section-title;
     @include ui.reveal;
-    margin-block-end: clamp(2rem, 4cqi, 3.5rem);
 }

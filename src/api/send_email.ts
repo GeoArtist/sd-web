@@ -37,6 +37,7 @@ const transporter = MAIL_IS_STUBBED
 // The second one also holds when the first is bypassed: by a sender with many
 // addresses, or by a forged header on a server without a proxy (see senderAddress).
 const allowSender = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
+const SITE = "site";
 const allowSite = createRateLimiter({ limit: 40, windowMs: 60 * 60_000 });
 
 // Refusals are worth a look in the server log, but a flood of them must not fill it
@@ -87,10 +88,12 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
     return SENT;
   }
 
-  if (!allowSender(await senderAddress())) {
+  const sender = await senderAddress();
+  if (!allowSender(sender)) {
     return tooManyMessages();
   }
-  if (!allowSite("site")) {
+  if (!allowSite(SITE)) {
+    allowSender.takeBack(sender);
     logOnce(
       "the limit of the whole site is used up: the form refuses everyone",
     );
@@ -105,6 +108,10 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
       ...mail,
     });
   } catch (error) {
+    // Nothing was sent, so nothing counts: when the mail server is back, the visitor can
+    // try again at once. Attempts still under way do count, so they cannot be piled up.
+    allowSender.takeBack(sender);
+    allowSite.takeBack(SITE);
     // Never log the SMTP credentials or the sender's personal data
     console.error(
       "Contact form: sending the e-mail failed:",

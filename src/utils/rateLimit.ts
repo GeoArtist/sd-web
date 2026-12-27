@@ -12,7 +12,8 @@ const MAX_KEY_LENGTH = 100;
 /**
  * Sliding-window limiter kept in the memory of the server process: enough for one
  * instance. Returns a function that records a call of `key` and says whether it
- * is still within the limit.
+ * is still within the limit. Its `takeBack` forgets the last call of a key, when what
+ * was allowed did not come about.
  */
 export function createRateLimiter({
   limit,
@@ -31,8 +32,17 @@ export function createRateLimiter({
     }
   }
 
-  return function isAllowed(rawKey: string, now = Date.now()): boolean {
-    const key = rawKey.slice(0, MAX_KEY_LENGTH);
+  const keyOf = (rawKey: string) => rawKey.slice(0, MAX_KEY_LENGTH);
+
+  function takeBack(rawKey: string) {
+    const key = keyOf(rawKey);
+    const times = calls.get(key);
+    times?.pop();
+    if (times?.length === 0) calls.delete(key);
+  }
+
+  function isAllowed(rawKey: string, now = Date.now()): boolean {
+    const key = keyOf(rawKey);
     if (now - sweptAt >= windowMs) sweep(now);
 
     const known = calls.get(key);
@@ -49,5 +59,7 @@ export function createRateLimiter({
     if (recent.length > 0) calls.set(key, recent);
     else calls.delete(key);
     return allowed;
-  };
+  }
+
+  return Object.assign(isAllowed, { takeBack });
 }

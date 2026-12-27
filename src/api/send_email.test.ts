@@ -90,6 +90,26 @@ describe("sendMail", () => {
     expect(post).toHaveBeenCalledTimes(40);
   });
 
+  test("a message that could not be sent does not use up the limits", async () => {
+    post.mockRejectedValue(new Error("connection refused"));
+    expect(await statuses(45)).toEqual(Array(45).fill(500));
+    post.mockResolvedValue({});
+    expect(await statuses(6)).toEqual([200, 200, 200, 200, 200, 429]);
+  });
+
+  test("messages still on their way count", async () => {
+    let fail = () => {};
+    post.mockReturnValue(
+      new Promise((_, reject) => (fail = () => reject(new Error("timeout")))),
+    );
+    const waiting = Array.from({ length: 5 }, () => sendMail(message));
+    expect((await sendMail(message)).status).toBe(429);
+    fail();
+    expect((await Promise.all(waiting)).map(({ status }) => status)).toEqual(
+      Array(5).fill(500),
+    );
+  });
+
   test("reports a failure of the mail server and logs no personal data", async () => {
     post.mockRejectedValue(new Error("connection refused"));
     expect((await sendMail(message)).status).toBe(500);

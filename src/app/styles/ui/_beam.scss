@@ -35,12 +35,12 @@ $speed: 2.8s;
 // while one element is hovered.
 // $surface must be a colour; pass an image (gradient) with $surface-image: true.
 @mixin beam-border(
-    $radius: 1.25rem,
+    $radius: 1.25em,
     $width: 1.5px,
     $surface: var(--clr-surface),
     $speed: $speed,
     $surface-image: false,
-    $glow: 0.6rem
+    $glow: 0.6em
 ) {
     $fill: $surface;
     @if not $surface-image {

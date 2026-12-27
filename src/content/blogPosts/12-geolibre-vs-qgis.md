@@ -1,6 +1,7 @@
 ---
 id: 12
 title: GeoLibre - GIS w przeglądarce. Co potrafi i czym różni się od QGIS?
+seoTitle: "GeoLibre a QGIS - GIS w przeglądarce"
 addDate: 2026-10-18
 modifyDate: 2026-10-18
 keywords:

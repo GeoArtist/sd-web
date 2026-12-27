@@ -1,4 +1,5 @@
 "use client";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { preload } from "react-dom";
 import { pageHeaderFor } from "@/constants/pageHeaders";
 import { PAGE_HEADER_TRANSITION } from "@/constants/transitions";
@@ -6,19 +7,19 @@ import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./PageHeader.module.scss";
 
-type PageHeaderProps = {
-  /** Addresses of all services of the offer. */
-  servicePages: string[];
-};
+/** The segment under the root layout when the address does not exist. */
+const NOT_FOUND = "/_not-found";
 
 /**
  * Header of the subpages. It stands in the layout and stays when the page changes:
  * behind every title lies one map, and each page is another place on it, so opening
  * a page moves the map there.
  */
-export function PageHeader({ servicePages }: PageHeaderProps) {
-  const header = pageHeaderFor(useCurrentPath(), servicePages);
-  if (!header) return null;
+export function PageHeader() {
+  const header = pageHeaderFor(useCurrentPath());
+  // the 404 page is built once for all addresses, without a header
+  const exists = useSelectedLayoutSegment() !== NOT_FOUND;
+  if (!header || !exists) return null;
 
   // the map is set in CSS, where the browser finds it only after the stylesheet
   preload("/images/home/terrain-map.svg", {

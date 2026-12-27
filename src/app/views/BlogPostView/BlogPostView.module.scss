@@ -81,7 +81,7 @@
         border-radius: 0.2em;
         color: var(--clr-cyan);
         font-size: clamp(1.25em, 1.05em + 0.9cqi, 1.6em);
-        scroll-margin-block-start: calc(var(--navbar-height) + 1.5rem);
+        scroll-margin-block-start: calc(var(--navbar-height) + 1em);
 
         &:focus {
             outline: none;

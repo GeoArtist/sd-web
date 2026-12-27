@@ -1,4 +1,20 @@
+import fs from "node:fs";
 import type { NextConfig } from "next";
+import { POSTS_PER_PAGE } from "./src/constants/blog";
+
+const POSTS_DIR = "src/content/blogPosts";
+
+/** The last page of the blog list: drafts are not published (see src/utils/blog.ts). */
+function lastBlogPage() {
+  const published = fs
+    .readdirSync(POSTS_DIR)
+    .filter((name) => /\.mdx?$/.test(name))
+    .filter((name) => {
+      const text = fs.readFileSync(`${POSTS_DIR}/${name}`, "utf8");
+      return !/^draft:\s*true\s*$/m.test(text.split(/^---\s*$/m)[1] ?? "");
+    });
+  return Math.max(1, Math.ceil(published.length / POSTS_PER_PAGE));
+}
 
 // 'unsafe-eval' is needed only by the development tooling of Next.js
 const scriptEval =
@@ -29,6 +45,8 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    const lastPage = lastBlogPage();
+    const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
     return [
       // The offer has no index pages: /oferta and a category open its first service.
       // Temporary, so these addresses stay free for future landing pages.
@@ -50,6 +68,13 @@ const nextConfig: NextConfig = {
         has: [{ type: "query", key: "page", value: "(?<page>[1-9][0-9]*)" }],
         destination: "/blog/strona/:page",
         permanent: true,
+      },
+      // A page past the last one existed when a page held fewer posts and may still be
+      // linked. Temporary: it comes back when there are enough posts.
+      {
+        source: `/blog/strona/:page((?!(?:${pages.join("|")})$)[1-9]\\d*)`,
+        destination: `/blog/strona/${lastPage}`,
+        permanent: false,
       },
       // The list itself lives at /blog/strona/<n>; temporary, so /blog stays free for a future landing page
       { source: "/blog", destination: "/blog/strona/1", permanent: false },

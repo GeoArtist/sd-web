@@ -31,23 +31,37 @@ body {
     overflow-x: hidden;
     background: var(--clr-bg);
     color: var(--clr-text);
-    font-size: 1rem;
+    font-size: 1em;
     font-family: var(--ff-default);
     interpolate-size: allow-keywords;
 }
 
-// The consent banner stands over the end of the window: the page ends above it, and
-// what gets the focus is scrolled clear of it.
+// The consent banner stands over the end of the window. The footer keeps a strip for it,
+// as high as the banner with the same space above and below, so the banner stands in its
+// middle at the end of the page; what gets the focus is scrolled clear of it. The heights
+// follow the layouts of the banner (CookieBanner.module.scss).
 html:has(#cookie-banner) {
-    --_banner: 10.5em;
-    scroll-padding-block-end: var(--_banner);
+    // three lines and the buttons, or enlarged text
+    --_strip: 10.5em;
+    scroll-padding-block-end: var(--_strip);
 
-    @media (width >= 36em) {
-        --_banner: 5.5em;
+    // two lines and the buttons under them
+    @media (width >= 22em) {
+        --_strip: 8.5em;
     }
 
-    & body {
-        padding-block-end: var(--_banner);
+    // two lines beside the buttons
+    @media (width >= 36em) {
+        --_strip: 6.25em;
+    }
+
+    // one line
+    @media (width >= 56em) {
+        --_strip: 5.5em;
+    }
+
+    & footer {
+        padding-block-end: var(--_strip);
     }
 }
 
@@ -74,7 +88,7 @@ button {
 
 // SCROLLBAR
 *::-webkit-scrollbar {
-    width: 1.2rem;
+    width: 1.2em;
 }
 
 ::-webkit-scrollbar-corner,
@@ -84,7 +98,7 @@ button {
 
 *::-webkit-scrollbar-thumb {
     background: var(--clr-cyan);
-    border-radius: 1rem;
+    border-radius: 1em;
     border: 4px solid var(--clr-surface);
 
     &:hover {

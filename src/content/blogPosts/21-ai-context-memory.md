@@ -1,6 +1,7 @@
 ---
 id: 21
 title: Kontekst i pamięć w modelach AI - okno kontekstu, cache, /compact, /clear i handoff
+seoTitle: "Okno kontekstu i pamięć w modelach AI"
 addDate: 2026-12-20
 modifyDate: 2026-12-20
 keywords:

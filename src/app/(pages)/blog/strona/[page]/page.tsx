@@ -1,15 +1,13 @@
 import { getBlogPage } from "@/utils/blog";
 import { BlogView } from "@/views/BlogView/BlogView";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 import { GenerateMetatags } from "@/constants/metatags";
 import { BLOG_DESCRIPTION, blogPageHref } from "@/constants/blog";
 
-// Only a plain number: "04" or "4x" is a 404
-const PAGE_NUMBER = /^[1-9]\d*$/;
-
-// Pages 1..n are prerendered. A page past the last one existed when a page held
-// fewer posts and may still be linked: it goes to the last page. Anything else is a 404.
+// Pages 1..n are prerendered. A number past the last one is redirected to it in
+// next.config.ts; anything else gets the prerendered 404 page.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const { totalPages } = (await getBlogPage(1))!;
@@ -22,7 +20,6 @@ export async function generateMetadata(
   props: PageProps<"/blog/strona/[page]">,
 ): Promise<Metadata> {
   const { page } = await props.params;
-  if (!PAGE_NUMBER.test(page)) notFound();
 
   return GenerateMetatags(
     page === "1" ? "Blog | Soft-Data" : `Blog – strona ${page} | Soft-Data`,
@@ -35,16 +32,8 @@ export default async function BlogListPage(
   props: PageProps<"/blog/strona/[page]">,
 ) {
   const { page } = await props.params;
-  if (!PAGE_NUMBER.test(page)) notFound();
   const blogPage = await getBlogPage(Number(page));
-  if (!blogPage) {
-    const { totalPages } = (await getBlogPage(1))!;
-    if (Number(page) > totalPages) {
-      // temporary: the page comes back when there are enough posts
-      redirect(blogPageHref(totalPages));
-    }
-    notFound();
-  }
+  if (!blogPage) notFound();
 
   return (
     <BlogView

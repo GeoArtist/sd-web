@@ -1,5 +1,9 @@
 import { describe, expect, test } from "vite-plus/test";
-import { POSTS_PER_PAGE } from "@/constants/blog";
+import {
+  MAX_PAGE_TITLE,
+  POST_TITLE_SUFFIX,
+  POSTS_PER_PAGE,
+} from "@/constants/blog";
 import {
   frontmatterSchema,
   getAllPostsMeta,
@@ -51,6 +55,16 @@ describe("blog frontmatter", () => {
 });
 
 describe("blog posts of the repository", () => {
+  test("have a title that a search engine shows whole", async () => {
+    for (const { slug, title, seoTitle } of await getAllPostsMeta()) {
+      const shown = (seoTitle ?? title) + POST_TITLE_SUFFIX;
+      expect(
+        shown.length,
+        `${slug}: add a shorter seoTitle`,
+      ).toBeLessThanOrEqual(MAX_PAGE_TITLE);
+    }
+  });
+
   test("are listed newest first, each with a real date", async () => {
     const posts = await getAllPostsMeta();
     expect(posts.length).toBeGreaterThan(0);

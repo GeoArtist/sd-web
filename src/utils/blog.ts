@@ -12,7 +12,11 @@ import {
   BlogPostThumbnail,
 } from "@/types/blogPost";
 import { isSamePicture, leadPicture, withoutPicture } from "@/utils/postCover";
-import { POSTS_PER_PAGE } from "@/constants/blog";
+import {
+  MAX_PAGE_TITLE,
+  POST_TITLE_SUFFIX,
+  POSTS_PER_PAGE,
+} from "@/constants/blog";
 
 const POSTS_DIR = getContentPath("blogPosts");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
@@ -29,6 +33,12 @@ const dateField = z
 export const frontmatterSchema = z.object({
   id: z.number().int().optional(),
   title: z.string().min(1),
+  // for a long title: a shorter one, shown by search engines and in the browser tab
+  seoTitle: z
+    .string()
+    .min(1)
+    .max(MAX_PAGE_TITLE - POST_TITLE_SUFFIX.length)
+    .optional(),
   addDate: dateField,
   // empty or absent: the post was not changed since it was added
   modifyDate: dateField.nullish(),
@@ -149,6 +159,7 @@ const readPostMeta = cache(
       slug,
       id: frontmatter.id,
       title: frontmatter.title,
+      seoTitle: frontmatter.seoTitle,
       addDate: frontmatter.addDate,
       modifyDate: frontmatter.modifyDate ?? frontmatter.addDate,
       keywords: frontmatter.keywords,

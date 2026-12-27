@@ -16,7 +16,7 @@ import { OfferDropdown } from "@/components/OfferDropdown/OfferDropdown";
 import styles from "./MainMenu.module.scss";
 
 // keep in step with ui.$nav-compact (styles/ui/_layout.scss)
-const WIDE_VIEWPORT = "(width >= 68.75rem)";
+const WIDE_VIEWPORT = "(width >= 68.75em)";
 
 type MenuItemsProps = {
   /** Called after a link is chosen (the mobile menu closes itself). */

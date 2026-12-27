@@ -43,6 +43,19 @@ describe("createRateLimiter", () => {
     expect(isAllowed(`${long}b`, 1)).toBe(false);
   });
 
+  test("a call taken back makes room for another one, of the same key only", () => {
+    const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
+    expect(isAllowed("a", 0)).toBe(true);
+    expect(isAllowed("b", 0)).toBe(true);
+    isAllowed.takeBack("a");
+    expect(isAllowed("a", 1)).toBe(true);
+    expect(isAllowed("a", 2)).toBe(false);
+    expect(isAllowed("b", 2)).toBe(false);
+    // nothing to take back: nothing happens
+    isAllowed.takeBack("c");
+    expect(isAllowed("c", 3)).toBe(true);
+  });
+
   test("a refused call does not extend the block", () => {
     const isAllowed = createRateLimiter({ limit: 1, windowMs: 1000 });
     expect(isAllowed("a", 0)).toBe(true);

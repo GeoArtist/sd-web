@@ -3,13 +3,17 @@ import { getAllPostsMeta, getPost } from "@/utils/blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { BLOG_DESCRIPTION, blogPageHref } from "@/constants/blog";
+import {
+  BLOG_DESCRIPTION,
+  blogPageHref,
+  POST_TITLE_SUFFIX,
+} from "@/constants/blog";
 import { GenerateMetatags } from "@/constants/metatags";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
 
-// Every post is prerendered. Any other slug is rendered on request and ends in
-// `notFound()`: that shows the 404 page of the blog (not-found.tsx beside the
-// layout), which `dynamicParams = false` would skip for the 404 page of the site.
+// Every post is prerendered; any other slug gets the prerendered 404 page of the site.
+// Rendered on request it would be an empty document that only JavaScript fills.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = await getAllPostsMeta();
@@ -25,8 +29,8 @@ export async function generateMetadata(
   const post = await getPost(postName);
   if (!post) notFound();
 
-  return GenerateMetatags(
-    `${post.title} | Blog Soft-Data`,
+  const metadata = GenerateMetatags(
+    post.title + POST_TITLE_SUFFIX,
     post.summary || BLOG_DESCRIPTION,
     `/blog/${postName}`,
     {
@@ -41,6 +45,11 @@ export async function generateMetadata(
       },
     },
   );
+  // cards of social media have room for the full title
+  return {
+    ...metadata,
+    title: (post.seoTitle ?? post.title) + POST_TITLE_SUFFIX,
+  };
 }
 
 export default async function BlogPost(props: PageProps<"/blog/[postName]">) {

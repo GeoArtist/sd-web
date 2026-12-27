@@ -1,6 +1,7 @@
 ---
 id: 16
 title: Pakiety Python z opengeos - leafmap, whitebox, segment-geospatial, geoai i reszta. Do czego służą i czym różnią się od QGIS?
+seoTitle: "Pakiety Python opengeos: leafmap, geoai i inne"
 addDate: 2026-11-16
 modifyDate: 2026-11-16
 keywords:

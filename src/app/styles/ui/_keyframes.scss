@@ -25,17 +25,6 @@ $-emitted: ();
     }
 }
 
-// One lap of the shared clock of travelling gradients (see flow.scss).
-@mixin flow-clock {
-    @include -once(flow-clock) {
-        @keyframes ui-flow-clock {
-            to {
-                --flow: 1;
-            }
-        }
-    }
-}
-
 // A gradient twice as wide as its box slides right by exactly one period.
 @mixin flow {
     @include -once(flow) {
@@ -53,7 +42,8 @@ $-emitted: ();
         @keyframes ui-rise {
             from {
                 opacity: 0;
-                translate: 0 2.5rem;
+                // the same way for a heading and for a card, whatever their text size
+                translate: 0 40px;
             }
         }
     }

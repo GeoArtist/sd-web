@@ -1,6 +1,7 @@
 ---
 id: 10
 title: Klasyfikacja chmury punktów LiDAR w QGIS z pomocą AI
+seoTitle: "Klasyfikacja chmury punktów LiDAR w QGIS z AI"
 addDate: 2026-09-28
 modifyDate: 2026-09-28
 keywords:

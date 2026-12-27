@@ -20,7 +20,7 @@ $scroll-range: 0 70vh;
 @keyframes lift-out {
     to {
         opacity: 0;
-        translate: 0 -14rem;
+        translate: 0 -14em;
         scale: 0.94;
     }
 }
@@ -28,7 +28,7 @@ $scroll-range: 0 70vh;
 @keyframes copy-in {
     from {
         opacity: 0;
-        translate: 0 1.5rem;
+        translate: 0 1.5em;
     }
 }
 
@@ -102,7 +102,7 @@ $scroll-range: 0 70vh;
     z-index: -1;
     inset-block-start: 18%;
     inset-inline-start: 58%;
-    inline-size: clamp(9rem, 22cqi, 20rem);
+    inline-size: clamp(9em, 22cqi, 20em);
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(
@@ -127,9 +127,9 @@ $scroll-range: 0 70vh;
     min-block-size: min(100svh - var(--navbar-height), 60em);
     margin-inline: auto;
     padding-block: clamp(2em, 4cqi, 3.5em) clamp(2.5em, 5cqi, 4em);
-    padding-inline: clamp(1.25rem, 5cqi, 4rem);
+    padding-inline: clamp(1.25em, 5cqi, 4em);
 
-    @container (min-width: 62rem) {
+    @container (min-width: 62em) {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
 }
@@ -139,7 +139,7 @@ $scroll-range: 0 70vh;
     container-type: inline-size;
     display: grid;
     justify-items: start;
-    gap: clamp(0.5rem, 1.5cqi, 1rem);
+    gap: clamp(0.5em, 1.5cqi, 1em);
 
     @include ui.motion-ok {
         animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;

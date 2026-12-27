@@ -3,8 +3,8 @@ import { VersionTag } from "@/components/VersionTag/VersionTag";
 
 import styles from "./Footer.module.scss";
 
-// Read on the server and passed down: read again in the browser, the year would
-// differ from the prerendered page after New Year and break hydration.
+// The year of the build: what the prerendered page says. After New Year the browser
+// replaces it with the current one (see CurrentYear).
 const year = new Date().getFullYear();
 
 export function Footer() {

@@ -4,7 +4,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: clamp(0.75rem, 2cqi, 1.5rem);
+    gap: clamp(0.75em, 2cqi, 1.5em);
 }
 
 .certificate {
@@ -12,10 +12,10 @@
     @include ui.focus-ring;
     display: grid;
     place-items: center;
-    inline-size: clamp(9rem, 22cqi, 14rem);
+    inline-size: clamp(9em, 22cqi, 14em);
     aspect-ratio: 16 / 9;
     // the ratio alone decides the height: without this a tall logo would stretch
     // its tile and the three tiles would differ
     min-block-size: 0;
-    padding: 0.85rem;
+    padding: 0.85em;
 }

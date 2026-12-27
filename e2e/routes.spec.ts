@@ -83,9 +83,9 @@ test.describe("addresses that are not pages", () => {
     const response = await page.goto("/blog/nie-ma-takiego-wpisu");
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Wpisu nie znaleziono",
+      "Strony nie znaleziono",
     );
-    await page.getByRole("link", { name: "Powrót do bloga" }).click();
+    await page.getByRole("link", { name: "Wpisy na blogu" }).click();
     await expect(page).toHaveURL("/blog/strona/1");
   });
 
@@ -104,6 +104,17 @@ test.describe("addresses that are not pages", () => {
       await expect(page.locator("h1")).toHaveCount(1);
     });
   }
+
+  test("the 404 page says so without JavaScript too", async ({ page }) => {
+    for (const path of ["/nie-ma", "/blog/nie-ma", "/blog/strona/abc"]) {
+      const response = await page.request.get(path);
+      expect(response.status(), path).toBe(404);
+      const html = await response.text();
+      expect(html, path).toContain('lang="pl"');
+      expect(html, path).toMatch(/<h1[^>]*>Strony nie znaleziono<\/h1>/);
+      expect(html, path).toContain("Wpisy na blogu");
+    }
+  });
 
   test("a page past the last one of the blog leads to the last one", async ({
     page,

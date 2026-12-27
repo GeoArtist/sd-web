@@ -31,7 +31,7 @@ export async function AboutUsDescription() {
               src={aboutUs}
               alt="ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
               className={styles.about__image}
-              sizes="(max-width: 60rem) 100vw, 620px"
+              sizes="(max-width: 60em) 100vw, 620px"
               placeholder="blur"
               loading="eager"
               fetchPriority="high"

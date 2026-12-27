@@ -68,7 +68,7 @@
     max-inline-size: var(--page-max);
     margin-inline: auto;
     // read by the hamburger, which stands closer to the edge than the page column
-    --topbar-pad: clamp(min(1.25rem, 5vi), 5vi, 4rem);
+    --topbar-pad: clamp(min(1.25em, 5vi), 5vi, 4em);
     padding-inline: var(--topbar-pad);
 }
 

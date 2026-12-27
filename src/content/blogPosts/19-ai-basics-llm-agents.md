@@ -1,6 +1,7 @@
 ---
 id: 19
 title: Podstawowe pojęcia AI - LLM, czat, agent, harness, MCP itd.
+seoTitle: "Podstawy AI: LLM, agent, harness i MCP"
 addDate: 2026-12-07
 modifyDate: 2026-12-07
 keywords:

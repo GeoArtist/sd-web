@@ -1,6 +1,7 @@
 ---
 id: 18
 title: Formaty danych przestrzennych - od Shapefile i GeoTIFF po GeoParquet, COG i DuckDB
+seoTitle: "Formaty danych GIS: Shapefile, GeoParquet, COG"
 addDate: 2026-11-29
 modifyDate: 2026-11-29
 keywords:

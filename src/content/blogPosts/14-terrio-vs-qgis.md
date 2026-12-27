@@ -1,6 +1,7 @@
 ---
 id: 14
 title: terrio - GDAL bez GDAL. Biblioteka do danych przestrzennych w Ruście i jej miejsce obok QGIS
+seoTitle: "terrio - biblioteka GIS w Ruście bez GDAL"
 addDate: 2026-10-26
 modifyDate: 2026-10-26
 keywords:

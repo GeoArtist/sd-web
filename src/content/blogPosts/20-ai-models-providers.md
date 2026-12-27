@@ -1,6 +1,7 @@
 ---
 id: 20
 title: Modele AI i ich dostawcy - Claude, GPT, Gemini, modele chińskie, lokalne i decyzyjne
+seoTitle: "Modele AI i ich dostawcy - przegląd"
 addDate: 2026-12-14
 modifyDate: 2026-12-14
 keywords:
