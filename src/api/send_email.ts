@@ -40,7 +40,10 @@ const allowSender = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
 const SITE = "site";
 const allowSite = createRateLimiter({ limit: 40, windowMs: 60 * 60_000 });
 
-// Refusals are worth a look in the server log, but a flood of them must not fill it
+// Failed attempts that are forgiven; the next ones count like messages.
+const mayFail = createRateLimiter({ limit: 20, windowMs: 10 * 60_000 });
+
+// Refusals and failures are worth a look in the server log, but a flood of them must not fill it
 // (the limiter is used as a throttle of the log line).
 const mayLog = createRateLimiter({ limit: 1, windowMs: 10 * 60_000 });
 
@@ -89,11 +92,12 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
   }
 
   const sender = await senderAddress();
-  if (!allowSender(sender)) {
+  const now = Date.now();
+  if (!allowSender(sender, now)) {
     return tooManyMessages();
   }
-  if (!allowSite(SITE)) {
-    allowSender.takeBack(sender);
+  if (!allowSite(SITE, now)) {
+    allowSender.takeBack(sender, now);
     logOnce(
       "the limit of the whole site is used up: the form refuses everyone",
     );
@@ -109,14 +113,19 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
     });
   } catch (error) {
     // Nothing was sent, so nothing counts: when the mail server is back, the visitor can
-    // try again at once. Attempts still under way do count, so they cannot be piled up.
-    allowSender.takeBack(sender);
-    allowSite.takeBack(SITE);
+    // try again at once. Attempts still under way do count, and so does every one after
+    // many failures: a script must not log in to the mail server without end.
+    if (mayFail(SITE)) {
+      allowSender.takeBack(sender, now);
+      allowSite.takeBack(SITE, now);
+    }
     // Never log the SMTP credentials or the sender's personal data
-    console.error(
-      "Contact form: sending the e-mail failed:",
-      error instanceof Error ? error.message : "unknown error",
-    );
+    if (mayLog("failure")) {
+      console.error(
+        "Contact form: sending the e-mail failed:",
+        error instanceof Error ? error.message : "unknown error",
+      );
+    }
     return {
       status: 500,
       message:

@@ -92,9 +92,31 @@ describe("sendMail", () => {
 
   test("a message that could not be sent does not use up the limits", async () => {
     post.mockRejectedValue(new Error("connection refused"));
-    expect(await statuses(45)).toEqual(Array(45).fill(500));
+    expect(await statuses(12)).toEqual(Array(12).fill(500));
+    expect(console.error).toHaveBeenCalledOnce();
     post.mockResolvedValue({});
     expect(await statuses(6)).toEqual([200, 200, 200, 200, 200, 429]);
+  });
+
+  test("failures without end are stopped", async () => {
+    post.mockRejectedValue(new Error("connection refused"));
+    // twenty are forgiven, then five more count
+    expect(await statuses(26)).toEqual([...Array(25).fill(500), 429]);
+    expect(post).toHaveBeenCalledTimes(25);
+  });
+
+  test("a refusal for the whole site does not use up the limit of the sender", async () => {
+    vi.useFakeTimers({ now: 0 });
+    await statuses(40, (index) => {
+      forwardedFor = `203.0.113.${index}`;
+    });
+    forwardedFor = "198.51.100.7";
+    vi.setSystemTime(55 * 60_000);
+    expect(await statuses(5)).toEqual(Array(5).fill(429));
+    // the hour of the site is over, the ten minutes of the sender are not
+    vi.setSystemTime(61 * 60_000);
+    expect(await statuses(5)).toEqual(Array(5).fill(200));
+    vi.useRealTimers();
   });
 
   test("messages still on their way count", async () => {

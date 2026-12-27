@@ -24,9 +24,7 @@ export function HomeTech() {
           </p>
         </div>
         <LogoStrip items={logos}>
-          <ButtonLink href="/technologie" size="lg">
-            Wszystkie technologie
-          </ButtonLink>
+          <ButtonLink href="/technologie">Wszystkie technologie</ButtonLink>
         </LogoStrip>
       </div>
     </section>

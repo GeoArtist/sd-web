@@ -37,28 +37,12 @@ body {
 }
 
 // The consent banner stands over the end of the window. The footer keeps a strip for it,
-// as high as the banner with the same space above and below, so the banner stands in its
-// middle at the end of the page; what gets the focus is scrolled clear of it. The heights
-// follow the layouts of the banner (CookieBanner.module.scss).
+// as high as the banner (measured in CookieBanner) with the same space above and below,
+// so at the end of the page the banner stands in its middle, however its text wraps.
+// What gets the focus is scrolled clear of it.
 html:has(#cookie-banner) {
-    // three lines and the buttons, or enlarged text
-    --_strip: 10.5em;
+    --_strip: calc(var(--banner-height, 0px) + 2 * var(--banner-gap));
     scroll-padding-block-end: var(--_strip);
-
-    // two lines and the buttons under them
-    @media (width >= 22em) {
-        --_strip: 8.5em;
-    }
-
-    // two lines beside the buttons
-    @media (width >= 36em) {
-        --_strip: 6.25em;
-    }
-
-    // one line
-    @media (width >= 56em) {
-        --_strip: 5.5em;
-    }
 
     & footer {
         padding-block-end: var(--_strip);

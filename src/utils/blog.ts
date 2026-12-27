@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import sharp from "sharp";
 import { z } from "zod";
 import { getContentPath } from "@/utils/paths";
+import { isPublished, POST_FILE } from "@/utils/publishedPosts";
 import {
   BlogImageSizes,
   BlogPost,
@@ -57,7 +58,7 @@ type PostFile = { fileName: string; format: BlogPost["format"] };
 function listPostFiles(): Map<string, PostFile> {
   const files = new Map<string, PostFile>();
   for (const fileName of fs.readdirSync(POSTS_DIR)) {
-    const match = fileName.match(/^(.+)\.(mdx?)$/);
+    const match = fileName.match(POST_FILE);
     if (!match) continue;
     const [, slug, format] = match;
     if (files.has(slug)) {
@@ -184,11 +185,6 @@ const readPost = cache(
     };
   },
 );
-
-// Drafts are visible in `next dev` only
-function isPublished(post: { draft: boolean }): boolean {
-  return !post.draft || process.env.NODE_ENV !== "production";
-}
 
 /**
  * Published posts without their body, newest first.

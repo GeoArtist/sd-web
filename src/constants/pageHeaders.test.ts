@@ -21,7 +21,9 @@ describe("pageHeaderFor", () => {
     expect(pageHeaderFor("/blog/jakis-wpis")?.isHeading).toBe(false);
   });
 
-  test("the home page has none", () => {
-    expect(pageHeaderFor("/")).toBeUndefined();
+  test("the home page and an unknown category have none", () => {
+    for (const path of ["/", "/oferta/nie-ma/x", "/oferta"]) {
+      expect(pageHeaderFor(path), path).toBeUndefined();
+    }
   });
 });

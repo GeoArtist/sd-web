@@ -17,8 +17,7 @@ $stacked: 36em;
     position: fixed;
     // over the page, under the top bar (10) and the mobile menu that belongs to it
     z-index: 9;
-    // the space around it in the strip of the footer (see reset.scss)
-    inset-block-end: 1.35em;
+    inset-block-end: var(--banner-gap);
     inset-inline: clamp(0.75em, 3vi, 2em);
     display: flex;
     align-items: center;

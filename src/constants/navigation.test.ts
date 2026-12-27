@@ -1,5 +1,7 @@
 import fs from "node:fs";
-import { describe, expect, test } from "vite-plus/test";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, test, vi } from "vite-plus/test";
 import nextConfig from "../../next.config";
 import { featureCards } from "@/constants/featureCards";
 import { offerTiles } from "@/constants/homeOfferTiles";
@@ -10,6 +12,8 @@ import {
   offerCategoryNav,
   serviceHref,
 } from "@/constants/offerNav";
+import { getBlogPage } from "@/utils/blog";
+import { countBlogPages } from "@/utils/publishedPosts";
 
 const servicePages = new Set(
   offerServices.map((offer) => serviceHref(offer.category, offer.path)),
@@ -45,6 +49,43 @@ describe("links into the offer", () => {
           ?.destination,
       ).toBe(categoryHref(slug));
     }
+  });
+});
+
+describe("pages of the blog list", () => {
+  test("only those past the last one are redirected, to the last one", async () => {
+    const { totalPages } = (await getBlogPage(1))!;
+    const redirect = (await nextConfig.redirects!()).find(({ source }) =>
+      source.startsWith("/blog/strona/:page"),
+    )!;
+    expect(redirect.destination).toBe(`/blog/strona/${totalPages}`);
+    const number = new RegExp(`^${/\((.*)\)$/.exec(redirect.source)![1]}$`);
+    for (let page = 1; page <= totalPages; page++) {
+      expect(String(page)).not.toMatch(number);
+    }
+    for (const page of [totalPages + 1, totalPages * 10 + 1, 99]) {
+      expect(String(page)).toMatch(number);
+    }
+    for (const page of ["0", "04", "abc", "2x"]) {
+      expect(page).not.toMatch(number);
+    }
+  });
+
+  test("a draft is recognised however YAML writes it", () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "posts-"));
+    const posts = ["true", "True", "true # szkic", ...Array(9).fill("false")];
+    posts.forEach((draft, index) =>
+      fs.writeFileSync(
+        path.join(folder, `${index}.md`),
+        `---\ntitle: x\ndraft: ${draft}\n---\ndraft: true\n`,
+      ),
+    );
+    vi.stubEnv("NODE_ENV", "production");
+    expect(countBlogPages(folder)).toBe(1);
+    vi.stubEnv("NODE_ENV", "development");
+    expect(countBlogPages(folder)).toBe(2);
+    vi.unstubAllEnvs();
+    fs.rmSync(folder, { recursive: true });
   });
 });
 

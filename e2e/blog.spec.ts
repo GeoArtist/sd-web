@@ -211,6 +211,20 @@ test.describe("post", () => {
     expect(await filterOf(plain)).toBe("none");
   });
 
+  test("a long title is short for search engines and whole on social cards", async ({
+    page,
+  }) => {
+    await page.goto("/blog/16-opengeos-python-packages");
+    const heading = (await page.locator("h1").textContent())!;
+    const title = await page.title();
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(title).not.toContain(heading);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      new RegExp(`^${heading.replace(/[.?]/g, "\\$&")}`),
+    );
+  });
+
   test("links to other pages of the site work", async ({ page }) => {
     await openPage(page, POST);
     const internal = await page

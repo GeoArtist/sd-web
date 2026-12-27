@@ -108,18 +108,40 @@ test.describe("consent to cookies", () => {
     await expect(banner(page)).toBeVisible();
   });
 
-  test("the end of the page is not under the banner", async ({ page }) => {
-    await openPage(page, "/kontakt");
-    await page.evaluate(() =>
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
-    );
-    const top = (await banner(page).boundingBox())!.y;
-    for (const link of await page
-      .getByRole("contentinfo")
-      .getByRole("link")
-      .all()) {
-      const box = (await link.boundingBox())!;
-      expect(box.y + box.height).toBeLessThanOrEqual(top);
+  test("at the end of the page the banner stands in the middle of its strip", async ({
+    page,
+  }) => {
+    await openPage(page, "/o-nas");
+    await expect(banner(page)).toBeVisible();
+    for (const [width, text] of [
+      [320, 16],
+      [360, 16],
+      [375, 16],
+      [390, 32],
+      [585, 16],
+      [896, 16],
+      [1440, 16],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const space = () =>
+        page.evaluate((size) => {
+          document.documentElement.style.fontSize = `${size}px`;
+          window.scrollTo({ top: 1e6, behavior: "instant" });
+          const box = document
+            .querySelector("#cookie-banner")!
+            .getBoundingClientRect();
+          const lowest = Math.max(
+            ...[...document.querySelectorAll("footer :is(a, button, p)")].map(
+              (element) => element.getBoundingClientRect().bottom,
+            ),
+          );
+          const below = document.documentElement.clientHeight - box.bottom;
+          return Math.abs(box.top - lowest - below);
+        }, text);
+      await expect
+        .poll(space, `${width}px wide, text ${text}px`)
+        // the lines of the footer are a little higher than their text
+        .toBeLessThanOrEqual(6);
     }
   });
 
