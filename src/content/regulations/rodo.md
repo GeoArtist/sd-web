@@ -16,7 +16,7 @@ Z administratorem można skontaktować się:
 W ramach korzystania z naszej strony internetowej przetwarzamy dane osobowe wyłącznie w niezbędnym zakresie i w następujących celach:
 1.	Obsługa formularza kontaktowego – przetwarzanie danych w celu odpowiedzi na zapytania użytkowników na podstawie art. 6 ust. 1 lit. b) RODO (niezbędne do wykonania działań przed zawarciem umowy).
 2.	Promowanie działalności firmy w mediach społecznościowych – poprzez odnośniki do portali takich jak Facebook, LinkedIn, GitHub, GitLab oraz inne (art. 6 ust. 1 lit. f) RODO – uzasadniony interes administratora).
-3.	Analiza ruchu na stronie i jej optymalizacja – na podstawie plików cookies (art. 6 ust. 1 lit. f) RODO).
+3.	Analiza ruchu na stronie i jej optymalizacja – na podstawie plików cookies, wyłącznie za zgodą użytkownika (art. 6 ust. 1 lit. a) RODO).
 
 ## III. Rodzaje Przetwarzanych Danych
 W zależności od funkcji strony przetwarzane mogą być:
@@ -28,7 +28,8 @@ W zależności od funkcji strony przetwarzane mogą być:
 Dane osobowe mogą być udostępniane następującym kategoriom odbiorców:
 1.	Podmiotom współpracującym z administratorem w zakresie obsługi technicznej strony internetowej (np. firmy hostingowe, dostawcy systemów analitycznych).
 2.	Podmiotom świadczącym usługi prawne, księgowe lub doradcze.
-3.	Organom publicznym, jeśli obowiązek taki wynika z przepisów prawa.
+3.	Fundacji OpenStreetMap – strona „Kontakt” pobiera z jej serwerów obrazy mapy, dlatego otrzymuje ona adres IP użytkownika.
+4.	Organom publicznym, jeśli obowiązek taki wynika z przepisów prawa.
 
 ## V. Okres Przechowywania Danych
 1.	Dane z formularza kontaktowego – do czasu zakończenia obsługi zgłoszenia.
@@ -51,7 +52,7 @@ Strona zawiera odnośniki do zewnętrznych serwisów takich jak Facebook, Linked
 Kliknięcie w te linki może skutkować przekazaniem danych osobowych do operatorów tych serwisów. 
 Zalecamy zapoznanie się z ich politykami prywatności przed interakcją z tymi stronami.
 
-## VII. Kontakt w Sprawie Danych Osobowych
+## VIII. Kontakt w Sprawie Danych Osobowych
 Wszelkie pytania dotyczące przetwarzania danych osobowych można kierować na:
 - E-mail: **kontakt@soft-data.pl** 
 - Telefon: **+48 535 154 251** 

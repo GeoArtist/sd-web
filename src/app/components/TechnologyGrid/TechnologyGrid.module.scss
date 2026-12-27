@@ -67,6 +67,9 @@
     display: grid;
     place-items: center;
     inline-size: 100%;
+    // a tall logo must not stretch its square
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr);
     aspect-ratio: 1;
     padding: 0.5em;
     border-radius: 0.75em;
@@ -75,6 +78,7 @@
     & img {
         inline-size: 100%;
         block-size: 100%;
+        min-block-size: 0;
         object-fit: contain;
     }
 }
@@ -97,7 +101,8 @@
     }
 
     & a:focus-visible {
-        outline: none;
+        // the ring of the tile shows the focus; the outline is seen only in high contrast
+        outline: 2px solid transparent;
     }
 
     .tile:hover & {

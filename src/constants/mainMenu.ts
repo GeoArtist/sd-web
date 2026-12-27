@@ -4,6 +4,8 @@ import { categoryHref } from "@/constants/offerNav";
 /** Ids that tie the hamburger button to the panel it opens. */
 export const MENU_TOGGLE_ID = "menu-toggle";
 export const MOBILE_MENU_ID = "mobile-menu";
+/** The consent banner: covered by the open menu, like the page. */
+export const COOKIE_BANNER_ID = "cookie-banner";
 
 type MainMenuLink = {
   label: string;

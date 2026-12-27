@@ -93,6 +93,32 @@ test.describe("contact form", () => {
     await expect(send(page)).toBeDisabled();
   });
 
+  test("keeps what was typed before the page came alive", async ({ page }) => {
+    // a slow connection: the page is shown long before its scripts are there
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+      await held;
+      await route.fallback();
+    });
+    await page.goto("/kontakt", { waitUntil: "commit" });
+    await page.getByLabel("Imię:").fill("Test E2E");
+    await page.getByLabel("Wiadomość:").fill("Napisane wcześniej.");
+    await expect(send(page)).toBeDisabled();
+    release();
+    await expect(send(page)).toBeEnabled();
+    await expect(page.getByLabel("Wiadomość:")).toHaveValue(
+      "Napisane wcześniej.",
+    );
+    // the form knows both values: only the way to answer is missing
+    await send(page).click();
+    await expect(page.locator("#telephone-error")).toContainText(
+      "Podaj adres e-mail lub numer telefonu",
+    );
+    await expect(page.locator("#name-error")).toBeEmpty();
+    await expect(page.locator("#message-error")).toBeEmpty();
+  });
+
   test("sends with a phone number alone", async ({ page }) => {
     await openForm(page);
     await fillForm(page);
@@ -107,7 +133,9 @@ test.describe("contact form", () => {
     await openForm(page);
     const trap = page.locator("#sd-confirm");
     await expect(trap).toHaveAttribute("tabindex", "-1");
-    await expect(trap).not.toBeInViewport();
+    // squeezed to a point, not `display: none`, which bots look for
+    const box = (await page.locator("[class*=form__trap]").boundingBox())!;
+    expect(Math.max(box.width, box.height)).toBeLessThanOrEqual(1);
     // a bot that fills it in gets the answer of a sent message
     await fillForm(page);
     await trap.evaluate((input: HTMLInputElement) => {

@@ -11,7 +11,7 @@ export function useCurrentPath() {
 const scrollToTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 // The scroll asked for by the link that was followed, until its page is shown
-let afterNavigation: (() => void) | null = null;
+let afterNavigation: { href: string; scroll: () => void } | null = null;
 
 /**
  * Props of a `<Link>` that decides itself where its page opens. Next scrolls to
@@ -27,7 +27,7 @@ function scrollsAfterNavigation(href: string, scroll: () => void) {
     onNavigate: () => {
       // the page already open does not change the path: nothing to wait for
       if (window.location.pathname === href) scroll();
-      else afterNavigation = scroll;
+      else afterNavigation = { href, scroll };
     },
   };
 }
@@ -70,7 +70,8 @@ export const CurrentPathProvider = ({
   // before the first frame of the new page: the change of pages is animated from the
   // place the page opens at, not from where the old one was
   useLayoutEffect(() => {
-    afterNavigation?.();
+    // a navigation that was given up must not scroll the page opened after it
+    if (afterNavigation?.href === currentPath) afterNavigation.scroll();
     afterNavigation = null;
   }, [currentPath]);
 

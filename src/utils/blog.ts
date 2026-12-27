@@ -11,7 +11,7 @@ import {
   BlogPostMeta,
   BlogPostThumbnail,
 } from "@/types/blogPost";
-import { isSamePicture, leadPicture } from "@/utils/postCover";
+import { isSamePicture, leadPicture, withoutPicture } from "@/utils/postCover";
 import { POSTS_PER_PAGE } from "@/constants/blog";
 
 const POSTS_DIR = getContentPath("blogPosts");
@@ -112,7 +112,7 @@ async function readCover(
   }
   const size = await readImageSize(slug, lead.src);
   return {
-    content: content.replace(lead.markdown, ""),
+    content: withoutPicture(content, lead.markdown),
     cover: { src: lead.src, alt: lead.alt || thumbnail.alt, ...size },
   };
 }

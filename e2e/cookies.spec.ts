@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, isNarrow, openPage, test } from "./fixtures";
 
 // these tests start as a visitor who has not decided yet
 test.use({ consent: null });
@@ -106,6 +106,24 @@ test.describe("consent to cookies", () => {
     await expect(page).toHaveURL("/regulaminy/polityka-cookies");
     // reading the policies is not an answer
     await expect(banner(page)).toBeVisible();
+  });
+
+  test("the open menu covers the banner", async ({ page }) => {
+    test.skip(!isNarrow(page), "the wide layout has no menu panel");
+    await openPage(page, "/");
+    await expect(banner(page)).toBeVisible();
+    const accept = page.getByRole("button", { name: "Zaakceptuj" });
+    await page.getByRole("button", { name: "Otwórz menu" }).click();
+    await expect(page.locator("#cookie-banner")).toHaveAttribute("inert", "");
+    const covered = await accept.evaluate((button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      const top = document.elementFromPoint(x + width / 2, y + height / 2);
+      return !button.contains(top);
+    });
+    expect(covered).toBe(true);
+    await page.keyboard.press("Escape");
+    await accept.click();
+    await expect(banner(page)).toBeHidden();
   });
 
   test("a decision made in one tab reaches the other open tabs", async ({

@@ -33,6 +33,8 @@ export async function AboutUsDescription() {
               className={styles.about__image}
               sizes="(max-width: 60rem) 100vw, 620px"
               placeholder="blur"
+              loading="eager"
+              fetchPriority="high"
             />
           </ImageZoom>
         </PointerTilt>

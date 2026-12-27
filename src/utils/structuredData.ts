@@ -1,7 +1,7 @@
 import { company } from "@/constants/company";
 import { absoluteUrl, BASE_URL } from "@/constants/site";
 import { socialLinks } from "@/constants/socialLinks";
-import { BlogPostMeta } from "@/types/blogPost";
+import type { BlogPost, BlogPostMeta } from "@/types/blogPost";
 
 // schema.org structured data. Plain objects, rendered by components/JsonLd.
 
@@ -78,14 +78,17 @@ export function serviceJsonLd(service: ServiceInput) {
 }
 
 /** A blog post. */
-export function blogPostingJsonLd(post: BlogPostMeta) {
+export function blogPostingJsonLd(
+  post: BlogPostMeta & Pick<BlogPost, "cover">,
+) {
+  const picture = post.cover ?? post.thumbnail;
   const url = absoluteUrl(`/blog/${post.slug}`);
   return {
     "@context": CONTEXT,
     "@type": "BlogPosting",
     headline: post.title,
     description: post.summary || undefined,
-    image: post.thumbnail ? absoluteUrl(post.thumbnail.src) : undefined,
+    image: picture ? absoluteUrl(picture.src) : undefined,
     datePublished: post.addDate.toISOString(),
     dateModified: post.modifyDate.toISOString(),
     keywords: post.keywords.length ? post.keywords.join(", ") : undefined,

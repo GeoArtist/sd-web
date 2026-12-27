@@ -249,6 +249,33 @@ test.describe("menu of the top bar (narrow screen)", () => {
     await expectOfferPageAtTop(page, CATEGORIES[1][1]);
   });
 
+  test("its button stays on the screen with text twice as large", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    for (const [width, size] of [
+      [320, 16],
+      [320, 32],
+      [390, 24],
+      [390, 32],
+    ]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.evaluate((px) => {
+        document.documentElement.style.fontSize = `${px}px`;
+      }, size);
+      const box = (await toggle(page).boundingBox())!;
+      const right = box.x + box.width;
+      expect(right, `${width}px wide, text ${size}px`).toBeLessThanOrEqual(
+        width,
+      );
+      // the name in the hero is not cut off either
+      const name = (await page.locator("h1").boundingBox())!;
+      expect(name.x + name.width, `h1 at ${width}px`).toBeLessThanOrEqual(
+        width,
+      );
+    }
+  });
+
   test("Escape closes it and gives the focus back to the button", async ({
     page,
   }) => {

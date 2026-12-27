@@ -25,7 +25,7 @@ test.describe("every page", () => {
           .soft(page.locator('link[rel="canonical"]'), `${path}: canonical`)
           .toHaveAttribute(
             "href",
-            new RegExp(`${path === "/" ? "" : path}/?$`),
+            new RegExp(`^https?://[^/]+${path === "/" ? "" : path}/?$`),
           );
         // nothing is wider than the window
         const overflow = await page.evaluate(
@@ -65,6 +65,12 @@ test.describe("addresses that are not pages", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Strony nie znaleziono",
     );
+    // nothing of the home page is left in the head
+    await expect(page).toHaveTitle("Strony nie znaleziono | Soft-Data");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    for (const robots of await page.locator('meta[name="robots"]').all()) {
+      await expect(robots).toHaveAttribute("content", /noindex/);
+    }
     await page.getByRole("link", { name: "Powrót do strony głównej" }).click();
     await expect(page).toHaveURL("/");
   });
@@ -106,11 +112,17 @@ test.describe("addresses that are not pages", () => {
     "/blog/strona/0",
     "/oferta/gis/nie-ma-takiej-uslugi",
     "/oferta/nie-ma/geoportale",
+    "/blog/a/b",
+    "/blog/strona/1/x",
   ]) {
-    test(`${path} is a 404`, async ({ page, problems }) => {
+    test(`${path} is a 404 with one heading`, async ({ page, problems }) => {
       problems.ignore(/404/);
       const response = await page.goto(path);
       expect(response?.status()).toBe(404);
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page).toHaveTitle(/nie znaleziono/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     });
   }
 });

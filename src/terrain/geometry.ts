@@ -1,13 +1,6 @@
-import {
-  clamp,
-  createRandom,
-  nodePosition,
-  NODES,
-  sample,
-  type World,
-} from "./world";
+import { clamp, createRandom, LAST, nodePosition, NODES, sample } from "./grid";
+import type { World } from "./world";
 
-const LAST = NODES - 1;
 /** The mesh and the points stand on every second node. */
 const COARSE = LAST / 2 + 1;
 

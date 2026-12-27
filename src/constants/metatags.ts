@@ -73,6 +73,41 @@ export const GenerateMetatags = (
   };
 };
 
+/**
+ * Metadata of a 404 page. It replaces what the page would inherit from the root
+ * layout: the title, the canonical address and the cards of the home page.
+ */
+export function notFoundMetadata(title: string): Metadata {
+  return {
+    title: `${title} | ${company.name}`,
+    description: null,
+    alternates: null,
+    openGraph: null,
+    twitter: null,
+    robots: { index: false },
+  };
+}
+
+type SocialImage = { src: string; width: number; height: number };
+
+/** The same metadata with a picture of its own on the cards of social media. */
+export function withSocialImage(
+  metadata: Metadata,
+  { src, width, height }: SocialImage,
+  alt: string,
+): Metadata {
+  const url = absoluteUrl(src);
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [{ url, width, height, alt }] },
+    twitter: {
+      ...metadata.twitter,
+      card: "summary_large_image",
+      images: [url],
+    },
+  };
+}
+
 /** What follows the name of a service in the page title, by category of the offer. */
 const OFFER_TITLE_SUFFIX: Record<string, string> = {
   geodezja: "geodeta Olsztyn",

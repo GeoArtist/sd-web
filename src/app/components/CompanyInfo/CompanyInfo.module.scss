@@ -37,7 +37,15 @@
     }
 }
 
-// "·" between two entries that share a line
+// "·" between two entries that share a line; on a phone each has its own
 .company__second::before {
-    content: "· " / "";
+    @media (width >= 30em) {
+        content: "· " / "";
+    }
+}
+
+.company__list dd:has(+ .company__second) {
+    @media (width < 30em) {
+        flex: 1 0 80%;
+    }
 }

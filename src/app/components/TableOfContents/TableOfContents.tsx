@@ -88,9 +88,10 @@ export function TableOfContents({ sections }: { sections: PostSection[] }) {
   return (
     <>
       <nav className={styles.beside} aria-labelledby="post-contents">
-        <h2 id="post-contents" className={styles.heading}>
+        {/* not a heading: it stands before the title of the post */}
+        <p id="post-contents" className={styles.heading}>
           W tym wpisie
-        </h2>
+        </p>
         {list}
       </nav>
       <details ref={folded} className={styles.folded}>

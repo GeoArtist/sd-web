@@ -71,6 +71,10 @@
     .stage[data-pick] & {
         cursor: crosshair;
     }
+
+    .stage[data-flat] & {
+        cursor: auto;
+    }
 }
 
 .stage__overlay {

@@ -15,7 +15,8 @@ $stacked: 36em;
 // A low bar at the bottom of the window: it leaves the page above it free.
 .cookieBanner {
     position: fixed;
-    z-index: 1000;
+    // over the page, under the top bar (10) and the mobile menu that belongs to it
+    z-index: 9;
     inset-block-end: 0.85em;
     inset-inline: clamp(0.75em, 3vi, 2em);
     display: flex;

@@ -7,15 +7,10 @@ import {
   type Geometry,
 } from "./geometry";
 import * as shaders from "./shaders";
-import {
-  clamp,
-  nodePosition,
-  NODES,
-  smoothstep,
-  traceFlow,
-  type FlowPath,
-  type World,
-} from "./world";
+import { traceFlow, type FlowPath } from "./flow";
+import { clamp, nodePosition, NODES, smoothstep } from "./grid";
+import { advanceMove, startMove, type StageMove } from "./stageMove";
+import type { World } from "./world";
 
 export type MapLayer = "lines" | "houses" | "trees" | "water";
 
@@ -28,14 +23,11 @@ type Uniforms = Record<string, number | number[]>;
 
 const FIELD_OF_VIEW = 0.6;
 const CONTOUR_LEVELS = 46;
-/** Time of the way from one stage to the next. */
-const STAGE_SECONDS = 1.1;
 const MAX_TURN = 0.9;
 /** The flow of water can be shown and picked in this stage. */
 const FLOW_STAGE = 2;
 
 const mix = (a: number, b: number, share: number) => a + (b - a) * share;
-const easeInOut = (t: number) => t * t * (3 - 2 * t);
 
 /**
  * Draws the terrain in four stages: point cloud (0), classified points and mesh (1),
@@ -52,12 +44,7 @@ export class TerrainView {
   private meshes!: Record<"surface" | "points" | "mesh" | "houses", Mesh>;
 
   private stage = 0;
-  private move: {
-    from: number;
-    to: number;
-    time: number;
-    span: number;
-  } | null = null;
+  private move: StageMove | null = null;
   private turn = { now: 0, target: 0 };
   private readonly layers = { lines: 1, houses: 1, trees: 1, water: 1 };
   private readonly layerTargets = { ...this.layers };
@@ -131,6 +118,13 @@ export class TerrainView {
 
   destroy() {
     this.cleanUp.forEach((run) => run());
+    // A browser keeps only so many contexts: this one is given back at once, not when
+    // the canvas is collected. Not while the canvas stays on the page (an effect that
+    // runs again in development): it would get the lost context back.
+    setTimeout(() => {
+      if (this.canvas.isConnected) return;
+      this.gl.getExtension("WEBGL_lose_context")?.loseContext();
+    });
   }
 
   setStill(still: boolean) {
@@ -141,9 +135,7 @@ export class TerrainView {
   setStage(stage: number) {
     const from = this.stage;
     if ((this.move?.to ?? from) === stage) return;
-    // a longer way takes longer, but not in proportion
-    const span = STAGE_SECONDS * Math.abs(stage - from) ** 0.7;
-    this.move = { from, to: stage, time: 0, span };
+    this.move = startMove(from, stage);
     this.wake();
   }
 
@@ -202,6 +194,8 @@ export class TerrainView {
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       gl.attachShader(program, shader);
+      // freed together with the program
+      gl.deleteShader(shader);
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -337,12 +331,10 @@ export class TerrainView {
     };
 
     if (this.move) {
-      const { move } = this;
-      move.time = this.still ? move.span : move.time + seconds;
-      const share = Math.min(1, move.time / move.span);
-      this.stage = mix(move.from, move.to, easeInOut(share));
-      if (share < 1) moving = true;
-      else this.move = null;
+      const { move, stage, done } = advanceMove(this.move, seconds, this.still);
+      this.stage = stage;
+      this.move = done ? null : move;
+      if (!done) moving = true;
     }
     this.turn.now = approach(this.turn.now, this.turn.target, 7);
     for (const layer of Object.keys(this.layers) as MapLayer[]) {

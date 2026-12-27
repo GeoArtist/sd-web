@@ -10,24 +10,23 @@ Niniejsza Polityka określa zasady przechowywania i uzyskiwania dostępu do info
 
 ## II. Rodzaje plików Cookies
 1.	Cookies własne – pliki generowane bezpośrednio przez Witrynę, umożliwiające jej prawidłowe działanie.
-2.	Cookies zewnętrzne – pliki pochodzące z serwisów partnerskich (np. narzędzi analitycznych lub reklamowych).
+2.	Cookies zewnętrzne – pliki pochodzące z serwisów partnerskich (np. narzędzi analitycznych).
 3.	Cookies sesyjne – tymczasowe pliki przechowywane na Urządzeniu wyłącznie podczas jednej sesji przeglądarki, usuwane po jej zakończeniu.
 4.	Cookies trwałe – pliki przechowywane na Urządzeniu Użytkownika do momentu ich ręcznego usunięcia lub wygaśnięcia ustawionego czasu przechowywania.
 
 ## III. Cele stosowania plików Cookies
-Pliki Cookies wykorzystywane są do:
-1.	Zapewnienia funkcjonalności Witryny – poprawne działanie elementów takich jak logowanie, koszyk zakupowy czy personalizacja treści.
-2.	Analizy danych – zbierania statystyk dotyczących odwiedzin Witryny, zachowania Użytkowników, preferencji oraz używanych urządzeń.
-3.	Marketingu – dostarczania spersonalizowanych treści reklamowych zgodnych z zainteresowaniami Użytkowników.
+Pliki Cookies wykorzystywane są wyłącznie do analizy danych – zbierania statystyk dotyczących odwiedzin Witryny, zachowania Użytkowników oraz używanych urządzeń. Pliki te są zapisywane dopiero po wyrażeniu zgody.
+
+Decyzja Użytkownika w sprawie plików Cookies jest zapamiętywana w pamięci przeglądarki (localStorage) na jego Urządzeniu i nie jest nigdzie przesyłana.
 
 ## IV. Zarządzanie plikami Cookies
-1.	Ustawienia przeglądarki – Użytkownik może w każdej chwili zmienić ustawienia swojej przeglądarki internetowej w zakresie zapisywania i obsługi plików Cookies.
-2.	Usuwanie plików – możliwe jest ręczne usunięcie plików Cookies zapisanych na Urządzeniu za pomocą opcji dostępnych w ustawieniach przeglądarki lub systemu operacyjnego.
-3.	Blokowanie plików Cookies – ograniczenie stosowania plików Cookies może wpłynąć na funkcjonalność Witryny, np. uniemożliwić korzystanie z niektórych jej funkcji.
+1.	Zgoda – Użytkownik wyraża ją lub odmawia jej przy pierwszej wizycie. Może ją wycofać w każdej chwili przyciskiem „Ustawienia cookies” w stopce Witryny.
+2.	Ustawienia przeglądarki – Użytkownik może w każdej chwili zmienić ustawienia swojej przeglądarki internetowej w zakresie zapisywania i obsługi plików Cookies.
+3.	Usuwanie plików – możliwe jest ręczne usunięcie plików Cookies zapisanych na Urządzeniu za pomocą opcji dostępnych w ustawieniach przeglądarki lub systemu operacyjnego.
+4.	Blokowanie plików Cookies – odmowa lub zablokowanie plików Cookies nie ogranicza korzystania z Witryny.
 
 ## V. Bezpieczeństwo danych
-1.	Mechanizmy plików Cookies – dane przechowywane w plikach Cookies są zaszyfrowane i nie umożliwiają dostępu do informacji osobistych Użytkownika.
-2.	Cookies zewnętrzne – za bezpieczeństwo plików Cookies pochodzących od podmiotów trzecich odpowiadają te podmioty.
+Za bezpieczeństwo plików Cookies pochodzących od podmiotów trzecich odpowiadają te podmioty.
 
 ## VI. Lista partnerów zewnętrznych
 Witryna współpracuje z następującymi podmiotami zewnętrznymi:
@@ -37,4 +36,3 @@ Witryna współpracuje z następującymi podmiotami zewnętrznymi:
 1.	Zmiany – Administrator zastrzega sobie prawo do wprowadzania zmian w Polityce Cookies.
 2.	Publikacja – każda aktualizacja będzie dostępna na tej stronie, a zmiany wchodzą w życie z dniem ich publikacji.
 
-Dalsze korzystanie z Witryny oznacza akceptację zasad określonych w Polityce Cookies.

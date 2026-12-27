@@ -42,6 +42,9 @@ export function BlogCard({ post, index }: BlogCardProps) {
               width={post.thumbnail.width}
               height={post.thumbnail.height}
               sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
+              // the first row is in the first view
+              loading={index < 3 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : undefined}
               className={styles.blogCard__image}
             />
           </ViewTransition>

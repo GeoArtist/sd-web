@@ -13,8 +13,11 @@ const GTM_ID = "GTM-KP7FHG3C";
 const GTM_SCRIPT_ID = "gtm-script";
 
 interface CookieConsentContextType {
-  /** true = accepted, false = rejected, null = not decided yet. */
-  consent: boolean | null;
+  /**
+   * true = accepted, false = rejected, null = not decided yet; undefined on the server
+   * and while hydrating, when the decision cannot be known.
+   */
+  consent: boolean | null | undefined;
   setConsent: (value: boolean) => void;
   /** Forgets the decision, so the banner asks again (withdrawal of a consent). */
   resetConsent: () => void;
@@ -25,7 +28,7 @@ const CookieConsentContext = createContext<
 >(undefined);
 
 // The consent lives in localStorage, read through useSyncExternalStore: the server and the hydration render get
-// null (getServerSnapshot), the next render the stored value, so the markup still matches the server HTML
+// undefined (getServerSnapshot), the next render the stored value, so the markup still matches the server HTML
 const consentListeners = new Set<() => void>();
 
 function subscribeConsent(listener: () => void) {
@@ -75,8 +78,8 @@ function getConsentSnapshot(): boolean | null {
   return stored === "true" ? true : stored === "false" ? false : null;
 }
 
-function getServerConsentSnapshot(): boolean | null {
-  return null;
+function getServerConsentSnapshot() {
+  return undefined;
 }
 
 /** Loads Google Tag Manager, once. Called only after the visitor has agreed. */
@@ -105,7 +108,7 @@ function removeAnalyticsCookies() {
 }
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
-  const consent = useSyncExternalStore(
+  const consent = useSyncExternalStore<boolean | null | undefined>(
     subscribeConsent,
     getConsentSnapshot,
     getServerConsentSnapshot,

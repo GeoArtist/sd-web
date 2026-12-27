@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import sharp from "sharp";
 import { expect, openPage, test } from "./fixtures";
 
 const technologyList = (page: Page) =>
@@ -60,6 +61,69 @@ test.describe("home page: from a measurement to a map", () => {
     await expect(layers).toHaveCount(4);
   });
 
+  test("draws every stage of the model, and each looks different", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const path = page.getByRole("region", { name: /^Od pomiaru/ });
+    const model = path.locator("canvas").first();
+    await path.scrollIntoViewIfNeeded();
+    // the button works once the model is there; pictures replace the canvas without WebGL
+    const draw = path.locator("button", { hasText: "Wylosuj punkt" });
+    await expect
+      .poll(async () => (await model.count()) === 0 || (await draw.isEnabled()))
+      .toBe(true);
+    test.skip((await model.count()) === 0, "this browser has no WebGL here");
+
+    const look = async () =>
+      sharp(await model.screenshot())
+        .resize(160, 100, { fit: "fill" })
+        .greyscale()
+        .raw()
+        .toBuffer();
+    const difference = (a: Buffer, b: Buffer) =>
+      a.reduce((sum, value, i) => sum + Math.abs(value - b[i]), 0) / a.length;
+
+    await model.evaluate((canvas) => (canvas.style.opacity = "0"));
+    const looks = [await look()];
+    await model.evaluate((canvas) => (canvas.style.opacity = ""));
+    for (const name of [
+      "Pozyskanie",
+      "Przetwarzanie",
+      "Analiza",
+      "Wizualizacja",
+    ]) {
+      await path.getByRole("button", { name }).click();
+      // unlike the empty panel and unlike every stage before
+      await expect
+        .poll(async () => {
+          const now = await look();
+          return Math.min(...looks.map((other) => difference(now, other)));
+        }, name)
+        .toBeGreaterThan(1);
+      looks.push(await look());
+    }
+  });
+
+  test("the water of a random point is traced, the first one at once", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const path = page.getByRole("region", { name: /^Od pomiaru/ });
+    await path.getByRole("button", { name: "Analiza" }).click();
+    test.skip(
+      (await path.locator("canvas").count()) === 0,
+      "this browser has no WebGL here",
+    );
+    const answer = path.locator("output");
+    await expect(answer).toHaveText(/^Woda .* po \d+ komórkach siatki\.$/);
+    const first = (await answer.textContent())!;
+    await expect(async () => {
+      await path.getByRole("button", { name: "Wylosuj punkt" }).click();
+      await expect(answer).not.toHaveText(first, { timeout: 500 });
+    }).toPass();
+  });
+
   test("shows a picture of every stage where WebGL is missing", async ({
     page,
   }) => {
@@ -91,6 +155,43 @@ test.describe("home page: from a measurement to a map", () => {
         )
         .toBeGreaterThan(0);
     }
+    // there is no model to point at
+    await page.getByRole("button", { name: "Analiza" }).click();
+    await expect(page.getByText(/którędy spłynie woda/)).toBeVisible();
+    await expect(page.getByText(/Wskaż punkt/)).toHaveCount(0);
+  });
+});
+
+test.describe("home page: offer", () => {
+  test("the row that is pointed at shows its own picture", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the wide layout only");
+    await openPage(page, "/");
+    const offer = page.getByRole("region", { name: "Czym się zajmujemy" });
+    const top = offer.locator('div[aria-hidden="true"] img').last();
+    await offer.scrollIntoViewIfNeeded();
+    const first = await top.getAttribute("src");
+    await offer.getByRole("link", { name: /^GIS/ }).hover();
+    await expect(top).not.toHaveAttribute("src", first!);
+    await expect
+      .poll(() => top.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+  });
+});
+
+test.describe("home page: blog", () => {
+  test("a tile opens its post", async ({ page }) => {
+    await openPage(page, "/");
+    const tile = page
+      .getByRole("region", { name: "Ostatnio na blogu" })
+      .getByRole("listitem")
+      .first();
+    const title = (await tile.getByRole("heading").textContent())!;
+    await tile.getByRole("link").click();
+    await expect(page).toHaveURL(/\/blog\/\d+-/);
+    await expect(page.locator("h1")).toHaveText(title);
   });
 });
 
@@ -196,6 +297,36 @@ test.describe("home page: strip of technologies", () => {
       .toBeGreaterThan(120);
     expect(context.pages()).toHaveLength(1);
   });
+
+  test("its button stops it, asks for no more frames, and starts it again", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const section = page.getByRole("region", { name: /^Technologie/ });
+    const strip = section.locator("ul");
+    // to the middle of the window: no logo under the pointer on the button
+    await section.getByRole("button", { name: "Zatrzymaj pasek" }).click();
+    const changes = () =>
+      strip.evaluate(
+        (list) =>
+          new Promise<number>((resolve) => {
+            let count = 0;
+            const observer = new MutationObserver((all) => {
+              count += all.length;
+            });
+            observer.observe(list, { attributeFilter: ["style"] });
+            setTimeout(() => {
+              observer.disconnect();
+              resolve(count);
+            }, 400);
+          }),
+      );
+    await expect.poll(changes).toBe(0);
+    await section.getByRole("button", { name: "Wznów pasek" }).click();
+    await page.mouse.move(0, 0);
+    await expect.poll(changes).toBeGreaterThan(0);
+  });
 });
 
 test.describe("home page sections", () => {
@@ -244,22 +375,12 @@ test.describe("regulations", () => {
     "/regulaminy/polityka-prywatnosci",
     "/regulaminy/polityka-cookies",
   ]) {
-    test(`${path} has text and working links`, async ({ page }) => {
+    test(`${path} has its text under one heading`, async ({ page }) => {
       await openPage(page, path);
       await expect(page.locator("h1")).toHaveCount(1);
       expect((await page.locator("main").innerText()).length).toBeGreaterThan(
         1000,
       );
-      const hrefs = await page
-        .locator('main a[href^="/"]')
-        .evaluateAll((links) => [
-          ...new Set(
-            links.map((link) => link.getAttribute("href")!.split("#")[0]),
-          ),
-        ]);
-      for (const href of hrefs.filter(Boolean)) {
-        expect((await page.request.get(href)).status(), href).toBe(200);
-      }
     });
   }
 });

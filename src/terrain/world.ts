@@ -1,10 +1,9 @@
+import { createRandom, LAST, nodePosition, NODES, smoothstep } from "./grid";
+import { traceFlow, type FlowWorld } from "./flow";
+
 // The example terrain of the site: one synthetic model (hills, a river, a small town,
 // trees) shown on the home page as a point cloud, a surface and a map. The map behind
 // the page headers (terrain-map.svg) was drawn from it once. Plain numbers only: no DOM, so it can be computed in a worker.
-
-/** Nodes along each side of the model. */
-export const NODES = 161;
-const LAST = NODES - 1;
 
 type House = { x: number; z: number; w: number; d: number; h: number };
 type Tree = { x: number; z: number; r: number; h: number };
@@ -12,8 +11,6 @@ type Tree = { x: number; z: number; r: number; h: number };
 export type World = {
   /** Height of the ground at every node, row by row. */
   heights: Float32Array;
-  /** Height of the objects above the ground. */
-  objects: Float32Array;
   /** Share of water at the node (0..1). */
   water: Float32Array;
   /** The node the water of a node runs to; -1 on the edge of the model. */
@@ -25,49 +22,6 @@ export type World = {
   /** A node high up whose water has the longest way to the river. */
   start: number;
 };
-
-export type FlowPath = {
-  /** Points of the path in the space of the model. */
-  points: [number, number, number][];
-  cells: number;
-  /** Whether the water reaches the river or leaves the model over its edge. */
-  river: boolean;
-};
-
-export const clamp = (value: number, min = 0, max = 1) =>
-  Math.min(max, Math.max(min, value));
-
-export const smoothstep = (from: number, to: number, value: number) => {
-  const t = clamp((value - from) / (to - from));
-  return t * t * (3 - 2 * t);
-};
-
-/** Position of a node, -1..1, from its index along a side. */
-export const nodePosition = (index: number) => (index / LAST) * 2 - 1;
-
-/** Repeatable random numbers 0..1: the terrain is the same on every visit. */
-export function createRandom(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 16807) % 2147483647;
-    return (state - 1) / 2147483646;
-  };
-}
-
-/** Bilinear value of a grid at a position of the model. */
-export function sample(grid: Float32Array, x: number, z: number) {
-  const u = clamp(((x + 1) / 2) * LAST, 0, LAST - 0.001);
-  const v = clamp(((z + 1) / 2) * LAST, 0, LAST - 0.001);
-  const i = Math.floor(u);
-  const j = Math.floor(v);
-  const f = u - i;
-  const g = v - j;
-  const k = j * NODES + i;
-  return (
-    (grid[k] * (1 - f) + grid[k + 1] * f) * (1 - g) +
-    (grid[k + NODES] * (1 - f) + grid[k + NODES + 1] * f) * g
-  );
-}
 
 const riverZ = (x: number) =>
   0.22 * Math.sin(x * 2.4 + 0.5) + 0.06 * Math.sin(x * 6) + 0.2;
@@ -152,30 +106,6 @@ function plantTrees(random: () => number, noise: Noise) {
   return trees;
 }
 
-function objectHeights(houses: House[], trees: Tree[]) {
-  const objects = new Float32Array(NODES * NODES);
-  for (let j = 0; j < NODES; j++) {
-    for (let i = 0; i < NODES; i++) {
-      const x = nodePosition(i);
-      const z = nodePosition(j);
-      let height = 0;
-      for (const house of houses) {
-        const inside =
-          Math.abs(x - house.x) < house.w + 0.004 &&
-          Math.abs(z - house.z) < house.d + 0.004;
-        if (inside) height = Math.max(height, house.h);
-      }
-      for (const tree of trees) {
-        const crown =
-          1 - ((x - tree.x) ** 2 + (z - tree.z) ** 2) / (tree.r * tree.r * 1.9);
-        if (crown > 0) height = Math.max(height, tree.h * Math.sqrt(crown));
-      }
-      objects[j * NODES + i] = height;
-    }
-  }
-  return objects;
-}
-
 /** A queue that gives back the entry with the lowest level first. */
 class LevelQueue {
   private readonly items: [level: number, node: number][] = [];
@@ -247,41 +177,6 @@ function findOutlets(heights: Float32Array) {
   return outlets;
 }
 
-type FlowWorld = Pick<World, "heights" | "water" | "outlets">;
-
-/** The way of the water from a node to the river or to the edge of the model. */
-export function traceFlow(world: FlowWorld, from: number): FlowPath {
-  const { heights, water, outlets } = world;
-  const cells = [from];
-  let node = from;
-  while (water[node] <= 0.5 && outlets[node] >= 0) {
-    node = outlets[node];
-    cells.push(node);
-  }
-
-  let line = cells.map((cell): [number, number] => [
-    nodePosition(cell % NODES),
-    nodePosition(Math.floor(cell / NODES)),
-  ]);
-  // the steps between the nodes are smoothed into a line
-  for (let pass = 0; pass < 3; pass++) {
-    line = line.map((point, i): [number, number] => {
-      if (i === 0 || i === line.length - 1) return point;
-      const before = line[i - 1];
-      const after = line[i + 1];
-      return [
-        (before[0] + 2 * point[0] + after[0]) / 4,
-        (before[1] + 2 * point[1] + after[1]) / 4,
-      ];
-    });
-  }
-  return {
-    points: line.map(([x, z]) => [x, sample(heights, x, z) + 0.006, z]),
-    cells: cells.length,
-    river: water[node] > 0.5,
-  };
-}
-
 function findStart(world: FlowWorld, max: number) {
   let start = 0;
   let longest = 0;
@@ -321,7 +216,6 @@ export function computeWorld(): World {
   const outlets = findOutlets(heights);
   return {
     heights,
-    objects: objectHeights(houses, trees),
     water,
     outlets,
     houses,

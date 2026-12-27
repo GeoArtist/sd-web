@@ -20,7 +20,8 @@
 // logo starts where the feather does. Sizes of the feather and of the gap follow the size of the letters
 .md {
     gap: 0.26em;
-    font-size: 1.95em;
+    // never so large that the menu button beside it leaves a narrow screen
+    font-size: min(1.95em, 8vw);
     letter-spacing: -0.01em;
 
     & .wordmark__icon {

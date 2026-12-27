@@ -147,7 +147,8 @@
     }
 
     &:focus-visible {
-        outline: none;
+        // the ring of the tile shows the focus; the outline is seen only in high contrast
+        outline: 2px solid transparent;
     }
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import {
   ariaCurrent,
+  COOKIE_BANNER_ID,
   isCurrent,
   mainMenuLinks,
   MOBILE_MENU_ID,
@@ -86,7 +87,9 @@ export function MobileMenu() {
   // to the button that opened it.
   useEffect(() => {
     if (!open) return;
-    const covered = document.querySelectorAll<HTMLElement>("main, footer");
+    const covered = document.querySelectorAll<HTMLElement>(
+      `main, footer, #${COOKIE_BANNER_ID}`,
+    );
     covered.forEach((element) => (element.inert = true));
 
     const closeOnEscape = (event: KeyboardEvent) => {

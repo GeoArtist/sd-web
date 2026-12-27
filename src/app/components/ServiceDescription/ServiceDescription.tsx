@@ -96,6 +96,8 @@ export function ServiceDescription({
               alt={offer.imgAlt ?? ""}
               placeholder="blur"
               sizes="(max-width: 62rem) 100vw, 1200px"
+              loading="eager"
+              fetchPriority="high"
               className={styles.service__image}
             />
           </ViewTransition>

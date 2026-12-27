@@ -2,7 +2,10 @@
 
 .toggle {
     display: inline-flex;
+    flex: none;
     align-items: center;
+    // with enlarged text the button must still fit beside the logo
+    font-size: min(1em, max(16px, 5vw));
     gap: 0.6em;
     min-block-size: 2.75em;
     // room for the focus ring; the margin keeps the lines at the edge of the page column

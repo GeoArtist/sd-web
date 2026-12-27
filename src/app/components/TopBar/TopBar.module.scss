@@ -4,8 +4,8 @@
 // one shows how far the page has been scrolled.
 
 @keyframes topbar-progress {
-    from {
-        scale: 0 1;
+    to {
+        scale: 1 1;
     }
 }
 
@@ -49,11 +49,10 @@
         pointer-events: none;
         background: var(--grad-brand);
         transform-origin: 0 50%;
-        // without scroll-driven animations there is nothing to show
+        // nothing to show without scroll-driven animations or on a page that does not scroll
         scale: 0 1;
 
         @include ui.scroll-driven {
-            scale: none;
             animation: topbar-progress linear both;
             animation-timeline: scroll(root block);
         }
@@ -69,7 +68,7 @@
     max-inline-size: var(--page-max);
     margin-inline: auto;
     // read by the hamburger, which stands closer to the edge than the page column
-    --topbar-pad: clamp(1.25rem, 5vi, 4rem);
+    --topbar-pad: clamp(min(1.25rem, 5vi), 5vi, 4rem);
     padding-inline: var(--topbar-pad);
 }
 

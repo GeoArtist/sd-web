@@ -21,15 +21,30 @@ type Plane = {
 
 // from the farthest to the nearest
 const planes: Plane[] = [
-  { name: "satellite", image: satellite, depth: -1.7, sizes: "320px" },
+  {
+    name: "satellite",
+    image: satellite,
+    depth: -1.7,
+    sizes: "(max-width: 48em) 34vw, 270px",
+  },
   {
     name: "terrain",
     image: terrain,
     depth: 0.7,
     sizes: "(max-width: 62em) 92vw, 760px",
   },
-  { name: "drone", image: drone, depth: 2.4, sizes: "360px" },
-  { name: "window", image: mapWindow, depth: 2.7, sizes: "380px" },
+  {
+    name: "drone",
+    image: drone,
+    depth: 2.4,
+    sizes: "(max-width: 48em) 39vw, 305px",
+  },
+  {
+    name: "window",
+    image: mapWindow,
+    depth: 2.7,
+    sizes: "(max-width: 48em) 37vw, 290px",
+  },
 ];
 
 /**

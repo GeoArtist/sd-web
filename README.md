@@ -1,39 +1,11 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Soft-Data
 
-## Getting Started
-
-First, run the development server:
+The website of Soft-Data: Next.js (App Router), React, TypeScript, SCSS modules.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 ## Deployment
 
@@ -61,7 +33,7 @@ npm run release:minor     # or release:patch, release:major
 
 - **`npm test`**: unit tests of the plain functions (Vitest through Vite+), no browser.
 - **`npm run test:coverage`**: the same tests with a coverage table of the plain modules (`src/**/*.ts`); the HTML report is in `coverage/`. Components and pages are not counted here: they are covered by the end-to-end tests.
-- **`npm run e2e`**: end-to-end tests in real browsers (Playwright: Chromium, Firefox, WebKit and a phone-sized Chromium). Playwright builds the site, serves it on port 3100 and stops it afterwards; a run takes about four minutes. Before the first run install the browsers once: `npx playwright install chromium firefox webkit`.
+- **`npm run e2e`**: end-to-end tests in real browsers (Playwright: Chromium, Firefox, WebKit, and Chromium and WebKit at the size of a phone). Playwright builds the site, serves it on port 3100 and stops it afterwards; a run takes about four minutes. Before the first run install the browsers once: `npx playwright install chromium firefox webkit`.
   - The tests never send an e-mail (`MAIL_TRANSPORT=json` makes the server only build the message), never reach Google (the analytics script is answered with an empty file) and never load map tiles.
   - Every test fails when the page logs an error, throws, or gets a 4xx/5xx answer from the site.
   - `npm run e2e -- --project=chromium` runs one browser, `npm run e2e:ui` opens the interactive runner, and the report of the last run is in `playwright-report/`.

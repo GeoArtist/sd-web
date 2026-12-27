@@ -43,6 +43,10 @@ test("the plugin puts the same ids on the headings of the text", async () => {
       (node) => (node.data as { hProperties: { id: string } }).hProperties.id,
     ),
   ).toEqual(["pierwszy", "drugi"]);
+  // sections of the page: right under its h1
+  expect(tree.children.map((node) => "depth" in node && node.depth)).toEqual([
+    2, 2,
+  ]);
 });
 
 test("every post has sections with unique ids", async () => {

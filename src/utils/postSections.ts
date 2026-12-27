@@ -51,10 +51,14 @@ function findSections(tree: Node): (PostSection & { heading: Node })[] {
     });
 }
 
-/** Remark plugin: gives the headings the ids that the table of contents links to. */
+/**
+ * Remark plugin: gives the headings the ids that the table of contents links to. The
+ * posts start their sections with `###`; on the page they follow its `h1` as `h2`.
+ */
 export function remarkSectionIds() {
   return (tree: Node) => {
     for (const { heading, id } of findSections(tree)) {
+      heading.depth = 2;
       heading.data = {
         ...heading.data,
         // focusable: a link of the table of contents moves the focus there

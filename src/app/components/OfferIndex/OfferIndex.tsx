@@ -16,7 +16,7 @@ export type OfferRow = {
   path: string;
 };
 
-// keep in step with the container query in OfferIndex.module.scss
+// keep in step with the media query in OfferIndex.module.scss
 const WIDE = "(width >= 62em)";
 
 /** A picture that grows into the one of the page of the service at `path`. */

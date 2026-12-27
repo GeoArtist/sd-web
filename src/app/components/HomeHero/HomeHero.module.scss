@@ -72,7 +72,11 @@ $scroll-range: 0 70vh;
     position: absolute;
     z-index: -1;
     inset: -12% -4%;
-    background: url("/images/home/contours.svg") center / cover no-repeat;
+    inline-size: 108%;
+    max-inline-size: none;
+    block-size: 124%;
+    object-fit: cover;
+    pointer-events: none;
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
     opacity: 0.55;
 
@@ -154,8 +158,8 @@ $scroll-range: 0 70vh;
     font-family: var(--ff-display);
     font-stretch: 125%;
     font-weight: 800;
-    // fills the copy column; max is 2.5x min, so the text can still be zoomed to 200% (WCAG 1.4.4)
-    font-size: clamp(2.6em, 13.8cqi, 6.5em);
+    // fills the copy column, never more: with enlarged text the name would be cut off
+    font-size: min(13.8cqi, 6.5em);
     white-space: nowrap;
     line-height: 0.95;
     letter-spacing: -0.02em;

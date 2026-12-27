@@ -1,5 +1,7 @@
-/** The four stages of the work with data, shown on the terrain of the hero. */
-export const stages = [
+type Stage = { id: string; title: string; text: string; hint?: string };
+
+/** The four stages of the work with data, shown on the terrain. */
+export const stages: Stage[] = [
   {
     id: "pozyskanie",
     title: "Pozyskanie",
@@ -13,11 +15,13 @@ export const stages = [
   {
     id: "analiza",
     title: "Analiza",
-    text: "Analizy przestrzenne, które odpowiadają na konkretne pytania. Na przykład: którędy spłynie woda? Wskaż punkt na modelu.",
+    text: "Analizy przestrzenne, które odpowiadają na konkretne pytania. Na przykład: którędy spłynie woda?",
+    /** Only where there is a model, not a picture of it. */
+    hint: "Wskaż punkt na modelu.",
   },
   {
     id: "wizualizacja",
     title: "Wizualizacja",
     text: "Mapy, dashboardy i geoportale czytelne dla odbiorcy.",
   },
-] as const;
+];

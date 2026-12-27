@@ -106,7 +106,13 @@ export const test = base.extend<Fixtures>({
       // browser drops these requests, and WebKit reports each one as a page error.
       if (browserName === "webkit") ignored.push(/^page error: Load failed$/);
       // The same for the worker that computes the terrain of the home page, in Firefox.
-      if (browserName === "firefox") ignored.push(/NS_BINDING_ABORTED/);
+      // For a font it writes the number of the same state.
+      if (browserName === "firefox") {
+        ignored.push(
+          /NS_BINDING_ABORTED/,
+          /download failed.*status=2152398850/,
+        );
+      }
       page.on("pageerror", (error) =>
         found.push(`page error: ${error.message}`),
       );

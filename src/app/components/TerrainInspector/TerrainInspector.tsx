@@ -3,13 +3,20 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { loadTerrain } from "@/terrain/loadTerrain";
 import type { MapLayer, TerrainView } from "@/terrain/TerrainView";
-import { traceFlow, type FlowPath, type World } from "@/terrain/world";
+import { randomFlowStart, type FlowPath } from "@/terrain/flow";
+import type { World } from "@/terrain/world";
 import { Button } from "@/components/Button/Button";
 import { stages } from "./stages";
 
 import styles from "./TerrainInspector.module.scss";
 
 const ANALYSIS = 2;
+const MAP = 3;
+/**
+ * The model is made when the section is this close to the window. Not more: on a phone
+ * it lies right under the first view, and would be made while the page still starts.
+ */
+const NEAR = "100px";
 
 const pointClasses = [
   { name: "grunt", className: styles.ground },
@@ -23,16 +30,6 @@ const mapLayers: { id: MapLayer; name: string }[] = [
   { id: "trees", name: "Drzewa" },
   { id: "water", name: "Rzeka" },
 ];
-
-/** A dry node whose water runs far enough to be seen. */
-function randomNode(world: World): number {
-  for (;;) {
-    const node = Math.floor(Math.random() * world.heights.length);
-    if (world.water[node] <= 0.3 && traceFlow(world, node).cells >= 25) {
-      return node;
-    }
-  }
-}
 
 function describeFlow({ river, cells }: FlowPath) {
   return river
@@ -53,6 +50,7 @@ export function TerrainInspector() {
   const [flowText, setFlowText] = useState("");
   const [hidden, setHidden] = useState<MapLayer[]>([]);
 
+  const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const view = useRef<TerrainView | null>(null);
@@ -64,22 +62,34 @@ export function TerrainInspector() {
 
   useEffect(() => {
     let gone = false;
-    void Promise.all([loadTerrain(), import("@/terrain/TerrainView")])
-      .then(([terrain, { TerrainView }]) => {
-        if (gone || !canvas.current || !overlay.current) return;
-        world.current = terrain;
-        view.current = new TerrainView(
-          canvas.current,
-          overlay.current,
-          terrain,
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        );
-        setReady(true);
-      })
-      // no WebGL2: the stages are shown as pictures
-      .catch(() => !gone && setFailed(true));
+    const start = () =>
+      void Promise.all([loadTerrain(), import("@/terrain/TerrainView")])
+        .then(([terrain, { TerrainView }]) => {
+          if (gone || !canvas.current || !overlay.current) return;
+          world.current = terrain;
+          view.current = new TerrainView(
+            canvas.current,
+            overlay.current,
+            terrain,
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          );
+          setReady(true);
+        })
+        // no WebGL2: the stages are shown as pictures
+        .catch(() => !gone && setFailed(true));
+    // far below the first view: its work must not slow down the start of the page
+    const sight = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        sight.disconnect();
+        start();
+      },
+      { rootMargin: NEAR },
+    );
+    if (box.current) sight.observe(box.current);
     return () => {
       gone = true;
+      sight.disconnect();
       view.current?.destroy();
       view.current = null;
     };
@@ -87,29 +97,37 @@ export function TerrainInspector() {
 
   useEffect(() => view.current?.setStill(still), [still, ready]);
   useEffect(() => view.current?.setStage(stage), [stage, ready]);
+  useEffect(() => {
+    for (const { id } of mapLayers) {
+      view.current?.setLayer(id, !hidden.includes(id));
+    }
+  }, [hidden, ready]);
 
   function showFlow(node: number) {
     const path = view.current?.showFlow(node);
     if (path) setFlowText(describeFlow(path));
   }
 
-  function openStage(next: number) {
-    setStage(next);
-    // the first visit to the analysis shows an example at once
-    if (next === ANALYSIS && !flowText && world.current) {
-      showFlow(world.current.start);
-    }
-  }
+  // The first visit to the analysis shows an example at once, or as soon as the model
+  // is there: it may still be on its way when the step is opened.
+  const analysed = stage === ANALYSIS && ready;
+  const exampleShown = useRef(false);
+  useEffect(() => {
+    if (!analysed || exampleShown.current || !world.current) return;
+    exampleShown.current = true;
+    const path = view.current?.showFlow(world.current.start);
+    if (path) setFlowText(describeFlow(path));
+  }, [analysed]);
 
   function toggleLayer(layer: MapLayer, shown: boolean) {
     setHidden((current) =>
       shown ? current.filter((item) => item !== layer) : [...current, layer],
     );
-    view.current?.setLayer(layer, shown);
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
-    if (!view.current) return;
+    // the map lies flat and is not turned
+    if (!view.current || stage === MAP) return;
     drag.current = {
       x: event.clientX,
       angle: view.current.angle,
@@ -160,7 +178,10 @@ export function TerrainInspector() {
       <div key="flow" className={styles.flow}>
         <Button
           size="sm"
-          onClick={() => world.current && showFlow(randomNode(world.current))}
+          disabled={!ready}
+          onClick={() =>
+            world.current && showFlow(randomFlowStart(world.current))
+          }
         >
           Wylosuj punkt
         </Button>
@@ -188,8 +209,10 @@ export function TerrainInspector() {
     <div className={styles.inspector}>
       <div className={styles.inspector__inner}>
         <div
+          ref={box}
           className={styles.stage}
           data-pick={stage === ANALYSIS || undefined}
+          data-flat={stage === MAP || undefined}
           aria-hidden="true"
         >
           {failed ? (
@@ -217,7 +240,7 @@ export function TerrainInspector() {
         </div>
 
         <ol className={styles.steps}>
-          {stages.map(({ id, title, text }, index) => {
+          {stages.map(({ id, title, text, hint }, index) => {
             const open = index === stage;
             return (
               <li
@@ -233,7 +256,7 @@ export function TerrainInspector() {
                     className={styles.step__button}
                     aria-expanded={open}
                     aria-controls={`etap-${id}`}
-                    onClick={() => openStage(index)}
+                    onClick={() => setStage(index)}
                   >
                     <span className={styles.step__number}>{index + 1}</span>
                     <span className={styles.step__title}>{title}</span>
@@ -245,7 +268,10 @@ export function TerrainInspector() {
                   inert={!open}
                 >
                   <div className={styles.step__content}>
-                    <p className={styles.step__text}>{text}</p>
+                    <p className={styles.step__text}>
+                      {text}
+                      {hint && !failed && ` ${hint}`}
+                    </p>
                     {extras[index]}
                   </div>
                 </div>

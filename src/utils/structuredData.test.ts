@@ -73,6 +73,10 @@ describe("blogPostingJsonLd", () => {
   });
 
   test("leaves out what the post does not have", () => {
+    const cover = { src: "/images/cover.jpg", alt: "", width: 1, height: 1 };
+    expect(blogPostingJsonLd({ ...post, cover }).image).toBe(
+      "https://example.test/images/cover.jpg",
+    );
     const data = blogPostingJsonLd({ ...post, keywords: [] });
     expect(data.description).toBeUndefined();
     expect(data.image).toBeUndefined();

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendMail } from "@/api/send_email";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/Button/Button";
@@ -30,6 +30,19 @@ export function ContactForm() {
       defaultValues: emptyForm,
     });
   const { errors, isDirty, isSubmitting } = formState;
+  const form = useRef<HTMLFormElement>(null);
+
+  // What was typed (or filled in by the browser) before the page came alive is in the
+  // fields, but the form was drawn as an empty one: the button would stay disabled.
+  // A reset to these values, unlike `setValue`, always tells the form it has changed.
+  useEffect(() => {
+    if (!form.current) return;
+    const typed = Object.fromEntries(new FormData(form.current));
+    if (Object.values(typed).some(Boolean)) {
+      reset(typed as ContactFormValues, { keepDefaultValues: true });
+    }
+  }, [reset]);
+
   // number of messages sent: each one empties the form
   const [sent, setSent] = useState(0);
 
@@ -74,7 +87,12 @@ export function ContactForm() {
   const contactError = noContact && errors.telephoneOremail;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} noValidate>
+    <form
+      ref={form}
+      onSubmit={handleSubmit(onSubmit)}
+      className={styles.form}
+      noValidate
+    >
       <FormField
         id="name"
         label="Imię:"

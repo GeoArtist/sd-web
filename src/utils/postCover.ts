@@ -24,6 +24,22 @@ export async function isSamePicture(a: string, b: string): Promise<boolean> {
   return difference / first.length < SAME_PICTURE;
 }
 
+const RULE = "(?:-{3,}|_{3,}|\\*{3,})[ \\t]*";
+const RULE_AT_END = new RegExp(`(?:^|\\n)${RULE}\\s*$`);
+const RULE_AT_START = new RegExp(`^\\s*?\\n\\s*${RULE}(?=\\n|$)`);
+
+/** The text without its lead picture; of two rules around the picture one stays. */
+export function withoutPicture(content: string, markdown: string): string {
+  const start = content.indexOf(markdown);
+  if (start < 0) return content;
+  const before = content.slice(0, start);
+  const after = content.slice(start + markdown.length);
+  return (
+    before +
+    (RULE_AT_END.test(before) ? after.replace(RULE_AT_START, "") : after)
+  );
+}
+
 type LeadPicture = { src: string; alt: string; markdown: string };
 
 /** The picture a post opens with: the first one, above its first section. */

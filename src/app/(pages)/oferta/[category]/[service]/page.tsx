@@ -3,7 +3,7 @@ import { Metadata } from "next/types";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { ServiceDescription } from "@/components/ServiceDescription/ServiceDescription";
-import { pageMetadata } from "@/constants/metatags";
+import { pageMetadata, withSocialImage } from "@/constants/metatags";
 import { OfferCategories, offerServices } from "@/constants/offerCategories";
 import { getOfferContent } from "@/utils/markdownParser";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/utils/structuredData";
@@ -28,8 +28,12 @@ export async function generateMetadata(
   props: PageProps<"/oferta/[category]/[service]">,
 ): Promise<Metadata> {
   const { service, category } = await props.params;
-  if (!findOffer(category, service)) notFound();
-  return pageMetadata(`${category}/${service}`);
+  const offer = findOffer(category, service);
+  if (!offer) notFound();
+  const metadata = pageMetadata(`${category}/${service}`);
+  return offer.imgUrl
+    ? withSocialImage(metadata, offer.imgUrl, offer.imgAlt ?? "")
+    : metadata;
 }
 
 export default async function Offer(

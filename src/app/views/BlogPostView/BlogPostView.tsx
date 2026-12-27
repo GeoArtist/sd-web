@@ -23,6 +23,10 @@ export function BlogPostView({ post }: { post: BlogPost }) {
 
   return (
     <PageSection className={styles.layout}>
+      {/* first in the document: it is read and reached by Tab before the text */}
+      <aside className={styles.contents}>
+        <TableOfContents sections={sections} />
+      </aside>
       <article className={styles.blogPost}>
         <h1 className={styles.blogPost__title}>{title}</h1>
         <p className={styles.blogPost__meta}>
@@ -64,9 +68,6 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         </Prose>
         <BlogBackButton />
       </article>
-      <aside className={styles.contents}>
-        <TableOfContents sections={sections} />
-      </aside>
     </PageSection>
   );
 }

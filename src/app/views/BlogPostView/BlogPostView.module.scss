@@ -20,12 +20,10 @@
 }
 
 .contents {
-    order: -1;
-
     @container (min-width: 62em) {
+        grid-area: 1 / 2;
         position: sticky;
         inset-block-start: calc(var(--navbar-height) + 2em);
-        order: 0;
         align-self: start;
         max-block-size: calc(100dvh - var(--navbar-height) - 4em);
         overflow-y: auto;
@@ -34,6 +32,10 @@
 }
 
 .blogPost {
+    @container (min-width: 62em) {
+        grid-area: 1 / 1;
+    }
+
     display: grid;
     // minmax(0, ...): wide images and long words must not stretch the column
     grid-template-columns: minmax(0, 1fr);
@@ -73,7 +75,7 @@
     overflow-x: clip;
 
     // section headings of a post
-    & h3 {
+    & h2 {
         inline-size: fit-content;
         margin-block-start: 2em;
         border-radius: 0.2em;

@@ -116,7 +116,7 @@ test.describe("post", () => {
     const contents = page.getByRole("navigation", { name: "W tym wpisie" });
     const links = contents.getByRole("link");
     const count = await links.count();
-    expect(count).toBe(await page.locator("article h3[id]").count());
+    expect(count).toBe(await page.locator("article h2[id]").count());
 
     const link = links.nth(3);
     const href = (await link.getAttribute("href"))!;
@@ -205,9 +205,7 @@ test.describe("post", () => {
     expect(await filterOf(plain)).toBe("none");
   });
 
-  test("links to other sites open in a new tab or stay plain, never broken", async ({
-    page,
-  }) => {
+  test("links to other pages of the site work", async ({ page }) => {
     await openPage(page, POST);
     const internal = await page
       .locator('main a[href^="/"]')
@@ -216,6 +214,7 @@ test.describe("post", () => {
           links.map((link) => link.getAttribute("href")!.split("#")[0]),
         ),
       ]);
+    expect(internal.filter(Boolean).length).toBeGreaterThan(0);
     for (const href of internal.filter(Boolean)) {
       const response = await page.request.get(href);
       expect(response.status(), href).toBe(200);

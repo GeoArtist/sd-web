@@ -1,6 +1,7 @@
+import { remark } from "remark";
 import { describe, expect, test } from "vite-plus/test";
 import { getAllPostsMeta, getPost } from "./blog";
-import { isSamePicture, leadPicture } from "./postCover";
+import { isSamePicture, leadPicture, withoutPicture } from "./postCover";
 
 describe("leadPicture", () => {
   test("is the first picture above the first section", () => {
@@ -15,6 +16,40 @@ describe("leadPicture", () => {
       leadPicture("Wstęp\n\n### Dalej\n\n![opis](/a.jpg)"),
     ).toBeUndefined();
   });
+});
+
+describe("withoutPicture", () => {
+  const picture = "![a](/a.jpg)";
+
+  test("of two rules around the picture one stays", () => {
+    const text = `Wstęp\n\n---\n\n${picture}\n\n____\n\n### Dalej`;
+    expect(withoutPicture(text, picture)).toMatch(/^Wstęp\n\n---\s+### Dalej$/);
+  });
+
+  test("a single rule stays where it is", () => {
+    const after = withoutPicture(
+      `Wstęp\n\n${picture}\n\n---\n\nTekst`,
+      picture,
+    );
+    expect(after).toMatch(/^Wstęp\s+---\s+Tekst$/);
+    const before = withoutPicture(
+      `Wstęp\n\n---\n\n${picture}\n\nTekst`,
+      picture,
+    );
+    expect(before).toMatch(/^Wstęp\s+---\s+Tekst$/);
+  });
+});
+
+test("no post has two rules in a row", async () => {
+  for (const { slug } of await getAllPostsMeta()) {
+    const { children } = remark().parse((await getPost(slug))!.content);
+    const twice = children.some(
+      (node, index) =>
+        node.type === "thematicBreak" &&
+        children[index + 1]?.type === "thematicBreak",
+    );
+    expect(twice, slug).toBe(false);
+  }
 });
 
 test("the same picture is recognised in another size", async () => {

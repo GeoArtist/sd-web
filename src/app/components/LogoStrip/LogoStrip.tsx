@@ -13,6 +13,8 @@ const DRAG_FROM = 6;
 /** How fast the strip returns to its own speed after a throw or a stop. */
 const EASE = 3.2;
 const MAX_THROW = 2600;
+/** The logos load when the strip is this close to the window. */
+const NEAR = "1200px";
 
 type Motion = {
   offset: number;
@@ -21,6 +23,8 @@ type Motion = {
   /** Reasons to stand still; the strip runs when there is none. */
   held: Set<string>;
   drag: { id: number; x: number; time: number; moved: number } | null;
+  /** Asks for the next frame, if none is on its way. */
+  wake: () => void;
 };
 
 /**
@@ -45,7 +49,23 @@ export function LogoStrip({
     loop: 0,
     held: new Set(["hidden"]),
     drag: null,
+    wake: () => {},
   });
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    if (!track.current) return;
+    const sight = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        sight.disconnect();
+      },
+      { rootMargin: NEAR },
+    );
+    sight.observe(track.current);
+    return () => sight.disconnect();
+  }, []);
 
   useEffect(() => {
     const list = track.current;
@@ -65,6 +85,7 @@ export function LogoStrip({
       list.style.translate = `${-state.offset}px 0`;
     };
     const tick = (now: number) => {
+      frame = 0;
       const seconds = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!state.drag) {
@@ -74,6 +95,15 @@ export function LogoStrip({
         state.offset += state.velocity * seconds;
       }
       place();
+      // held and come to rest: no more frames until something moves it again
+      const resting =
+        !state.drag && state.held.size > 0 && Math.abs(state.velocity) < 0.5;
+      if (resting) state.velocity = 0;
+      else frame = requestAnimationFrame(tick);
+    };
+    state.wake = () => {
+      if (frame || state.held.has("hidden")) return;
+      last = performance.now();
       frame = requestAnimationFrame(tick);
     };
 
@@ -81,19 +111,20 @@ export function LogoStrip({
     resize.observe(list);
     // no frames while the strip is out of view
     const sight = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
       if (entry.isIntersecting) {
         state.held.delete("hidden");
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
+        state.wake();
       } else {
         state.held.add("hidden");
+        cancelAnimationFrame(frame);
+        frame = 0;
       }
     });
     sight.observe(list);
 
     return () => {
       cancelAnimationFrame(frame);
+      state.wake = () => {};
       resize.disconnect();
       sight.disconnect();
       list.style.translate = "";
@@ -103,6 +134,7 @@ export function LogoStrip({
   function hold(reason: string, on: boolean) {
     if (on) motion.current.held.add(reason);
     else motion.current.held.delete(reason);
+    motion.current.wake();
   }
 
   function onPointerDown(event: React.PointerEvent) {
@@ -114,6 +146,7 @@ export function LogoStrip({
       moved: 0,
     };
     motion.current.velocity = 0;
+    motion.current.wake();
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -143,6 +176,7 @@ export function LogoStrip({
     // held still before the release: no throw
     if (event.timeStamp - drag.time > 80) motion.current.velocity = 0;
     motion.current.drag = null;
+    motion.current.wake();
   }
 
   function onClickCapture(event: React.MouseEvent) {
@@ -203,10 +237,12 @@ export function LogoStrip({
                   <Image
                     src={logo}
                     alt={copy > 0 ? "" : name}
-                    sizes="108px"
-                    // a lazy image would pop in while its tile is already moving
-                    loading="eager"
-                    fetchPriority="low"
+                    // a fixed size, not `sizes`: two files to choose from, not sixteen
+                    width={112}
+                    height={112}
+                    // all at once before the strip is seen: a lazy image would pop in
+                    // while its tile is already moving
+                    loading={near ? "eager" : "lazy"}
                     draggable={false}
                   />
                 </a>
