@@ -1,14 +1,13 @@
 {
   "name": "sd-web",
-  "version": "v1.4.1",
+  "version": "1.4.1",
   "private": true,
   "type": "module",
   "scripts": {
     "prepare": "vp config --hooks --no-agent --hooks-dir .vite-hooks",
     "hooks": "vp hooks enable --hooks-dir .vite-hooks",
-    "precommit": "node update-version.js",
     "dev": "next dev",
-    "build": "npm run precommit && next build",
+    "build": "next build",
     "start": "next start",
     "format": "vp fmt .",
     "lint": "vp fmt . && vp lint --fix",
@@ -18,7 +17,10 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "optimize:images": "node scripts/optimize-blog-images.mjs",
-    "brand:assets": "node scripts/brand-assets.mjs"
+    "brand:assets": "node scripts/brand-assets.mjs",
+    "release:patch": "npm version patch -m \"release: v%s\" && git push --follow-tags",
+    "release:minor": "npm version minor -m \"release: v%s\" && git push --follow-tags",
+    "release:major": "npm version major -m \"release: v%s\" && git push --follow-tags"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

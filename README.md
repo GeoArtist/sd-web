@@ -44,6 +44,19 @@ The site runs on Vercel.
 - **The limits live in the memory of one function instance.** Vercel starts and stops instances as it needs, and each counts on its own, so the limits in `src/api/send_email.ts` are a first line only. For a limit that holds across instances add a rate limiting rule in the project's Firewall (Hobby plan: one rule): request path equals the page of the form, method `POST`, action Rate Limit, fixed window, key IP.
 - **Dependencies.** `.npmrc` refuses versions younger than 7 days and does not run install scripts; after a fresh clone run `npm run prepare` once to set up the git hooks.
 
+## Releases
+
+The version lives in `package.json` and is shown in the footer. When the changes on `main` are committed and ready to go live, run one command instead of `git push`:
+
+```bash
+npm run release:minor     # or release:patch, release:major
+```
+
+- It raises the version, commits it as `release: vX.Y.Z`, puts the tag `vX.Y.Z` on that commit and pushes the current branch with the tag. It refuses to run with uncommitted changes.
+- **patch**: a fix or a blog post, **minor**: a new feature or page, **major**: a redesign.
+- If only the push fails, the release already exists locally: run `git push --follow-tags`, not the release again.
+- A plain `git push` without a release is fine: the site then keeps the last version number.
+
 ## Tests
 
 - **`npm test`**: unit tests of the plain functions (Vitest through Vite+), no browser.
