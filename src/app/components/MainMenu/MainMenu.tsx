@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ariaCurrent,
   COOKIE_BANNER_ID,
@@ -33,13 +33,35 @@ const groupClass = {
 
 function MenuItems({ onNavigate, offer }: MenuItemsProps) {
   const currentPath = useCurrentPath();
+  // Escape closes the dropdown, which CSS opens; it opens again once it has been left
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    if (offer !== "dropdown") return;
+    const dismiss = (event: KeyboardEvent) =>
+      event.key === "Escape" && setDismissed(true);
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [offer]);
+
+  // the pointer or the focus comes to the item from somewhere else
+  const reopen = {
+    onPointerEnter: () => setDismissed(false),
+    onFocus: (event: React.FocusEvent) =>
+      event.currentTarget.contains(event.relatedTarget) || setDismissed(false),
+  };
 
   return (
     <ul>
       {mainMenuLinks.map((link) => {
         const variant = link.hasOfferDropdown ? offer : undefined;
         return (
-          <li key={link.href} className={variant ? groupClass[variant] : ""}>
+          <li
+            key={link.href}
+            className={variant ? groupClass[variant] : ""}
+            data-dismissed={(variant === "dropdown" && dismissed) || undefined}
+            {...(variant === "dropdown" ? reopen : {})}
+          >
             <Link
               href={link.href}
               {...opensAtTop(link.href)}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { multiply, orbit, perspective } from "./camera";
+import { multiply, orbit, perspective, terrainCamera } from "./camera";
 import { randomFlowStart, traceFlow } from "./flow";
 import {
   houseGeometry,
@@ -117,6 +117,30 @@ describe("camera", () => {
     expect(middle.y).toBeCloseTo(0);
     expect(middle.distance).toBeCloseTo(4);
   });
+
+  test.each([1.26, 1.52, 1.72])(
+    "the whole model is in the frame however it is turned (aspect %s)",
+    (aspect) => {
+      for (const stage of [0, 1, 2]) {
+        for (const turn of [-0.9, -0.4, 0, 0.4, 0.9]) {
+          const m = terrainCamera(stage, 0, turn, aspect);
+          const place = (x: number, y: number, z: number) => {
+            const row = (r: number) =>
+              m[r] * x + m[4 + r] * y + m[8 + r] * z + m[12 + r];
+            return Math.max(Math.abs(row(0)), Math.abs(row(1))) / row(3);
+          };
+          const corners = [-1, 1].flatMap((x) =>
+            // the foot of the walls (see the shader of the surface)
+            [-1, 1].map((z) => place(x, -0.09, z)),
+          );
+          const top = place(-0.42, world.max + 0.08, -0.48);
+          expect(Math.max(...corners, top), `${stage}, ${turn}`).toBeLessThan(
+            1,
+          );
+        }
+      }
+    },
+  );
 
   test("shows east on the right, high ground up and the front nearer", () => {
     expect(project(nodePosition(NODES - 1), 0, 0).x).toBeGreaterThan(0);

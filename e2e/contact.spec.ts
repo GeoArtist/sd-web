@@ -127,6 +127,24 @@ test.describe("contact form", () => {
     await expect(page.getByText("Wiadomość została wysłana")).toBeVisible();
   });
 
+  test("a failed request names the e-mail address and keeps the text", async ({
+    page,
+    problems,
+  }) => {
+    problems.ignore(/Contact form|Failed to|Load failed|NetworkError|network/i);
+    await openForm(page);
+    await fillForm(page);
+    await page.route("**/kontakt", (route) =>
+      route.request().method() === "POST" ? route.abort() : route.fallback(),
+    );
+    await send(page).click();
+    await expect(
+      page.getByText(/Nie udało się wysłać .* kontakt@soft-data\.pl/),
+    ).toBeVisible();
+    await expect(page.getByLabel("Wiadomość:")).not.toHaveValue("");
+    await expect(send(page)).toBeEnabled();
+  });
+
   test("the hidden field is out of sight and out of the tab order", async ({
     page,
   }) => {
@@ -212,8 +230,19 @@ test.describe("contact page", () => {
     await map.locator(".leaflet-marker-icon").click();
     await expect(map.locator(".leaflet-popup-content")).toBeVisible();
     await expect(map.locator(".leaflet-popup-content")).not.toBeEmpty();
+    await expect(
+      map.getByRole("button", { name: "Zamknij dymek" }),
+    ).toBeVisible();
 
-    await map.getByRole("button", { name: "Zoom in" }).click();
-    await map.getByRole("button", { name: "Zoom out" }).click();
+    // the styles of the site win over those of leaflet, which load with the map
+    const surface = "rgb(10, 20, 40)";
+    await expect(map).toHaveCSS("background-color", surface);
+    await expect(map.locator(".leaflet-control-attribution")).not.toHaveCSS(
+      "background-color",
+      /255, 255, 255/,
+    );
+
+    await map.getByRole("button", { name: "Przybliż mapę" }).click();
+    await map.getByRole("button", { name: "Oddal mapę" }).click();
   });
 });

@@ -1,6 +1,11 @@
-import { expect, isNarrow, openPage, test } from "./fixtures";
+import type { Page } from "@playwright/test";
+import { expect, isNarrow, openPage, sitemapPaths, test } from "./fixtures";
 
 const LIST = "/blog/strona/1";
+
+const blogPageCount = async (page: Page) =>
+  (await sitemapPaths(page)).filter((path) => path.startsWith("/blog/strona/"))
+    .length;
 
 test.describe("list of posts", () => {
   test("shows nine posts, in three columns on a wide screen", async ({
@@ -60,19 +65,20 @@ test.describe("list of posts", () => {
       "page",
     );
 
-    await pages.getByRole("link", { name: "Strona 3" }).click();
-    await expect(page).toHaveURL("/blog/strona/3");
+    const last = await blogPageCount(page);
+    await openPage(page, `/blog/strona/${last}`);
     await expect(
       pages.getByRole("link", { name: "Następna strona" }),
     ).toHaveAttribute("aria-disabled", "true");
 
     await pages.getByRole("link", { name: "Poprzednia strona" }).click();
-    await expect(page).toHaveURL("/blog/strona/2");
+    await expect(page).toHaveURL(`/blog/strona/${last - 1}`);
   });
 
   test("no post is listed twice across the pages", async ({ page }) => {
     const seen: string[] = [];
-    for (const number of [1, 2, 3]) {
+    const last = await blogPageCount(page);
+    for (let number = 1; number <= last; number++) {
       await openPage(page, `/blog/strona/${number}`);
       seen.push(
         ...(await page

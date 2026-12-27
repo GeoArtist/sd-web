@@ -117,8 +117,19 @@ async function readCover(
   };
 }
 
-const readPost = cache(
-  async (slug: string): Promise<(BlogPost & { draft: boolean }) | null> => {
+type Draft = { draft: boolean };
+type ReadMeta = BlogPostMeta & Draft;
+
+// The list needs no more than this: the pictures of the text are measured and compared
+// only for the post that is shown.
+const readPostMeta = cache(
+  async (
+    slug: string,
+  ): Promise<{
+    meta: ReadMeta;
+    content: string;
+    format: BlogPost["format"];
+  } | null> => {
     // Only known file names: the slug comes from the URL and must not become an arbitrary path
     const file = listPostFiles().get(slug);
     if (!file) return null;
@@ -134,7 +145,7 @@ const readPost = cache(
     const frontmatter = parsed.data;
     const thumbnail = await readThumbnail(slug, frontmatter);
 
-    return {
+    const meta = {
       slug,
       id: frontmatter.id,
       title: frontmatter.title,
@@ -144,8 +155,20 @@ const readPost = cache(
       summary: frontmatter.summary,
       thumbnail,
       draft: frontmatter.draft,
-      ...(await readCover(slug, content, thumbnail)),
-      format: file.format,
+    };
+    return { meta, content, format: file.format };
+  },
+);
+
+const readPost = cache(
+  async (slug: string): Promise<(BlogPost & Draft) | null> => {
+    const file = await readPostMeta(slug);
+    if (!file) return null;
+    const { meta, content, format } = file;
+    return {
+      ...meta,
+      ...(await readCover(slug, content, meta.thumbnail)),
+      format,
       images: await readBodyImages(slug, content),
     };
   },
@@ -160,26 +183,18 @@ function isPublished(post: { draft: boolean }): boolean {
  * Published posts without their body, newest first.
  */
 export const getAllPostsMeta = cache(async (): Promise<BlogPostMeta[]> => {
-  const posts = await Promise.all([...listPostFiles().keys()].map(readPost));
+  const posts = await Promise.all(
+    [...listPostFiles().keys()].map(
+      async (slug) => (await readPostMeta(slug))!.meta,
+    ),
+  );
   return posts
-    .filter(
-      (post): post is BlogPost & { draft: boolean } =>
-        post !== null && isPublished(post),
-    )
+    .filter(isPublished)
     .sort(
       (a, b) =>
         b.addDate.getTime() - a.addDate.getTime() || (b.id ?? 0) - (a.id ?? 0),
     )
-    .map(
-      ({
-        content: _content,
-        format: _format,
-        images: _images,
-        cover: _cover,
-        draft: _draft,
-        ...meta
-      }) => meta,
-    );
+    .map(({ draft: _draft, ...meta }) => meta);
 });
 
 /**

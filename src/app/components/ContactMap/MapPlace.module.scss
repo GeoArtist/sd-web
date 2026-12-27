@@ -1,0 +1,7 @@
+// Holds the place of the map while it loads. Apart from the styles of the map: those
+// must load together with leaflet.css and after it, or its rules win over ours.
+.place {
+    block-size: clamp(20rem, 60vh, 32rem);
+    border-block: 2px solid transparent;
+    background: var(--clr-surface);
+}

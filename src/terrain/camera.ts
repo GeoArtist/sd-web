@@ -1,3 +1,5 @@
+import { smoothstep } from "./grid";
+
 // The few matrices the terrain needs, column by column as WebGL reads them.
 
 export function multiply(a: Float32Array, b: Float32Array) {
@@ -27,6 +29,36 @@ export function perspective(
   matrix[11] = -1;
   matrix[14] = (2 * far * near) / depth;
   return matrix;
+}
+
+const FIELD_OF_VIEW = 0.6;
+
+const mix = (a: number, b: number, share: number) => a + (b - a) * share;
+
+/**
+ * The camera of the terrain at a stage (see TerrainView): it rises a little on the way
+ * and ends right above the `map` (0..1). The whole model fits in the frame, however it
+ * is turned.
+ */
+export function terrainCamera(
+  stage: number,
+  map: number,
+  turn: number,
+  aspect: number,
+) {
+  const early = smoothstep(0, 2, stage);
+  const pitch = mix(mix(0.5, 0.68, early), 1.5533, map);
+  const yaw = mix(mix(-0.62, -0.38, early) + turn, 0, map);
+  const halfWidth = mix(1.42, 1.08, map);
+  const halfHeight = mix(1.14, 1.08, map);
+  const tan = Math.tan(FIELD_OF_VIEW / 2);
+  const distance =
+    Math.max(halfWidth / (tan * aspect), halfHeight / tan) + mix(0.35, 0, map);
+  return multiply(
+    perspective(FIELD_OF_VIEW, aspect, 0.2, 40),
+    // the walls of the model reach below its ground: the camera looks a little lower
+    orbit(yaw, pitch, distance, mix(-0.08, 0, map)),
+  );
 }
 
 type Vector = [number, number, number];

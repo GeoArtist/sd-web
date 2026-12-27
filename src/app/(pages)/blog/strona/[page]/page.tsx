@@ -35,16 +35,16 @@ export default async function BlogListPage(
   props: PageProps<"/blog/strona/[page]">,
 ) {
   const { page } = await props.params;
+  if (!PAGE_NUMBER.test(page)) notFound();
   const blogPage = await getBlogPage(Number(page));
   if (!blogPage) {
     const { totalPages } = (await getBlogPage(1))!;
-    if (PAGE_NUMBER.test(page) && Number(page) > totalPages) {
+    if (Number(page) > totalPages) {
       // temporary: the page comes back when there are enough posts
       redirect(blogPageHref(totalPages));
     }
     notFound();
   }
-  if (page !== String(blogPage.currentPage)) notFound();
 
   return (
     <BlogView

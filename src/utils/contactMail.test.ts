@@ -15,6 +15,8 @@ describe("buildContactMail", () => {
     expect(html).toContain("Jan &lt;b&gt;Kowalski&lt;/b&gt;");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
     expect(html).not.toContain("<script>");
+    // the lines of the message stay lines
+    expect(html).toContain("Dzień dobry,<br>&lt;script&gt;");
   });
 
   test("the text body carries the sender's details, not only the message", () => {

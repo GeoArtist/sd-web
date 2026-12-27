@@ -93,11 +93,18 @@ export function ContactForm() {
       className={styles.form}
       noValidate
     >
+      <p className={styles.form__hint}>
+        Podaj imię i wiadomość oraz e-mail albo telefon.
+      </p>
       <FormField
         id="name"
         label="Imię:"
         errors={[errors.name?.message]}
-        control={{ ...register("name"), autoComplete: "name" }}
+        control={{
+          ...register("name"),
+          autoComplete: "name",
+          "aria-required": true,
+        }}
       />
       <FormField
         id="email"
@@ -129,7 +136,7 @@ export function ContactForm() {
         label="Wiadomość:"
         errors={[errors.message?.message]}
         multiline
-        control={register("message")}
+        control={{ ...register("message"), "aria-required": true }}
       />
 
       {/* Honeypot: hidden from people and from assistive tech; a bot fills it in */}

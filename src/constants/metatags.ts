@@ -61,7 +61,7 @@ export const GenerateMetatags = (
         : { type: "website" as const }),
     },
     twitter: {
-      card: article?.image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: title,
       description: description,
       images: [imageUrl],
@@ -100,11 +100,7 @@ export function withSocialImage(
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, images: [{ url, width, height, alt }] },
-    twitter: {
-      ...metadata.twitter,
-      card: "summary_large_image",
-      images: [url],
-    },
+    twitter: { ...metadata.twitter, images: [url] },
   };
 }
 

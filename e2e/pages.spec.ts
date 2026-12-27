@@ -103,6 +103,13 @@ test.describe("home page: from a measurement to a map", () => {
         .toBeGreaterThan(1);
       looks.push(await look());
     }
+
+    // a layer of the map can be taken away
+    const map = looks.at(-1)!;
+    await path.getByRole("checkbox", { name: "Warstwice" }).uncheck();
+    await expect
+      .poll(async () => difference(await look(), map))
+      .toBeGreaterThan(1);
   });
 
   test("the water of a random point is traced, the first one at once", async ({
@@ -304,28 +311,60 @@ test.describe("home page: strip of technologies", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await openPage(page, "/");
     const section = page.getByRole("region", { name: /^Technologie/ });
-    const strip = section.locator("ul");
     // to the middle of the window: no logo under the pointer on the button
     await section.getByRole("button", { name: "Zatrzymaj pasek" }).click();
-    const changes = () =>
-      strip.evaluate(
-        (list) =>
+    // frames asked for by the whole page: nothing else on it moves by itself
+    const frames = () =>
+      page.evaluate(
+        () =>
           new Promise<number>((resolve) => {
+            const original = window.requestAnimationFrame;
             let count = 0;
-            const observer = new MutationObserver((all) => {
-              count += all.length;
-            });
-            observer.observe(list, { attributeFilter: ["style"] });
+            window.requestAnimationFrame = (callback) => {
+              count++;
+              return original.call(window, callback);
+            };
             setTimeout(() => {
-              observer.disconnect();
+              window.requestAnimationFrame = original;
               resolve(count);
             }, 400);
           }),
       );
-    await expect.poll(changes).toBe(0);
+    await expect.poll(frames).toBe(0);
     await section.getByRole("button", { name: "Wznów pasek" }).click();
     await page.mouse.move(0, 0);
-    await expect.poll(changes).toBeGreaterThan(0);
+    // a slow browser draws only a few in this time; a strip at rest draws none
+    await expect.poll(frames).toBeGreaterThan(0);
+  });
+
+  test("a press that ends outside the strip does not hold on to it", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const strip = page
+      .getByRole("region", { name: /^Technologie/ })
+      .locator("ul");
+    await strip.scrollIntoViewIfNeeded();
+    const area = (await strip.locator("..").boundingBox())!;
+    const x = area.x + area.width / 2;
+    await page.mouse.move(x, area.y + area.height - 4);
+    await page.mouse.down();
+    await page.mouse.move(x, area.y + area.height + 40, { steps: 4 });
+    await page.mouse.up();
+    // it runs again by itself
+    const offset = () =>
+      strip.evaluate((list) => parseFloat(getComputedStyle(list).translate));
+    const start = await offset();
+    await expect.poll(offset).not.toBe(start);
+    // and the pointer without a pressed button does not drag it
+    await page.mouse.move(x, area.y + area.height / 2);
+    await page.waitForTimeout(1500);
+    const before = await offset();
+    await page.mouse.move(x - 300, area.y + area.height / 2, { steps: 5 });
+    expect(Math.abs((await offset()) - before)).toBeLessThan(60);
   });
 });
 

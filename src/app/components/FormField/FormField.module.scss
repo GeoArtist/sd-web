@@ -12,7 +12,7 @@
 .field__control {
     inline-size: 100%;
     padding: 0.7em 0.9em;
-    border: var(--ring-frame) solid var(--clr-ring-frame);
+    border: var(--ring-frame) solid var(--clr-ring-control);
     border-radius: 0.75em;
     background: rgb(from var(--clr-bg) r g b / 0.6);
     color: var(--clr-text);
@@ -21,11 +21,13 @@
         box-shadow 0.2s ease;
 
     &:hover {
-        border-color: rgb(from var(--clr-cyan) r g b / 0.7);
+        border-color: rgb(from var(--clr-cyan) r g b / 0.8);
     }
 
     &:focus-visible {
-        outline: none;
+        // seen only in high contrast, where the shadow is taken away
+        outline: 2px solid transparent;
+        outline-offset: 2px;
         border-color: var(--clr-cyan);
         box-shadow: 0 0 0 3px rgb(from var(--clr-cyan) r g b / 0.25);
     }

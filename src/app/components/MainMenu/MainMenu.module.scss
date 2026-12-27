@@ -106,7 +106,7 @@
             }
         }
 
-        &:is(:hover, :has(:focus-visible)) > ul {
+        &:not([data-dismissed]):is(:hover, :has(:focus-visible)) > ul {
             opacity: 1;
             pointer-events: auto;
             translate: 0 0;

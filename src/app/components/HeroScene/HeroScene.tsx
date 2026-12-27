@@ -59,7 +59,9 @@ export function HeroScene() {
     const element = scene.current;
     const area = element?.closest("section");
     if (!element || !area) return;
-    if (!window.matchMedia("(hover: hover)").matches) return;
+    const answers =
+      "(hover: hover) and (prefers-reduced-motion: no-preference)";
+    if (!window.matchMedia(answers).matches) return;
 
     let frame = 0;
     let place = { x: 0, y: 0 };
@@ -103,6 +105,9 @@ export function HeroScene() {
             alt=""
             sizes={sizes}
             loading="eager"
+            // line drawings that light through: a lower quality is not seen, and the
+            // four together are the heaviest part of the first view
+            quality={60}
             fetchPriority={name === "terrain" ? "high" : undefined}
             className={styles.plane__image}
           />

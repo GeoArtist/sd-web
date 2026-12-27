@@ -9,12 +9,14 @@ export function Toasts() {
       theme="dark"
       position="top-right"
       closeButton
+      containerAriaLabel="Powiadomienia"
       expand={false}
       duration={8000}
       offset={{ top: 76, right: 16 }}
       mobileOffset={{ top: 72 }}
       className={styles.toaster}
       toastOptions={{
+        closeButtonAriaLabel: "Zamknij powiadomienie",
         classNames: {
           toast: styles.toast,
           title: styles.toast__title,

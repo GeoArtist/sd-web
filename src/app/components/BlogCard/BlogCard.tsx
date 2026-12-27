@@ -51,7 +51,12 @@ export function BlogCard({ post, index }: BlogCardProps) {
         </Link>
       )}
       <p className={styles.blogCard__summary}>{post.summary}</p>
-      <ButtonLink href={href} size="sm" className={styles.blogCard__more}>
+      <ButtonLink
+        href={href}
+        size="sm"
+        className={styles.blogCard__more}
+        aria-label={`Czytaj więcej: ${post.title}`}
+      >
         Czytaj więcej
       </ButtonLink>
     </GlassCard>

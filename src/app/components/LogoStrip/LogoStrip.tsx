@@ -152,6 +152,11 @@ export function LogoStrip({
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
     const { drag } = motion.current;
     if (!drag || drag.id !== event.pointerId) return;
+    // the button was released where the strip could not hear it
+    if (event.buttons === 0) {
+      endDrag(event);
+      return;
+    }
     const distance = event.clientX - drag.x;
     const seconds = Math.max(0.001, (event.timeStamp - drag.time) / 1000);
     drag.moved += Math.abs(distance);
@@ -208,7 +213,13 @@ export function LogoStrip({
         onPointerEnter={(event) =>
           event.pointerType === "mouse" && hold("pointer", true)
         }
-        onPointerLeave={() => hold("pointer", false)}
+        onPointerLeave={(event) => {
+          hold("pointer", false);
+          // left before it became a drag: nothing will tell when the button is released
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+            endDrag(event);
+          }
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}

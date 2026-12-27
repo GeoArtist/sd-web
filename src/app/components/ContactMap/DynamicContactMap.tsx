@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 
-import styles from "./ContactMap.module.scss";
+import styles from "./MapPlace.module.scss";
 
 const DynamicMap = dynamic(
   () =>
@@ -9,7 +9,7 @@ const DynamicMap = dynamic(
   {
     ssr: false,
     // holds the place of the map, so the footer does not jump
-    loading: () => <div className={styles.map} />,
+    loading: () => <div className={styles.place} />,
   },
 );
 

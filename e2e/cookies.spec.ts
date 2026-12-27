@@ -108,6 +108,21 @@ test.describe("consent to cookies", () => {
     await expect(banner(page)).toBeVisible();
   });
 
+  test("the end of the page is not under the banner", async ({ page }) => {
+    await openPage(page, "/kontakt");
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    const top = (await banner(page).boundingBox())!.y;
+    for (const link of await page
+      .getByRole("contentinfo")
+      .getByRole("link")
+      .all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(top);
+    }
+  });
+
   test("the open menu covers the banner", async ({ page }) => {
     test.skip(!isNarrow(page), "the wide layout has no menu panel");
     await openPage(page, "/");

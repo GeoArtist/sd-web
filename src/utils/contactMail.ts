@@ -20,7 +20,7 @@ export function buildContactMail(data: ContactMessage, sentAt: Date) {
       `Data wysłania: <b>${date}</b>`,
       `Telefon: <b>${escapeHtml(telephone)}</b>`,
       `E-mail: <b>${escapeHtml(email)}</b>`,
-      `Wiadomość:<br>&emsp;<b>${escapeHtml(message)}</b>`,
+      `Wiadomość:<br>&emsp;<b>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</b>`,
     ].join(" <br> "),
     text: [
       `Wiadomość od: ${sender}`,

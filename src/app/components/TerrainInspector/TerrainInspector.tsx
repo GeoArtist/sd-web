@@ -32,9 +32,11 @@ const mapLayers: { id: MapLayer; name: string }[] = [
 ];
 
 function describeFlow({ river, cells }: FlowPath) {
+  if (river && cells === 1) return "Ten punkt leży już w rzece.";
+  const way = `po ${cells} ${cells === 1 ? "komórce" : "komórkach"} siatki.`;
   return river
-    ? `Woda dopływa do rzeki po ${cells} komórkach siatki.`
-    : `Woda opuszcza ten teren po ${cells} komórkach siatki.`;
+    ? `Woda dopływa do rzeki ${way}`
+    : `Woda opuszcza ten teren ${way}`;
 }
 
 /**
@@ -72,6 +74,7 @@ export function TerrainInspector() {
             overlay.current,
             terrain,
             window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            () => setFailed(true),
           );
           setReady(true);
         })

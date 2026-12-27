@@ -92,7 +92,6 @@ test.describe("addresses that are not pages", () => {
   for (const [from, to] of [
     ["/blog", "/blog/strona/1"],
     ["/blog?page=2", "/blog/strona/2"],
-    ["/blog/strona/99", "/blog/strona/3"],
     ["/oferta", "/oferta/geodezja/mapa-do-celow-projektowych"],
     ["/oferta/gis", "/oferta/gis/opracowania-rastrowe"],
     ["/oferta/analiza-danych", "/oferta/analiza-danych/przetwarzanie-danych"],
@@ -105,6 +104,16 @@ test.describe("addresses that are not pages", () => {
       await expect(page.locator("h1")).toHaveCount(1);
     });
   }
+
+  test("a page past the last one of the blog leads to the last one", async ({
+    page,
+  }) => {
+    const pages = (await sitemapPaths(page)).filter((path) =>
+      path.startsWith("/blog/strona/"),
+    );
+    await page.goto("/blog/strona/99");
+    await expect(page).toHaveURL(`/blog/strona/${pages.length}`);
+  });
 
   for (const path of [
     "/blog/strona/abc",

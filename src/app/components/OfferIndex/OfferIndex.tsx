@@ -1,8 +1,9 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { useState, ViewTransition } from "react";
-import { TopLink } from "@/components/TopLink/TopLink";
+import Link from "next/link";
 import { serviceTransition } from "@/constants/transitions";
+import { opensAtTop } from "@/contexts/CurrentPathContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 import styles from "./OfferIndex.module.scss";
@@ -62,8 +63,9 @@ export function OfferIndex({ rows }: { rows: OfferRow[] }) {
       <ul className={styles.list}>
         {rows.map((row, index) => (
           <li key={row.title} className={styles.item}>
-            <TopLink
+            <Link
               href={row.href}
+              {...opensAtTop(row.href)}
               className={`${styles.row} ${index === active ? styles.active : ""}`}
               onPointerEnter={(event) =>
                 event.pointerType === "mouse" && show(index)
@@ -75,13 +77,14 @@ export function OfferIndex({ rows }: { rows: OfferRow[] }) {
                 <Image
                   src={row.image}
                   alt=""
-                  sizes="6em"
+                  width={96}
+                  height={64}
                   className={styles.row__image}
                 />
               </SharedPicture>
               <strong className={styles.row__title}>{row.title}</strong>
               <span className={styles.row__text}>{row.text}</span>
-            </TopLink>
+            </Link>
           </li>
         ))}
       </ul>

@@ -1,4 +1,4 @@
-import { multiply, orbit, perspective } from "./camera";
+import { terrainCamera } from "./camera";
 import {
   houseGeometry,
   meshGeometry,
@@ -21,9 +21,10 @@ type Program = {
 type Mesh = { array: WebGLVertexArrayObject; count: number };
 type Uniforms = Record<string, number | number[]>;
 
-const FIELD_OF_VIEW = 0.6;
 const CONTOUR_LEVELS = 46;
 const MAX_TURN = 0.9;
+/** How long a lost context may take to come back. */
+const RESTORE_MS = 2000;
 /** The flow of water can be shown and picked in this stage. */
 const FLOW_STAGE = 2;
 
@@ -70,6 +71,8 @@ export class TerrainView {
     private readonly world: World,
     /** No movement: every change shows its result at once. */
     private still: boolean,
+    /** The browser took the drawing context away and has not given it back. */
+    onGone: () => void,
   ) {
     const gl = canvas.getContext("webgl2", {
       antialias: true,
@@ -95,11 +98,14 @@ export class TerrainView {
     );
     sight.observe(canvas);
 
+    let gone = 0;
     const onLost = (event: Event) => {
       event.preventDefault();
       this.lost = true;
+      gone = window.setTimeout(onGone, RESTORE_MS);
     };
     const onRestored = () => {
+      clearTimeout(gone);
       this.lost = false;
       this.build();
       this.wake();
@@ -112,6 +118,7 @@ export class TerrainView {
       () => canvas.removeEventListener("webglcontextlost", onLost),
       () => canvas.removeEventListener("webglcontextrestored", onRestored),
       () => cancelAnimationFrame(this.frame),
+      () => clearTimeout(gone),
     );
     this.measure();
   }
@@ -375,29 +382,17 @@ export class TerrainView {
     }
   }
 
-  private placeCamera(stage: number, map: number) {
-    const aspect = this.width / this.height;
-    const early = smoothstep(0, 2, stage);
-    const pitch = mix(mix(0.5, 0.68, early), 1.5533, map);
-    const yaw = mix(mix(-0.62, -0.38, early) + this.turn.now, 0, map);
-    const halfWidth = mix(1.42, 1.08, map);
-    const halfHeight = mix(1.1, 1.08, map);
-    const tan = Math.tan(FIELD_OF_VIEW / 2);
-    const distance =
-      Math.max(halfWidth / (tan * aspect), halfHeight / tan) +
-      mix(0.35, 0, map);
-    this.matrix = multiply(
-      perspective(FIELD_OF_VIEW, aspect, 0.2, 40),
-      orbit(yaw, pitch, distance, mix(0.08, 0, map)),
-    );
-  }
-
   private draw() {
     const { gl, stage, layers, programs, meshes } = this;
     const top = this.world.max;
     const map = smoothstep(2.1, 2.92, stage);
     const flatten = mix(1, 0.12, map);
-    this.placeCamera(stage, map);
+    this.matrix = terrainCamera(
+      stage,
+      map,
+      this.turn.now,
+      this.width / this.height,
+    );
 
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(0, 0, 0, 0);

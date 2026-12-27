@@ -21,6 +21,7 @@ const cspHeader = `
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   poweredByHeader: false,
+  images: { qualities: [60, 75] },
 
   async redirects() {
     return [

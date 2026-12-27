@@ -65,7 +65,7 @@ export function TechnologyGrid() {
             >
               <li className={styles.tile}>
                 <span className={styles.tile__logo}>
-                  <Image src={logo} alt="" sizes="64px" />
+                  <Image src={logo} alt="" width={64} height={64} />
                 </span>
                 <span className={styles.tile__group}>{title}</span>
                 <h3 className={styles.tile__name}>

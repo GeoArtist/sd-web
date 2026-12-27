@@ -120,6 +120,52 @@ test.describe("menu of the top bar (wide screen)", () => {
     }
   });
 
+  test("Escape closes the list of the offer until it is pointed at again", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const item = page
+      .getByRole("banner")
+      .getByRole("navigation", { name: "Menu główne" })
+      .getByRole("link", { name: "Oferta", exact: true });
+    await page.keyboard.press("Escape");
+    await item.hover();
+    await expect.poll(() => offerListIsOpen(page)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => offerListIsOpen(page)).toBe(false);
+    await page.mouse.move(5, 500);
+    await item.hover();
+    await expect.poll(() => offerListIsOpen(page)).toBe(true);
+  });
+
+  test("with full motion a page opens at its top and without errors", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    await page.evaluate(() =>
+      window.scrollTo({ top: 900, behavior: "instant" }),
+    );
+    const menu = page
+      .getByRole("banner")
+      .getByRole("navigation", { name: "Menu główne" });
+    for (const [name, path] of [
+      ["O nas", "/o-nas"],
+      ["Blog", "/blog/strona/1"],
+    ]) {
+      await menu.getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.locator("h1")).toHaveText(name);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    }
+    // a card of the list grows into the cover of its post
+    const card = page.locator("main h2 a").first();
+    const title = (await card.textContent())!;
+    await card.click();
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.getByRole("banner")).toHaveCount(1);
+  });
+
   test("the list of the offer can be reached with the keyboard", async ({
     page,
     browserName,

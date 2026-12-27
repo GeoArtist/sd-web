@@ -31,7 +31,9 @@ export function CompanyInfo() {
         <div>
           <dt>NIP:</dt>
           <dd>{company.nip}</dd>
-          <dt className={styles.company__second}>REGON:</dt>
+        </div>
+        <div>
+          <dt>REGON:</dt>
           <dd>{company.regon}</dd>
         </div>
       </dl>
