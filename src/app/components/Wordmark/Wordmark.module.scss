@@ -33,7 +33,7 @@
 
 .sm {
     gap: 0.32em;
-    font-size: 1.55em;
+    font-size: min(1.55em, 7vw);
     letter-spacing: 0.02em;
 
     & .wordmark__icon {

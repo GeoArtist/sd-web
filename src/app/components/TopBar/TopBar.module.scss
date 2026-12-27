@@ -81,11 +81,13 @@
     margin-inline: -0.75em;
     padding-inline: 0.75em;
     border-radius: 0.6em;
-    transition: scale 0.3s ease;
 
-    &:hover,
-    &:focus-visible {
-        scale: 1.04;
+    @include ui.motion-ok {
+        transition: scale 0.3s ease;
+
+        &:is(:hover, :focus-visible) {
+            scale: 1.04;
+        }
     }
 
     @include ui.focus-ring(1px);

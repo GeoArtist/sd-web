@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ariaCurrent,
   COOKIE_BANNER_ID,
@@ -35,11 +35,19 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
   const currentPath = useCurrentPath();
   // Escape closes the dropdown, which CSS opens; it opens again once it has been left
   const [dismissed, setDismissed] = useState(false);
+  const group = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     if (offer !== "dropdown") return;
-    const dismiss = (event: KeyboardEvent) =>
-      event.key === "Escape" && setDismissed(true);
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      // the focus must not stay on a link that is no longer seen
+      const list = group.current?.querySelector("ul");
+      if (list?.contains(document.activeElement)) {
+        group.current?.querySelector("a")?.focus();
+      }
+      setDismissed(true);
+    };
     document.addEventListener("keydown", dismiss);
     return () => document.removeEventListener("keydown", dismiss);
   }, [offer]);
@@ -60,11 +68,13 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
             key={link.href}
             className={variant ? groupClass[variant] : ""}
             data-dismissed={(variant === "dropdown" && dismissed) || undefined}
-            {...(variant === "dropdown" ? reopen : {})}
+            {...(variant === "dropdown" ? { ref: group, ...reopen } : {})}
           >
             <Link
               href={link.href}
               {...opensAtTop(link.href)}
+              // the links of the closed panel are not loaded in advance
+              prefetch={offer === "list" ? false : undefined}
               className={isCurrent(link, currentPath) ? styles.active : ""}
               aria-current={ariaCurrent(link, currentPath)}
               onClick={onNavigate}
@@ -72,7 +82,11 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
               {link.label}
             </Link>
             {variant && (
-              <OfferDropdown variant={variant} onNavigate={onNavigate} />
+              <OfferDropdown
+                variant={variant}
+                onNavigate={onNavigate}
+                inert={variant === "dropdown" && dismissed}
+              />
             )}
           </li>
         );

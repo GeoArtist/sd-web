@@ -138,6 +138,37 @@ test.describe("menu of the top bar (wide screen)", () => {
     await expect.poll(() => offerListIsOpen(page)).toBe(true);
   });
 
+  test("Escape gives the focus back from the list, and Tab goes past it", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName === "webkit",
+      "Safari tabs to links only with a system setting",
+    );
+    await openPage(page, "/kontakt");
+    const menu = page
+      .getByRole("banner")
+      .getByRole("navigation", { name: "Menu główne" });
+    const offer = menu.getByRole("link", { name: "Oferta", exact: true });
+    await offer.focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(
+      menu.getByRole("link", { name: "GIS", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(offer).toBeFocused();
+    await expect.poll(() => offerListIsOpen(page)).toBe(false);
+    await page.keyboard.press("Tab");
+    await expect(
+      menu.getByRole("link", { name: "O nas", exact: true }),
+    ).toBeFocused();
+    // coming back opens it again
+    await page.keyboard.press("Shift+Tab");
+    await expect.poll(() => offerListIsOpen(page)).toBe(true);
+  });
+
   test("with full motion a page opens at its top and without errors", async ({
     page,
   }) => {
@@ -314,6 +345,15 @@ test.describe("menu of the top bar (narrow screen)", () => {
       expect(right, `${width}px wide, text ${size}px`).toBeLessThanOrEqual(
         width,
       );
+      // nor does anything else widen the page
+      const overflow = await page.evaluate(() =>
+        Math.max(
+          ...[...document.querySelectorAll("footer a, footer button")].map(
+            (element) => element.getBoundingClientRect().right,
+          ),
+        ),
+      );
+      expect(overflow, `footer at ${width}px`).toBeLessThanOrEqual(width);
       // the name in the hero is not cut off either
       const name = (await page.locator("h1").boundingBox())!;
       expect(name.x + name.width, `h1 at ${width}px`).toBeLessThanOrEqual(

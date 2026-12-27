@@ -84,7 +84,8 @@ export function notFoundMetadata(title: string): Metadata {
     alternates: null,
     openGraph: null,
     twitter: null,
-    robots: { index: false },
+    // Next.js adds its own `noindex`
+    robots: null,
   };
 }
 

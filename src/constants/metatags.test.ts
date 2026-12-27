@@ -8,7 +8,7 @@ test("a 404 page takes nothing over from the home page", () => {
     alternates: null,
     openGraph: null,
     twitter: null,
-    robots: { index: false },
+    robots: null,
   });
 });
 

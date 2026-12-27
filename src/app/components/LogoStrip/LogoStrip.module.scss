@@ -25,6 +25,11 @@
         transparent
     );
 
+    // the first logos are focused at the very edge
+    &:has(:focus-visible) {
+        mask-image: none;
+    }
+
     &:active {
         cursor: grabbing;
     }

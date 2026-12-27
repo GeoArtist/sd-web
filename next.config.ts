@@ -21,7 +21,12 @@ const cspHeader = `
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   poweredByHeader: false,
-  images: { qualities: [60, 75] },
+  images: {
+    qualities: [60, 75],
+    // AVIF first: WebP keeps the transparency of the drawings of the hero without loss,
+    // which makes them several times heavier
+    formats: ["image/avif", "image/webp"],
+  },
 
   async redirects() {
     return [

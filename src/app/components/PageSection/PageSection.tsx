@@ -6,8 +6,8 @@ type PageSectionProps = {
   pattern?: "dots" | "grid" | "lines" | "diamonds" | "crosses";
   /** raised = one step lighter than the page, to set a section apart. */
   tone?: "base" | "raised";
-  /** post and compact = narrower than the page column; text = narrower still, for long reading. */
-  width?: "wide" | "post" | "compact" | "text";
+  /** compact = narrower than the page column; text = narrower still, for long reading. */
+  width?: "wide" | "compact" | "text";
   className?: string;
 };
 

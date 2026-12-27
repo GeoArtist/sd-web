@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { OFFER_CONTENT_ID } from "@/constants/offerNav";
 import { opensAt, useCurrentPath } from "@/contexts/CurrentPathContext";
-import { OfferCategory } from "@/types/offerCategory";
+import type { OfferMenuCategory } from "@/types/offerCategory";
 
 import styles from "./SubCategoryMenu.module.scss";
 
@@ -13,7 +13,7 @@ export function SubCategoryMenu({
   onToggle,
   onChoose,
 }: {
-  category: OfferCategory;
+  category: OfferMenuCategory;
   open: boolean;
   onToggle: () => void;
   /** Called when a service is chosen. */

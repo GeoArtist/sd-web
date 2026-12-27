@@ -26,6 +26,11 @@ describe("withoutPicture", () => {
     expect(withoutPicture(text, picture)).toMatch(/^Wstęp\n\n---\s+### Dalej$/);
   });
 
+  test("also in a file saved with Windows line ends", () => {
+    const text = `Wstęp\r\n\r\n---\r\n\r\n${picture}\r\n\r\n---\r\n\r\nDalej`;
+    expect(withoutPicture(text, picture).match(/---/g)).toHaveLength(1);
+  });
+
   test("a single rule stays where it is", () => {
     const after = withoutPicture(
       `Wstęp\n\n${picture}\n\n---\n\nTekst`,

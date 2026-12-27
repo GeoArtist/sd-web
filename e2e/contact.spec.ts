@@ -145,6 +145,39 @@ test.describe("contact form", () => {
     await expect(send(page)).toBeEnabled();
   });
 
+  test("the answer reaches a visitor who has moved on, and only once", async ({
+    page,
+    problems,
+  }) => {
+    problems.ignore(/Contact form|Failed to|Load failed|NetworkError|network/i);
+    await openForm(page);
+    await fillForm(page);
+    let fail = () => {};
+    const held = new Promise<void>((resolve) => (fail = resolve));
+    await page.route("**/kontakt", async (route) => {
+      if (route.request().method() !== "POST") return route.fallback();
+      await held;
+      await route.abort();
+    });
+    await send(page).click();
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Polityka cookies" })
+      .click();
+    await expect(page).toHaveURL("/regulaminy/polityka-cookies");
+    fail();
+    const answer = page.getByText(/Nie udało się wysłać/);
+    await expect(answer).toBeVisible();
+    await page.getByRole("button", { name: "Zamknij powiadomienie" }).click();
+    await expect(answer).toHaveCount(0);
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Kontakt" })
+      .click();
+    await expect(page.getByLabel("Imię:")).toBeVisible();
+    await expect(answer).toHaveCount(0);
+  });
+
   test("the hidden field is out of sight and out of the tab order", async ({
     page,
   }) => {

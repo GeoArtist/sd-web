@@ -14,17 +14,20 @@ type OfferDropdownProps = {
   variant?: "dropdown" | "list";
   /** Called when a category is chosen, also the one already open (the mobile menu closes). */
   onNavigate?: () => void;
+  /** Closed by the visitor: its links are out of reach. */
+  inert?: boolean;
 };
 
 /** The categories of the offer, under the "Oferta" link of the main menu. */
 export function OfferDropdown({
   variant = "dropdown",
   onNavigate,
+  inert,
 }: OfferDropdownProps) {
   const currentPath = useCurrentPath();
 
   return (
-    <ul className={styles[variant]}>
+    <ul className={styles[variant]} inert={inert}>
       {offerCategoryNav.map(({ slug, name }) => {
         const href = categoryHref(slug);
         const inCategory = currentPath.startsWith(`${categoryPath(slug)}/`);
@@ -33,6 +36,7 @@ export function OfferDropdown({
             <Link
               href={href}
               {...opensAtTop(href)}
+              prefetch={variant === "list" ? false : undefined}
               className={inCategory ? styles.active : ""}
               onClick={onNavigate}
               aria-current={

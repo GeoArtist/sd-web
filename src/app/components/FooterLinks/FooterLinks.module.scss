@@ -28,6 +28,8 @@
 
 .footer__card {
     display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.6rem;
 }
@@ -38,11 +40,17 @@
     display: inline-flex;
     margin-inline: -0.75em;
     padding: 0.4em 0.75em;
-    transition: scale 0.2s ease;
 
     &:is(:hover, :focus-visible) {
         @include ui.flow-clock(3s);
-        scale: 1.06;
+    }
+
+    @include ui.motion-ok {
+        transition: scale 0.2s ease;
+
+        &:is(:hover, :focus-visible) {
+            scale: 1.06;
+        }
     }
 }
 
@@ -106,14 +114,20 @@
         display: grid;
         opacity: 0.75;
         scale: 0.8;
-        transition:
-            opacity 0.2s ease,
-            scale 0.2s ease;
+        transition: opacity 0.2s ease;
 
-        &:hover,
-        &:focus-visible {
+        &:is(:hover, :focus-visible) {
             opacity: 1;
-            scale: 0.95;
+        }
+
+        @include ui.motion-ok {
+            transition:
+                opacity 0.2s ease,
+                scale 0.2s ease;
+
+            &:is(:hover, :focus-visible) {
+                scale: 0.95;
+            }
         }
     }
 }

@@ -11,3 +11,4 @@ export const serviceTransition = (path: string) => `service-${path}`;
 // styles/transitions.scss). Set as inline styles: CSS modules would rename them.
 export const TOP_BAR_TRANSITION = "top-bar";
 export const PAGE_HEADER_TRANSITION = "page-header";
+export const COOKIE_BANNER_TRANSITION = "cookie-banner";

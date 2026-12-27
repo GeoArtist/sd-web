@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Technology } from "@/constants/technologies";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 
 import styles from "./LogoStrip.module.scss";
@@ -15,6 +14,9 @@ const EASE = 3.2;
 const MAX_THROW = 2600;
 /** The logos load when the strip is this close to the window. */
 const NEAR = "1200px";
+
+/** `logo` is the address of the picture. */
+type StripItem = { name: string; href: string; logo: string };
 
 type Motion = {
   offset: number;
@@ -36,7 +38,7 @@ export function LogoStrip({
   items,
   children,
 }: {
-  items: Technology[];
+  items: StripItem[];
   /** Shown under the strip, in one row with the button that stops it. */
   children?: React.ReactNode;
 }) {
@@ -195,7 +197,11 @@ export function LogoStrip({
     const tile = event.target.closest("li");
     const box = event.currentTarget.getBoundingClientRect();
     if (tile) {
-      motion.current.offset = tile.offsetLeft - box.width / 2 + box.height / 2;
+      // to the middle; the first ones only to the left edge, or the loop would show
+      // their copies there and the focused links would be a whole lap away
+      const middle = tile.offsetLeft - box.width / 2 + box.height / 2;
+      motion.current.offset = Math.max(0, middle);
+      motion.current.velocity = 0;
     }
   }
 

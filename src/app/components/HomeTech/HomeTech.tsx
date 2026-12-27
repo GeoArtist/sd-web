@@ -4,6 +4,13 @@ import { LogoStrip } from "@/components/LogoStrip/LogoStrip";
 
 import styles from "./HomeTech.module.scss";
 
+// without the blurred previews: the strip shows none, and they would double its data
+const logos = technologiesMixed.map(({ name, href, logo }) => ({
+  name,
+  href,
+  logo: logo.src,
+}));
+
 export function HomeTech() {
   return (
     <section className={styles.tech} aria-labelledby="home-tech">
@@ -16,7 +23,7 @@ export function HomeTech() {
             Aplikacje webowe, bazy danych, analiza danych i narzędzia AI.
           </p>
         </div>
-        <LogoStrip items={technologiesMixed}>
+        <LogoStrip items={logos}>
           <ButtonLink href="/technologie" size="lg">
             Wszystkie technologie
           </ButtonLink>

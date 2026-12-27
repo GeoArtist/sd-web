@@ -39,7 +39,7 @@ body {
 // The consent banner stands over the end of the window: the page ends above it, and
 // what gets the focus is scrolled clear of it.
 html:has(#cookie-banner) {
-    --_banner: 9em;
+    --_banner: 10.5em;
     scroll-padding-block-end: var(--_banner);
 
     @media (width >= 36em) {

@@ -24,9 +24,9 @@ export async function isSamePicture(a: string, b: string): Promise<boolean> {
   return difference / first.length < SAME_PICTURE;
 }
 
-const RULE = "(?:-{3,}|_{3,}|\\*{3,})[ \\t]*";
+const RULE = /(?:-{3,}|_{3,}|\*{3,})[ \t]*/.source;
 const RULE_AT_END = new RegExp(`(?:^|\\n)${RULE}\\s*$`);
-const RULE_AT_START = new RegExp(`^\\s*?\\n\\s*${RULE}(?=\\n|$)`);
+const RULE_AT_START = new RegExp(`^\\s*?\\n\\s*${RULE}(?=\\r?\\n|$)`);
 
 /** The text without its lead picture; of two rules around the picture one stays. */
 export function withoutPicture(content: string, markdown: string): string {

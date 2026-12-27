@@ -9,6 +9,13 @@ export type OfferSubCategory = MarkdownPaths & {
   imgAlt?: string;
 };
 
+/** What the menu of the offer needs of a category. */
+export type OfferMenuCategory = {
+  name: string;
+  path: string;
+  subcategories: { path: string; navName: string }[];
+};
+
 export type OfferCategory = {
   name: string;
   path: string;

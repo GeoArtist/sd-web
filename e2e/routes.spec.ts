@@ -68,9 +68,9 @@ test.describe("addresses that are not pages", () => {
     // nothing of the home page is left in the head
     await expect(page).toHaveTitle("Strony nie znaleziono | Soft-Data");
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    for (const robots of await page.locator('meta[name="robots"]').all()) {
-      await expect(robots).toHaveAttribute("content", /noindex/);
-    }
+    const robots = page.locator('meta[name="robots"]');
+    await expect(robots).toHaveCount(1);
+    await expect(robots).toHaveAttribute("content", "noindex");
     await page.getByRole("link", { name: "Powrót do strony głównej" }).click();
     await expect(page).toHaveURL("/");
   });

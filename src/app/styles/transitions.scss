@@ -34,18 +34,22 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 // --- Parts that stay ---------------------------------------------------------
 
-::view-transition-group(top-bar) {
+::view-transition-group(top-bar),
+::view-transition-group(cookie-banner) {
     z-index: 5;
 }
 
 ::view-transition-group(top-bar),
 ::view-transition-group(page-header),
+::view-transition-group(cookie-banner),
 ::view-transition-new(top-bar),
+::view-transition-new(cookie-banner),
 ::view-transition-new(page-header):not(:only-child) {
     animation: none;
 }
 
 ::view-transition-old(top-bar),
+::view-transition-old(cookie-banner),
 ::view-transition-old(page-header):not(:only-child) {
     display: none;
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { OfferCategories } from "@/constants/offerCategories";
+import type { OfferMenuCategory } from "@/types/offerCategory";
 import { SubCategoryMenu } from "@/components/SubCategoryMenu/SubCategoryMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
@@ -12,9 +12,14 @@ const LIST_ID = "offer-menu";
  * Side menu of the offer pages: every category with its services, one open at a time.
  * On a narrow screen it folds into one button that names the open service.
  */
-export function OfferMenu() {
+export function OfferMenu({
+  categories,
+}: {
+  /** Names and addresses only: the pictures of the services stay on the server. */
+  categories: OfferMenuCategory[];
+}) {
   const currentPath = useCurrentPath();
-  const current = OfferCategories.find((category) =>
+  const current = categories.find((category) =>
     currentPath.startsWith(`${category.path}/`),
   );
   const service = current?.subcategories.find(
@@ -61,7 +66,7 @@ export function OfferMenu() {
         id={LIST_ID}
         className={`${styles.menu__list} ${unfolded ? styles.unfolded : ""}`}
       >
-        {OfferCategories.map((category) => {
+        {categories.map((category) => {
           const open = category.path === openCategory;
           return (
             <SubCategoryMenu

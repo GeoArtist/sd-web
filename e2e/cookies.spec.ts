@@ -123,6 +123,23 @@ test.describe("consent to cookies", () => {
     }
   });
 
+  test("both answers can be given with text twice as large", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await openPage(page, "/kontakt");
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "32px";
+    });
+    for (const name of ["Odrzuć", "Zaakceptuj"]) {
+      const box = (await banner(page)
+        .getByRole("button", { name })
+        .boundingBox())!;
+      expect(box.x, name).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, name).toBeLessThanOrEqual(320);
+    }
+  });
+
   test("the open menu covers the banner", async ({ page }) => {
     test.skip(!isNarrow(page), "the wide layout has no menu panel");
     await openPage(page, "/");

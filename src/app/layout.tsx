@@ -4,6 +4,7 @@ import "./styles/reset.scss";
 import "./styles/transitions.scss";
 import { archivo, roboto } from "./fonts/fonts";
 import { Layout } from "@/components/Layout/Layout";
+import { Toasts } from "@/components/Toasts/Toasts";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { pageMetadata } from "@/constants/metatags";
 import { BASE_URL } from "@/constants/site";
@@ -21,6 +22,9 @@ export default function RootLayout(props: LayoutProps<"/">) {
       <body>
         <JsonLd data={organizationJsonLd()} />
         <Layout>{props.children}</Layout>
+        {/* not on the contact page alone: the answer to a message may come after the
+            visitor has moved on */}
+        <Toasts />
       </body>
     </html>
   );

@@ -337,6 +337,58 @@ test.describe("home page: strip of technologies", () => {
     await expect.poll(frames).toBeGreaterThan(0);
   });
 
+  test("a focused logo is in the window, also the first ones", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openPage(page, "/");
+    const logos = page
+      .getByRole("region", { name: /^Technologie/ })
+      .locator("li:not([aria-hidden]) a");
+    const width = page.viewportSize()!.width;
+    const count = await logos.count();
+    // the keyboard is in use, so the focus is a visible one
+    await page.keyboard.press("Shift");
+    for (const index of [0, 1, 2, 6, count - 1]) {
+      await logos.nth(index).focus();
+      await expect
+        .poll(async () => {
+          const { x, width: size } = (await logos.nth(index).boundingBox())!;
+          return x >= 0 && x + size <= width;
+        }, `logo ${index}`)
+        .toBe(true);
+    }
+  });
+
+  test("the pictures take over when the browser takes WebGL away", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const path = page.getByRole("region", { name: /^Od pomiaru/ });
+    await path.getByRole("button", { name: "Analiza" }).click();
+    const model = path.locator("canvas").first();
+    test.skip((await model.count()) === 0, "this browser has no WebGL here");
+    await expect(path.locator("output")).toHaveText(/^Woda/);
+    const lose = (back: boolean) =>
+      model.evaluate((canvas: HTMLCanvasElement, restore) => {
+        const lost = canvas
+          .getContext("webgl2")!
+          .getExtension("WEBGL_lose_context")!;
+        lost.loseContext();
+        if (restore) setTimeout(() => lost.restoreContext(), 300);
+      }, back);
+
+    // given back in time: the model stays
+    await lose(true);
+    await page.waitForTimeout(2500);
+    await expect(model).toBeVisible();
+    // gone for good
+    await lose(false);
+    await expect(
+      path.locator('img[src="/images/home/terrain-analiza.webp"]'),
+    ).toBeVisible();
+  });
+
   test("a press that ends outside the strip does not hold on to it", async ({
     page,
     isMobile,
