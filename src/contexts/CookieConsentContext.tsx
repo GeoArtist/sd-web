@@ -3,6 +3,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useState,
   useSyncExternalStore,
   ReactNode,
 } from "react";
@@ -21,6 +22,8 @@ interface CookieConsentContextType {
   setConsent: (value: boolean) => void;
   /** Forgets the decision, so the banner asks again (withdrawal of a consent). */
   resetConsent: () => void;
+  /** The banner is there because the visitor asked for it, not on a first visit. */
+  askedAgain: boolean;
 }
 
 const CookieConsentContext = createContext<
@@ -114,6 +117,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     getServerConsentSnapshot,
   );
 
+  const [askedAgain, setAskedAgain] = useState(false);
+
   // Analytics load only with a consent: given now, or stored on an earlier visit.
   // Without one (withdrawn here or in another tab) a script that has run cannot
   // be unloaded: its cookies go and the page starts anew without it.
@@ -128,18 +133,22 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   const setConsent = (value: boolean) => {
     storeConsent(String(value));
+    setAskedAgain(false);
     notifyConsentListeners();
   };
 
   const resetConsent = () => {
     storeConsent(null);
+    setAskedAgain(true);
     removeAnalyticsCookies();
     // the effect above reloads the page when the analytics script has run
     notifyConsentListeners();
   };
 
   return (
-    <CookieConsentContext value={{ consent, setConsent, resetConsent }}>
+    <CookieConsentContext
+      value={{ consent, setConsent, resetConsent, askedAgain }}
+    >
       {children}
     </CookieConsentContext>
   );

@@ -47,6 +47,19 @@ describe("blog frontmatter", () => {
     });
   });
 
+  test("a title for search engines is neither empty nor too long", () => {
+    const fits = (length: number) =>
+      frontmatterSchema.safeParse({ ...valid, seoTitle: "x".repeat(length) })
+        .success;
+    const longest = MAX_PAGE_TITLE - POST_TITLE_SUFFIX.length;
+    expect([0, 1, longest, longest + 1].map(fits)).toEqual([
+      false,
+      true,
+      true,
+      false,
+    ]);
+  });
+
   test("requires a title", () => {
     expect(frontmatterSchema.safeParse({ ...valid, title: "" }).success).toBe(
       false,

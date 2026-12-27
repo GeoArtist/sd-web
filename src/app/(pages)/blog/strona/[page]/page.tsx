@@ -23,7 +23,7 @@ export async function generateMetadata(
 
   return GenerateMetatags(
     page === "1" ? "Blog | Soft-Data" : `Blog – strona ${page} | Soft-Data`,
-    BLOG_DESCRIPTION,
+    page === "1" ? BLOG_DESCRIPTION : `${BLOG_DESCRIPTION} Strona ${page}.`,
     blogPageHref(Number(page)),
   );
 }

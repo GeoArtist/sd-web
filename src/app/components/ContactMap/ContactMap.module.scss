@@ -29,7 +29,8 @@
     // the text keeps clear of the close button, and the button of the ring
     // (the selectors outweigh the rules of leaflet.css)
     & :global(.leaflet-popup) :global(.leaflet-popup-content) {
-        margin: 1.35em 2.75em 1.25em;
+        // narrower on a phone with enlarged text, or the popup would leave the screen
+        margin: 1.35em min(2.75em, 9vw) 1.25em;
     }
 
     & :global(.leaflet-popup) :global(a.leaflet-popup-close-button) {

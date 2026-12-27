@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import styles from "./CookieBanner.module.scss";
 import { Button } from "@/components/Button/Button";
-import { COOKIE_BANNER_ID } from "@/constants/mainMenu";
+import { COOKIE_BANNER_ID, COOKIE_SETTINGS_ID } from "@/constants/mainMenu";
 import { COOKIE_BANNER_TRANSITION } from "@/constants/transitions";
 import { useCookieConsent } from "@/contexts/CookieConsentContext";
 
@@ -28,15 +29,35 @@ function measure(banner: HTMLDivElement) {
   };
 }
 
-/** Asks for the consent to analytics cookies; hidden once the visitor has decided. */
-export function CookieBanner() {
-  const { consent, setConsent } = useCookieConsent();
+function Banner() {
+  const { setConsent, askedAgain } = useCookieConsent();
+  const banner = useRef<HTMLDivElement>(null);
 
-  if (consent !== null) return null;
+  useLayoutEffect(() => measure(banner.current!), []);
+
+  // Brought back by the button of the footer: the page moves to its end, where the banner
+  // stands in its strip and not over the footer, and the focus moves to the banner.
+  useEffect(() => {
+    if (!askedAgain) return;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    banner.current?.focus({ preventScroll: true });
+  }, [askedAgain]);
+
+  function answer(value: boolean) {
+    // the banner goes: the focus returns to the button that brought it back
+    if (askedAgain) {
+      document
+        .getElementById(COOKIE_SETTINGS_ID)
+        ?.focus({ preventScroll: true });
+    }
+    setConsent(value);
+  }
+
   return (
     <div
-      ref={measure}
+      ref={banner}
       id={COOKIE_BANNER_ID}
+      tabIndex={-1}
       className={styles.cookieBanner}
       style={{ viewTransitionName: COOKIE_BANNER_TRANSITION }}
       role="region"
@@ -50,17 +71,19 @@ export function CookieBanner() {
         i <Link href="/regulaminy/polityka-cookies">polityce cookies</Link>.
       </p>
       <div className={styles.cookieBanner__buttons}>
-        <Button tone="danger" onClick={() => setConsent(false)}>
+        <Button tone="danger" onClick={() => answer(false)}>
           Odrzuć
         </Button>
-        <Button
-          variant="primary"
-          tone="success"
-          onClick={() => setConsent(true)}
-        >
+        <Button variant="primary" tone="success" onClick={() => answer(true)}>
           Zaakceptuj
         </Button>
       </div>
     </div>
   );
+}
+
+/** Asks for the consent to analytics cookies; hidden once the visitor has decided. */
+export function CookieBanner() {
+  const { consent } = useCookieConsent();
+  return consent === null ? <Banner /> : null;
 }

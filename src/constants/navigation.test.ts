@@ -80,12 +80,15 @@ describe("pages of the blog list", () => {
         `---\ntitle: x\ndraft: ${draft}\n---\ndraft: true\n`,
       ),
     );
-    vi.stubEnv("NODE_ENV", "production");
-    expect(countBlogPages(folder)).toBe(1);
-    vi.stubEnv("NODE_ENV", "development");
-    expect(countBlogPages(folder)).toBe(2);
-    vi.unstubAllEnvs();
-    fs.rmSync(folder, { recursive: true });
+    try {
+      vi.stubEnv("NODE_ENV", "production");
+      expect(countBlogPages(folder)).toBe(1);
+      vi.stubEnv("NODE_ENV", "development");
+      expect(countBlogPages(folder)).toBe(2);
+    } finally {
+      vi.unstubAllEnvs();
+      fs.rmSync(folder, { recursive: true });
+    }
   });
 });
 

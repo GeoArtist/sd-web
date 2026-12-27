@@ -41,12 +41,9 @@ body {
 // so at the end of the page the banner stands in its middle, however its text wraps.
 // What gets the focus is scrolled clear of it.
 html:has(#cookie-banner) {
-    --_strip: calc(var(--banner-height, 0px) + 2 * var(--banner-gap));
-    scroll-padding-block-end: var(--_strip);
-
-    & footer {
-        padding-block-end: var(--_strip);
-    }
+    // read by Footer.module.scss
+    --banner-strip: calc(var(--banner-height, 0px) + 2 * var(--banner-gap));
+    scroll-padding-block-end: var(--banner-strip);
 }
 
 li {

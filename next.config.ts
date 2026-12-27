@@ -9,7 +9,7 @@ const cspHeader = `
               default-src 'self';
               script-src 'self'${scriptEval} 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
               style-src 'self' 'unsafe-inline';
-              img-src 'self' blob: data: *.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com https://www.google.pl https://www.google.com https://www.gstatic.com https://stats.g.doubleclick.net;
+              img-src 'self' blob: data: https://*.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com https://www.google.pl https://www.google.com https://www.gstatic.com https://stats.g.doubleclick.net;
               font-src 'self';
               connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net;
               object-src 'none';
@@ -55,12 +55,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // A page past the last one existed when a page held fewer posts and may still be
-      // linked. Temporary: it comes back when there are enough posts.
-      {
-        source: `/blog/strona/:page((?!(?:${pages.join("|")})$)[1-9]\\d*)`,
-        destination: `/blog/strona/${lastPage}`,
-        permanent: false,
-      },
+      // linked. Temporary: it comes back when there are enough posts. Not in development,
+      // where a new post can add a page while the server runs.
+      ...(process.env.NODE_ENV === "development"
+        ? []
+        : [
+            {
+              source: `/blog/strona/:page((?!(?:${pages.join("|")})$)[1-9]\\d*)`,
+              destination: `/blog/strona/${lastPage}`,
+              permanent: false,
+            },
+          ]),
       // The list itself lives at /blog/strona/<n>; temporary, so /blog stays free for a future landing page
       { source: "/blog", destination: "/blog/strona/1", permanent: false },
     ];

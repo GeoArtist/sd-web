@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { COOKIE_SETTINGS_ID } from "@/constants/mainMenu";
 import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
 import { useCookieConsent } from "@/contexts/CookieConsentContext";
@@ -45,7 +46,7 @@ export function FooterLinks({ year }: { year: number }) {
           </Link>
         ))}
         {/* withdrawing a consent must be as easy as giving it: the banner asks again */}
-        <button type="button" onClick={resetConsent}>
+        <button id={COOKIE_SETTINGS_ID} type="button" onClick={resetConsent}>
           Ustawienia cookies
         </button>
       </section>

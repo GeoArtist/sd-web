@@ -12,6 +12,10 @@ export function isPublished(post: { draft: boolean }): boolean {
   return !post.draft || process.env.NODE_ENV !== "production";
 }
 
+/** How many pages of the list this many posts take. */
+export const pagesFor = (posts: number) =>
+  Math.max(1, Math.ceil(posts / POSTS_PER_PAGE));
+
 /** Number of pages of the blog list, from the files of the posts alone. */
 export function countBlogPages(folder: string): number {
   const published = fs
@@ -21,5 +25,5 @@ export function countBlogPages(folder: string): number {
       (name) => matter(fs.readFileSync(path.join(folder, name), "utf8")).data,
     )
     .filter(({ draft }) => isPublished({ draft: draft === true }));
-  return Math.max(1, Math.ceil(published.length / POSTS_PER_PAGE));
+  return pagesFor(published.length);
 }

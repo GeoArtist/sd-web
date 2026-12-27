@@ -219,10 +219,13 @@ test.describe("post", () => {
     const title = await page.title();
     expect(title.length).toBeLessThanOrEqual(65);
     expect(title).not.toContain(heading);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      "content",
-      new RegExp(`^${heading.replace(/[.?]/g, "\\$&")}`),
-    );
+    const full = `${heading} | Blog Soft-Data`;
+    for (const card of [
+      'meta[property="og:title"]',
+      'meta[name="twitter:title"]',
+    ]) {
+      await expect(page.locator(card)).toHaveAttribute("content", full);
+    }
   });
 
   test("links to other pages of the site work", async ({ page }) => {

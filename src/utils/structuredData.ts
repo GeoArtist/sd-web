@@ -86,7 +86,9 @@ export function blogPostingJsonLd(
   return {
     "@context": CONTEXT,
     "@type": "BlogPosting",
-    headline: post.title,
+    // search engines take at most 110 characters
+    headline:
+      post.title.length > 110 ? (post.seoTitle ?? post.title) : post.title,
     description: post.summary || undefined,
     image: picture ? absoluteUrl(picture.src) : undefined,
     datePublished: post.addDate.toISOString(),

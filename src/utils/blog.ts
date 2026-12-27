@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import sharp from "sharp";
 import { z } from "zod";
 import { getContentPath } from "@/utils/paths";
-import { isPublished, POST_FILE } from "@/utils/publishedPosts";
+import { isPublished, pagesFor, POST_FILE } from "@/utils/publishedPosts";
 import {
   BlogImageSizes,
   BlogPost,
@@ -219,7 +219,7 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
  */
 export async function getBlogPage(page: number) {
   const posts = await getAllPostsMeta();
-  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+  const totalPages = pagesFor(posts.length);
   if (!Number.isInteger(page) || page < 1 || page > totalPages) return null;
 
   const start = (page - 1) * POSTS_PER_PAGE;

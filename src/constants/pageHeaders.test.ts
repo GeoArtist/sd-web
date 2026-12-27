@@ -22,7 +22,12 @@ describe("pageHeaderFor", () => {
   });
 
   test("the home page and an unknown category have none", () => {
-    for (const path of ["/", "/oferta/nie-ma/x", "/oferta"]) {
+    for (const path of [
+      "/",
+      "/oferta/nie-ma/x",
+      "/oferta",
+      "/oferta/constructor/x",
+    ]) {
       expect(pageHeaderFor(path), path).toBeUndefined();
     }
   });

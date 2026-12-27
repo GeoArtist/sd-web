@@ -7,7 +7,10 @@ import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./PageHeader.module.scss";
 
-/** The segment under the root layout when the address does not exist. */
+/**
+ * The segment under the root layout when the address does not exist. An internal value of
+ * Next.js: the tests of 404 pages (e2e/routes.spec.ts) fail when it changes.
+ */
 const NOT_FOUND = "/_not-found";
 
 /**

@@ -77,8 +77,9 @@ const pages: Record<string, PageHeaderContent> = {
 export function pageHeaderFor(path: string): PageHeaderContent | undefined {
   const [, section, part] = path.split("/");
   if (section === "oferta") {
+    if (!Object.hasOwn(offerHeaders, part ?? "")) return undefined;
     const look = offerHeaders[part as CategorySlug];
-    return look && { title: "Oferta", isHeading: false, ...look };
+    return { title: "Oferta", isHeading: false, ...look };
   }
   if (section === "blog") {
     return {

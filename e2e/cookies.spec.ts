@@ -96,6 +96,59 @@ test.describe("consent to cookies", () => {
     await expect(analyticsScript(page)).toHaveCount(1);
   });
 
+  test("brought back from the footer it leaves the footer in sight and takes the focus", async ({
+    page,
+  }) => {
+    await openPage(page, "/o-nas");
+    await banner(page).getByRole("button", { name: "Odrzuć" }).click();
+    const settings = page.getByRole("button", { name: "Ustawienia cookies" });
+    await settings.focus();
+    await page.keyboard.press("Enter");
+    await expect(banner(page)).toBeFocused();
+    const covered = () =>
+      settings.evaluate((button) => {
+        const box = button.getBoundingClientRect();
+        const strip = document
+          .querySelector("#cookie-banner")!
+          .getBoundingClientRect();
+        return box.bottom > strip.top;
+      });
+    await expect.poll(covered).toBe(false);
+    // the answer gives the focus back
+    await banner(page).getByRole("button", { name: "Odrzuć" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(banner(page)).toBeHidden();
+    await expect(settings).toBeFocused();
+  });
+
+  test("on a first visit it does not take the focus", async ({ page }) => {
+    await openPage(page, "/o-nas");
+    await expect(banner(page)).toBeVisible();
+    await expect(page.locator("body")).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test("works for the visit where the browser blocks its storage", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        get() {
+          throw new DOMException("blocked", "SecurityError");
+        },
+      });
+    });
+    await openPage(page, "/o-nas");
+    await banner(page).getByRole("button", { name: "Odrzuć" }).click();
+    await expect(banner(page)).toBeHidden();
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Kontakt" })
+      .click();
+    await expect(page).toHaveURL("/kontakt");
+    await expect(banner(page)).toBeHidden();
+  });
+
   test("the banner links to both policies", async ({ page }) => {
     await page.goto("/");
     await banner(page)

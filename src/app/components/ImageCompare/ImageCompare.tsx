@@ -93,6 +93,7 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
       >
         <Image
           src={source.image}
+          quality={60}
           alt={source.alt}
           sizes={SIZES}
           placeholder="blur"
@@ -101,6 +102,7 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
         />
         <Image
           src={result.image}
+          quality={60}
           alt={result.alt}
           sizes={SIZES}
           placeholder="blur"

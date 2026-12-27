@@ -6,6 +6,8 @@ export const MENU_TOGGLE_ID = "menu-toggle";
 export const MOBILE_MENU_ID = "mobile-menu";
 /** The consent banner: covered by the open menu, like the page. */
 export const COOKIE_BANNER_ID = "cookie-banner";
+/** The button of the footer that brings the banner back. */
+export const COOKIE_SETTINGS_ID = "cookie-settings";
 
 type MainMenuLink = {
   label: string;

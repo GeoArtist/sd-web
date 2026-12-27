@@ -13,4 +13,4 @@ Przykłady technologii, z których korzystamy, znajdują się w zakładce [Techn
 
 > Wysoka jakość usług, atrakcyjne ceny i indywidualne podejście do każdego zadania – tą dewizą kierujemy się w codziennej pracy.
 
-Pełną ofertę naszych usług przedstawiamy w zakładce [Oferta](/oferta).
+Pełną ofertę naszych usług przedstawiamy w zakładce [Oferta](/oferta/geodezja/mapa-do-celow-projektowych).

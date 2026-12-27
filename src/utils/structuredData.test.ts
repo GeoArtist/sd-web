@@ -73,6 +73,11 @@ describe("blogPostingJsonLd", () => {
   });
 
   test("leaves out what the post does not have", () => {
+    const long = { ...post, title: "x".repeat(111), seoTitle: "Krótki" };
+    expect(blogPostingJsonLd(long).headline).toBe("Krótki");
+    expect(blogPostingJsonLd({ ...post, seoTitle: "y" }).headline).toBe(
+      post.title,
+    );
     const cover = { src: "/images/cover.jpg", alt: "", width: 1, height: 1 };
     expect(blogPostingJsonLd({ ...post, cover }).image).toBe(
       "https://example.test/images/cover.jpg",
