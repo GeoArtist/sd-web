@@ -28,7 +28,7 @@ W zależności od funkcji strony przetwarzane mogą być:
 Dane osobowe mogą być udostępniane następującym kategoriom odbiorców:
 1.	Vercel Inc. (USA) – hosting strony internetowej; otrzymuje dane techniczne (np. adres IP) każdego użytkownika oraz przetwarza treść wysyłanego formularza.
 2.	Google (Google Ireland Limited i Google LLC, USA) – Google Tag Manager i Google Analytics, czyli statystyki odwiedzin; wyłącznie za zgodą użytkownika.
-3.	Innym podmiotom współpracującym z administratorem w zakresie obsługi technicznej strony internetowej i poczty elektronicznej.
+3.	OVH – obsługa poczty elektronicznej; na jej serwery trafiają wiadomości z formularza kontaktowego i e-maile wysłane do administratora.
 4.	Podmiotom świadczącym usługi prawne, księgowe lub doradcze.
 5.	Fundacji OpenStreetMap – strona „Kontakt” pobiera z jej serwerów obrazy mapy, dlatego otrzymuje ona adres IP użytkownika.
 6.	Organom publicznym, jeśli obowiązek taki wynika z przepisów prawa.

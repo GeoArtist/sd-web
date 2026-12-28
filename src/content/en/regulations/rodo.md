@@ -30,7 +30,7 @@ Depending on the function of the website, the following may be processed:
 Personal data may be made available to the following categories of recipients:
 1.	Vercel Inc. (USA) – hosting of the website; it receives the technical data (e.g. IP address) of every user and processes the content of the form that is sent.
 2.	Google (Google Ireland Limited and Google LLC, USA) – Google Tag Manager and Google Analytics, i.e. statistics on visits; only with the user’s consent.
-3.	Other entities cooperating with the controller in the technical operation of the website and e-mail.
+3.	OVH – e-mail hosting; messages from the contact form and e-mails sent to the controller are stored on its servers.
 4.	Entities providing legal, accounting or advisory services.
 5.	The OpenStreetMap Foundation – the “Contact” page downloads map images from its servers, so it receives the user’s IP address.
 6.	Public authorities, if such an obligation results from the law.
