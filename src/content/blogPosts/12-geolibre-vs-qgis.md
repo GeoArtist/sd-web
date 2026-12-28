@@ -140,7 +140,7 @@ Sam autor GeoLibre porównuje oba programy do aparatu w smartfonie i aparatu pro
 - **Analizy** - oba programy mają ponad 1000 narzędzi. QGIS dokłada do tego GRASS, SAGA i tysiące wtyczek, GeoLibre ma Whitebox w przeglądarce i SQL w DuckDB. Zaawansowane analizy sieciowe, geostatystyka czy topologia są w QGIS dojrzalsze.
 - **Kartografia** - kompozytor wydruku QGIS z atlasem, etykietowaniem i stylami to standard branżowy do map drukowanych. GeoLibre ma już atlas i eksport PDF/SVG, ale do wydawnictw kartograficznych jest mu daleko.
 - **Rozszerzanie** - QGIS to Python i PyQGIS, GeoLibre to wtyczki w TypeScript oraz konsola Pythona (w przeglądarce przez Pyodide). Dla kogoś z zapleczem webowym próg wejścia w GeoLibre jest niższy, dla analityka GIS odwrotnie.
-- **Duże dane lokalne** - GeoLibre ogranicza pamięć karty przeglądarki: zdalne pliki wektorowe do 2 GiB, lokalne COG do 2 GiB, a przy dużych zbiorach wyświetla ostrzeżenia. QGIS pracuje na dysku i radzi sobie z większymi plikami.
+- **Duże dane lokalne** - GeoLibre jest ograniczony pamięcią karty przeglądarki: zdalne pliki wektorowe do 2 GiB, lokalne COG do 2 GiB, a przy dużych zbiorach wyświetla ostrzeżenia. QGIS pracuje na dysku i radzi sobie z większymi plikami.
 - **Bazy danych i edycja wielodostępna** - QGIS edytuje PostGIS, Oracle, SQL Server czy SpatiaLite i współpracuje z geobazami korporacyjnymi. GeoLibre ma PostGIS i SQL Server na desktopie, a wersjonowanie i replikację uznaje za poza zakresem.
 - **Licencja** - MIT (GeoLibre) i GPL-2.0+ (QGIS). Obie darmowe, ale MIT pozwala zamknąć kod pochodny, co ma znaczenie dla firm wbudowujących GIS we własne produkty.
 - **Dojrzałość** - QGIS ma ponad 20 lat, dokumentację w wielu językach i ogromną społeczność. GeoLibre ma pięć miesięcy.
@@ -194,4 +194,4 @@ ________________________________________
 - [GeoLibre w Google Play](https://play.google.com/store/apps/details?id=org.geolibre.app), 
 - [changelog QGIS 4.2](https://changelog.qgis.org/en/version/4.2/), 
 - [zmiana harmonogramu LTR na blogu QGIS](https://blog.qgis.org/2026/10/03/release-schedule-changes-for-next-qgis-ltr/). 
-- Zrzuty ekranu z GeoLibre pochodzą z README projektu oraz część wykonaliśmy sami w wersji webowej z 18 października 2026 r.
+- Zrzuty ekranu z GeoLibre pochodzą z README projektu oraz część wykonaliśmy sami w wersji webowej 18 października 2026 r.

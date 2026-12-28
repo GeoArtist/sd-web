@@ -17,7 +17,7 @@ thumbnail: /images/blog/thumbnails/terrio-vs-qgis-thumbnail.jpg
 thumbnailAlt: "okno terminala, z którego dane rastrowe, wektorowe i chmura punktów płyną do plików miniaturka"
 ---
 
-**terrio 🧰** to trzeci w ciągu dwóch tygodni projekt z tej samej stajni co [GeoLibre](/blog/12-geolibre-vs-qgis) i [RustGIS](/blog/13-rustgis-vs-qgis), ale zupełnie innego rodzaju. Nie jest programem z mapą i przyciskami. To **biblioteka i narzędzie wiersza poleceń do czytania, zapisu, konwersji i reprojekcji danych przestrzennych**: rastrów, wektorów i chmur punktów. Napisana w czystym Ruście, bez bibliotek w C, więc buduje się wszędzie tam, gdzie działa Rust, łącznie z przeglądarką.
+**terrio 🧰** to trzeci projekt z tej samej stajni co [GeoLibre](/blog/12-geolibre-vs-qgis) i [RustGIS](/blog/13-rustgis-vs-qgis), który opisujemy w ciągu dwóch tygodni, ale zupełnie innego rodzaju. Nie jest programem z mapą i przyciskami. To **biblioteka i narzędzie wiersza poleceń do czytania, zapisu, konwersji i reprojekcji danych przestrzennych**: rastrów, wektorów i chmur punktów. Napisana w czystym Ruście, bez bibliotek w C, więc buduje się wszędzie tam, gdzie działa Rust, łącznie z przeglądarką.
 
 Jeśli ta rola brzmi znajomo, to słusznie. Dokładnie to robi **GDAL**, biblioteka, na której stoi QGIS, ArcGIS, rasterio, PostGIS i większość świata GIS. terrio nie próbuje zastąpić całego GDAL-a. Chce dać jego najczęściej używane funkcje tam, gdzie zainstalowanie GDAL-a jest problemem, i mieć **dokładnie takie same wyniki**. 
 
@@ -41,7 +41,7 @@ Po jedenastu dniach repozytorium ma około 180 gwiazdek i 17 forków, czyli wci�
 ________________________________________
 
 ### ⚙️ Jak to działa pod maską?
-- **Czysty Rust** - żadnych zależności od C: nie trzeba instalować GDAL-a, PROJ-a, GEOS-a ani SQLite. Jeden plik wykonywalny, pakiet Pythona z jedną zależnością (NumPy) i pakiet npm dla przeglądarki.
+- **Czysty Rust** - żadnych zależności od C: nie trzeba instalować GDAL-a, PROJ-a, GEOS-a ani SQLite. Jeden plik wykonywalny, pakiet Pythona z dwiema małymi zależnościami (NumPy i affine) i pakiet npm dla przeglądarki.
 - **Jeden model danych** - funkcja `open()` rozpoznaje format po zawartości pliku i czyta rastry oraz wektory do wspólnego modelu, więc konwersja między dowolnymi dwoma formatami to jedno wywołanie.
 - **GDAL jako wzorzec** - każdy sterownik i operacja są porównywane w CI z GDAL 3.12 na rzeczywistych plikach (Natural Earth, USGS 3DEP, Sentinel-2, produkty NASA, OpenStreetMap). Raport zgodności obejmuje ponad 40 tysięcy przypadków: w wersji 0.5.0 39 999 identycznych, 65 w granicach tolerancji i 4 różne, wszystkie te ostatnie w testach transformacji współrzędnych. Tydzień wcześniej różnych było 48, więc poprawki idą szybko.
 - **Własna tabela EPSG** - terrio wozi ze sobą 6354 układy geograficzne i odwzorowane z bazy EPSG razem z operacjami, które GDAL wybiera dla każdego z nich, oraz przeniesione do Rusta formuły odwzorowań z PROJ-a. Transformacje do i z WGS 84 zgadzają się z GDAL-em z dokładnością centymetra.
@@ -104,7 +104,7 @@ ________________________________________
 
 ### 🧪 Nasz test: Warszawa, PL-1992 i PL-2000
 Zainstalowaliśmy terrio 0.3.2 przez `pip` na zwykłym laptopie z Windows i sprawdziliśmy to, co dla polskiego użytkownika najważniejsze: układy współrzędnych.
-- **Transformacja punktu w Warszawie** (21,0122° E, 52,2297° N) z WGS 84 do **PL-1992 (EPSG:2180)** i do **PL-2000 strefy 7 (EPSG:2177)**. Wyniki terrio i biblioteki pyproj (czyli PROJ-a) zgodziły się **co do ostatniej cyfry po przecinku**, na poziomie dziesiątych części mikrometra.
+- **Transformacja punktu w Warszawie** (21,0122° E, 52,2297° N) z WGS 84 do **PL-1992 (EPSG:2180)** i do **PL-2000 strefy 7 (EPSG:2178)**. Wyniki terrio i biblioteki pyproj (czyli PROJ-a) zgodziły się **co do ostatniej cyfry po przecinku**, na poziomie dziesiątych części mikrometra.
 - **`terrio info`** na scenie Sentinel-2 z 28 września 2026 r., leżącej jako COG w publicznym archiwum AWS: pełny opis pliku (10980 na 10980 pikseli, EPSG:32634, piramidy, nodata) w 1,3 sekundy, bez pobierania obrazu.
 - **`terrio translate --projwin`** wyciął z tego pliku prostokąt nad centrum Warszawy (2398 na 2339 pikseli). Trwało to 37 sekund, bo kafle wycinka (17 MB po zapisie) musiały przyjść z serwera w USA.
 - **`terrio warp --t-srs EPSG:2180`** przeliczył wycinek do PL-1992 w **0,4 sekundy**, a **`terrio convert -f COG`** zapisał go jako COG z kompresją Deflate w 0,5 sekundy.
@@ -122,7 +122,7 @@ Pierwsza wersja tego artykułu zawierała wykres z benchmarków projektu: konwer
 - **24 października** użytkownik geoffhtaylor3d dołożył trzy zarzuty: GDAL był mierzony przy liczbie wątków, przy której (według notatek samego autora) jest wolniejszy, skrypt nigdy nie porównywał wyników obu narzędzi, więc „szybko i źle” też liczyło się jako sukces, a opcja `--threads` nie ograniczała wszystkich wątków terrio.
 - Tego samego dnia autor wycofał tabele i opublikował nową metodę: każde narzędzie jest strojone osobno przy budżecie 1, 2, 4, 8, 16 i 40 procesorów, wyniki są porównywane piksel po pikselu i obiekt po obiekcie **przed** zaliczeniem czasu, a wiersze zmierzone przy obciążonej maszynie nie dostają współczynnika.
 
-Nowe liczby (GDAL 3.13.3, terrio 0.5.0) są dużo skromniejsze. Z 22 przypadków tylko 8 przeszło wszystkie bramki, a w nich terrio jest szybszy **od 1,2 do 1,65 razy**: opis pliku GeoPackage 1,56, wycinek rastra 1,21, warp najbliższym sąsiadem 1,48, mozaika czterech kafli 1,45, GeoPackage do GeoParquet 1,48, GeoJSON do Shapefile 1,60, opis zdalnego COG 1,32, okno z dużej mozaiki 1,65. Kilka spektakularnych wyników, jak cieniowanie w 0,5 s zamiast 4 s, zostało wykluczonych, bo piksele wyniku różnią się od GDAL-a. Te różnice (nakładki COG, warp dwuliniowy, spadki) autor zebrał w osobnym zgłoszeniu do wyjaśnienia. W dwóch przypadkach szybszy był GDAL, m.in. przy wektoryzacji rastra.
+Nowe liczby (GDAL 3.13.3, terrio 0.5.0) są dużo skromniejsze. Z 22 przypadków tylko 8 przeszło wszystkie bramki, a w nich terrio jest szybszy **od 1,2 do 1,65 razy**: opis pliku GeoPackage 1,56, wycinek rastra 1,21, warp najbliższym sąsiadem 1,48, mozaika czterech kafli 1,45, GeoPackage do GeoParquet 1,48, GeoJSON do Shapefile 1,60, opis zdalnego COG 1,32, okno z dużej mozaiki 1,65. Kilka spektakularnych wyników, jak cieniowanie w 0,5 s zamiast 4 s, zostało wykluczonych, bo piksele wyniku różnią się od GDAL-a. Te różnice (piramidy COG, reprojekcja z interpolacją dwuliniową, spadki) autor zebrał w osobnym zgłoszeniu do wyjaśnienia. W dwóch przypadkach szybszy był GDAL, m.in. przy wektoryzacji rastra.
 
 Dla czytelnika wniosek jest podwójny. terrio jest realnie szybki, zwłaszcza w pamięci, ale nie o rząd wielkości, a wątek z benchmarkami to najlepszy dowód, że projekt reaguje na krytykę w ciągu godzin i poprawia się publicznie.
 ________________________________________
@@ -134,7 +134,7 @@ ________________________________________
 - **NMT z GUGiK** - pliki ASCII Grid i XYZ terrio czyta natywnie, więc cieniowanie, spadki i mozaiki arkuszy (`terrio dem`, `terrio mosaic`) idą bez konwersji w QGIS. Więcej o zastosowaniach NMT w artykule [NMT i jego zastosowania](/blog/2-dtm-usage).
 - **Wskaźniki roślinności w skrypcie** - `terrio calc` z pasmami Sentinel-2 policzy NDVI dokładnie tak jak `gdal_calc.py`, a STAC pozwala wskazać scenę adresem zamiast pobierać ją ręcznie. Teoria w artykule [Wskaźniki roślinności](/blog/5-vegetation-indexes).
 - **Aplikacje w przeglądarce** - pakiet `terrio-js` pozwala wczytać Shapefile w ZIP, GeoPackage czy GeoTIFF po stronie użytkownika, bez wysyłania pliku na serwer, i od razu przeliczyć współrzędne. To ciekawa opcja dla geoportali z funkcją „wgraj swoje dane”.
-- **Python bez konfliktów wersji GDAL-a** - kto walczył z instalacją rasterio i fiony w jednym środowisku, doceni paczkę zależną tylko od NumPy. Skrypty rasterio uruchomi się po zmianie importu.
+- **Python bez konfliktów wersji GDAL-a** - kto walczył z instalacją rasterio i fiony w jednym środowisku, doceni paczkę zależną tylko od NumPy i affine. Skrypty rasterio uruchomi się po zmianie importu.
 - **Asystenci AI pracujący na plikach** - serwer MCP daje agentowi zestaw bezpiecznych, dobrze opisanych narzędzi zamiast dowolnego kodu Pythona. O agentach w QGIS pisaliśmy w artykule [Sztuczna inteligencja w QGIS](/blog/11-ai-plugins-qgis).
 ________________________________________
 
@@ -169,7 +169,7 @@ ________________________________________
 - **Brak baz danych** - PostGIS, Oracle i SQL Server są poza zakresem projektu.
 - **Analizy geometryczne tylko podstawowe** - bufor, nakładanie i agregacja są planarne i działają na jednej lub dwóch warstwach poligonowych. Złączeń przestrzennych z atrybutami, analiz sieciowych i geodezyjnych buforów w metrach na danych w WGS 84 nie ma.
 - **Formaty zamknięte i egzotyczne** - File Geodatabase, HDF4, NITF, MrSID, ECW tylko przez opcjonalny backend GDAL budowany ze źródeł.
-- **Różnice wyników względem GDAL-a** - nowe benchmarki wykryły rozbieżności pikseli w nakładkach COG, warpie dwuliniowym i spadkach oraz różnice typów pól przy konwersji Shapefile do GeoPackage. Autor je bada, ale do wyjaśnienia warto porównywać wyniki krytycznych operacji z GDAL-em.
+- **Różnice wyników względem GDAL-a** - nowe benchmarki wykryły rozbieżności pikseli w piramidach COG, reprojekcji z interpolacją dwuliniową i spadkach oraz różnice typów pól przy konwersji Shapefile do GeoPackage. Autor je bada, ale do wyjaśnienia warto porównywać wyniki krytycznych operacji z GDAL-em.
 - **WebAssembly** - brak klienta HTTP w Pyodide (pliki trzeba pobrać samemu). Pełny moduł `terrio-js` waży 16 MB (4 MB po kompresji Brotli), odchudzony `terrio-js/core` bez GeoParquet, chmur punktów i formatów naukowych 9 MB. Wielowątkowość działa tylko na stronach z izolacją cross-origin, a pliki powyżej 4 GB wymagają osobnego modułu memory64.
 - **Tempo zmian** - dziewięć wydań w jedenaście dni. Dokumentacja i benchmarki starzeją się w dniach, czego sami doświadczyliśmy przy tym artykule.
 - **Jeden autor i AI** - prawie cały kod pochodzi od jednej osoby pracującej z modelem AI. Testy zgodności są rozbudowane, ale długofalowe utrzymanie takiego projektu to otwarte pytanie.

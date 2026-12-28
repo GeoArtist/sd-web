@@ -7,36 +7,36 @@ keywords:
     - land surveying
     - gis
     - geolens
-    - data catalog
+    - data catalogue
     - postgis
     - ogc api
     - stac
     - qgis
     - geoportal
     - open source
-summary: "GeoLens 1.31 is an open spatial data catalogue and map builder that you run on your own server. It brings files, PostGIS tables, services and STAC assets into one search, records where each dataset came from and checks whether the source is up to date."
+summary: "GeoLens 1.31 is an open-source spatial data catalogue and map builder that you run on your own server. It brings files, PostGIS tables, services and STAC assets into one search, records where each dataset came from and checks whether the source is up to date."
 thumbnail: /images/blog/thumbnails/geolens-catalog-thumbnail.jpg
 thumbnailAlt: "dataset cards in a catalogue and a magnifying glass over a three-dimensional city map, thumbnail"
 ---
 
-**GeoLens 🔎** is an open spatial data catalogue combined with a map builder that you run on your own server. It answers a question every GIS team knows: where is the current version of this layer, where did we get it, and when did someone last refresh it?
+**GeoLens 🔎** is an open-source spatial data catalogue combined with a map builder that you run on your own server. It answers a question every GIS team knows: where is the current version of this layer, where did we get it, and when did someone last refresh it?
 
-Spatial data in a company or public office rarely sits in one place. Some of it is on a network drive, some in a PostGIS database, some comes from web services, and satellite imagery comes from STAC catalogues. GeoLens gathers all of this in one search, records the origin of every dataset, and lets QGIS, scripts and AI agents read the same data through open standards. We describe version 1.31.0 of 10 November 2026 and add our own API test on the public demo.
+Spatial data in a company or public authority rarely sits in one place. Some of it is on a network drive, some in a PostGIS database, some comes from web services, and satellite imagery comes from STAC catalogues. GeoLens gathers all of this in one search, records the provenance of every dataset, and lets QGIS, scripts and AI agents read the same data through open standards. We describe version 1.31.0 of 10 November 2026 and add our own API test on the public demo.
 
 ![GeoLens map builder: Manhattan buildings extruded to roof height and coloured by construction era, the subway network, a layer list and a legend - screenshot from the project README](/images/blog/images/17/geolens-map-builder-manhattan.jpg "full")
 ________________________________________
 
 ### 🧭 What GeoLens is and what it is not
-GeoLens is not yet another desktop GIS. In earlier posts we described [GeoLibre](/blog/12-geolibre-vs-qgis), where data stays on the user's computer, and compared [four tools for working with data](/blog/15-qgis-geolibre-rustgis-terrio). GeoLens is a different category: a server for the whole team that stores data, describes it and makes it available to other programs.
+GeoLens is not just one more GIS program. In earlier posts we described [GeoLibre](/blog/12-geolibre-vs-qgis), where data stays on the user's computer, and compared [four tools for working with data](/blog/15-qgis-geolibre-rustgis-terrio). GeoLens is a different category: a server for the whole team that stores data, describes it and makes it available to other programs.
 
 It has three parts:
-- **catalogue** - a dataset search with metadata, origin and version history,
+- **catalogue** - a dataset search with metadata, provenance and version history,
 - **map builder** - maps in the browser with styles, 3D, simple analysis, story maps and dashboards,
 - **open API** - the same data for QGIS, scripts and other portals.
 
 The project is under the Apache 2.0 licence, sends no telemetry and runs in Docker Compose. The first version, 1.0.0, came out on 3 May 2026, and there have been more than sixty releases since then.
 
-![three-column diagram: data sources (files, PostGIS tables, services, STAC catalogues), GeoLens (catalogue, map builder, open API) and consumers (browser, GIS programs, code, AI agents) - illustrative visualization](/images/blog/images/17/geolens-architecture-diagram.jpg "full invert")
+![three-column diagram: data sources (files, PostGIS tables, services, STAC catalogues), GeoLens (catalogue, map builder, open API) and consumers (browser, GIS programs, code, AI agents) - schematic view](/images/blog/images/17/geolens-architecture-diagram.jpg "full invert")
 ________________________________________
 
 ### 📥 Where it gets data from
@@ -52,7 +52,7 @@ The search works in two ways: fuzzy (it tolerates typos) and by meaning, if the 
 ![GeoLens catalogue search for the query where storms hit the coast: six results with type, source, number of features and coordinate reference system, and dataset filters on the left - screenshot from the project README](/images/blog/images/17/geolens-catalog-search.jpg "full")
 ________________________________________
 
-### 🧾 Origin and freshness: the most interesting part
+### 🧾 Provenance and freshness: the most interesting part
 Every dataset has a record of how it got into the catalogue: as an uploaded file, a database table, a layer from a service, a STAC item or a drawing from the browser. For imported datasets GeoLens also remembers when they were last refreshed.
 
 - **Freshness** - once you set an update frequency, the dataset gets a label: fresh, due or overdue.
@@ -77,7 +77,7 @@ ________________________________________
 ________________________________________
 
 ### 🔌 Data in QGIS and in code
-GeoLens does not lock your data in. Vector datasets are collections in OGC API Features (the successor to WFS, which responds with plain GeoJSON), the catalogue itself is available as OGC API Records and STAC, and the metadata also in DCAT and GeoDCAT-AP, the formats harvested by national and EU open data portals. Every layer has a tile address for MapLibre, OpenLayers and Leaflet.
+GeoLens does not lock your data in. Vector datasets are collections in OGC API Features (the successor to WFS, and one that responds with plain GeoJSON), the catalogue itself is available as OGC API Records and STAC, and the metadata also in DCAT and GeoDCAT-AP, the formats harvested by national and EU open data portals. Every layer has a tile address for MapLibre, OpenLayers and Leaflet.
 
 QGIS adds GeoLens like any other OGC API Features connection, without a plugin. A separate GeoLens plugin for QGIS (MIT licence) adds catalogue search, private datasets and editing that is saved back to the server.
 
@@ -89,7 +89,7 @@ For developers there is the `geolens` command-line tool, libraries for Python an
 - The demo catalogue contained 42 items. The query "volcanic eruptions" returned two: a dataset of significant volcanic eruptions and the collection it belongs to.
 - The CQL2 filter `vei >= 6` (a volcanic explosivity index of at least 6) on this dataset matched 41 eruptions in 0.9 seconds. First on the list were Tambora in 1815 and Santorini around 1610 BC.
 - The server declares 17 conformance classes: OGC API Features with CQL2 filtering and OGC API Records.
-- **The API returns coordinates only in WGS 84.** A request for PL-1992 (EPSG:2180), the Polish national CRS, ended with a 400 error saying that only CRS84 is supported. You can, however, set the target CRS when exporting a file (the `target_crs` parameter with an EPSG code), except for GeoParquet and PMTiles, whose CRS is fixed.
+- **The API returns coordinates only in WGS 84.** A request for PL-1992 (EPSG:2180), one of Poland's national coordinate reference systems, ended with a 400 error saying that only CRS84 is supported. You can, however, set the target CRS when exporting a file (the `target_crs` parameter with an EPSG code), except for GeoParquet and PMTiles, whose CRS is fixed.
 ________________________________________
 
 ### 🤖 Optional artificial intelligence
@@ -117,7 +117,7 @@ ________________________________________
 - **One organization and one server** - the supported Docker Compose installation runs on a single host. High availability needs your own configuration with an external database and shared file storage.
 - **Terrain in metres** - elevation models in other units will be displayed with vertical exaggeration.
 - **Basemaps from the internet** - the default basemap comes from the OpenFreeMap server. In a network cut off from the internet you have to replace it with your own, as described in the EGRESS document.
-- **No Polish interface** - there are English, Spanish, French, German and Simplified Chinese.
+- **No Polish interface** - the available languages are English, Spanish, French, German and Simplified Chinese.
 ________________________________________
 
 ### Summary 🎯
@@ -134,4 +134,4 @@ ________________________________________
 - [GeoLens plugin for QGIS](https://github.com/geolens-io/qgis-geolens-plugin),
 - [public demo](https://demo.getgeolens.com), on which we ran API queries on 13 November 2026 (catalogue search, CQL2 filter, conformance classes, coordinate reference system),
 - star and release counts from the GitHub API (13 November 2026); we checked the `target_crs` export parameter in the source code.
-- Screenshots come from the GeoLens project README (Apache 2.0 licence). The three-column diagram is an illustrative visualization based on the README.
+- Screenshots come from the GeoLens project README (Apache 2.0 licence). The three-column diagram is an schematic view based on the README.

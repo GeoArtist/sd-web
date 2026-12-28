@@ -12,13 +12,13 @@ thumbnailAlt: "numeryczne modele powierzchni terenu miniaturka"
 ---
 
 **NMT, NMPT i zNMPT** – Kluczowe Narzędzia w Analizie Danych Przestrzennych
-Nowoczesna geoinformatyka zapewnia nam narzędzia do precyzyjnego modelowania powierzchni ziemi oraz wszystkich obiektów się na niej znajdujących. Interesujące dane, szczególnie dane geoprzestrzenne w postaci różnych modeli terenu, stanowią podstawę prac analitycznych w geodezji/GiS, planowaniu miast, inżynierii, monitorowaniu środowiskowym i wielu innych dziedzinach.
+Nowoczesna geoinformatyka zapewnia nam narzędzia do precyzyjnego modelowania powierzchni ziemi oraz wszystkich obiektów znajdujących się na niej. Interesujące dane, szczególnie dane geoprzestrzenne w postaci różnych modeli terenu, stanowią podstawę prac analitycznych w geodezji/GiS, planowaniu miast, inżynierii, monitorowaniu środowiskowym i wielu innych dziedzinach.
 
 ________________________________________
 
 ### Źródła danych
-Numeryczne modele terenu potrzebują danych wejściowych – współrzędnych charakterystycznych punktów terenu poziomych X, Y oraz wysokości. Dane te mogą zostać pozyskane bezpośrednio lub potrzebują specjalnego przetworzenia, aby mogły służyć do generowania modeli pokrycia terenu. Źródłami danych do tworzenia modeli terenu są m.in.:
-1. **LIDAR (Light Detection and Ranging)** – pozyskiwany z różnych platform:
+Numeryczne modele terenu potrzebują danych wejściowych – współrzędnych charakterystycznych punktów terenu poziomych X, Y oraz wysokości. Dane te mogą zostać pozyskane bezpośrednio lub potrzebują specjalnego przetworzenia, aby mogły służyć do generowania modeli wysokościowych. Źródłami danych do tworzenia modeli terenu są m.in.:
+1. **LiDAR (Light Detection and Ranging)** – pozyskiwany z różnych platform:
     - drony (UAV LiDAR),
     - helikoptery (ALS – Airborne Laser Scanning),
     - samoloty (np. skanowanie w ramach projektów krajowych),
@@ -28,18 +28,18 @@ Numeryczne modele terenu potrzebują danych wejściowych – współrzędnych ch
     - GNSS RTK,
     - niwelacja precyzyjna.
 3. **Dane fotogrametryczne:**
-    - ortofotomapy z dronów i helikopterów,
+    - zdjęcia z dronów i helikopterów (z pokryciem stereoskopowym),
     - zdjęcia lotnicze z samolotów,
     - obrazy satelitarne o wysokiej rozdzielczości.
 4. **Dane radarowe (SAR – Synthetic Aperture Radar):**
-    - misje satelitarne (np. SRTM, TanDEM-X).
+    - misje kosmiczne (np. SRTM, TanDEM-X).
 5. **Zasoby archiwalne:**
     - mapy topograficzne i wysokościowe w wersji cyfrowej,
     - dane z wcześniejszych pomiarów terenowych
 ________________________________________
 
-### Rodzaje Modeli Pokrycia Terenu
-Wyróżniamy trzy podstawowe rodzaje modeli pokrycia terenu:
+### Rodzaje Modeli Wysokościowych
+Wyróżniamy trzy podstawowe rodzaje modeli wysokościowych:
 - Numeryczny Model Terenu (NMT)
 - Numeryczny Model Pokrycia Terenu (NMPT)
 - Znormalizowany Model Pokrycia Terenu (zNMPT)
@@ -69,7 +69,7 @@ ________________________________________
 ### Numeryczny Model Pokrycia Terenu (NMPT) 🏙️
 NMPT obejmuje ukształtowanie terenu wraz ze wszystkimi obiektami znajdującymi się na jego powierzchni – budynkami, drzewami, mostami, masztami itp. Dzięki temu daje pełny obraz rzeczywistej przestrzeni.
 Jak powstaje NMPT?
-- LIDAR (zachowanie wszystkich punktów odbicia, w tym od koron drzew i dachów budynków).
+- LiDAR (zachowanie wszystkich punktów odbicia, w tym od koron drzew i dachów budynków).
 - Fotogrametria (modele 3D z dronów, helikopterów, samolotów, a nawet satelitów).
 - Chmury punktów z radarów SAR w trybie interferometrycznym.
 - Modele 3D z technologii skanowania mobilnego (MMS – Mobile Mapping System).
@@ -96,7 +96,7 @@ ________________________________________
 Numeryczne modele terenu i pokrycia terenu często zapisuje się w formacie rastrowym.
 Raster to nic innego jak siatka kwadratów (tzw. pikseli) o jednakowej długości boku – np. 1m, 5m czy 30m – które wspólnie pokrywają cały analizowany obszar.
 Każdy piksel ma przypisaną wartość opisującą daną cechę terenu.
-W przypadku NMT, NMPT czy zNMPT tą cechą jest wysokość (najczęściej w metrach nad poziomem morza).
+W przypadku NMT i NMPT tą cechą jest wysokość (najczęściej w metrach nad poziomem morza), a w przypadku zNMPT wysokość nad gruntem.
 Dzięki temu możemy w prosty sposób wykonywać obliczenia, analizy przestrzenne i wizualizacje – bo komputer może traktować taki raster jak „mapę wysokości” i wykonywać na nim operacje matematyczne.
 Przykładowo:
 - Piksel (50, 100) może mieć wartość 128,5 m – co oznacza, że w tym fragmencie terenu wysokość wynosi 128,5 m n.p.m.

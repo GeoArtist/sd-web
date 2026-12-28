@@ -16,7 +16,7 @@ thumbnail: /images/blog/thumbnails/geolibre-vs-qgis-thumbnail.jpg
 thumbnailAlt: "three-dimensional city map in a browser window, thumbnail"
 ---
 
-**GeoLibre 🌍** is a new, free and open GIS that runs in an ordinary browser tab, with nothing to install and no account to create. The same program also works as an app for Windows, macOS and Linux, on Android and iOS phones, and inside a Jupyter notebook. The first version appeared in May 2026 and the project is moving very fast: in mid-October 2026 the current version is **3.4.0**, and the repository has more than 8 thousand stars on GitHub.
+**GeoLibre 🌍** is a new, free and open-source GIS that runs in an ordinary browser tab, with nothing to install and no account to create. The same program also works as an app for Windows, macOS and Linux, on Android and iOS phones, and inside a Jupyter notebook. The first version appeared in May 2026 and the project is moving very fast: in mid-October 2026 the current version is **3.4.0**, and the repository has more than 8000 stars on GitHub.
 
 Is it already a rival to QGIS, which has just moved to the 4.x line? In this article we look at what GeoLibre can do, where exactly you can use it, what users say about it and how it differs from QGIS 4.2.
 
@@ -107,9 +107,9 @@ ________________________________________
 
 ### 💼 Where exactly can you use it?
 Based on the documentation and our tests in the browser, we see several scenarios where GeoLibre has a real advantage over classic desktop software:
-- **A map for a client or public office with nothing to install** - the result of an as-built survey, a plot subdivision plan or a coverage analysis sent as a link or a single HTML file that the recipient opens in a browser. Until now this took a geoportal or an export through the qgis2web plugin.
+- **A map for a client or public authority with nothing to install** - the result of an as-built survey, a property subdivision plan or a coverage analysis sent as a link or a single HTML file that the recipient opens in a browser. Until now this took a geoportal or an export through the qgis2web plugin.
 - **A quick look at cloud data** - Sentinel-2 and Landsat imagery from the AWS or Planetary Computer archives, Overture Maps data or orthophotos in COG format, viewed without downloading gigabytes. The Sentinel-2 Explorer plugin added in version 3.4 has a time slider.
-- **Basic terrain analysis in the field** - slope, hillshade, stream networks or catchments calculated on a laptop without QGIS, from a GeoTIFF file. If you work with a DTM from GUGiK (Poland's Head Office of Geodesy and Cartography), the same principles apply as in the articles [DTM and its uses](/blog/2-dtm-usage) and [Watershed analysis](/blog/1-watershed-analysis).
+- **Basic terrain analysis in the field** - slope, hillshade, stream networks or catchments calculated on a laptop without QGIS, from a GeoTIFF file. If you work with a DTM from GUGiK (Poland's Head Office of Geodesy and Cartography), the same principles apply as in the articles [DTM and its uses](/blog/2-dtm-usage) and [Catchment analysis](/blog/1-watershed-analysis).
 - **LiDAR point clouds** - viewing LAZ and COPC files, including data from GUGiK, plus 65 Whitebox tools for filtering and classification. We wrote about classification with the help of AI in the article [LiDAR point cloud classification](/blog/10-lidar-classification-qgis).
 - **Field data collection** - the Field Collection module with forms and photos, GPS track recording, support for external NMEA receivers through Web Serial or Web Bluetooth, and offline tiles you can download before you set off.
 - **Teaching and training** - one link instead of an installation on every computer in the lab. The author names this scenario explicitly in the project materials.
@@ -123,7 +123,7 @@ ________________________________________
 ### 🟩 And what's new in QGIS 4?
 To keep the comparison fair, let's recall where QGIS stands today:
 - **QGIS 4.0 "Norrköping"** (6 March 2026) moved the program to the **Qt6** library. It is the biggest technological change in years: a redesigned welcome page, custom menus and toolbars, digitizing of Bézier curves, but also the need to adapt plugins. The plugin repository keeps a separate "QGIS 4 Ready" category, because not all plugins have been ported yet.
-- **QGIS 4.2 "Belém do Pará"** (3 July 2026) added, among other things, textured PBR materials and model instancing in 3D, bloom and MSAA effects, support for implicit tiling and composite tiles in 3D Tiles, the `.vpz` virtual point cloud format, per-layer elevation shading, STL export, layer management in geospatial PDF, chart elements in print layouts that take their styles from the renderer, Processing algorithms in menus and toolbars, a topocentric coordinate system, SensorThings 2.0 and reading of STAC assets from Azure and Google Cloud. QGIS 4 settings moved to a separate directory, with a one-off migration from QGIS 3.
+- **QGIS 4.2 "Belém do Pará"** (3 July 2026) added, among other things, textured PBR materials and model instancing in 3D, bloom and MSAA effects, support for implicit tiling and composite tiles in 3D Tiles, the `.vpz` virtual point cloud format, per-layer elevation shading, STL export, layer management in geospatial PDF, chart elements in print layouts that take their styles from the renderer, Processing algorithms in menus and toolbars, topocentric CRS support, SensorThings 2.0 and reading of STAC assets from Azure and Google Cloud. QGIS 4 settings moved to a separate directory, with a one-off migration from QGIS 3.
 - **The current version** is 4.2.3 of 25 September 2026. Release 4.4 is scheduled for 30 October 2026.
 - **Change of LTR plans** - on 3 October 2026 the QGIS team announced that 4.2 will **not** become a long-term release (LTR), because the 4.x builds still have too many bugs. The first LTR of the 4.x line is to be 4.4.4, with a target date of 5 March 2027. Until then QGIS 3.44 LTR remains the stable choice.
 
@@ -138,11 +138,11 @@ GeoLibre's own author compares the two programs to a smartphone camera and a pro
 - **Platforms** - GeoLibre is one app for the browser, desktop, phone and Jupyter. QGIS is a desktop program plus separate mobile apps and the PyQGIS console.
 - **Formats** - QGIS reads everything the GDAL/OGR library supports, and that is the widest set in the industry. GeoLibre handles most popular formats, but some only on the desktop, and a few (e.g. HDF4, OBJ) not at all. On the other hand, cloud formats and streaming are the default way of working in GeoLibre, not an add-on.
 - **Analysis** - both programs have more than 1000 tools. QGIS adds GRASS, SAGA and thousands of plugins, GeoLibre has Whitebox in the browser and SQL in DuckDB. Advanced network analysis, geostatistics and topology are more mature in QGIS.
-- **Cartography** - the QGIS print composer with its atlas, labelling and styles is the industry standard for printed maps. GeoLibre already has an atlas and PDF/SVG export, but it is a long way from professional map publishing.
+- **Cartography** - the QGIS print layout with its atlas, labelling and styles is the industry standard for printed maps. GeoLibre already has an atlas and PDF/SVG export, but it is a long way from professional map publishing.
 - **Extensibility** - QGIS means Python and PyQGIS, GeoLibre means TypeScript plugins and a Python console (through Pyodide in the browser). For someone with a web background GeoLibre is easier to get into; for a GIS analyst it is the other way round.
 - **Large local data** - GeoLibre is limited by the memory of the browser tab: remote vector files up to 2 GiB, local COGs up to 2 GiB, and it shows warnings for large datasets. QGIS works from disk and copes with larger files.
 - **Databases and multi-user editing** - QGIS edits PostGIS, Oracle, SQL Server or SpatiaLite and works with enterprise geodatabases. GeoLibre has PostGIS and SQL Server on the desktop, and treats versioning and replication as out of scope.
-- **Licence** - MIT (GeoLibre) and GPL-2.0+ (QGIS). Both are free, but MIT lets you close derived code, which matters to companies that build GIS into their own products.
+- **Licence** - MIT (GeoLibre) and GPL-2.0+ (QGIS). Both are free, but MIT lets you keep derivative works closed-source, which matters to companies that build GIS into their own products.
 - **Maturity** - QGIS has more than 20 years behind it, documentation in many languages and a huge community. GeoLibre is five months old.
 
 This is not an either-or choice. The project's author, the Geopera blog and comparisons around the web all suggest the same path: analysis and print maps in QGIS, viewing, sharing and cloud work in GeoLibre. QGIS project import and style exchange through QML/SLD make this combination easier.
@@ -150,8 +150,8 @@ ________________________________________
 
 ### 💬 What do users say?
 There are still few independent, in-depth reviews, and most of the material comes from the author. We found no opinions in Polish. Here is what we managed to gather:
-- **Hacker News (June 2026)** - alongside praise ("terribly convenient" compared with QGIS, a candidate for a free replacement for Map Viewer in ArcGIS Online), specific problems came up: one user was getting input/output errors in the web version, and a file larger than 1 GB froze the app and cleared the layers. Others criticized the marketing and asked whether such a large project, built in a few weeks with the help of AI, can be maintained in the long run.
-- **Google Play** - the ratings are very high, but one review says plainly that the app "is still maturing and there are bugs and missing features", although in the reviewer's opinion it is already ahead of the competition.
+- **Hacker News (June 2026)** - alongside praise ("terribly convenient" compared with QGIS, a possible free replacement for Map Viewer in ArcGIS Online), specific problems came up: one user was getting input/output errors in the web version, and a file larger than 1 GB froze the app and cleared the layers. Others criticized the marketing and asked whether such a large project, built in a few weeks with the help of AI, can be maintained in the long run.
+- **Google Play** - the ratings are very high, but one review says plainly that the app is still maturing, with bugs and missing features, although in the reviewer's opinion it is already ahead of the competition.
 - **QGIS community** - in a discussion on X someone objected that a separate project splits the open GIS community. The author replied with the camera analogy and stressed that he sees the two projects as complementary.
 - **Industry blogs** - Geopera describes GeoLibre as worth watching, but not as a replacement for QGIS. The Swiss site spatialists.ch reported version 2.0 neutrally, without testing it.
 - **State of the project** - the repository has a dozen or so open bug reports, and the author himself describes real-time collaboration as an MVP, meaning a first working version.
@@ -161,7 +161,7 @@ ________________________________________
 - **Browser memory** - this is a real ceiling. The project itself writes that the limit is not the size of the dataset but the number of features held in the tab's memory at once.
 - **Differences between platforms** - what works on the desktop with the Python process will not work on a phone or in the Mac App Store version. Before you roll it out, check the list of limitations for your platform.
 - **Reliance on CDNs** - some engines (Pyodide, PGlite, GDAL in WebAssembly) are downloaded from jsDelivr. Closed networks need the CDN-free build and their own hosting.
-- **Paid services** - world terrain in CesiumJS needs your own Cesium Ion token, Mapbox needs its own token, and the AI assistant needs an API key.
+- **Paid services** - world terrain in CesiumJS needs your own Cesium Ion token, Mapbox your own Mapbox token, and the AI assistant needs an API key.
 - **Sharing** - the Share function sends the project (with embedded layers from local files) to the project's server and requires you to log in.
 - **Pace of change** - weekly releases mean that the interface and features may change between training and rollout.
 - **No Polish interface** - the program has 21 language versions, but Polish is not among them yet. Adding a translation comes down to translating a single JSON file.

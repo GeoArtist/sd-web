@@ -21,7 +21,7 @@ ________________________________________
 - **dane LiDAR (Light Detection and Ranging)** - pozyskiwane z dronów, samolotów, helikopterów oraz satelitów. Charakteryzują się bardzo wysoką dokładnością (nawet do kilku centymetrów) i pozwalają na tworzenie modeli o dużej rozdzielczości.
 - **dane fotogrametryczne** - oparte na analizie zdjęć lotniczych i satelitarnych, pozyskiwanych z dronów, helikopterów czy samolotów. Dzięki technikom fotogrametrii możliwe jest odwzorowanie trójwymiarowego kształtu powierzchni.
 - **pomiary geodezyjne w terenie** - wykonywane przy użyciu tachimetrów, odbiorników GNSS RTK i innych instrumentów pomiarowych, pozwalają na pozyskanie precyzyjnych punktów wysokościowych.
-- **dane satelitarne radarowe (np. z misji SRTM, TanDEM-X)** - umożliwiają pozyskanie modelu wysokościowego w skali globalnej.
+- **dane radarowe z pułapu kosmicznego (np. z misji SRTM, TanDEM-X)** - umożliwiają pozyskanie modelu wysokościowego w skali globalnej.
 ________________________________________
 ### Dlaczego model w siatce GRID jest tak skuteczny?
 Prosta i regularna struktura danych – podział na kwadraty ułatwia matematyczne przetwarzanie, analizę statystyczną i integrację z innymi danymi przestrzennymi.

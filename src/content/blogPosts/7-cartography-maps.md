@@ -19,15 +19,15 @@ W kartografii wyróżnia się dwa główne podejścia:
 ________________________________________
 
 ### Metody jakościowe
-Służą do pokazania występowania i rodzaju zjawiska, bez informacji o jego intensywności. Odpowiednie, gdy chcemy odpowiedzieć na pytanie: „co? Gdzie?”.
+Służą do pokazania występowania i rodzaju zjawiska, bez informacji o jego intensywności. Odpowiednie, gdy chcemy odpowiedzieć na pytanie: „Co? Gdzie?”.
 
 ________________________________________
 
 **Metoda sygnaturowa**
 Używa znaków punktowych, liniowych lub powierzchniowych do przedstawienia występowania i rozmieszczenia obiektów. Sygnatury mogą być: 
-- Geometryczne: Figur geometrycznych, np. kwadraty dla miast. 
-- Symboliczne: Znaków kojarzących się z obiektem, np. niebieskie linie dla rzek. 
-- Obrazkowe: Wyrażające zewnętrzny wygląd obiektu, np. symbol toru kolejowego. 
+- Geometryczne: figury geometryczne, np. kwadraty dla miast. 
+- Symboliczne: znaki kojarzące się z obiektem, np. niebieskie linie dla rzek. 
+- Obrazkowe: wyrażające zewnętrzny wygląd obiektu, np. symbol toru kolejowego. 
 - Literowe: Użycie liter w celu identyfikacji zjawisk.  
 
 Przykłady: 
@@ -40,7 +40,7 @@ ________________________________________
 
 **Metoda zasięgów**
 Zaznacza obszary, w których występuje określone zjawisko, często przez wypełnienie tych obszarów barwą lub deseniem. Pokazuje, gdzie coś się pojawia / może wystąpić. 
-Granice mogą być umowne lub orientacyjne, czasem przerywane,a zasięgi mogą się nakładać (np. zasięg dwóch gatunków). Przykłady: 
+Granice mogą być umowne lub orientacyjne, czasem przerywane, a zasięgi mogą się nakładać (np. zasięg dwóch gatunków). Przykłady: 
 - mapa zasięgu występowania wilka w Polsce, 
 - obszary ochrony konserwatorskiej.
 
@@ -48,7 +48,7 @@ ________________________________________
 
 **Metoda chorochromatyczna (powierzchniowa jakościowa)**
 Powierzchnie (obszary) wypełnione są różnymi barwami, wzorami lub teksturami – każda barwa oznacza rodzaj lub typ zjawiska, bez wskazania jego intensywności. Mapa ta pokazuje „co gdzie występuje”. 
-Granice zjawisk są ciągłe i pełne (np. granice gleb, formacji roślinnych). Nie pokazuje notmiast „natężenia” czy „liczby”, tylko różnice jakościowe. Przykłady: 
+Granice zjawisk są ciągłe i pełne (np. granice gleb, formacji roślinnych). Nie pokazuje natomiast „natężenia” czy „liczby”, tylko różnice jakościowe. Przykłady: 
 - mapa gleb Polski,
 - mapa typów lasów w Europie, 
 - mapa pokrycia terenu (np. CORINE Land Cover).
@@ -58,7 +58,7 @@ Granice zjawisk są ciągłe i pełne (np. granice gleb, formacji roślinnych). 
 ________________________________________
 
 ### Metody ilościowe
-Stosowane, gdy chcemy przedstawić liczbę, natężenie, rozkład wartości. Odpowiednie, gdy pytamy: „ile? Jak dużo? Jak intensywnie?”.
+Stosowane, gdy chcemy przedstawić liczbę, natężenie, rozkład wartości. Odpowiednie, gdy pytamy: „Ile? Jak dużo? Jak intensywnie?”.
 
 ________________________________________
 **Metoda kartogramu (choropleth)**
@@ -79,7 +79,7 @@ ________________________________________
 
 ________________________________________
 **Metoda izarytmiczna (izolinie)**
-Wykorzystuje izarytmy (izolinie, izolinie) — linie łączące punkty o jednakowej wartości danego zjawiska. Przykłady:
+Wykorzystuje izarytmy (izolinie) — linie łączące punkty o jednakowej wartości danego zjawiska. Przykłady:
 - Izobary: Połączone punkty o tym samym ciśnieniu. 
 - Izotermy: Połączone punkty o tej samej temperaturze. 
 - Izohipsy (poziomice): Połączone punkty o tej samej wysokości. 

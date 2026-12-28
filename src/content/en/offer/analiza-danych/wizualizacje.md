@@ -24,5 +24,5 @@ description:
 - '- **Easier decisions** — the key conclusions are visible at once,'
 - '- **Independent work with data** — readers can explore an interactive visualization on their own,'
 - '- **Visible relationships** — you notice patterns, trends and anomalies sooner.'
-time: "Price and deadline quoted individually."
+time: "Price and timescale quoted individually."
 ---

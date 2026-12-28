@@ -1,7 +1,7 @@
 ---
 title: "Object-based maps"
 description:
-- 'An object-based map is a digital map on which a building, a network or a plot is a separate object with attributes, not just a set of lines and symbols. We have been making such maps for many years, for every kind of surveying work: maps for design and legal purposes, as-built surveys, subdivisions and boundary restoration, as well as other purposes our clients need.'
+- 'An object-based map is a digital map on which a building, a network or a parcel is a separate object with attributes, not just a set of lines and symbols. We have been making such maps for many years, for every kind of surveying work: maps for design and legal purposes, as-built surveys, subdivisions and boundary restoration, as well as other purposes our clients need.'
 - 'Examples of the software we use:'
 - '- **EWMAPA** — all versions and standards,'
 - '- **TurboMap** — all versions and standards,'

@@ -12,11 +12,11 @@ thumbnailAlt: "RGB and NIR orthophoto thumbnail"
 ---
 
 An **orthophoto** is one of the most important tools in remote sensing and geographic information systems (GIS). It is an aerial or satellite image that has been processed so that each of its points corresponds to exact coordinates on the Earth's surface. Unlike ordinary aerial photographs, orthophotos are geometrically correct — you can take accurate measurements of distances, areas and angles on them, just as on topographic maps.
-Creating an orthophoto involves using photogrammetric methods to combine images with terrain elevation data (e.g. from a Digital Terrain Model), which makes it possible to correct the distortions caused by the shape of the surface and the camera perspective. The result is a faithful, scaled image of the terrain that can be integrated directly with other GIS data.
+Creating an orthophoto involves using photogrammetric methods to combine images with terrain elevation data (e.g. from a Digital Terrain Model), which makes it possible to correct the distortions caused by the shape of the surface and the camera perspective. The result is a faithful, true-to-scale image of the terrain that can be integrated directly with other GIS data.
 ________________________________________
 ### Types of orthophotos by spectral band combination
 Modern orthophotos are created not only in visible light but also in other spectral ranges, which makes it possible to reveal terrain features invisible to the naked eye. Here are some examples of popular composites:
-1. **RGB orthophoto (Red-Green-Blue)** – natural image
+1. **RGB orthophoto (Red-Green-Blue)** – natural colour
 The most classic form of orthophoto, matching the perception of the human eye. Colours are shown naturally, which makes it easier to interpret the image and recognize terrain features.
 Applications: mapping urban areas, documenting construction projects, tourism, landscape analysis.
 

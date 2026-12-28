@@ -65,13 +65,13 @@ Pakiet whitebox najłatwiej porównać z QGIS, bo QGIS liczy teren narzędziami 
 ![wykres słupkowy z czasami cieniowania, spadków, wypełniania zagłębień i akumulacji spływu w WhiteboxTools, GDAL i SAGA dla NMT 4000 i 8000 pikseli - nasz pomiar](/images/blog/images/16/whitebox-benchmark.jpg "full invert")
 
 Co z tego wynika:
-- **Cieniowanie i spadki: GDAL i Whitebox na równi.** Przy 16 milionach komórek oba mieszczą się w pół sekundy, przy 64 milionach GDAL jest szybszy w cieniowaniu (0,9 s wobec 1,9 s), a w spadkach wynik jest identyczny (1,5 s). SAGA potrzebowała 4,3 s i 7,6 s.
+- **Cieniowanie i spadki: GDAL i Whitebox na równi.** Przy 16 milionach komórek oba mieszczą się w pół sekundy, przy 64 milionach GDAL jest szybszy w cieniowaniu (0,9 s wobec 1,9 s), a w spadkach czasy są identyczne (1,5 s). SAGA potrzebowała 4,3 s i 7,6 s.
 - **Hydrologia: Whitebox od 6 do 16 razy szybszy od SAGA.** Wypełnianie zagłębień 1,7 s wobec 17,2 s, akumulacja spływu 0,8 s wobec 12,6 s; na większym pliku 10,8 s wobec 68 s i 3,2 s wobec 44 s. GDAL tych operacji nie ma, w QGIS robi się je właśnie przez SAGA lub GRASS.
 - **Wyniki są zgodne tam, gdzie powinny.** Wypełnione NMT z Whitebox i SAGA (metoda Wanga i Liu) różnią się średnio o 1 cm i nigdzie o więcej niż metr. Spadki Whitebox i GDAL różnią się średnio o 0,4 stopnia, bo oba liczą inną maską sąsiedztwa. Akumulacja spływu różni się mocno na terenach płaskich, bo każdy silnik inaczej prowadzi wodę przez płaskie dno wąwozu; to normalne i dotyczy też GRASS.
 - **Pułapka na start:** cieniowanie z Whitebox ma skalę 0-32767, a z GDAL 0-255. Jeśli ktoś przeniesie styl warstwy z QGIS, zobaczy biały prostokąt.
-- **Ten sam hillshade przez `qgis_process`** z QGIS 3.40 trwał 24 s przy zimnym starcie i 5,8 s przy drugim uruchomieniu. To koszt uruchomienia środowiska QGIS, o którym pisaliśmy przy terrio: w skrypcie, który ma policzyć sto arkuszy, Whitebox lub GDAL z Pythona wygrywają samym brakiem narzutu.
+- **Ten sam hillshade przez `qgis_process`** z QGIS 3.40 trwał 24 s przy zimnym starcie i 5,8 s przy drugim uruchomieniu. To koszt uruchomienia środowiska QGIS, który opisaliśmy w [poprzednim wpisie](/blog/15-qgis-geolibre-rustgis-terrio): w skrypcie, który ma policzyć sto arkuszy, Whitebox lub GDAL z Pythona wygrywają samym brakiem narzutu.
 
-Dla użytkownika QGIS, który zna wtyczkę WhiteboxTools for QGIS, to te same algorytmy, tylko z Pythona, bez okna i z możliwością zapętlenia po tysiącu plików. O pochodnych NMT i o zlewniach pisaliśmy w artykułach [DTM, DSM i nDSM](/blog/3-dtm-dsm-ndsm) i [Analiza zlewni](/blog/1-watershed-analysis).
+Dla użytkownika QGIS, który zna wtyczkę WhiteboxTools for QGIS, to te same algorytmy, tylko z Pythona, bez okna i z możliwością zapętlenia po tysiącu plików. O pochodnych NMT i o zlewniach pisaliśmy w artykułach [NMT, NMPT i zNMPT](/blog/3-dtm-dsm-ndsm) i [Analiza zlewni](/blog/1-watershed-analysis).
 ________________________________________
 
 ### 🤖 AI i obrazy: segment-geospatial, geoai, GeoAgent, HyperCoast
@@ -119,7 +119,7 @@ ________________________________________
 
 ### ⚖️ Czym to się różni od QGIS
 - **Interfejs** - QGIS to program z oknem, warstwami i kompozytorem wydruku. Pakiety opengeos to kod w notatniku z mapą jako wynikiem. Nie ma w nich edycji topologicznej, układów wydruku, stylów regułowych ani wtyczek QGIS.
-- **Powtarzalność** - notatnik z kodem jest dokumentacją analizy: ta sama komórka policzy to samo za rok i na innym komputerze. W QGIS odpowiednikiem jest Model Builder i `qgis_process`, ale z narzutem uruchomienia, który zmierzyliśmy wyżej.
+- **Powtarzalność** - notatnik z kodem jest dokumentacją analizy: ta sama komórka policzy to samo za rok i na innym komputerze. W QGIS odpowiednikiem jest projektant modeli i `qgis_process`, ale z narzutem uruchomienia, który zmierzyliśmy wyżej.
 - **Skala** - sto arkuszy NMT, tysiąc zdjęć, cała ortofotomapa powiatu: pętla w Pythonie z whitebox lub samgeo. W QGIS to przetwarzanie wsadowe, które działa, ale trudniej je włączyć w większy potok (baza, serwer, harmonogram).
 - **Dane w chmurze** - leafmap i geoai czytają COG, STAC i Planetary Computer natywnie. QGIS też potrafi, ale przez więcej klikania.
 - **AI** - segment-geospatial i geoai są o krok przed wtyczkami QGIS, bo dostają nowe modele (SAM 3, DINOv3) w ciągu tygodni od publikacji.
@@ -150,6 +150,6 @@ ________________________________________
 - dokumentacja i repozytoria: [leafmap](https://leafmap.org), [geemap](https://geemap.org), [anymap](https://github.com/opengeos/anymap), [mapwidget](https://github.com/opengeos/mapwidget), [whitebox](https://github.com/opengeos/whitebox-python) i [WhiteboxTools](https://github.com/jblindsay/whitebox-tools), [whiteboxgui](https://github.com/opengeos/whiteboxgui), [lidar](https://github.com/opengeos/lidar), [segment-geospatial](https://samgeo.gishub.org), [geoai](https://opengeoai.org), [GeoAgent](https://github.com/opengeos/GeoAgent), [HyperCoast](https://hypercoast.org), [geospatial](https://github.com/opengeos/geospatial), [geospatial-ml](https://github.com/opengeos/geospatial-ml), [pygis](https://github.com/opengeos/pygis), [open-buildings](https://github.com/opengeos/open-buildings),
 - artykuły: [Wu 2026, GeoAI, JOSS](https://doi.org/10.21105/joss.09605); [Wu i Osco 2023, samgeo, JOSS](https://doi.org/10.21105/joss.05663); [Osco i in. 2023, SAM w teledetekcji, IJAEOG](https://doi.org/10.1016/j.jag.2023.103540); [Wu 2021, lidar, JOSS](https://doi.org/10.21105/joss.02965),
 - wersje i zależności z [PyPI](https://pypi.org), pobrania z [pypistats](https://pypistats.org), gwiazdki z API GitHuba (31 października 2026 r.),
-- dane testowe: NMT 1 m i ortofotomapa 25 cm z usług WCS i WMS [Geoportalu GUGiK](https://www.geoportal.gov.pl), granice województw z [Natural Earth](https://www.naturalearthdata.com/),
+- dane testowe: NMT 1 m i ortofotomapa 25 cm z usług WCS i WMS [Geoportalu GUGiK](https://www.geoportal.gov.pl),
 - nasz test: GDAL 3.9.3 i SAGA 9.5.1 z instalacji QGIS 3.40.2, WhiteboxTools 2.4.0 przez pakiet whitebox 2.3.6, segment-geospatial 1.4.2 z PyTorch 2.14 (CUDA 12.6) na karcie RTX 4070 Ti.
 - Zrzuty map leafmap i panele z wynikami pochodzą z naszych skryptów; diagram pakietów i wykresy są wizualizacjami poglądowymi na podstawie dokumentacji i naszych pomiarów.

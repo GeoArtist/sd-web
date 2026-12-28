@@ -6,7 +6,7 @@ modifyDate: 2025-08-16
 keywords:
     - land surveying
     - it
-summary: "What are river flow, catchment and water management analyses in GIS? What are they for and where are they used?"
+summary: "What are river course, catchment and water management analyses in GIS? What are they for and where are they used?"
 thumbnail: /images/blog/thumbnails/watershed-analsis-thumbnail.jpg
 thumbnailAlt: "catchment analysis thumbnail"
 ---
@@ -15,11 +15,11 @@ thumbnailAlt: "catchment analysis thumbnail"
 
 Look at a map of a river network and you will quickly notice that the pattern of rivers and their tributaries resembles the root system of a tree, or sometimes even a network of blood vessels. This is no coincidence – nature likes to repeat similar patterns at different scales, and science calls them fractal structures. With today's GIS technology we can not only observe them, but also analyse and understand the processes that shape the water landscape.
 
-![rivers watershed](/images/blog/images/1/rivers.jpg)
+![river network of South America](/images/blog/images/1/rivers.jpg)
 ________________________________________
 ### Catchments and river basins – the heart of hydrology
 The basic concept in river network analysis is the catchment – the area from which water drains into a single main watercourse. Catchment boundaries are marked by drainage divides, the lines separating waters that flow into different river systems, for example:
-- the largest catchment in the world – the Amazon basin covers as much as 7 million km², almost half of South America.
+- the largest catchment in the world – the Amazon basin covers as much as 7 million km², about 40% of South America.
 - in Poland the central role is played by the catchment of the Vistula, whose tributaries form a characteristic pattern of “branches”.
 
 Catchment analysis helps us understand how water circulates in the environment, where excess rainfall may accumulate and which areas are at risk of flooding.
@@ -29,9 +29,9 @@ ________________________________________
 Geographic information systems (GIS) make it possible to carry out complex hydrological analyses that once required years of fieldwork. Today, in a matter of minutes, we can:
 - **delineate catchments and the river network** – based on a digital elevation model (DEM).
 - **analyse water flow** – that is, simulate how rain runs off the surface and which places are most exposed to flooding.
-- **forecast floods** – by combining data on rainfall, land retention and the river network.
+- **forecast floods** – by combining data on rainfall, the water retention capacity of the land and the river network.
 - **study water quality** – by tracing sources of pollution and how it spreads along the channel.
-- **reconstruct historical changes in rivers** – by comparing archive maps with satellite and lidar imagery.
+- **reconstruct historical changes in rivers** – by comparing archive maps with satellite imagery and LiDAR data.
 ________________________________________
 ### Why do rivers look like trees? 🌿
 A river system develops according to the laws of physics and geometry – water always heads for the lowest point, and the smallest streams join to form ever larger watercourses. This produces the characteristic branching that resembles the roots or branches of a tree.
@@ -58,4 +58,4 @@ ________________________________________
 
 
 By combining hydrological knowledge with modern geoinformation tools, we help create solutions that balance human needs with care for the environment.
-![watershed areas](/images/blog/images/1/watershed.jpg)
+![catchment areas on a terrain model](/images/blog/images/1/watershed.jpg)

@@ -18,5 +18,5 @@ description:
 - '- **Lower costs** — you pay for the data you actually use, not for spare capacity,'
 - '- **Speed** — analyses that take seconds instead of minutes,'
 - '- **Open formats** — your data is not locked into one tool or one supplier.'
-time: "Price and deadline quoted individually."
+time: "Price and timescale quoted individually."
 ---

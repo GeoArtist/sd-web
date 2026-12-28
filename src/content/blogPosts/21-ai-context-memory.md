@@ -113,7 +113,7 @@ To najważniejsza część wpisu, jeśli chcesz oszczędzać. Wymienione niżej 
 
 **Wczytywane od nowa, czyli pełny koszt następnego zapytania:**
 - **Zmiana modelu** (**`/model`**). Każdy model ma własny cache, więc następne zapytanie przetwarza całą rozmowę bez trafień, choć jej treść się nie zmieniła. To samo dzieje się, gdy skill lub komenda ma przypisany inny model, a także przy ustawieniu `opusplan` przy każdym wejściu i wyjściu z trybu planowania.
-- **Zmiana poziomu wysiłku** (**`/effort`**) w większości modeli. Wyjątek: z kluczem API lub w abonamencie cache zostaje przy Fable 5.1 i nowszych, Opus 5.5, Sonnet 5.5 i Haiku 5.5. Na Bedrock i Google Cloud zmiana effort nadal kasuje cache.
+- **Zmiana poziomu wysiłku** (**`/effort`**) w większości modeli. Wyjątek: z kluczem API lub w abonamencie cache zostaje przy Fable 5.1 i nowszych, Opus 5.5, Sonnet 5.5 i Haiku 5.5. Na Bedrock i Google Cloud potrzebny jest do tego Claude Code 2.1.347 lub nowszy.
 - **Włączenie lub wyłączenie trybu fast.** Szybki i standardowy tryb mają osobne cache.
 - **Kompakcja** (**`/compact`** lub automatyczna). Historia zostaje zastąpiona streszczeniem, więc cache rozmowy i instrukcji projektu buduje się od nowa (ale już dla krótszej historii).
 - **`/clear`** - nowa rozmowa, nowy kontekst.
@@ -140,7 +140,7 @@ ________________________________________
 Claude Code ma kilka komend do pracy z kontekstem:
 - **`/context`** - pokazuje, co zajmuje okno.
 - **`/compact`** - streszcza dotychczasową rozmowę i zastępuje nią historię. Możesz dopisać, na czym streszczenie ma się skupić, np. **`/compact zachowaj decyzje o strukturze bazy`**. Stałe zasady kompakcji można zapisać w sekcji „Compact instructions” w `CLAUDE.md`.
-- **Automatyczna kompakcja** - przy modelach z oknem 1 mln tokenów domyślnie uruchamia się przy około 367 tys. tokenów (próg ustawia **`/autocompact`**). Po kompakcji Claude Code wczytuje ponownie z dysku prompt systemowy, `CLAUDE.md`, reguły i pamięć, przywraca do pięciu ostatnio zmienianych plików i treść użytych skilli.
+- **Automatyczna kompakcja** - przy modelach z oknem 1 mln tokenów domyślnie uruchamia się przy około 367 tys. tokenów (próg ustawia **`/autocompact`**). Po kompakcji prompt systemowy nadal obowiązuje. Claude Code wczytuje ponownie z dysku `CLAUDE.md`, reguły i pamięć, podaje modelowi ścieżki do pięciu ostatnio zmienianych plików (bez ich treści) i przywraca treść użytych skilli.
 - **`/clear`** (także **`/reset`**, **`/new`**) - czyści kontekst i zaczyna nową rozmowę. Poprzednia zostaje zapisana i można do niej wrócić.
 - **`/rewind`** - cofa rozmowę (i opcjonalnie zmiany w plikach) do wcześniejszego punktu. Lepsze niż kompakcja, gdy poszliśmy w ślepą uliczkę: wracamy do prefiksu, który już jest w cache.
 - **`/resume`** albo **`claude -c`** - wznawia wcześniejszą rozmowę razem z całym jej kontekstem.
@@ -201,6 +201,6 @@ ________________________________________
 - Anthropic, dokumentacja API: [okno kontekstu](https://platform.claude.com/docs/en/build-with-claude/context-windows), [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [cennik](https://platform.claude.com/docs/en/about-claude/pricing).
 - Anthropic, dokumentacja Claude Code: [jak Claude Code korzysta z cache](https://code.claude.com/docs/en/prompt-caching), [okno kontekstu](https://code.claude.com/docs/en/context-window), [pamięć i CLAUDE.md](https://code.claude.com/docs/en/memory), [skills](https://code.claude.com/docs/en/skills), [MCP i tool search](https://code.claude.com/docs/en/mcp), [koszty i oszczędzanie tokenów](https://code.claude.com/docs/en/costs), [komendy](https://code.claude.com/docs/en/commands), [konfiguracja modelu i kompakcji](https://code.claude.com/docs/en/model-config).
 - Anthropic, centrum pomocy: [limity użycia](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [pamięć i wyszukiwanie czatów](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context).
-- Okna kontekstu innych modeli i domyślne ustawienia Ollamy: według źródeł [poprzedniej części poradnika](/blog/20-ai-models-providers) (stan na 7 grudnia 2026 r.) i [dokumentacji Ollamy](https://docs.ollama.com/context-length).
+- Okna kontekstu innych modeli i domyślne ustawienia Ollamy: według źródeł [poprzedniej części poradnika](/blog/20-ai-models-providers) (stan na 14 grudnia 2026 r.) i [dokumentacji Ollamy](https://docs.ollama.com/context-length).
 - handoff-skill: [https://github.com/simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) - skill do Claude Code z komendami **`/handoff`** i **`/pickup`** (licencja MIT, autor: Krzysztof Bohaczyk), który polecamy w sekcji o handoffie.
 - Skille handoff i pickup to własne rozwiązanie Soft-Data. Grafika główna i wizualizacje poglądowe zostały przygotowane przez Soft-Data.

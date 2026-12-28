@@ -67,7 +67,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: mdcp, en: mdcpEn },
     imgAlt: {
       pl: "mapa do celów projektowych: granice działki, sieci uzbrojenia terenu, rzeźba terenu i obrys projektowanego budynku",
-      en: "map for design purposes: plot boundaries, utility networks, terrain relief and the outline of the planned building",
+      en: "map for design purposes: parcel boundaries, utility networks, terrain relief and the outline of the planned building",
     },
   },
   {
@@ -117,7 +117,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: podzialy, en: podzialyEn },
     imgAlt: {
       pl: "podział nieruchomości: działka pierwotna podzielona na nowe działki z drogą dojazdową",
-      en: "property subdivision: the original plot divided into new plots with an access road",
+      en: "property subdivision: the original parcel divided into new parcels with an access road",
     },
   },
   {
@@ -142,7 +142,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: prawne, en: prawneEn },
     imgAlt: {
       pl: "mapa do celów prawnych: projekt podziału, służebność gruntowa, połączenie działek oraz wykazy i rejestry",
-      en: "map for legal purposes: subdivision design, land easement, merged plots, lists and registers",
+      en: "map for legal purposes: subdivision plan, land easement, merged parcels, lists and registers",
     },
   },
   {
@@ -164,7 +164,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: obiektowanie, en: obiektowanieEn },
     imgAlt: {
       pl: "obiektowanie map: budynek, sieć i działka wyodrębnione z mapy jako obiekty z atrybutami",
-      en: "object-based maps: a building, a network and a plot extracted from a map as objects with attributes",
+      en: "object-based maps: a building, a network and a parcel extracted from a map as objects with attributes",
     },
   },
   {
@@ -253,7 +253,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: harmonizacja, en: harmonizacjaEn },
     imgAlt: {
       pl: "schemat harmonizacji danych: różne formaty i układy współrzędnych sprowadzone do jednego spójnego źródła",
-      en: "diagram of data harmonization: different formats and coordinate systems brought into one consistent source",
+      en: "diagram of data harmonization: different formats and coordinate reference systems brought into one consistent source",
     },
   },
   {
@@ -283,7 +283,7 @@ export const offerServices: OfferSubCategory[] = [
     mdFileName: "duzeZbiory",
     navName: {
       pl: "Duże zbiory i dane z czujników",
-      en: "Big data and sensors",
+      en: "Big data and sensor data",
     },
     category: "analiza-danych",
     imgUrl: { pl: duzeZbiory, en: duzeZbioryEn },

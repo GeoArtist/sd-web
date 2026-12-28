@@ -21,5 +21,5 @@ description:
 - '- **Time saved** — repetitive work is done automatically, also outside working hours,'
 - '- **Consistency** — the same task is done by the same rules every time,'
 - '- **Control** — every step of the agent is recorded and can be traced.'
-time: "Price and deadline quoted individually."
+time: "Price and timescale quoted individually."
 ---

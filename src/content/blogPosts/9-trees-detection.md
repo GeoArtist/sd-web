@@ -12,24 +12,24 @@ thumbnailAlt: "model wykrywania drzew miniaturka"
 ---
 
 **Wykrywanie drzew 🌳**  jest kluczowe w leśnictwie, ekologii, planowaniu miejskim czy monitoringu środowiska. 
-Dzięki nowoczesnym technologiom zdalnego wykrywania mamy dostęp do bogatych danych, które umożliwiają analizę lasów. 
+Dzięki nowoczesnym technologiom teledetekcyjnym mamy dostęp do bogatych danych, które umożliwiają analizę lasów. 
 Jednym z najskuteczniejszych źródeł danych do detekcji drzew jest Canopy Height Model (CHM), czyli model wysokości koron drzew. 
 W tym artykule krok po kroku wyjaśnimy, jak wykrywa się drzewa z CHM, a także porównamy tę metodę z innymi podejściami, takimi jak LiDAR, obrazowanie optyczne czy metody sztucznej inteligencji.
 
-![canopy heigh model kolorowy](/images/blog/images/9/trees-detection.jpg)
+![wykryte wierzchołki drzew na modelu wysokości koron](/images/blog/images/9/trees-detection.jpg)
 ________________________________________
 
 ### Canopy Height Model (CHM)
-CHM to raster, w którym każda komórka reprezentuje wysokość roślinności nad poziomem gruntu. CHM najczęściej powstaje na podstawie danych LiDAR, poprzez odjęcie Digital Terrain Model (DTM) od Digital Surface Model (DSM):
+CHM to raster, w którym każda komórka reprezentuje wysokość roślinności nad poziomem gruntu. CHM najczęściej powstaje na podstawie danych LiDAR, poprzez odjęcie Digital Terrain Model (DTM) od Digital Surface Model (DSM), z pominięciem budynków (np. tylko z punktów klas roślinności):
 - DSM pokazuje wysokość wszystkich powierzchni – drzew, budynków, terenu.
 - DTM reprezentuje wyłącznie teren bez roślinności i budowli.
 - CHM izoluje wysokość roślinności, co jest idealne do wykrywania pojedynczych drzew.
 
 CHM można także tworzyć na podstawie fotogrametrii (metoda Structure-from-Motion) lub zdjęć satelitarnych stereo, jednak LiDAR pozostaje najdokładniejszym źródłem.
-![canopy heigh model czarno biały](/images/blog/images/8/canopy-height-model-bc.jpg)
+![canopy height model czarno biały](/images/blog/images/8/canopy-height-model-bc.jpg)
 ________________________________________
 
-### Wykrywanie drzew z CHM?🛠️
+### Jak wykrywa się drzewa z CHM? 🛠️
 
 **1. Wstępne przetwarzanie CHM** 
 CHM często zawiera szumy: drobne nierówności liści, podszyt czy cienie. Przetwarzanie wstępne redukuje te zakłócenia.Proces ten polega m.in. na:
@@ -46,13 +46,13 @@ Wynikiem tego etapu jest lista punktów odpowiadających prawdopodobnym czubkom 
 **3. Segmentacja koron drzew** 
 Czasami lokalne maksima nie wystarczą, szczególnie gdy korony drzew zachodzą na siebie. Stosuje się wtedy segmentację:
 - Watershed 🌊 - traktuje CHM jako powierzchnię, gdzie wierzchołki drzew to „szczyty”. Segmentacja przypisuje piksele do poszczególnych koron.
-- Filtracja małych segmentów 🗑 - Segementy o powierzchni mniejszej niż ustalony próg (np. 3 m²) są odrzucane, co eliminuje fałszywe detekcje.
+- Filtracja małych segmentów 🗑 - Segmenty o powierzchni mniejszej niż ustalony próg (np. 3 m²) są odrzucane, co eliminuje fałszywe detekcje.
 
 W przypadku prostszych zastosowań można ograniczyć się do samych punktów wierzchołków bez tworzenia poligonów koron.
 
-![canopy heigh model kolorowy](/images/blog/images/9/trees-detection-zoom.jpg)
+![zbliżenie: wykryte wierzchołki drzew podpisane wysokością w metrach](/images/blog/images/9/trees-detection-zoom.jpg)
 
-Przykład tworzenia CHM w Pythonie: [Trees Detection from CH - Soft-Data - Kaggle notebook](https://www.kaggle.com/code/marekszczepkowski/tree-tops-detector-soft-data)
+Przykład wykrywania drzew z CHM w Pythonie: [Tree Detection from CHM - Soft-Data - Kaggle notebook](https://www.kaggle.com/code/marekszczepkowski/tree-tops-detector-soft-data)
 ________________________________________
 
 ### Porównanie metod detekcji drzew

@@ -8,12 +8,12 @@ description:
 - '- **Forecasts** — of sales, consumption, load or traffic, with the error measured on historical data, so you know how far the forecast can be trusted,'
 - '- **Anomaly detection and alerts** — notifications about unusual values, with thresholds set together with you,'
 - '- **Decision models and scenarios** — a “what if” tool: a comparison of options with explicit assumptions, constraints and a risk assessment,'
-- '- **Optimisation** — resource allocation, schedules and the shortest or most favourable routes; also optimisation of the calculations and code themselves when an analysis takes too long.'
+- '- **Optimization** — resource allocation, schedules and the shortest or most favourable routes; also optimization of the calculations and code themselves when an analysis takes too long.'
 
 - 'How we work:'
 - '- **Question** — we start from the decision the result is meant to support, not from the choice of a tool,'
 - '- **Data** — we check whether the data is sufficient for an answer, and say so openly when it is not,'
 - '- **Model** — we choose the simplest one that is enough for the task; we use AI models where they give a measurably better result,'
 - '- **Result** — a report, dashboard, spreadsheet or application, with a description of its limitations.'
-time: "Price and deadline quoted individually."
+time: "Price and timescale quoted individually."
 ---

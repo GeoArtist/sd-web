@@ -7,7 +7,7 @@ The controller of personal data is
 
 **SOFT-DATA Marek Szczepkowski**
 **ul. Marii Dąbrowskiej 13/52, 10-685 Olsztyn, Poland**,
-**NIP (tax ID): 739-387-00-60 REGON (statistical number): 281628752**
+**Tax ID (NIP): 739-387-00-60 Business ID (REGON): 281628752**
 
 You can contact the controller:
 - E-mail: **kontakt@soft-data.pl**
@@ -18,7 +18,7 @@ You can contact the controller:
 When you use our website, we process personal data only to the extent necessary and for the following purposes:
 1.	Handling the contact form – processing data in order to answer users’ enquiries, on the basis of Article 6(1)(b) GDPR (necessary in order to take steps prior to entering into a contract).
 2.	Promoting the company’s activity on social media – through links to portals such as Facebook, LinkedIn, GitHub, GitLab and others (Article 6(1)(f) GDPR – legitimate interests of the controller).
-3.	Analysing traffic on the website and optimising it – on the basis of cookies, only with the user’s consent (Article 6(1)(a) GDPR).
+3.	Analysing traffic on the website and optimizing it – on the basis of cookies, only with the user’s consent (Article 6(1)(a) GDPR).
 
 ## III. Types of Data Processed
 Depending on the function of the website, the following may be processed:
@@ -35,19 +35,19 @@ Personal data may be made available to the following categories of recipients:
 
 ## V. Data Retention Period
 1.	Data from the contact form – until the enquiry has been handled.
-2.	Technical data – for the period necessary for statistical analysis or optimisation of the website.
+2.	Technical data – for the period necessary for statistical analysis or optimization of the website.
 3.	Data processed on the basis of consent – until the consent is withdrawn.
 
 ## VI. Rights of Data Subjects
 Every data subject has the right to:
-1.	Access their data (Article 15 GDPR),
-2.	Rectification of their data (Article 16 GDPR),
-3.	Erasure of data (“right to be forgotten”, Article 17 GDPR),
-4.	Restriction of processing (Article 18 GDPR),
-5.	Data portability (Article 20 GDPR),
-6.	Object to the processing of data (Article 21 GDPR),
-7.	Withdraw consent at any time (Article 7(3) GDPR),
-8.	Lodge a complaint with the supervisory authority – the President of the Personal Data Protection Office in Poland (PUODO).
+1.	access their data (Article 15 GDPR),
+2.	have their data rectified (Article 16 GDPR),
+3.	have their data erased (“right to be forgotten”, Article 17 GDPR),
+4.	have the processing restricted (Article 18 GDPR),
+5.	data portability (Article 20 GDPR),
+6.	object to the processing of data (Article 21 GDPR),
+7.	withdraw consent at any time (Article 7(3) GDPR),
+8.	lodge a complaint with the supervisory authority – the President of the Personal Data Protection Office in Poland (PUODO).
 
 ## VII. Links to Social Media and Repositories
 The website contains links to external services such as Facebook, LinkedIn, GitHub, GitLab and other websites.

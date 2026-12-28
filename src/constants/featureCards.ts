@@ -11,7 +11,7 @@ export const featureCards: FeatureCard[] = [
     icon: clock,
     description: {
       pl: "Podajemy realne terminy i ich dotrzymujemy.",
-      en: "We give realistic deadlines and keep them.",
+      en: "We set realistic deadlines and meet them.",
     },
   },
   {

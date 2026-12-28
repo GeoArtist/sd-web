@@ -12,13 +12,13 @@ thumbnailAlt: "vegetation indices thumbnail"
 ---
 
 ### 🌿 Spectral Indices – a Powerful Tool in Environmental Monitoring
-With satellite imagery, aerial photographs and drone images, we can now track the condition of our planet with remarkable accuracy. Spectral indices – calculated from the reflection of light in different ranges of electromagnetic radiation – make it possible to assess the condition of vegetation, moisture, water quality, the degree of soil degradation and even urban heat islands.
+With satellite imagery, aerial photographs and drone images, we can now track the condition of our planet with remarkable accuracy. Spectral indices – calculated from reflectance in different parts of the electromagnetic spectrum – make it possible to assess the condition of vegetation, moisture, water quality, the degree of soil degradation and even urban heat islands.
 ________________________________________
 ### 💡 Why are they so important?
 There are dozens, if not hundreds, of indices – each specialized in analysing a particular aspect of the environment. Here are a few examples:
 
 **📊 NDVI (Normalized Difference Vegetation Index)**
-NDVI is one of the most commonly used indices for monitoring vegetation, based on the analysis of light reflected in the near-infrared (NIR) and red (Red) bands. Vegetation strongly reflects radiation in the NIR band, while absorbing it in the red band. NDVI is widely used to assess plant health, monitor plant stress and detect changes in land cover. Applications:
+NDVI is one of the most commonly used indices for monitoring vegetation, based on the analysis of light reflected in the near-infrared (NIR) and red bands. Vegetation strongly reflects radiation in the NIR band, while absorbing it in the red band. NDVI is widely used to assess plant health, monitor plant stress and detect changes in land cover. Applications:
 - Monitoring plant health (drought, disease, nutrient deficiency).
 - Assessing crop condition in precision agriculture.
 - Analysing changes in forest and grassland ecosystems.
@@ -39,15 +39,15 @@ Applications:
 - Quick assessment of vegetation cover.
 - Preliminary comparative analyses of vegetation.
 
-**🍂 NDRE (Red Edge NDVI)**
-NDRE uses the RedEdge band instead of the red one to assess the chlorophyll content of plants more accurately.
+**🍂 NDRE (Normalized Difference Red Edge)**
+NDRE uses the red-edge band instead of the red one to assess the chlorophyll content of plants more accurately.
 
 Applications:
 - Monitoring crop condition.
 - Early detection of nutrient deficiency.
 
 **🌱 EVI (Enhanced Vegetation Index)**
-EVI is an extended version of NDVI, designed to improve the accuracy of vegetation analysis in difficult conditions, such as areas with high humidity, atmospheric dust or highly varied vegetation. By introducing a correction for atmospheric effects and variable weights for the spectral bands (NIR, Red, Blue), EVI is more resistant to interference and more precise in such conditions.
+EVI is an extended version of NDVI, designed to improve the accuracy of vegetation analysis in difficult conditions, such as areas with high humidity, atmospheric dust or highly varied vegetation. By introducing a correction for atmospheric effects and coefficients for the red and blue bands, EVI is more resistant to interference and more precise in such conditions.
 
 Applications:
 - Analyses in dense tropical forests.
@@ -57,7 +57,7 @@ Applications:
 ![EVI](/images/blog/images/5/EVI.jpg)
 
 **🧪 CVI (Chlorophyll Vegetation Index)**
-CVI estimates the chlorophyll content of plants based on the relationship between NIR and the green band.
+CVI estimates the chlorophyll content of plants based on the relationship between the NIR, red and green bands.
 
 Applications:
 - Identifying changes in plant health.
@@ -99,12 +99,11 @@ Applications:
 - Simplified monitoring of farmland.
 
 **💧 NDWI (Normalized Difference Water Index)**
-NDWI is an index used to detect wet areas and water surfaces, such as lakes, rivers, marshes and areas with high soil moisture. Based on the difference between radiation reflected in the green (Green) and near-infrared (NIR) bands, NDWI makes it easy to identify water bodies and flooded areas.
+NDWI is an index used to detect wet areas and water surfaces, such as lakes, rivers, marshes and areas with high soil moisture. Based on the difference between radiation reflected in the green and near-infrared (NIR) bands, NDWI makes it easy to identify water bodies and flooded areas.
 
 Applications:
 - Monitoring water levels in rivers and lakes.
 - Mapping flooded areas.
-- Assessing plant water stress.
 
 ![NDWI](/images/blog/images/5/NDWI.jpg)
 
@@ -115,8 +114,8 @@ Applications:
 - Analysing vegetation in dry zones.
 - Monitoring desertification and soil degradation.
 
-**❄️ DPSI (Difference Polar Snow Index)**
-DPSI uses the blue and NIR bands to detect snow or ice cover.
+**❄️ NDSI (Normalized Difference Snow Index)**
+NDSI uses the green and shortwave-infrared (SWIR) bands to detect snow or ice cover.
 
 Applications:
 - Monitoring snow and surface icing.
@@ -141,7 +140,7 @@ ________________________________________
 - Natural resource management – planning the protection of forests, national parks and nature reserves.
 - Precision agriculture – optimizing fertilization and irrigation.
 - Water management – forecasting droughts and floods.
-- Urban and spatial planning – analysing urban greenery, identifying illegal landfills.
+- Urban and spatial planning – analysing urban greenery, identifying illegal dumps.
 - Monitoring climate change – tracking shifts in vegetation zones and changes in land cover.
 
 ![earth from space](/images/blog/images/5/space.jpg)

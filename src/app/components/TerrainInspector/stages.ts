@@ -15,7 +15,7 @@ export const stages: Stage[] = [
     title: { pl: "Pozyskanie", en: "Acquisition" },
     text: {
       pl: "Pomiary satelitarne (GNSS) w terenie, zdjęcia z drona i dane z zasobów publicznych.",
-      en: "Satellite (GNSS) measurements in the field, drone photos and data from public resources.",
+      en: "Satellite (GNSS) measurements in the field, drone photos and data from public sources.",
     },
   },
   {

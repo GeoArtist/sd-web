@@ -12,12 +12,12 @@ keywords:
     - gdal
     - rust
     - lidar
-summary: "terrio 0.5 - a free library and command-line tool in pure Rust for reading, converting and reprojecting rasters, vectors and point clouds. Features, installation, tests on Polish coordinate systems, drawbacks and a comparison with QGIS"
+summary: "terrio 0.5 - a free library and command-line tool in pure Rust for reading, converting and reprojecting rasters, vectors and point clouds. Features, installation, tests on Polish coordinate reference systems, drawbacks and a comparison with QGIS"
 thumbnail: /images/blog/thumbnails/terrio-vs-qgis-thumbnail.jpg
 thumbnailAlt: "terminal window with raster data, vector data and a point cloud flowing out of it into files, thumbnail"
 ---
 
-**terrio 🧰** is the third project in two weeks from the same stable as [GeoLibre](/blog/12-geolibre-vs-qgis) and [RustGIS](/blog/13-rustgis-vs-qgis), but it is a completely different kind of thing. It is not a program with a map and buttons. It is a **library and command-line tool for reading, writing, converting and reprojecting spatial data**: rasters, vectors and point clouds. It is written in pure Rust, with no C libraries, so it builds anywhere Rust runs, including the browser.
+**terrio 🧰** is the third project we have covered in two weeks from the same stable as [GeoLibre](/blog/12-geolibre-vs-qgis) and [RustGIS](/blog/13-rustgis-vs-qgis), but it is a completely different kind of thing. It is not a program with a map and buttons. It is a **library and command-line tool for reading, writing, converting and reprojecting spatial data**: rasters, vectors and point clouds. It is written in pure Rust, with no C libraries, so it builds anywhere Rust runs, including the browser.
 
 If that role sounds familiar, it should. It is exactly what **GDAL** does, the library that QGIS, ArcGIS, rasterio, PostGIS and most of the GIS world are built on. terrio is not trying to replace all of GDAL. It wants to provide GDAL's most commonly used functions where installing GDAL is a problem, and to produce **exactly the same results**.
 
@@ -31,7 +31,7 @@ The author is once again **Qiusheng Wu** of the University of Tennessee, and the
 
 Timeline:
 - **14 October 2026** - first commit and version 0.1.0,
-- **15 October** - 0.1.1 (the first on PyPI) and 0.2.0 with datum correction grids, E57 and PLY files, PDAL filters and a rasterio-compatible API,
+- **15 October** - 0.1.1 (the first on PyPI) and 0.2.0 with datum shift grids, E57 and PLY files, PDAL filters and a rasterio-compatible API,
 - **17 October** - 0.3.1: streaming processing of large files, multi-threaded GeoParquet writing, HDF-EOS5 files,
 - **20 October** - 0.3.2, the first version with prebuilt executables and a one-line installer,
 - **22 October** - 0.4.0 and 0.4.2: an MCP server for AI agents, its own WKT 2 reader, ESRI codes in `.prj` files, more projections ported from PROJ, packages for Arch Linux (AUR) and Fedora (COPR),
@@ -41,11 +41,11 @@ After eleven days the repository has around 180 stars and 17 forks, still an ord
 ________________________________________
 
 ### ⚙️ How does it work under the hood?
-- **Pure Rust** - no C dependencies: there is no need to install GDAL, PROJ, GEOS or SQLite. A single executable, a Python package with one dependency (NumPy) and an npm package for the browser.
+- **Pure Rust** - no C dependencies: there is no need to install GDAL, PROJ, GEOS or SQLite. A single executable, a Python package with only two small dependencies (NumPy and affine) and an npm package for the browser.
 - **One data model** - the `open()` function recognizes the format from the file's contents and reads rasters and vectors into a common model, so converting between any two formats is a single call.
-- **GDAL as the reference** - every driver and operation is compared in CI with GDAL 3.12 on real files (Natural Earth, USGS 3DEP, Sentinel-2, NASA products, OpenStreetMap). The conformance report covers more than 40 thousand cases: in version 0.5.0, 39,999 were identical, 65 within tolerance and 4 different, all four in the coordinate transformation tests. A week earlier there were 48 differences, so fixes are coming quickly.
+- **GDAL as the reference** - every driver and operation is compared in CI with GDAL 3.12 on real files (Natural Earth, USGS 3DEP, Sentinel-2, NASA products, OpenStreetMap). The conformance report covers more than 40,000 cases: in version 0.5.0, 39,999 were identical, 65 within tolerance and 4 different, all four in the coordinate transformation tests. A week earlier there were 48 differences, so fixes are coming quickly.
 - **Its own EPSG table** - terrio ships with 6354 geographic and projected systems from the EPSG database, together with the operations GDAL picks for each of them, and projection formulas ported to Rust from PROJ. Transformations to and from WGS 84 agree with GDAL to within a centimetre.
-- **Correction grids** - since version 0.2.0 terrio has read NTv2, GTX and GeoTIFF grids from the PROJ CDN and applied them the way PROJ does, also in WebAssembly. Since 0.5.0 it fetches them over the network in chunks and can chain transformations through several intermediate reference systems, just like PROJ. The "Why terrio?" page still claims that grids are not supported, so the documentation is lagging behind the code.
+- **Datum shift grids** - since version 0.2.0 terrio has read NTv2, GTX and GeoTIFF grids from the PROJ CDN and applied them the way PROJ does, also in WebAssembly. Since 0.5.0 it fetches them over the network in chunks and can chain transformations through several intermediate coordinate reference systems, just like PROJ. The "Why terrio?" page still claims that grids are not supported, so the documentation is lagging behind the code.
 - **Cloud data read in place** - COG, PMTiles, Zarr, COPC and EPT are fetched in chunks over HTTP, from S3, Google Cloud Storage and Azure. Other formats are downloaded in full first.
 - **Two explicit non-goals** - terrio does not mirror the GDAL API one to one and does not include database drivers (PostGIS, Oracle, SQL Server). Formats that require closed SDKs (MrSID, ECW) will not be added either.
 
@@ -86,9 +86,9 @@ terrio's commands correspond one to one to GDAL tools, and the options have the 
 - **`terrio calc`**, **`terrio proximity`**, **`terrio sieve`** - map algebra, distance maps, classification clean-up,
 - **`terrio crs`** - `gdalsrsinfo` and `gdaltransform`, including heights and coordinate epochs,
 - **`terrio grid`** - the counterpart of PDAL's `writers.gdal`: point cloud to raster (max, min, mean, IDW, TIN) with a class filter,
-- **`terrio filter`** - PDAL filters in Rust: SMRF, CSF and PMF ground classification, outlier removal, height above ground, cropping, normals, and since 0.5.0 also DBSCAN clustering, covariance features, the LOF factor, colouring points from a raster and attributes from polygons.
+- **`terrio filter`** - PDAL filters in Rust: SMRF, CSF and PMF ground classification, outlier removal, height above ground, cropping, normals, and since 0.5.0 also DBSCAN clustering, covariance features, the local outlier factor (LOF), colouring points from a raster and attributes from polygons.
 
-Version 0.5.0 added what the first version of this article missed most, namely **vector operations and analyses that combine rasters with vectors**. They were built in response to a user request submitted on 23 October and were released a day later:
+Version 0.5.0 added what was most lacking when we wrote the first version of this article, namely **vector operations and analyses that combine rasters with vectors**. They were built in response to a user request submitted on 23 October and were released a day later:
 - **`terrio buffer`, `overlay`, `dissolve`** - buffer (planar, in the units of the layer's CRS), polygon overlay (intersection, union, difference, symmetric difference) and dissolving by attributes,
 - **`terrio centroid`, `singlepart`, `vertices`** - centroids, splitting multipart geometries, vertices as points,
 - **`terrio is-valid`, `make-valid`, `clean`** - geometry validity report, repair and topology cleaning (snapping to a grid, duplicates, closing rings),
@@ -104,8 +104,8 @@ ________________________________________
 
 ### 🧪 Our test: Warsaw, PL-1992 and PL-2000
 We installed terrio 0.3.2 with `pip` on an ordinary Windows laptop and checked what matters most to users in Poland: coordinate reference systems.
-- **Transforming a point in Warsaw** (21.0122° E, 52.2297° N) from WGS 84 to **PL-1992 (EPSG:2180)** and to **PL-2000 zone 7 (EPSG:2177)**. The results from terrio and the pyproj library (that is, PROJ) agreed **to the last decimal place**, at the level of tenths of a micrometre.
-- **`terrio info`** on a Sentinel-2 scene from 28 September 2026, stored as a COG in a public AWS archive: a full description of the file (10980 by 10980 pixels, EPSG:32634, overviews, nodata) in 1.3 seconds, without downloading the image.
+- **Transforming a point in Warsaw** (21.0122° E, 52.2297° N) from WGS 84 to **PL-1992 (EPSG:2180)** and to **PL-2000 zone 7 (EPSG:2178)**. The results from terrio and the pyproj library (that is, PROJ) agreed **to the last decimal place**, at the level of tenths of a micrometre.
+- **`terrio info`** on a Sentinel-2 scene from 28 September 2026, stored as a COG in a public AWS archive: a full description of the file (10,980 by 10,980 pixels, EPSG:32634, overviews, nodata) in 1.3 seconds, without downloading the image.
 - **`terrio translate --projwin`** cut a rectangle over central Warsaw (2398 by 2339 pixels) out of this file. It took 37 seconds, because the tiles for the subset (17 MB once saved) had to come from a server in the USA.
 - **`terrio warp --t-srs EPSG:2180`** reprojected the subset to PL-1992 in **0.4 seconds**, and **`terrio convert -f COG`** saved it as a COG with Deflate compression in 0.5 seconds.
 
@@ -122,7 +122,7 @@ The first version of this article included a chart of the project's benchmarks: 
 - **On 24 October** the user geoffhtaylor3d added three more objections: GDAL was measured at a thread count at which (according to the author's own notes) it is slower, the script never compared the results of the two tools, so "fast and wrong" also counted as success, and the `--threads` option did not limit all of terrio's threads.
 - The same day the author withdrew the tables and published a new method: each tool is tuned separately at a budget of 1, 2, 4, 8, 16 and 40 processors, results are compared pixel by pixel and feature by feature **before** a time is accepted, and rows measured on a busy machine are not given a ratio.
 
-The new figures (GDAL 3.13.3, terrio 0.5.0) are far more modest. Of 22 cases only 8 passed all the gates, and in those terrio is **1.2 to 1.65 times** faster: describing a GeoPackage file 1.56, raster subset 1.21, nearest-neighbour warp 1.48, a mosaic of four tiles 1.45, GeoPackage to GeoParquet 1.48, GeoJSON to Shapefile 1.60, describing a remote COG 1.32, a window from a large mosaic 1.65. Several spectacular results, such as a hillshade in 0.5 s instead of 4 s, were excluded because the output pixels differ from GDAL's. The author has collected these differences (COG overviews, bilinear warp, slope) in a separate issue for investigation. In two cases GDAL was faster, including raster polygonization.
+The new figures (GDAL 3.13.3, terrio 0.5.0) are far more modest. Of 22 cases only 8 passed all the gates, and in those terrio is **1.2 to 1.65 times** faster: describing a GeoPackage file 1.56, raster subset 1.21, nearest-neighbour warp 1.48, a mosaic of four tiles 1.45, GeoPackage to GeoParquet 1.48, GeoJSON to Shapefile 1.60, describing a remote COG 1.32, a window from a large mosaic 1.65. Several spectacular results, such as a hillshade in 0.5 s instead of 4 s, were excluded because the output pixels differ from GDAL's. The author has collected these differences (COG overviews, reprojection with bilinear interpolation, slope) in a separate issue for investigation. In two cases GDAL was faster, including raster polygonization.
 
 There are two takeaways for the reader. terrio really is fast, especially in memory, but not by an order of magnitude, and the benchmark thread is the best proof that the project responds to criticism within hours and corrects itself in public.
 ________________________________________
@@ -131,18 +131,18 @@ ________________________________________
 - **Conversions in CI and on servers without GDAL** - turning Shapefile into GeoPackage or GeoParquet, clipping and reprojecting in a GitHub Actions pipeline, in a serverless function or in a small Docker container. One static file of a dozen or so megabytes instead of an image with GDAL and its dependencies.
 - **Publishing data in cloud formats** - `terrio convert -f COG` and writing PMTiles from rasters or vectors are the way to maps that can be displayed without a map server, for example in GeoLibre or on your own website.
 - **LiDAR from GUGiK without PDAL** - with a classified LAZ file, `terrio grid --class 2 --stat idw` makes a DTM from the ground points, `--stat max` makes a DSM from all points, and the difference (`terrio calc`) gives a vegetation height model. We wrote about these products in [DTM, DSM and nDSM](/blog/3-dtm-dsm-ndsm) and [Canopy Height Model](/blog/8-canopy-height-model). An unclassified point cloud can first be run through `terrio filter smrf`, a classic (non-AI) ground classification algorithm. We described the neural network approach in [LiDAR point cloud classification](/blog/10-lidar-classification-qgis).
-- **DTM from GUGiK** - terrio reads ASCII Grid and XYZ files natively, so hillshades, slopes and sheet mosaics (`terrio dem`, `terrio mosaic`) work without conversion in QGIS. There is more on using DTMs in [DTM and its applications](/blog/2-dtm-usage).
+- **DTM from GUGiK** - terrio reads ASCII Grid and XYZ files natively, so you can produce hillshades, slopes and sheet mosaics (`terrio dem`, `terrio mosaic`) without first converting the files in QGIS. There is more on using DTMs in [DTM and its uses](/blog/2-dtm-usage).
 - **Vegetation indices in a script** - `terrio calc` with Sentinel-2 bands computes NDVI exactly as `gdal_calc.py` does, and STAC lets you point to a scene by its address instead of downloading it by hand. For the theory, see [Vegetation indices](/blog/5-vegetation-indexes).
 - **Browser applications** - the `terrio-js` package lets you load a zipped Shapefile, GeoPackage or GeoTIFF on the user's side, without sending the file to a server, and transform the coordinates straight away. This is an interesting option for geoportals with an "upload your own data" feature.
-- **Python without GDAL version conflicts** - anyone who has struggled to install rasterio and fiona in one environment will appreciate a package that depends only on NumPy. rasterio scripts will run once the import is changed.
+- **Python without GDAL version conflicts** - anyone who has struggled to install rasterio and fiona in one environment will appreciate a package that depends only on NumPy and affine. rasterio scripts will run once the import is changed.
 - **AI assistants working on files** - the MCP server gives an agent a set of safe, well-described tools instead of arbitrary Python code. We wrote about agents in QGIS in [Artificial intelligence in QGIS](/blog/11-ai-plugins-qgis).
 ________________________________________
 
 ### ⚖️ terrio and QGIS - how do they differ?
-This is like comparing a hammer with a workshop, so let us first establish what we are comparing. **QGIS** is a complete program with a map, editing, cartography and thousands of plugins, which uses GDAL to read data, PROJ for coordinate systems and PDAL for point clouds. **terrio** is a replacement for those three libraries within a narrow scope, with no graphical interface at all. Everything else follows from that:
+This is like comparing a hammer with a workshop, so let us first establish what we are comparing. **QGIS** is a complete program with a map, editing, cartography and thousands of plugins, which uses GDAL to read data, PROJ for coordinate reference systems and PDAL for point clouds. **terrio** is a replacement for those three libraries within a narrow scope, with no graphical interface at all. Everything else follows from that:
 - **Interface** - QGIS has a map, panels and dialogs. terrio has a command line, Python, JavaScript, Rust and an MCP server. You will not see your data in it, except through the Playground or in GeoLibre or RustGIS, which use it.
 - **Formats** - through GDAL, QGIS reads over 200 formats and databases. terrio has 51 drivers and no databases. On the other hand, most of them also work in the browser.
-- **Coordinate reference systems** - QGIS has full PROJ. terrio has 6354 EPSG systems with GDAL's operations, correction grids and geoids, and in our test it was identical to PROJ for PL-1992 and PL-2000. The edge-case bugs reported a week ago (ESRI codes in `.prj` files, systems without a code in WKT, writing WKT) were fixed in version 0.4.0.
+- **Coordinate reference systems** - QGIS has full PROJ. terrio has 6354 EPSG systems with GDAL's operations, datum shift grids and geoids, and in our test it was identical to PROJ for PL-1992 and PL-2000. The edge-case bugs reported a week ago (ESRI codes in `.prj` files, systems without a code in WKT, writing WKT) were fixed in version 0.4.0.
 - **Analysis** - QGIS has GRASS, SAGA, its own algorithms and plugins. terrio has what GDAL and PDAL have (conversions, warp, mosaics, rasterization, terrain, map algebra, point cloud filters), and since 0.5.0 also basic vector operations: buffer, overlay, dissolve, geometry repair, contour lines, zonal statistics and sampling. These are planar operations on one or two layers, without the depth of GRASS or QGIS plugins.
 - **Automation** - QGIS has `qgis_process`, PyQGIS and the Model Designer, but needs QGIS installed, which means hundreds of megabytes with Qt and Python. terrio is a single file and works where QGIS cannot be set up: in a serverless function, on an ARM router, in the browser.
 - **Performance** - after the benchmarks were corrected, terrio's advantage over GDAL (and so over the GDAL tools in QGIS Processing) in the verified cases is 1.2-1.65 times, not up to 13.6 times as in the first tables. On a laptop with a few cores the difference will be smaller still.
@@ -152,16 +152,16 @@ This is like comparing a hammer with a workshop, so let us first establish what 
 In practice terrio does not compete with QGIS but with what QGIS has under the hood. A sensible arrangement looks like this: terrio prepares the data (conversion, reprojection, COG, DTM from LAZ) in scripts and on the server, while QGIS views it, edits it and turns it into a map. Both read the same GeoPackage, GeoParquet, FlatGeobuf and GeoTIFF files, and if you know the `gdalwarp` and `ogr2ogr` options, you already know terrio's.
 ________________________________________
 
-### 💬 What are users saying?
+### 💬 What do users say?
 The project has not appeared on Hacker News or Reddit, but a conversation has started in the repository, and a substantive one:
 - **Feature request** (23 October) - the user MayureshPadalkar asked for contour lines, centroids, buffers, overlay, dissolve, geometry repair, zonal statistics and raster sampling. The whole list went into version 0.5.0 the next day.
 - **Benchmark criticism** (23 and 24 October) - two users showed that the comparison with GDAL was unfair (threads, no verification of results). The author thanked them, withdrew the tables and within a few hours published a new method with far more modest figures. Details are in the performance section.
 - **Performance issue** (the author, 15 October) - an honest list of the weaknesses of version 0.2.0: `info` 25 times slower on a large GeoPackage, 16 GB of memory when writing GeoJSON, no support for the 15-bit GeoTIFF samples from Sentinel-2. All fixed in 0.3 and 0.4.
 - **Open issues** - 3, including an umbrella issue about differences from GDAL's results found by the new benchmarks. A week earlier there were 11, mainly about coordinate reference systems, and all of them have been closed.
-- **Documentation** - very extensive for a project two weeks old (pages on every format, benchmarks with raw samples in JSON, a conformance report, migration from GDAL and rasterio), but contradictory in places, as with the correction grids.
+- **Documentation** - very extensive for a project two weeks old (pages on every format, benchmarks with raw samples in JSON, a conformance report, migration from GDAL and rasterio), but contradictory in places, as with the datum shift grids.
 - **Competition** - the author himself points to **OxiGeo** (formerly OxiGDAL), another pure Rust implementation of GDAL, and to the GeoRust libraries as "excellent building blocks" without a layer to tie them together.
 
-There are no opinions in Polish. As far as we know, our test of the Polish coordinate systems is the first to be published.
+There are no opinions in Polish. As far as we know, our test of the Polish coordinate reference systems is the first to be published.
 ________________________________________
 
 ### ⚠️ Limitations you should know about
@@ -169,7 +169,7 @@ ________________________________________
 - **No databases** - PostGIS, Oracle and SQL Server are outside the project's scope.
 - **Only basic geometric analysis** - buffer, overlay and dissolve are planar and work on one or two polygon layers. There are no spatial joins with attributes, no network analysis and no geodesic buffers in metres on WGS 84 data.
 - **Closed and exotic formats** - File Geodatabase, HDF4, NITF, MrSID and ECW only through the optional GDAL backend built from source.
-- **Differences from GDAL's results** - the new benchmarks found pixel discrepancies in COG overviews, bilinear warp and slope, as well as differences in field types when converting Shapefile to GeoPackage. The author is looking into them, but until they are explained it is worth comparing the results of critical operations with GDAL.
+- **Differences from GDAL's results** - the new benchmarks found pixel discrepancies in COG overviews, reprojection with bilinear interpolation and slope, as well as differences in field types when converting Shapefile to GeoPackage. The author is looking into them, but until they are explained it is worth comparing the results of critical operations with GDAL.
 - **WebAssembly** - no HTTP client in Pyodide (you have to download files yourself). The full `terrio-js` module weighs 16 MB (4 MB with Brotli compression), while the slimmed-down `terrio-js/core`, without GeoParquet, point clouds and scientific formats, is 9 MB. Multi-threading works only on pages with cross-origin isolation, and files over 4 GB require a separate memory64 module.
 - **Pace of change** - nine releases in eleven days. The documentation and benchmarks go out of date within days, as we found out for ourselves with this article.
 - **One author and AI** - almost all the code comes from one person working with an AI model. The conformance tests are extensive, but the long-term maintenance of such a project is an open question.
@@ -179,7 +179,7 @@ ________________________________________
 1. Install the command with one line (the script for your system) or `pip install terrio`.
 2. Check a file you have to hand: `terrio info data.gpkg` or `terrio info file.tif --stats`.
 3. Try remote data without downloading it: `terrio info` with the address of any COG, such as a Sentinel-2 scene on AWS.
-4. Transform the coordinates of a known point to your system: `terrio crs EPSG:4326 --to EPSG:2180 21.0122 52.2297` and compare with QGIS or pyproj.
+4. Transform the coordinates of a known point to your CRS: `terrio crs EPSG:4326 --to EPSG:2180 21.0122 52.2297` and compare with QGIS or pyproj.
 5. Do your first conversion: `terrio convert data.shp data.gpkg --t-srs EPSG:2180`.
 6. If you have a LAZ file from GUGiK: `terrio info file.laz --stats`, then `terrio grid file.laz dtm.tif --tr 1 --stat idw --class 2`.
 7. Open the results in QGIS and compare them with what GDAL gives you there. This is still version 0.x, and the new benchmarks showed that the results of some operations differ from GDAL's.
@@ -187,7 +187,7 @@ ________________________________________
 
 ### Summary 🎯
 - **terrio** is a library and command-line tool in pure Rust for reading, converting and reprojecting rasters, vectors and point clouds, under the MIT licence, without GDAL or other C libraries.
-- It has **51 drivers, commands compatible with GDAL and PDAL, 6354 EPSG systems with correction grids**, and since version 0.5.0 also buffers, layer overlay, contour lines and zonal statistics, plus packages for Python, JavaScript and AI agents through MCP.
+- It has **51 drivers, commands compatible with GDAL and PDAL, 6354 EPSG systems with datum shift grids**, and since version 0.5.0 also buffers, layer overlay, contour lines and zonal statistics, plus packages for Python, JavaScript and AI agents through MCP.
 - In our test **transformations to PL-1992 and PL-2000 were identical to PROJ's**, and warping a Sentinel-2 scene to PL-1992 took 0.3-0.4 seconds.
 - Weaknesses: **no interface and no databases, only basic geometric analysis**, a narrower set of formats than GDAL, two weeks of existence, code written mainly by AI, and benchmarks that shrank after community criticism from "13 times faster" to "1.2-1.65 times faster".
 - In relation to QGIS it is not a competitor but **a candidate to replace GDAL where GDAL cannot be installed**: in CI, serverless and the browser. QGIS remains the tool for viewing, editing and maps.

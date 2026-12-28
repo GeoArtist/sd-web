@@ -16,20 +16,20 @@ Modern remote sensing technologies give us access to rich data for analysing for
 One of the most effective data sources for detecting trees is the Canopy Height Model (CHM), a model of the height of tree crowns. 
 In this article we explain step by step how trees are detected from a CHM, and compare this method with other approaches such as LiDAR, optical imaging and artificial intelligence methods.
 
-![canopy height model in colour](/images/blog/images/9/trees-detection.jpg)
+![detected tree tops on a canopy height model](/images/blog/images/9/trees-detection.jpg)
 ________________________________________
 
 ### Canopy Height Model (CHM)
-A CHM is a raster in which each cell represents the height of vegetation above ground level. It is most often created from LiDAR data by subtracting the Digital Terrain Model (DTM) from the Digital Surface Model (DSM):
+A CHM is a raster in which each cell represents the height of vegetation above ground level. It is most often created from LiDAR data by subtracting the Digital Terrain Model (DTM) from the Digital Surface Model (DSM), with buildings left out (e.g. using only points in the vegetation classes):
 - The DSM shows the height of all surfaces – trees, buildings, terrain.
 - The DTM represents only the terrain, without vegetation or structures.
 - The CHM isolates the height of vegetation, which is ideal for detecting individual trees.
 
 A CHM can also be created from photogrammetry (the Structure-from-Motion method) or stereo satellite images, but LiDAR remains the most accurate source.
-![canopy height model in black and white](/images/blog/images/8/canopy-height-model-bc.jpg)
+![canopy height model in greyscale](/images/blog/images/8/canopy-height-model-bc.jpg)
 ________________________________________
 
-### Detecting trees from a CHM?🛠️
+### How are trees detected from a CHM? 🛠️
 
 **1. CHM preprocessing** 
 A CHM often contains noise: small irregularities in the foliage, undergrowth or shadows. Preprocessing reduces this interference. The process includes:
@@ -50,9 +50,9 @@ Sometimes local maxima are not enough, especially when tree crowns overlap. Segm
 
 For simpler applications you can limit yourself to the tree top points alone, without creating crown polygons.
 
-![canopy height model in colour](/images/blog/images/9/trees-detection-zoom.jpg)
+![close-up of detected tree tops labelled with their heights in metres](/images/blog/images/9/trees-detection-zoom.jpg)
 
-An example of creating a CHM in Python: [Trees Detection from CH - Soft-Data - Kaggle notebook](https://www.kaggle.com/code/marekszczepkowski/tree-tops-detector-soft-data)
+An example of detecting trees from a CHM in Python: [Tree Detection from CHM - Soft-Data - Kaggle notebook](https://www.kaggle.com/code/marekszczepkowski/tree-tops-detector-soft-data)
 ________________________________________
 
 ### Comparison of tree detection methods

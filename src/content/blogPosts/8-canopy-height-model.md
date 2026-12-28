@@ -14,7 +14,7 @@ thumbnailAlt: "model wysokości koron drzew miniaturka"
 **Canopy Height Model (CHM)** to cyfrowa mapa wysokości roślinności nad powierzchnią terenu. CHM pokazuje, jak wysoko sięgają drzewa lub inna roślinność w danym obszarze. 
 Jest to kluczowy produkt w analizach lasów, planowaniu przestrzennym, monitoringu zmian środowiskowych i badaniach ekologicznych .
 
-![canopy heigh model kolorowy](/images/blog/images/8/canopy-height-model-colorized.jpg)
+![canopy height model kolorowy](/images/blog/images/8/canopy-height-model-colorized.jpg)
 ________________________________________
 
 ### Źródła danych📡
@@ -32,7 +32,7 @@ Typowe źródła danych:
 4. Dane radiowe / radarowe: SAR (Synthetic Aperture Radar) może dawać przybliżone informacje o wysokości roślinności  (mniej dokładne niż LiDAR, ale przydatne na dużych obszarach)
 
 
-**Format danych lidarowych** najczęściej wykorzystywane w GiS to:
+**Formaty danych LiDAR** najczęściej wykorzystywane w GIS to:
 - LAS – standardowy format chmury punktów, nieskompresowany.
 - LAZ – skompresowana wersja LAS, mniejszy rozmiar pliku.
 
@@ -53,7 +53,7 @@ ________________________________________
 1. Wczytanie chmury punktów – np. z pliku LAS/LAZ.
 2. Filtracja punktów – używamy punktów wegetacji (klasy 3–5) i gruntowych (klasa 2).
 3. Budowa DTM (Digital Terrain Model) – interpolacja wysokości gruntu z punktów klasy ground.
-4. Obliczenie HAG (Height Above Ground) – wysokość roślinności nad terenem:
+4. Obliczenie HAG (Height Above Ground) – wysokość roślinności nad terenem.
 5. Rasteryzacja – interpolacja wartości HAG do siatki pikseli (np. 0.5 m).
 6. Zapis do GeoTIFF – wynikowy CHM można wczytać w QGIS, ArcGIS lub użyć w dalszych analizach.
 
@@ -68,10 +68,10 @@ Po utworzeniu CHM zwykle zapisujemy go jako raster GeoTIFF. Domyślnie taki rast
 
 Aby raster był bardziej czytelny, można go "pokolorować" w programach GIS lub w Python-ie:
 - QGIS / ArcGIS – możliwość zastosowania gradientu kolorów (np. jasnozielony → ciemnozielony)
-- Python – używając bibliotek takich jak matplotlib lub plotly, można stworzyć kolorowe wizualizacje 2D i 3D:
+- Python – używając bibliotek takich jak matplotlib lub plotly, można stworzyć kolorowe wizualizacje 2D i 3D.
 
 Kolorowanie rastra ułatwia interpretację wysokości roślinności i identyfikację wysokich drzew, klastrów czy obszarów z niską roślinnością.
-![canopy heigh model czarno biały](/images/blog/images/8/canopy-height-model-bc.jpg)
+![canopy height model czarno biały](/images/blog/images/8/canopy-height-model-bc.jpg)
 
 ________________________________________
 

@@ -6,7 +6,7 @@ modifyDate: 2025-08-16
 keywords:
     - geodezja
     - it
-summary: "Czym są: analizy przebiegu rzek, zlewni, gospodarki wodnej w GiS? Do czego służą i gdzie znajdują zastosowanie?"
+summary: "Czym są: analizy przebiegu rzek, zlewni, gospodarki wodnej w GIS? Do czego służą i gdzie znajdują zastosowanie?"
 thumbnail: /images/blog/thumbnails/watershed-analsis-thumbnail.jpg
 thumbnailAlt: "analiza zlewni miniaturka"
 ---
@@ -19,7 +19,7 @@ Kiedy spojrzymy na mapę sieci rzecznej, łatwo zauważymy, że układ rzek i ic
 ________________________________________
 ### Zlewnie i dorzecza – serce hydrologii
 Podstawowym pojęciem w analizie sieci rzecznej jest zlewnia – obszar, z którego woda spływa do jednego cieku głównego. Granice zlewni wyznaczają działy wodne, czyli linie oddzielające wody płynące do różnych systemów rzecznych, np.:
-- największa zlewnia na świecie – dorzecze Amazonki obejmuje aż 7 mln km², co stanowi prawie połowę Ameryki Południowej.
+- największa zlewnia na świecie – dorzecze Amazonki obejmuje aż 7 mln km², co stanowi około 40% powierzchni Ameryki Południowej.
 - w Polsce centralną funkcję pełni zlewnia Wisły, której dopływy tworzą charakterystyczny układ „gałęzi”.
 
 Analiza zlewni pozwala zrozumieć, jak woda krąży w środowisku, gdzie może gromadzić się nadmiar opadów i które obszary są narażone na powodzie.
@@ -31,7 +31,7 @@ Systemy informacji geograficznej (GIS) umożliwiają przeprowadzanie skomplikowa
 - **analizować przepływ wody** – czyli symulować, jak deszcz spływa po powierzchni i które miejsca są najbardziej narażone na podtopienia.
 - **prognozować powodzie** – łącząc dane o opadach, retencji terenu i sieci rzecznej.
 - **badać jakość wód** – śledząc źródła zanieczyszczeń i ich rozprzestrzenianie się wzdłuż koryta.
-- **odtwarzać historyczne zmiany rzek** – porównując archiwalne mapy z obrazami satelitarnymi i lidarowymi.
+- **odtwarzać historyczne zmiany rzek** – porównując archiwalne mapy z obrazami satelitarnymi i danymi LiDAR.
 ________________________________________
 ### Dlaczego rzeki przypominają drzewa? 🌿
 Układ rzeczny rozwija się zgodnie z prawami fizyki i geometrii – woda zawsze dąży do najniższego punktu, a najmniejsze strumienie łączą się, tworząc coraz większe cieki. To sprawia, że powstają charakterystyczne rozgałęzienia, przypominające korzenie czy gałęzie drzewa.

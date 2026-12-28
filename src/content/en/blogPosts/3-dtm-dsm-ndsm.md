@@ -12,13 +12,13 @@ thumbnailAlt: "digital models of the terrain surface thumbnail"
 ---
 
 **DTM, DSM and nDSM** – Key Tools in Spatial Data Analysis
-Modern geoinformatics gives us tools for precisely modelling the Earth's surface and all the objects on it. Interesting data, especially geospatial data in the form of various terrain models, is the basis for analytical work in surveying/GIS, urban planning, engineering, environmental monitoring and many other fields.
+Modern geoinformatics gives us tools for precisely modelling the Earth's surface and all the objects on it. Data, especially geospatial data in the form of various terrain models, is the basis for analytical work in surveying/GIS, urban planning, engineering, environmental monitoring and many other fields.
 
 ________________________________________
 
 ### Data sources
-Digital terrain models need input data – the horizontal X, Y coordinates of characteristic terrain points and their elevations. This data can be acquired directly, or it may need special processing before it can be used to generate surface models. Data sources for creating terrain models include:
-1. **LIDAR (Light Detection and Ranging)** – acquired from various platforms:
+Digital terrain models need input data – the horizontal X, Y coordinates of characteristic terrain points and their elevations. This data can be acquired directly, or it may need special processing before it can be used to generate terrain and surface models. Data sources for creating terrain models include:
+1. **LiDAR (Light Detection and Ranging)** – acquired from various platforms:
     - drones (UAV LiDAR),
     - helicopters (ALS – Airborne Laser Scanning),
     - aeroplanes (e.g. scanning as part of national projects),
@@ -28,18 +28,18 @@ Digital terrain models need input data – the horizontal X, Y coordinates of ch
     - GNSS RTK,
     - precise levelling.
 3. **Photogrammetric data:**
-    - orthophotos from drones and helicopters,
+    - overlapping images from drones and helicopters,
     - aerial photographs from aeroplanes,
     - high-resolution satellite images.
 4. **Radar data (SAR – Synthetic Aperture Radar):**
-    - satellite missions (e.g. SRTM, TanDEM-X).
+    - spaceborne missions (e.g. SRTM, TanDEM-X).
 5. **Archive resources:**
     - topographic and elevation maps in digital form,
     - data from earlier field surveys
 ________________________________________
 
-### Types of surface models
-There are three basic types of surface models:
+### Types of elevation models
+There are three basic types of elevation models:
 - Digital Terrain Model (DTM)
 - Digital Surface Model (DSM)
 - Normalized Digital Surface Model (nDSM)
@@ -69,9 +69,9 @@ ________________________________________
 ### Digital Surface Model (DSM) 🏙️
 A DSM covers the shape of the terrain together with all the objects on its surface – buildings, trees, bridges, masts and so on. This gives a full picture of the real space.
 How is a DSM created?
-- LIDAR (keeping all reflection points, including those from tree crowns and building roofs).
+- LiDAR (keeping all returns, including those from tree crowns and building roofs).
 - Photogrammetry (3D models from drones, helicopters, aeroplanes and even satellites).
-- Point clouds from SAR radars in interferometric mode.
+- Point clouds from interferometric SAR (InSAR).
 - 3D models from mobile scanning technology (MMS – Mobile Mapping System).
 
 ![digital surface model](/images/blog/images/3/dsm.jpg)
@@ -96,7 +96,7 @@ ________________________________________
 Digital terrain and surface models are often stored in raster format.
 A raster is simply a grid of squares (called pixels) with the same side length – e.g. 1 m, 5 m or 30 m – which together cover the whole area being analysed.
 Each pixel has an assigned value describing a given feature of the terrain.
-In the case of a DTM, DSM or nDSM, that feature is height (usually in metres above sea level).
+In a DTM or DSM, that feature is elevation (usually in metres above sea level); in an nDSM it is height above the ground.
 This makes calculations, spatial analyses and visualizations simple – because the computer can treat such a raster as a “height map” and perform mathematical operations on it.
 For example:
 - Pixel (50, 100) may have a value of 128.5 m – which means that the elevation of this piece of terrain is 128.5 m above sea level.

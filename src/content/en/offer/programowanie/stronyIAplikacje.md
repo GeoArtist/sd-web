@@ -21,5 +21,5 @@ description:
 - '- **Ownership of the code** — in a repository, with documentation and a history of changes,'
 - '- **Quality** — automated tests and checks with every change,'
 - '- **Accessibility and performance** — the site is fast and also convenient for people who use a keyboard or a screen reader.'
-time: "Price and deadline quoted individually, depending on the scope."
+time: "Price and timescale quoted individually, depending on the scope."
 ---

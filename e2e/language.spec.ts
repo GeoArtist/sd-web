@@ -118,7 +118,7 @@ test("legal acts have their Polish title under the English one", async ({
   page,
 }) => {
   const polish =
-    "Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne";
+    "Ustawa z dnia 17 maja 1989 r. – Prawo geodezyjne i kartograficzne";
   await openPage(page, "/en/services/surveying/boundary-restoration");
   const act = page.getByRole("listitem").filter({ hasText: polish });
   await expect(

@@ -72,7 +72,7 @@ Skoro model tylko generuje tekst, ktoś musi zamienić ten tekst w działania. R
 - pilnuje **uprawnień**: pyta Cię o zgodę, zanim agent usunie plik albo uruchomi polecenie,
 - zarządza oknem kontekstu: dokłada instrukcje projektu, a gdy okno się zapełnia, streszcza starszą część rozmowy.
 
-![schemat trzech warstw: w środku model LLM, który tylko przewiduje kolejne tokeny, wokół niego harness z oknem kontekstu, instrukcjami projektu i uprawnieniami, na zewnątrz aplikacja (czat, terminal, edytor); po prawej rozszerzenia podłączane do harnessu: narzędzia, serwery MCP, skills, hooki i subagenci, razem tworzące plugin - wizualizacja poglądowa](/images/blog/images/19/ai-layers-model-harness-app.jpg "full invert")
+![schemat trzech warstw: w środku model LLM, który tylko przewiduje kolejne tokeny, wokół niego harness z oknem kontekstu, instrukcjami projektu i uprawnieniami, na zewnątrz aplikacja (czat, terminal, edytor); po prawej rozszerzenia podłączane do harnessu: narzędzia, serwery MCP, skills, hooki i subagenci, z których kilka można spakować w plugin - wizualizacja poglądowa](/images/blog/images/19/ai-layers-model-harness-app.jpg "full invert")
 
 Dobry przykład to Claude Code. Jego dokumentacja mówi wprost: Claude Code to harness, a Claude to model w środku. Anthropic udostępnia ten sam harness programistom jako Claude Agent SDK. Inne znane harnessy to Codex CLI od OpenAI, Gemini CLI od Google, Cursor i GitHub Copilot.
 
@@ -98,7 +98,7 @@ Harness można rozbudować. Tu pada najwięcej podobnie brzmiących nazw. Rozsze
 - **AGENTS.md** - plik w repozytorium z zasadami projektu: jak uruchomić testy, jakie są konwencje, czego nie ruszać. Harness wczytuje go na starcie sesji. Format obsługuje ponad 20 narzędzi, a jego strona podaje ponad 60 tysięcy projektów open source, które go używają. Claude Code czyta podobny plik `CLAUDE.md`.
 - **Plugin** - paczka, która łączy kilka rozszerzeń: skills, hooki, subagentów i serwery MCP. Instalujesz ją jednym poleceniem z **marketplace**, czyli katalogu pluginów.
 
-Najprościej zapamiętać tak: **skill to wiedza, którą model sięga, kiedy uzna za stosowne. Hook to automat, który działa zawsze. Plugin tylko pakuje to wszystko razem.** Pamiętaj też, że plugin i serwer MCP uruchamiają kod z Twoimi uprawnieniami, więc instaluj je tylko ze źródeł, którym ufasz.
+Najprościej zapamiętać tak: **skill to wiedza, po którą model sięga, kiedy uzna to za stosowne. Hook to automat, który działa zawsze. Plugin tylko pakuje to wszystko razem.** Pamiętaj też, że plugin i serwer MCP uruchamiają kod z Twoimi uprawnieniami, więc instaluj je tylko ze źródeł, którym ufasz.
 
 ![tabela: narzędzie, serwer MCP, skill, hook, subagent, komenda, AGENTS.md i plugin - czym są, kto decyduje o ich użyciu (model, harness zawsze albo użytkownik) i przykład dla każdego - zestawienie na podstawie dokumentacji, stan z 30 listopada 2026 r.](/images/blog/images/19/ai-agent-extensions-table.jpg "full invert")
 ________________________________________
@@ -165,10 +165,10 @@ ________________________________________
 - **Model (LLM)** przewiduje tekst i sam niczego nie uruchamia ani nie pamięta poza oknem kontekstu.
 - **Czat** odpowiada, a **agent** działa: w pętli używa narzędzi, aż osiągnie cel.
 - **Harness** to program wokół modelu, który wykonuje narzędzia, pilnuje uprawnień i zarządza kontekstem. Ten sam model w innym harnessie może działać inaczej.
-- **Skill** uruchamia model, gdy uzna, że pasuje. **Hook** uruchamia harness zawsze. **Plugin** pakuje rozszerzenia razem.
+- **Skill** jest uruchamiany przez model, gdy ten uzna, że pasuje do zadania. **Hook** jest zawsze uruchamiany przez harness. **Plugin** pakuje rozszerzenia razem.
 - **MCP** łączy agenta z narzędziami, **ACP** z edytorem, a **A2A** z innym agentem.
 
-W kolejnym blogu przejdziemy do konkretów: jakie modele są dziś dostępne, kto je udostępnia i czym się różnią.
+W kolejnym wpisie przejdziemy do konkretów: jakie modele są dziś dostępne, kto je udostępnia i czym się różnią.
 ________________________________________
 
 ### 📚 Źródła

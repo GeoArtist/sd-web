@@ -36,7 +36,7 @@ ________________________________________
 ### 🧭 Wektor, raster i reszta
 Wszystkie formaty z tego wpisu należą do jednej z pięciu rodzin:
 - **Wektor** - obiekty opisane współrzędnymi: punkty, linie i poligony, każdy z wierszem atrybutów. Tak zapisuje się budynki, działki i osie dróg.
-- **Raster** - siatka komórek (pikseli) o stałym rozmiarze. W każdej komórce jest wartość: kolor na ortofotomapie albo wysokość w numerycznym modelu terenu. O kanałach ortofotomapy pisaliśmy we wpisie [Ortofotomapa i kanał NIR](/blog/4-ortophotomap-nir), a o modelach wysokościowych w [DTM, DSM i nDSM](/blog/3-dtm-dsm-ndsm).
+- **Raster** - siatka komórek (pikseli) o stałym rozmiarze. W każdej komórce jest wartość: kolor na ortofotomapie albo wysokość w numerycznym modelu terenu. O kanałach ortofotomapy pisaliśmy we wpisie [Ortofotomapa i kanał NIR](/blog/4-ortophotomap-nir), a o modelach wysokościowych w [NMT, NMPT i zNMPT](/blog/3-dtm-dsm-ndsm).
 - **Chmura punktów** - miliony punktów XYZ ze skaningu laserowego, każdy z klasą i intensywnością odbicia.
 - **Kafle** - dane pocięte na małe kwadraty w kilku poziomach szczegółowości, przygotowane do szybkiego wyświetlania na mapie internetowej.
 - **Baza danych przestrzennych** - nie plik, lecz system, który trzyma geometrie w tabelach i odpowiada na zapytania SQL.
@@ -205,7 +205,7 @@ ________________________________________
 Plik przestaje wystarczać, gdy dane edytuje kilka osób naraz, gdy potrzebne są uprawnienia i historia zmian albo gdy analizy wygodniej zapisać w SQL.
 
 **PostGIS** to rozszerzenie bazy PostgreSQL na licencji GPL. Wersja 3.7.0 wyszła 30 października 2026 r. i działa z PostgreSQL 14-19.
-- **Co potrafi** - typy geometry (płaszczyzna) i geography (obliczenia na kuli, wyniki w metrach), rastry, topologia, indeksy przestrzenne GiST, SP-GiST i BRIN. Wokół niego działają pgRouting (trasy w sieci dróg), pgPointcloud (chmury punktów) i MobilityDB (obiekty w ruchu).
+- **Co potrafi** - typy geometry (płaszczyzna) i geography (domyślnie obliczenia na elipsoidzie, wyniki w metrach), rastry, topologia, indeksy przestrzenne GiST, SP-GiST i BRIN. Wokół niego działają pgRouting (trasy w sieci dróg), pgPointcloud (chmury punktów) i MobilityDB (obiekty w ruchu).
 - **Zalety** - wielu użytkowników zapisuje jednocześnie, są transakcje, uprawnienia i pełny SQL. Łączą się z nim QGIS, ArcGIS Pro, GDAL i GeoServer, a kafle i usługi wystawiają pg_tileserv, pg_featureserv oraz Martin.
 - **Wady** - potrzebuje serwera, administratora i kopii zapasowych.
 - **Kiedy** - centralna baza zespołu i zaplecze geoportalu. Na PostGIS stoi między innymi katalog danych, który opisaliśmy we wpisie o [GeoLens](/blog/17-geolens-spatial-data-catalog).

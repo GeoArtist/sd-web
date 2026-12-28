@@ -26,7 +26,7 @@ thumbnail: /images/blog/thumbnails/spatial-data-formats-thumbnail.jpg
 thumbnailAlt: "the same terrain as vector data, a raster and a point cloud, thumbnail"
 ---
 
-**The spatial data format 🗂️** decides whether a file will open for its recipient, how much space it takes up and whether anyone will still be able to read it in ten years. In our test the same buildings from BDOT10k (the Polish topographic database) took up anywhere from 8 to 255 MB. The only difference was the file format.
+**The spatial data format 🗂️** decides whether a file will open for its recipient, how much space it takes up and whether anyone will still be able to read it in ten years. In our test the same buildings from BDOT10k (Poland's Topographic Objects Database) took up anywhere from 8 to 255 MB. The only difference was the file format.
 
 We have gathered more than seventy formats and databases in one place: vector, raster, point clouds, tiles and spatial databases, from Shapefile of the 1990s to GeoParquet 2.0 of November 2026. For each one we say what it is for, what is good about it, where it falls short and which programs read it. At the end there is a cheat sheet on what to choose in typical situations. The test figures come from our own measurements on BDOT10k, a digital terrain model (DTM) and an orthophoto from GUGiK (Poland's Head Office of Geodesy and Cartography) for the area around Kazimierz Dolny.
 
@@ -35,7 +35,7 @@ ________________________________________
 
 ### 🧭 Vector, raster and the rest
 All the formats in this post belong to one of five families:
-- **Vector** - objects described by coordinates: points, lines and polygons, each with a row of attributes. This is how buildings, plots and road centrelines are stored.
+- **Vector** - features described by coordinates: points, lines and polygons, each with a row of attributes. This is how buildings, parcels and road centrelines are stored.
 - **Raster** - a grid of cells (pixels) of a fixed size. Each cell holds a value: a colour in an orthophoto or an elevation in a digital terrain model. We wrote about orthophoto bands in [Orthophoto and the NIR band](/blog/4-ortophotomap-nir), and about elevation models in [DTM, DSM and nDSM](/blog/3-dtm-dsm-ndsm).
 - **Point cloud** - millions of XYZ points from laser scanning, each with a class and a return intensity.
 - **Tiles** - data cut into small squares at several levels of detail, prepared for fast display on a web map.
@@ -43,10 +43,10 @@ All the formats in this post belong to one of five families:
 
 Three terms come up throughout the text:
 - **Open and proprietary formats** - an open format has a public specification, often as a standard of the OGC (Open Geospatial Consortium), and anyone can write a program that reads it. A proprietary one depends on the vendor's library.
-- **GDAL** - an open library through which QGIS, GeoPandas and many other programs read files. If GDAL has a driver for a format, QGIS will usually open it too.
+- **GDAL** - an open source library through which QGIS, GeoPandas and many other programs read files. If GDAL has a driver for a format, QGIS will usually open it too.
 - **Cloud-native format** - a file laid out so that a program downloads only the fragment it needs over the network, not the whole thing. This is done with HTTP range requests.
 
-![diagram of the five format families described in the post: vector, raster, point clouds and 3D, tiles and databases, each divided into classic and modern, cloud-native formats - illustrative visualization](/images/blog/images/18/spatial-formats-map.jpg "full invert")
+![diagram of the five format families described in the post: vector, raster, point clouds and 3D, tiles and databases, each divided into classic and modern, cloud-native formats - schematic view](/images/blog/images/18/spatial-formats-map.jpg "full invert")
 ________________________________________
 
 ### 📁 Classic vector formats
@@ -66,12 +66,12 @@ ________________________________________
 - **Pros** - human-readable and convenient in the browser and in APIs. OGC API Features services, among others, respond with it.
 - **Cons** - the standard allows only WGS 84 (longitude and latitude). The file is large and slow to read, and without an index an extract costs almost as much as the whole.
 - **Watch the CRS** - by default GDAL writes the older 2008 variant and leaves the source coordinate reference system in the file, for example PL-1992. QGIS will open such a file, but a tool that sticks strictly to RFC 7946 may not recognize the CRS.
-- **Variants** - GeoJSONSeq (.geojsonl, one object per line, RFC 8142), convenient for streaming and appending, and TopoJSON, which stores shared boundaries once. GDAL reads TopoJSON but does not write it.
+- **Variants** - GeoJSONSeq (.geojsonl, one feature per line, RFC 8142), convenient for streaming and appending, and TopoJSON, which stores shared boundaries once. GDAL reads TopoJSON but does not write it.
 
-**KML and KMZ** is an XML format known from Google Earth, now an OGC standard (version 2.3 from 2015). It supports only WGS 84 and stores object styles in the file. KMZ is a ZIP archive with a KML file and icons. It is well suited to showing data to someone without a GIS program. In our test it was the slowest to read.
+**KML** (zipped: **KMZ**) is an XML format known from Google Earth, now an OGC standard (version 2.3 from 2015). It supports only WGS 84 and stores feature styles in the file. KMZ is a ZIP archive with a KML file and icons. It is well suited to showing data to someone without a GIS program. In our test it was the slowest to read.
 
-**GML (.gml, .xml)** is an OGC standard and ISO 19136: an XML grammar on which each field builds its own application schema.
-- **Pros** - it precisely describes the data structure and the relationships between objects. In Poland it is the format for official data exchange: GUGiK publishes GML schemas for BDOT10k and EGiB (the land and building register), among others.
+**GML (.gml, .xml)** is an OGC and ISO standard (ISO 19136): an XML grammar on which each domain builds its own application schema.
+- **Pros** - it precisely describes the data structure and the relationships between features. In Poland it is the format for official data exchange: GUGiK publishes GML schemas for BDOT10k and EGiB (the land and building register), among others.
 - **Cons** - verbose and slow. The ordinary GML driver in GDAL reads only what can be reduced to simple features. There is a separate GMLAS driver for complex schemas.
 - **Read by** - QGIS and GDAL.
 
@@ -93,10 +93,10 @@ ________________________________________
 - **Read by** - GDAL since 3.1, QGIS since 3.16, GeoServer, PostGIS since 3.2.
 
 **GeoParquet (.parquet)** is Apache Parquet, a columnar analytical format, with a description of geometry added. Columnar means that the values of one column lie next to each other. This makes them compress well, and a program reads only the columns it asks for.
-- **Versions** - 1.0 from September 2023, 1.1 from June 2024 (which added a column with the bounding box of each object, speeding up spatial filtering) and 2.0 from 5 November 2026. Version 2.0 is based on the GEOMETRY and GEOGRAPHY types that Parquet itself has had since release 2.11 of March 2025.
+- **Versions** - 1.0 from September 2023, 1.1 from June 2024 (which added a column with the bounding box of each feature, speeding up spatial filtering) and 2.0 from 5 November 2026. Version 2.0 is based on the GEOMETRY and GEOGRAPHY types that Parquet itself has had since release 2.11 of March 2025.
 - **Pros** - in our test the smallest file and almost the fastest read. It is also supported by data warehouses and analytical engines.
-- **Cons** - it is a format for reading and analysis, not for editing object by object. Support depends on the version and on how the program was built: the GDAL driver requires the Arrow library, and according to user reports some QGIS packages for Linux do not include it.
-- **Version 2.0 is fresh** - GeoPandas 1.2 already reads and writes it but still writes 1.1 by default. DuckDB writes version 1 by default, and the GDAL 3.13 documentation does not mention version 2.0 yet. For exchanging data, 1.1 is the safer choice today.
+- **Cons** - it is a format for reading and analysis, not for editing feature by feature. Support depends on the version and on how the program was built: the GDAL driver requires the Arrow library, and according to user reports some QGIS packages for Linux do not include it.
+- **Version 2.0 is very new** - GeoPandas 1.2 already reads and writes it but still writes 1.1 by default. DuckDB writes version 1 by default, and the GDAL 3.13 documentation does not mention version 2.0 yet. For exchanging data, 1.1 is the safer choice today.
 - **Read by** - GeoPandas, DuckDB, GDAL since 3.5, QGIS (through GDAL), ArcGIS Pro, BigQuery.
 
 **GeoArrow and Feather** come from Apache Arrow, a columnar in-memory data format. GeoArrow (version 0.2 from May 2025) describes how to store geometries in it, and Feather is that memory written to disk. In GeoPandas the `to_feather` and `read_feather` methods handle this.
@@ -105,7 +105,7 @@ ________________________________________
 - **What about GeoFeather** - a separate Python package called geofeather is obsolete. Its functions went into GeoPandas 0.8, the repository was archived in 2024, and `read_feather` cannot read its files. Anyone looking for "GeoFeather" should now use Feather from GeoPandas or GeoParquet.
 
 **Vortex (.vortex)** is a new columnar file format under the Apache 2.0 licence, a competitor to Parquet. The company Spiral donated it to the Linux Foundation, where it is an incubation-stage project. Version 0.95.0 came out on 25 November 2026, and the file layout has been stable since version 0.36.0. It made it into this overview because it already supports geometry, although still experimentally.
-- **Pros** - according to the project's own benchmarks, reading individual rows is 67 times faster than from Parquet and a full read more than 7 times faster, with a file 3 percent smaller. The `vortex-spatial` package adds geometry types compatible with GeoArrow (points, lines, polygons and their multi-part versions) and WKB. It stores a bounding box for each chunk of the file, so a spatial query skips chunks that certainly do not match.
+- **Pros** - according to the project's own benchmarks, reading individual rows is 67 times faster than from Parquet and a full read more than 7 times faster, with a file 3 per cent smaller. The `vortex-spatial` package adds geometry types compatible with GeoArrow (points, lines, polygons and their multi-part versions) and WKB. It stores a bounding box for each chunk of the file, so a spatial query skips chunks that certainly do not match.
 - **Cons** - GDAL has no Vortex driver, so neither QGIS nor any other GDAL-based program will open the file. The spatial part is described as experimental and the way it is stored may still change. Calculations are done on a plane, without CRS transformations, and the bounding boxes do not replace a spatial index.
 - **When** - for now, for experiments in analytical pipelines. GeoParquet remains the better choice for data exchange and archiving.
 - **Read by** - libraries for Rust, Python (`vortex-data`), Java, C and C++, and among engines DuckDB (the `vortex` extension), DataFusion, Spark and ClickHouse.
@@ -132,7 +132,7 @@ ________________________________________
 
 ### 🖼️ Classic raster formats
 **GeoTIFF (.tif)** is a TIFF image with georeferencing stored in the file's tags, an OGC standard in version 1.1 from 2019.
-- **Pros** - practically every GIS program opens it. It supports lossless compression (LZW, DEFLATE, ZSTD, LERC) and lossy compression (JPEG, WebP), internal tiles and pyramids, which are reduced copies of the image for fast previews.
+- **Pros** - practically every GIS program opens it. It supports lossless compression (LZW, DEFLATE, ZSTD, LERC) and lossy compression (JPEG, WebP), internal tiles and pyramids (overviews in GDAL), which are reduced copies of the image for fast previews.
 - **Cons** - classic TIFF ends at around 4 GB, and larger files need the BigTIFF variant. GDAL's defaults are no compression and storage in strips, so a GeoTIFF saved without extra options is often needlessly large.
 - **When** - the default format for any raster.
 - **World file** (.tfw, .jgw, .wld) - six numbers in a text file next to the image. This is an older way of georeferencing, with no information about the coordinate reference system.
@@ -144,7 +144,7 @@ ________________________________________
 The other classic rasters in brief:
 - **ERDAS Imagine (.img)** - an older format from remote sensing software. GDAL reads and writes it.
 - **ENVI (.dat with an .hdr header)** - raw binary data and a description in a text file.
-- **JPEG 2000 (.jp2)** - wavelet compression, lossy or lossless. Sentinel-2 imagery is distributed in this format, each band in a separate file. The open GDAL driver (JP2OpenJPEG) does not write floating-point numbers, so our DTM could not be saved in it.
+- **JPEG 2000 (.jp2)** - wavelet compression, lossy or lossless. Sentinel-2 imagery is distributed in this format, each band in a separate file. The open source GDAL driver (JP2OpenJPEG) does not write floating-point numbers, so our DTM could not be saved in it.
 - **ECW and MrSID** - proprietary wavelet formats from Hexagon and Extensis. To read them GDAL needs the vendor's libraries, which the default build does not include. Writing ECW requires a paid licence, and MrSID is read-only in GDAL. If you receive data in these formats, we advise converting it to GeoTIFF straight away.
 - **DTED and SRTM HGT** - elevation model formats. DTED is a military specification with three levels of detail, and HGT files are SRTM mission tiles named after the coordinates of their corner.
 - **Esri Grid** - a folder of .adf files. GDAL only reads it.
@@ -168,8 +168,8 @@ ________________________________________
 **LERC** is Esri's compression under the Apache 2.0 licence. The user sets the largest permitted error in the values: zero means lossless storage, and one centimetre for a terrain model reduces the file by roughly half. The newer codecs JPEG XL, AVIF and HEIF already have drivers in GDAL.
 ________________________________________
 
-### 🧪 Our test: the same raster in more than a dozen variants
-We downloaded two sheets with the same sheet number from GUGiK: a 1 m DTM in ASCII GRID and a 25 cm orthophoto. We saved each in more than a dozen formats and compressions.
+### 🧪 Our test: the same raster in a dozen or so variants
+We downloaded two sheets with the same sheet designation from GUGiK: a 1 m DTM in ASCII GRID and a 25 cm orthophoto. We saved each in a dozen or so combinations of format and compression.
 
 ![two bar charts of file sizes: a DTM sheet from 171.7 MB in ASCII XYZ to 3.6 MB in GeoTIFF with LERC compression, and an orthophoto sheet from 269 MB without compression to 14 MB in GeoTIFF with JPEG 85 compression - our measurement](/images/blog/images/18/raster-formats-benchmark.jpg "full invert")
 
@@ -205,14 +205,14 @@ ________________________________________
 A file is no longer enough when several people edit the data at once, when you need permissions and a change history, or when analyses are easier to write in SQL.
 
 **PostGIS** is an extension of the PostgreSQL database under the GPL licence. Version 3.7.0 came out on 30 October 2026 and works with PostgreSQL 14-19.
-- **What it can do** - the geometry (plane) and geography (calculations on a sphere, results in metres) types, rasters, topology, and GiST, SP-GiST and BRIN spatial indexes. Around it there are pgRouting (routes in a road network), pgPointcloud (point clouds) and MobilityDB (moving objects).
+- **What it can do** - the geometry (plane) and geography (calculations on the spheroid by default, results in metres) types, rasters, topology, and GiST, SP-GiST and BRIN spatial indexes. Around it there are pgRouting (routes in a road network), pgPointcloud (point clouds) and MobilityDB (moving objects).
 - **Pros** - many users write at the same time, and there are transactions, permissions and full SQL. QGIS, ArcGIS Pro, GDAL and GeoServer connect to it, while pg_tileserv, pg_featureserv and Martin publish tiles and services from it.
 - **Cons** - it needs a server, an administrator and backups.
 - **When** - a team's central database and the back end of a geoportal. PostGIS also underpins the data catalogue we described in our post about [GeoLens](/blog/17-geolens-spatial-data-catalog).
 
 **SpatiaLite** is an SQLite extension: a spatial database in one file, with SQL functions and an index, without a server.
 - **Cons** - one writer at a time and no arcs in geometry. The last stable release of the library (5.1.0) dates from August 2023.
-- **And GeoPackage?** - it is also an SQLite file, but with an OGC standard and a different way of storing geometry. GeoPackage is the default QGIS format today. SpatiaLite remains a good choice when you need spatial SQL functions in the file.
+- **And GeoPackage?** - it is also an SQLite file, but one that follows an OGC standard and stores geometry differently. GeoPackage is the default QGIS format today. SpatiaLite remains a good choice when you need spatial SQL functions in the file.
 
 **DuckDB** is an analytical columnar database that runs inside a process, for example a Python script, by default without a server. Version 2.0.1 came out on 20 November 2026.
 - **What it can do** - the GEOMETRY type has been built in since version 1.5. The `spatial` extension adds ST_ functions, CRS transformations, an R-tree index and reading of vector files through a built-in GDAL.
@@ -234,9 +234,9 @@ ________________________________________
 
 ### 🇵🇱 Which formats GUGiK provides data in
 - **BDOT10k** - county packages in GML, GeoPackage and Shapefile. The last two formats were added in February 2024.
-- **BDOO** (the general geographic database) - GML.
+- **BDOO** (Database of General Geographic Objects) - GML.
 - **PRG** (boundaries and addresses) - Shapefile and GML.
-- **EGiB** (plots and buildings) - GeoParquet and GeoPackage.
+- **EGiB** (cadastral parcels and buildings) - GeoParquet and GeoPackage.
 - **DTM** - sheets in ARC/INFO ASCII GRID, and the WCS service also returns GeoTIFF.
 - **DSM** (digital surface model) - a WCS service in ARC/INFO ASCII GRID.
 - **Orthophoto** - the sheet we downloaded is a GeoTIFF with JPEG compression and pyramids.
@@ -256,7 +256,7 @@ ________________________________________
 - **Point cloud** - LAZ for archiving, COPC for viewing.
 - **Many editors and a geoportal** - PostGIS.
 - **Exchange with a public authority** - GML following the schema in force.
-- **Exchange with a designer** - DXF with a note stating the coordinate reference system.
+- **Exchange with an architect or design engineer** - DXF with a note stating the coordinate reference system.
 ________________________________________
 
 ### ⚠️ What to watch out for
@@ -264,7 +264,7 @@ ________________________________________
 - **Field names and dates in Shapefile** - truncated names and dates turned into text only come to light at the recipient's end.
 - **Lossy compression** - suitable for images, not for elevations and other measurements.
 - **Proprietary formats** - ECW, MrSID and DWG depend on the vendor's libraries and may not open in a standard installation.
-- **Fresh versions** - GeoParquet 2.0, LAS 1.5 and DuckDB 2.0 files are newer than the software many recipients have. Before sending, it is worth asking what the recipient can open.
+- **Very new versions** - GeoParquet 2.0, LAS 1.5 and DuckDB 2.0 files are newer than the software many recipients have. Before sending, it is worth asking what the recipient can open.
 - **One file is not a database** - GeoPackage and SpatiaLite accept one writer at a time.
 - **Our figures** - come from one layer, two sheets and one computer. They show orders of magnitude, not a ranking.
 ________________________________________
@@ -272,9 +272,9 @@ ________________________________________
 ### Summary 🎯
 - **GeoPackage and GeoTIFF** are the safe default formats: open, read by QGIS, ArcGIS Pro and GDAL, without the limitations of Shapefile and text files.
 - **The format changes size and speed by an order of magnitude.** In our test the same buildings took up from 8.1 MB (GeoParquet) to 255.1 MB (MapInfo TAB), and the DTM sheet from 3.6 to 171.7 MB.
-- **Cloud-native formats** (GeoParquet, FlatGeobuf, COG, COPC, PMTiles, Zarr) let you read a fragment of a file over the network. GUGiK already provides EGiB plots and buildings in GeoParquet.
+- **Cloud-native formats** (GeoParquet, FlatGeobuf, COG, COPC, PMTiles, Zarr) let you read a fragment of a file over the network. GUGiK already provides EGiB parcels and buildings in GeoParquet.
 - **A database instead of a file** makes sense when a team edits the data (PostGIS) or when you analyse large tables in SQL (DuckDB).
-- **Check new versions with the recipient**: GeoParquet 2.0, LAS 1.5 and DuckDB 2.0 are fresh, and programs are only beginning to support them.
+- **Check new versions with the recipient**: GeoParquet 2.0, LAS 1.5 and DuckDB 2.0 are very new, and programs are only beginning to support them.
 ________________________________________
 
 ### 📚 Sources
@@ -287,4 +287,4 @@ ________________________________________
 - GUGiK: [BDOT10k](https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/) and [new BDOT10k formats](https://www.gov.pl/web/gugik/nowe-formaty-bdot10k-do-pobierania-w-serwisie-wwwgeoportalgovpl), [BDOO](https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-ogolnogeograficznych-bdoo/), [PRG](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/), [EGiB](https://www.geoportal.gov.pl/pl/dane/ewidencja-gruntow-i-budynkow-egib/), [DTM](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/), [DSM](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/), [orthophoto](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), [LiDAR data](https://www.geoportal.gov.pl/pl/dane/dane-pomiarowe-lidar-lidar/),
 - Vortex (as of 29 November 2026): [project website](https://vortex.dev) and [frequently asked questions](https://vortex.dev/faq) (project benchmarks, format stability), [repository](https://github.com/vortex-data/vortex) and [releases](https://github.com/vortex-data/vortex/releases), [vortex-spatial package documentation](https://docs.rs/vortex-spatial/latest/vortex_spatial/) and [the vortex extension in DuckDB](https://duckdb.org/docs/2.0/core_extensions/vortex.html),
 - our test (23 November 2026): BDOT10k packages for Puławy County in GML, GeoPackage and Shapefile, plus DTM and orthophoto sheets M-34-32-B-b-2-3 from the server opendata.geoportal.gov.pl. Vectors: GeoPandas 1.2.0, pyogrio 0.13 with GDAL 3.12.4, pyarrow 26, DuckDB 2.0.1. Rasters: rasterio 1.5.2 with GDAL 3.12.2. Ryzen 7 5700X, Windows 11, median of three reads.
-- The illustration with the three data models and both charts come from our scripts, based on GUGiK data. The diagram of format families is an illustrative visualization.
+- The illustration with the three data models and both charts come from our scripts, based on GUGiK data. The diagram of format families is an schematic view.

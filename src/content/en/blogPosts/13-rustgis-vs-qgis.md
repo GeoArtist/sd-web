@@ -79,7 +79,7 @@ ________________________________________
 With its own code (so in the browser too) RustGIS reads:
 - **vectors** - GeoJSON, CSV/TSV with coordinate or WKT columns, Excel and OpenDocument spreadsheets, Shapefile (also zipped, with the CRS from the `.prj` file), GeoPackage, GeoParquet, FlatGeobuf, KML/KMZ with styles, GPX, GML, MapInfo MIF/MID, OSM PBF, TopoJSON, DXF, LandXML, geotagged photos,
 - **point clouds** - LAS, LAZ and COPC as point layers,
-- **rasters** - GeoTIFF and COG (any pixel type, tiled or striped, compressed), ASCII grids, Zarr 2 and 3 stores,
+- **rasters** - GeoTIFF and COG (any pixel type, tiled or stripped, compressed), ASCII grids, Zarr 2 and 3 stores,
 - **tiles and services** - XYZ/TMS/WMS, WMTS, OGC API Tiles, Mapbox Vector Tiles and MapLibre styles, PMTiles and MBTiles, WFS, WCS, OGC API Features, ArcGIS REST services, CSW catalogues,
 - **databases** (desktop) - PostgreSQL/PostGIS, MySQL and MariaDB, **read-only**; DuckDB files and queries, if DuckDB is installed.
 
@@ -89,7 +89,7 @@ Large files are read **"in place"**, view by view: a COG fetches only the tiles 
 
 Since version 0.3.0 the **Web Data** panel brings together the world's open data: STAC catalogues (including Microsoft Planetary Computer), Overture Maps, OpenStreetMap by area (Overpass), geoBoundaries administrative boundaries, Source Cooperative, and CKAN, Socrata and ArcGIS Hub portals.
 
-**An important limitation:** RustGIS stores vector data in **WGS 84 (longitude and latitude)**. It does not have the full PROJ library, so there are no datum transformations or correction grids. Rasters and the map itself are reprojected by EPSG code. You can display the map in, say, **PL-1992 (EPSG:2180)**, the Polish national CRS, which we checked in the browser (screenshot below), but for surveying work in PL-2000, where centimetre accuracy matters, the tool is not suitable. The project says so itself: it "covers mapping and most analysis but not survey-grade work in a local datum".
+**An important limitation:** RustGIS stores vector data in **WGS 84 (longitude and latitude)**. It does not have the full PROJ library, so there are no datum transformations or datum shift grids. Rasters and the map itself are reprojected by EPSG code. You can display the map in, say, **PL-1992 (EPSG:2180)**, one of Poland's national coordinate reference systems, which we checked in the browser (screenshot below), but for surveying work in PL-2000, where centimetre accuracy matters, the tool is not suitable. The project says so itself: it "covers mapping and most analysis but not survey-grade work in a local datum".
 
 ![map of Poland and its neighbours in RustGIS in the browser with EPSG:2180 shown on the status bar - screenshot from web.rustgis.app](/images/blog/images/13/rustgis-web-pl1992-screenshot.jpg)
 ________________________________________
@@ -124,7 +124,7 @@ ________________________________________
 
 ### 🤖 Everything is a command: CLI, Python, MCP and the AI assistant
 This is the feature that sets RustGIS apart the most. Every ribbon button has an identifier and JSON parameters. The same identifiers work with:
-- **rustgis-cli** - e.g. `rustgis-cli render plots.geojson map.png --basemap ocean` renders a map without opening a window, and `rustgis-cli run` executes a chain of commands and saves the project,
+- **rustgis-cli** - e.g. `rustgis-cli render parcels.geojson map.png --basemap ocean` renders a map without opening a window, and `rustgis-cli run` executes a chain of commands and saves the project,
 - **the Python package** `rustgis` - the same engine inside a Python process, with a bridge to GeoPandas and a view of the app in Jupyter (`rustgis.Map`),
 - **the MCP server** (`rustgis-cli mcp`) - an agent such as Claude Code, Cursor or VS Code can make maps in RustGIS by itself,
 - **AI Assistant** in the app - a chat panel that understands instructions in plain language ("label the cities and zoom to Tokyo") and carries them out through the same commands. Every step goes into the history and can be undone, while operations on files, the network and plugins wait for the user's consent.
@@ -139,13 +139,13 @@ Based on the documentation, reviews and our tests in the browser, we see several
 - **A computer without administrator rights** - the `setup.exe` installer or the portable ZIP goes into the user's profile, and as a last resort there is the browser version.
 - **Batch maps from the command line** - `rustgis-cli render` and `rustgis-cli run` let you generate a PNG or PDF with current data every night, without the program window. In QGIS you do this through `qgis_process` and PyQGIS, which takes more setup.
 - **A quick look at open data** - the Web Data panel will fetch OSM buildings for a municipality through Overpass, find the clearest Sentinel-2 scenes in a STAC catalogue or load Overture buildings for the current view. We wrote about analysing such imagery in the article [Vegetation indices](/blog/5-vegetation-indexes).
-- **Terrain and hydrology analysis** - Whitebox tools on a DTM in GeoTIFF: slope, hillshade, depression filling, stream networks and catchments, as in the articles [DTM and its uses](/blog/2-dtm-usage) and [Watershed analysis](/blog/1-watershed-analysis). The GIS Tuto reviewer praised the speed of these operations.
+- **Terrain and hydrology analysis** - Whitebox tools on a DTM in GeoTIFF: slope, hillshade, depression filling, stream networks and catchments, as in the articles [DTM and its uses](/blog/2-dtm-usage) and [Catchment analysis](/blog/1-watershed-analysis). The GIS Tuto reviewer praised the speed of these operations.
 - **Viewing point clouds** - LAZ and COPC files, e.g. from GUGiK (Poland's Head Office of Geodesy and Cartography), as point layers. We wrote about classifying point clouds in the article [LiDAR point cloud classification](/blog/10-lidar-classification-qgis).
 - **Moving from ArcGIS Pro** - the ribbon, ModelBuilder, domains, subtypes and attribute rules use Esri vocabulary. For someone losing an ArcGIS licence, it is easier to get into than QGIS.
 - **AI agents making maps** - the MCP server and commands with identifiers are today the simplest way to have an AI assistant generate a map in a repeatable, auditable way. We wrote about similar plugins for QGIS in the article [Artificial intelligence in QGIS](/blog/11-ai-plugins-qgis).
 - **Your own products** - the Apache 2.0 licence lets you build the rendering engine or the format readers into commercial software.
 
-What we would not use it for: official survey reports and work in PL-2000, editing the vertices of existing features, maps for print by cartographic publishers, and anything that needs QGIS plugins.
+What we would not use it for: survey documentation and work in PL-2000, editing the vertices of existing features, maps for print by cartographic publishers, and anything that needs QGIS plugins.
 ________________________________________
 
 ### 🟩 The state of QGIS in October 2026
@@ -164,14 +164,14 @@ ________________________________________
 The project itself writes: "RustGIS is not a QGIS replacement, and doesn't aim to be. If your work depends on what QGIS does best, keep using QGIS". The main differences:
 - **Size and installation** - RustGIS is a single program of a few dozen megabytes without Python, Qt or GDAL. QGIS installs all of them and weighs hundreds of megabytes. On the other hand, once installed QGIS "can do everything", while RustGIS gets some formats only after you add GDAL and DuckDB.
 - **Browser** - RustGIS runs as a complete app in a browser tab. QGIS has no browser version; it publishes maps through QGIS Server and the qgis2web plugin.
-- **Coordinate reference systems** - QGIS has full PROJ: every CRS, datum transformations, correction grids and layers in their own CRS. RustGIS keeps vectors in WGS 84 and reprojects only rasters and the map by EPSG code. For a surveyor this is a fundamental difference.
+- **Coordinate reference systems** - QGIS has full PROJ: every CRS, datum transformations, datum shift grids and layers in their own CRS. RustGIS keeps vectors in WGS 84 and reprojects only rasters and the map by EPSG code. For a surveyor this is a fundamental difference.
 - **Formats and databases** - QGIS reads and writes everything its GDAL/OGR supports, and edits data in PostGIS, SpatiaLite, Oracle and SQL Server. RustGIS has read-only access to databases and does not open `.qgz` projects at all.
-- **Editing** - QGIS has a complete digitizing toolkit: vertex editing, reshaping, offset curves, topological editing, geometry checking. RustGIS creates, moves, rotates, scales, splits and merges features with snapping, but **does not yet edit the vertices of existing features**. The project's home page says otherwise than the comparison documentation and the roadmap, so we treat this as a feature in preparation.
+- **Editing** - QGIS has a complete digitizing toolkit: vertex editing, reshaping, offset curves, topological editing, geometry checking. RustGIS creates, moves, rotates, scales, splits and merges features with snapping, but **does not yet edit the vertices of existing features**. The project's home page contradicts the comparison documentation and the roadmap, so we treat this as a feature still in development.
 - **Analysis** - both have more than 1000 tools, but QGIS combines its own algorithms with GDAL, GRASS and SAGA and has what RustGIS lacks: spatial joins, intersect and union, network analysis, spatial statistics. The strength of RustGIS is Whitebox: terrain, hydrology, LiDAR, imagery.
-- **Cartography and printing** - QGIS has the richest symbology in open GIS: rule-based renderers, data-defined overrides, blending modes, geometry generators, polished labelling and a mature composer with an atlas. RustGIS has the popular renderers, collision-free labels and layouts with map series, but in their first versions.
+- **Cartography and printing** - QGIS has the richest symbology in open GIS: rule-based renderers, data-defined overrides, blending modes, geometry generators, polished labelling and a mature print layout with an atlas. RustGIS has the popular renderers, collision-free labels and layouts with map series, but in their first versions.
 - **Scripts and extensions** - QGIS: PyQGIS, a Python console, thousands of plugins with full access to the system. RustGIS: every command available from the CLI, Python, a notebook and MCP, sandboxed WebAssembly plugins, but no Python in the app and a small registry.
 - **AI** - RustGIS has an assistant and an MCP server built in. QGIS has this through plugins, and since October 2026 the QGIS code itself has not accepted contributions written with the help of AI.
-- **Maturity** - QGIS is 24 years old, with an LTR cycle, documentation, courses, books and commercial support. RustGIS is two weeks old and many of its features are first versions. The GIS Tuto reviewer summed it up: "a promising project, not a production tool".
+- **Maturity** - QGIS is 24 years old, with an LTR cycle, documentation, courses, books and commercial support. RustGIS is less than two weeks old and many of its features are first versions. The GIS Tuto reviewer summed it up: "a promising project, not a production tool".
 
 Both programs read and write GeoPackage, GeoParquet, FlatGeobuf, Shapefile, GeoJSON, KML, GPX, CSV and GeoTIFF, so you can move data between them without conversion. Styles have to be recreated.
 
@@ -179,9 +179,9 @@ And how does RustGIS compare with GeoLibre? It is the same set of geoprocessing 
 ________________________________________
 
 ### 💬 What do users say?
-The project is a few days old, so opinions are few and most are first impressions:
+The project is less than two weeks old, so opinions are few and most are first impressions:
 - **It's FOSS (13 October)** - a description without criticism: a lightweight installer, a familiar ribbon interface, 1000 tools, streaming of large files.
-- **GIS Tuto / giscrack.com (14 October)** - the most critical piece. It praises the ribbon, ModelBuilder and the speed of the tools on a DTM (filling, flow directions, accumulation). But the test of the AI assistant on extracting a stream network failed: the result was "scattered pixels instead of connected channels", and some instructions were half done or ignored. The author also lists: no vertex editing, no multi-user editing, spatial join and intersect still in development, vectors in WGS 84 without a full projection system, an unencrypted API key. He notes a split in the community: enthusiasm for the idea and the author's track record, but also suspicions that this is a copy of ArcGIS Pro, and doubts about the quality of code written mainly by AI (174 commits and about 107 thousand lines of code appeared in four days).
+- **GIS Tuto / giscrack.com (14 October)** - the most critical piece. It praises the ribbon, ModelBuilder and the speed of the tools on a DTM (filling, flow directions, accumulation). But the test of the AI assistant on extracting a stream network failed: the result was "scattered pixels instead of connected channels", and some instructions were half done or ignored. The author also lists: no vertex editing, no multi-user editing, spatial join and intersect still in development, vectors in WGS 84 without a full projection system, an unencrypted API key. He notes a split in the community: enthusiasm for the idea and the author's track record, but also suspicions that this is a copy of ArcGIS Pro, and doubts about the quality of code written mainly by AI (174 commits and about 107,000 lines of code appeared in four days).
 - **Frontier Now (17 October)** - neutral: "Replayable commands, browser access, and multiple data interfaces are concrete strengths", but a list of formats does not prove stability on large production projects.
 - **LinkedIn and X** - enthusiasm about the web version and the MCP server. The recurring questions concern large datasets, how coordinate systems behave and whether processing is repeatable. Under the launch video one viewer reported a problem loading a Shapefile in a non-standard projection.
 - **GitHub** - 30 open issues against 1750 stars, 14 new contributors in version 0.3.0.

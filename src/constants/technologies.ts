@@ -138,7 +138,7 @@ export const technologyGroups: TechnologyGroup[] = [
         name: "Hermes",
         text: {
           pl: "Otwarty agent AI z pamięcią i umiejętnościami.",
-          en: "An open AI agent with memory and skills.",
+          en: "An open-source AI agent with memory and skills.",
         },
         logo: hermesLogo,
         href: "https://hermes-agent.nousresearch.com/",
@@ -442,7 +442,7 @@ export const technologyGroups: TechnologyGroup[] = [
         name: "SQL",
         text: {
           pl: "Język zapytań do baz danych.",
-          en: "The query language of databases.",
+          en: "A database query language.",
         },
         logo: sqlLogo,
         href: "https://www.w3schools.com/sql/sql_intro.asp",
@@ -518,7 +518,7 @@ export const technologyGroups: TechnologyGroup[] = [
         name: "Linux",
         text: {
           pl: "System serwerów i środowisk pracy.",
-          en: "The system of servers and working environments.",
+          en: "The operating system of our servers and working environments.",
         },
         logo: linuxLogo,
         href: "https://www.linux.org/",

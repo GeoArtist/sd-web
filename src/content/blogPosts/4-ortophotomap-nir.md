@@ -6,7 +6,7 @@ modifyDate: 2025-08-16
 keywords:
     - geodezja
     - it
-summary: "Barwne kompozycje można stworzyć na podstawie zdjęć lotniczych RGB+NIR? Jakie są zastosowania bliskiej podczerwieni w fotogrametrii?"
+summary: "Jakie barwne kompozycje można stworzyć na podstawie zdjęć lotniczych RGB+NIR? Jakie są zastosowania bliskiej podczerwieni w fotogrametrii?"
 thumbnail: /images/blog/thumbnails/orthophotomap-thumbnail.jpg
 thumbnailAlt: "ortofotomapa RGB i NIR miniaturka"
 ---

@@ -134,7 +134,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Tyczenie obiektów budowlanych", en: "Construction setting out" },
     {
       pl: "Tyczenie budynków, budowli, sieci i przyłączy. Wyznaczenie obiektu w terenie, szkic tyczenia i wpis w dzienniku budowy.",
-      en: "Setting out of buildings, structures, networks and service connections in Poland, with a sketch and a construction log entry.",
+      en: "Setting out of buildings, structures, networks and service connections in Poland: marking on the ground, a setting-out sketch and a construction log entry.",
     },
   ],
   [
@@ -161,7 +161,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Podziały nieruchomości", en: "Property subdivision" },
     {
       pl: "Podział nieruchomości z decyzją lub podział rolny. Dokumentacja do ewidencji gruntów i ksiąg wieczystych, nowe punkty graniczne.",
-      en: "Property subdivision in Poland, with a decision or agricultural. Documentation for the cadastre and land registers.",
+      en: "Property subdivision in Poland, by decision or agricultural. Documents for the land and building register and land and mortgage registers, new boundary points.",
     },
   ],
   [
@@ -177,7 +177,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Mapa do celów prawnych", en: "Maps for legal purposes" },
     {
       pl: "Mapy do podziału, scalenia i połączenia działek, zasiedzenia i służebności gruntowej oraz rejestry i wykazy.",
-      en: "Maps for subdividing, consolidating and merging plots, for prescription and land easements, plus registers and lists.",
+      en: "Maps for subdividing, consolidating and merging parcels, for adverse possession and land easements, plus registers and lists.",
     },
   ],
   [
@@ -225,7 +225,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Przestrzenne bazy danych", en: "Spatial databases" },
     {
       pl: "Budowa i optymalizacja przestrzennych baz danych, np. PostGIS. Szybkie wyszukiwanie i analiza danych według położenia.",
-      en: "Building and optimising spatial databases, e.g. PostGIS. Fast search and analysis of data by location.",
+      en: "Building and optimizing spatial databases, e.g. PostGIS. Fast search and analysis of data by location.",
     },
   ],
   [
@@ -273,7 +273,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Prognozy i decyzje", en: "Forecasting and decisions" },
     {
       pl: "Analiza danych z pomocą AI, prognozy, wykrywanie anomalii, modele decyzyjne i optymalizacja.",
-      en: "AI-assisted data analysis, forecasts, anomaly detection, decision models and optimisation.",
+      en: "AI-assisted data analysis, forecasts, anomaly detection, decision models and optimization.",
     },
   ],
   [
@@ -313,7 +313,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Dokumenty i baza wiedzy", en: "Documents and knowledge base" },
     {
       pl: "Automatyczne odczytywanie dokumentów, firmowa baza wiedzy z asystentem, analiza planów miejscowych i decyzji.",
-      en: "Automatic document reading, a company knowledge base with an assistant, analysis of local plans and decisions.",
+      en: "Automatic document reading, a company knowledge base with an assistant, analysis of local spatial development plans and decisions.",
     },
   ],
   [

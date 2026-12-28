@@ -32,7 +32,7 @@ thumbnailAlt: "kula ziemska otoczona kartami z nazwami dostawców AI: Anthropic,
 
 **Modeli sztucznej inteligencji 🤖** przybywa praktycznie z dnia na dzień, a każdy dostawca nazywa je po swojemu: Fable, Astra, Carbon, Kimi, Qwen. Łatwo się w tym pogubić, zwłaszcza na początku przygody w świecie AI.
 
-W [pierwszej części poradnika](/blog/19-ai-basics-llm-agents) wyjaśniliśmy pojęcia  takiej jak: model, token, okno kontekstu, agent. Teraz przechodzimy do konkretów. Pokazujemy, kto dziś tworzy modele, co oferuje i ile to wszystko kosztuje. Opisujemy też modele chińskie, modele uruchamiane na własnym komputerze oraz zupełnie nową kategorię, czyli modele decyzyjne. Wszystkie ceny i wyniki podajemy według stanu na 14 grudnia 2026 r.
+W [pierwszej części poradnika](/blog/19-ai-basics-llm-agents) wyjaśniliśmy pojęcia takie jak: model, token, okno kontekstu, agent. Teraz przechodzimy do konkretów. Pokazujemy, kto dziś tworzy modele, co oferuje i ile to wszystko kosztuje. Opisujemy też modele chińskie, modele uruchamiane na własnym komputerze oraz zupełnie nową kategorię, czyli modele decyzyjne. Wszystkie ceny i wyniki podajemy według stanu na 14 grudnia 2026 r.
 
 ---
 ![grafika ilustracyjna: kula ziemska na podium, a wokół niej karty z nazwami dostawców AI - Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi i MiniMax - oraz karty Modele lokalne i Modele decyzyjne](/images/blog/images/20/ai-models-providers-hero.jpg "full")
@@ -54,8 +54,8 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 **Anthropic (Claude).** Firma z San Francisco, założona w 2021 r. przez byłych pracowników OpenAI. Znana z nacisku na bezpieczeństwo modeli, z narzędzia Claude Code i z protokołu MCP, który opisaliśmy w poprzedniej części.
 - **Claude Fable 5.2** (9 listopada 2026 r.) - najmocniejszy, do wymagającego rozumowania i długich zadań. 8 USD za milion tokenów wejścia i 40 USD za wyjście.
 - **Claude Opus 5.5** - model, od którego Anthropic radzi zaczynać większość prac. 4/20 USD.
-- **Claude Sonnet 5.5** - szybszy, 2/10 USD **Claude Haiku 5.5** - najmniejszy, od 0,10/0,50 USD.
-- Istnieje też **Claude Mythos 5.2**: ten sam model co Fable, ale dostępny tylko dla zweryfikowanych organizacji, np. do spraw cyberbezpieczeństwa oraz naukowców zajmujących się biologią i naukami przyrodniczymi
+- **Claude Sonnet 5.5** - szybszy, 2/10 USD. **Claude Haiku 5.5** - najmniejszy, od 0,10/0,50 USD.
+- Istnieje też **Claude Mythos 5.2**: ten sam model co Fable, ale dostępny tylko dla zweryfikowanych organizacji, np. zajmujących się cyberbezpieczeństwem, oraz dla badaczy z dziedziny biologii i nauk o życiu.
 - Aplikacja: plan darmowy, Pro (20 USD miesięcznie), Max (100 USD) i Ultra (200 USD).
 - Modele Claude zwracają tylko tekst. Anthropic nie ma własnego modelu do generowania obrazów, wideo ani dźwięku. Potrafią jednak wygenerować grafikę wektorową (SVG), wykres lub prosty interfejs w kodzie albo wywoływać zewnętrzny generator, np. przez serwer MCP.
 
@@ -113,7 +113,7 @@ Chińscy dostawcy wyróżniają się dwiema rzeczami: niskimi cenami i tym, że 
 ![zrzut ekranu z cennika Kimi: modele serii K3 - kimi-k3.1-pro za 2 USD wejście i 10 USD wyjście za milion tokenów, wersja highspeed za 4 i 20 USD oraz kimi-k3 za 3 i 15 USD](/images/blog/images/20/kimi-pricing-screenshot.jpg "full")
 
 **Na co uważać?**
-- **Dane.** Polityka prywatności DeepSeek mówi wprost, że dane osobowe są przetwarzane i przechowywane w Chinach. Włoski urząd ochrony danych już w styczniu 2025 r. nakazał ograniczyć przetwarzanie danych włoskich użytkowników. Alibaba pozwala z kolei wybrać region we Frankfurcie.
+- **Dane.** Polityka prywatności DeepSeek mówi wprost, że dane osobowe są przetwarzane i przechowywane w Chinach. Włoski urząd ochrony danych już w styczniu 2025 r. zablokował DeepSeek: nałożył natychmiastowe ograniczenie przetwarzania danych włoskich użytkowników. Alibaba pozwala z kolei wybrać region we Frankfurcie.
 - **Cenzura.** Chińskie modele muszą przestrzegać tamtejszych przepisów o treściach, więc na część tematów politycznych nie odpowiedzą.
 - **Licencje.** „Otwarte wagi” nie zawsze znaczą to samo. MIT i Apache 2.0 pozwalają na swobodne użycie komercyjne. Kilka dużych modeli (Kimi K3.1 Pro, a także Mistral Large 4, Muse Spark Open i Amazon Ergo) ma własne licencje: użycie w firmie jest dozwolone, ale kto sprzedaje taki model jako usługę i przekracza określony próg przychodów, potrzebuje osobnej umowy.
 
@@ -125,7 +125,7 @@ Wszystko, co opisaliśmy wyżej, działa „klasycznie”, czyli w chmurze: mode
 
 ![tabela porównująca model w chmurze i model lokalny: gdzie działa, czego wymaga, koszt, co dzieje się z danymi, praca bez internetu, jakość i przykłady - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-cloud-vs-local-table.jpg "full invert")
 
-**Czego wymaga model w chmurze?** Konta, internetu i płatności (abonament albo opłata za tokeny). Twoje pytania i pliki trafiają na serwery dostawcy.
+**Czego wymaga model w chmurze?** Konta, internetu i zwykle płatności (abonament albo opłata za tokeny). Twoje pytania i pliki trafiają na serwery dostawcy.
 
 **Czego wymaga model lokalny?**
 - **Programu do uruchamiania.** Najpopularniejsze to **Ollama** (otwarte oprogramowanie, licencja MIT) i **LM Studio** (bezpłatne, z wygodnym interfejsem). Pod spodem większości takich programów pracuje silnik llama.cpp.
@@ -180,14 +180,14 @@ Nie ma jednej tabeli, która powie, który model jest „najlepszy”. Każdy ra
 
 Liderzy różnią się w zależności od rankingu. W indeksie Artificial Analysis prowadzi Claude Fable 5.2, w głosowaniu Arena na tekst Gemini 4 Carbon, a w zadaniach biurowych GDPval-AA Claude Opus 5.5, tuż przed otwartym Kimi K3.1 Pro.
 
-![tabela: kto prowadzi w którym rankingu - Artificial Analysis Intelligence Index, Arena tekst i WebDev, ARC-AGI-3, GDPval-AA i METR - z opisem, co każdy ranking mierzy, trzema najlepszymi wynikami i datą stanu - zestawienie poglądowe](/images/blog/images/20/ai-benchmarks-leaders-table.jpg "full invert")
+![tabela: kto prowadzi w którym rankingu - Artificial Analysis Intelligence Index, Arena tekst i WebDev, ARC-AGI-3, GDPval-AA i METR - z opisem, co każdy ranking mierzy, najlepszymi wynikami i datą stanu - zestawienie poglądowe](/images/blog/images/20/ai-benchmarks-leaders-table.jpg "full invert")
 
 Trzy rzeczy, o których warto pamiętać, czytając takie tabele:
 - **Benchmarki się starzeją.** SWE-bench Verified, przez lata główny test programowania, jest „nasycony”: najlepsze modele przekroczyły w nim 95%, więc przestał je różnicować i serwis Vals AI przeniósł go do archiwum. Podobnie ARC-AGI-1, w którym ponad dziesięć modeli ma dokładnie 98,5%.
-- **Liczy się też cena.** W indeksie Artificial Analysis wykonanie zestawu zadań kosztowało 26,54 USD dla Claude Fable 5.2 i 1,01 USD dla GPT-6.2 Sol, który ma 57 punktów zamiast 65.
+- **Liczy się też cena.** W indeksie Artificial Analysis wykonanie jednego zadania kosztowało średnio 26,54 USD dla Claude Fable 5.2 i 1,01 USD dla GPT-6.2 Sol, który ma 57 punktów zamiast 65.
 - **Wyniki producentów to nie to samo co niezależne pomiary.** Zawsze sprawdzaj, kto mierzył.
 
-![zrzut ekranu rankingu ARC-AGI-3 z arcprize.org: wykres punktowy wyniku w procentach względem kosztu w dolarach dla modeli GPT-6.3 Astra, Claude Fable 5.2, GPT-6.2 Sol, Gemini 4 Argon i innych](/images/blog/images/20/arc-agi-3-leaderboard-screenshot.jpg "full")
+![zrzut ekranu rankingu ARC-AGI-3 z arcprize.org: wykres punktowy wyniku w procentach względem kosztu w dolarach dla modeli GPT-6.2 Astra, Claude Fable 5.2, GPT-6.2 Sol, Gemini 4 Argon i innych](/images/blog/images/20/arc-agi-3-leaderboard-screenshot.jpg "full")
 ________________________________________
 
 ### 🗂️ Zestawienie dostawców

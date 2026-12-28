@@ -12,8 +12,8 @@ description:
 - '- **Nowe punkty graniczne** — w razie potrzeby stabilizujemy je w terenie.'
 time: "Wycena i termin indywidualnie — zależą od wielkości obiektu, uwarunkowań prawnych i pracy urzędów."
 legalBasis:
-- Ustawa z dnia 21.08.1997 r. o gospodarce nieruchomościami
-- Rozporządzenie Rady Ministrów z dnia 07.12.2004 w sprawie sposobu i trybu dokonywania podziałów nieruchomości
-- Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne
+- Ustawa z dnia 21 sierpnia 1997 r. o gospodarce nieruchomościami
+- Rozporządzenie Rady Ministrów z dnia 7 grudnia 2004 r. w sprawie sposobu i trybu dokonywania podziałów nieruchomości
+- Ustawa z dnia 17 maja 1989 r. – Prawo geodezyjne i kartograficzne
 - Rozporządzenie Ministra Rozwoju, Pracy i Technologii z dnia 27 lipca 2021 r. w sprawie ewidencji gruntów i budynków
 ---

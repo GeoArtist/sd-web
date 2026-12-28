@@ -18,7 +18,7 @@ It is a key product in forest analysis, spatial planning, environmental change m
 ________________________________________
 
 ### Data sources📡
-A CHM is most often created from a LiDAR (Light Detection and Ranging) point cloud, which measures the distance from the device to objects using lasers 🔦.
+A CHM is most often created from a LiDAR (Light Detection and Ranging) point cloud. LiDAR measures the distance from the sensor to objects with laser pulses 🔦.
 Typical data sources:
 1. Public LiDAR databases:
     - [USGS 3DEP](https://www.usgs.gov/core-science-systems/ngp/3dep)
@@ -26,19 +26,19 @@ Typical data sources:
     - [Polish national Geoportal]( https://mapy.geoportal.gov.pl/imap/?gpmap=gp0) 
 2. Your own measurements: 
     - drones with LiDAR, 
-    - TLS terrestrial scanners, 
-    - ALS aeroplanes 
+    - terrestrial laser scanners (TLS), 
+    - airborne laser scanning (ALS) from aircraft 
 3. Satellite measurements: some satellites (e.g. GEDI on the ISS, ICESat-2) provide forest height profiles 
 4. Radio / radar data: SAR (Synthetic Aperture Radar) can give approximate information about vegetation height (less accurate than LiDAR, but useful over large areas)
 
 
-The **lidar data formats** most commonly used in GIS are:
+The **LiDAR data formats** most commonly used in GIS are:
 - LAS – the standard point cloud format, uncompressed.
 - LAZ – a compressed version of LAS, with a smaller file size.
 
 **LAS/LAZ files** contain a lot of information, but for creating a CHM the most important items are:
 - XYZ coordinates of the points,
-- Reflection intensity (intensity),
+- Return intensity,
 - Point classifications (ground, low vegetation, high vegetation, buildings etc.) 
 
 
@@ -62,16 +62,16 @@ An example of creating a CHM in Python: [CHM - Soft-Data - Kaggle notebook](http
 ________________________________________
 
 ### Visualization 🎨
-Once a CHM has been created, we usually save it as a GeoTIFF raster. By default such a raster is black and white – each pixel corresponds to the height of the vegetation in metres.
+Once a CHM has been created, we usually save it as a GeoTIFF raster. By default such a raster is displayed in greyscale – each pixel corresponds to the height of the vegetation in metres.
 - Light pixels → taller trees 🌳
 - Dark pixels → lower vegetation 🌿
 
 To make the raster easier to read, you can “colour” it in GIS software or in Python:
 - QGIS / ArcGIS – a colour gradient can be applied (e.g. light green → dark green)
-- Python – with libraries such as matplotlib or plotly, you can create colourful 2D and 3D visualizations.
+- Python – with libraries such as matplotlib or plotly, you can create colour-coded 2D and 3D visualizations.
 
 Colouring the raster makes it easier to interpret vegetation height and to identify tall trees, clusters or areas with low vegetation.
-![canopy height model in black and white](/images/blog/images/8/canopy-height-model-bc.jpg)
+![canopy height model in greyscale](/images/blog/images/8/canopy-height-model-bc.jpg)
 
 ________________________________________
 

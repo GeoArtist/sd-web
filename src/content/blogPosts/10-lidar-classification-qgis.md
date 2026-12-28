@@ -44,13 +44,13 @@ Aerial LiDAR Classifier przypisuje każdemu punktowi jedną z klas:
 
 Wynik jest zapisywany w standardowych kodach klas **ASPRS LAS 1.4**, dzięki czemu plik otworzą bez problemu QGIS, CloudCompare, PDAL, LAStools czy Potree. Standard ASPRS nie ma osobnych kodów dla pojazdów i ogrodzeń, więc domyślnie trafiają one do klasy „nieklasyfikowane”. Jeśli są potrzebne, wtyczka może zapisać wynik w osobnym polu i wtedy te klasy pozostają rozróżnione.
 
-Plik wynikowy ma tyle samo punktów, te same współrzędne, układ odniesienia i wszystkie pozostałe atrybuty. Domyślnie wtyczka nadpisuje jednak dotychczasową klasyfikację. Jeśli plik był już sklasyfikowany, a chcesz zachować oryginalne klasy, zapisz wynik w osobnym polu.
+Plik wynikowy ma tyle samo punktów, te same współrzędne, układ odniesienia i wszystkie pozostałe atrybuty. Domyślnie w pliku wynikowym wtyczka zastępuje jednak dotychczasową klasyfikację nową. Jeśli plik był już sklasyfikowany, a chcesz zachować oryginalne klasy, zapisz wynik w osobnym polu.
 ________________________________________
 
 ### 🧠 Dwa modele sztucznej inteligencji
 Pod maską pracują dwie sieci neuronowe, które nauczyły się rozpoznawać obiekty na wcześniej opisanych danych:
 - **LitePT-L** to model domyślny. Opracowano go na politechnice ETH w Zurychu, a na zbiorze DALES (lotniczy LiDAR z USA) wytrenował go autor wtyczki. Pracuje w rozdzielczości 10 cm, rozróżnia 8 klas (samochody i ciężarówki osobno) i wymaga karty graficznej NVIDIA. Na karcie RTX 3090 przetwarza około 60 tys. punktów na sekundę.
-- **SegFormer 3D** pochodzi z projektu TreeAIBox kanadyjskiej agencji Natural Resources Canada. Pracuje w rozdzielczości 30 cm, rozróżnia 7 klas (wszystkie pojazdy razem) i **działa także na zwykłym procesorze**, bez karty graficznej. Na samym procesorze liczy wyraźnie wolniej niż na karcie graficznej, ale uruchomisz go na każdym komputerze.
+- **SegFormer 3D** pochodzi z projektu TreeAIBox kanadyjskiego ministerstwa zasobów naturalnych (Natural Resources Canada). Pracuje w rozdzielczości 30 cm, rozróżnia 7 klas (wszystkie pojazdy razem) i **działa także na zwykłym procesorze**, bez karty graficznej. Na samym procesorze liczy wyraźnie wolniej niż na karcie graficznej, ale uruchomisz go na każdym komputerze.
 
 Wtyczka sama sprawdza, który model zadziała na danym komputerze. Jeśli wybrany model nie może się uruchomić, wyjaśnia dlaczego i jednym kliknięciem przełącza na drugi.
 ________________________________________

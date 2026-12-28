@@ -11,11 +11,11 @@ description:
 - 'What we pay attention to:'
 - '- **Permissions** — AI gets access only to the data and operations it needs for the task,'
 - '- **Approval** — irreversible operations, e.g. sending, deleting or paying, require confirmation by a person,'
-- '- **Audit trail** — it is known what was done, when and at whose request,'
+- '- **Audit trail** — you can see what was done, when and at whose request,'
 - '- **Costs** — we match the model to the task and set usage limits.'
 
 - 'Examples of the technologies we use:'
 - '- **Protocols and interfaces** — MCP (Model Context Protocol), REST API, webhooks,'
 - '- **Systems** — PostgreSQL / PostGIS, Jira, Confluence, GitLab, CRM and ERP systems with API access.'
-time: "Price and deadline quoted individually."
+time: "Price and timescale quoted individually."
 ---

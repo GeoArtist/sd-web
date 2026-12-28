@@ -27,7 +27,7 @@ ________________________________________
 AI plugins for QGIS can be divided into three groups:
 - **assistants based on large language models (LLMs)** - such as ChatGPT, Claude or Gemini. They understand instructions written in plain language and turn them into operations in QGIS or Python code. The model can run in the provider's cloud - in which case you need an account or an API key (paid access to the model over the internet). Some plugins also support models run locally on your own computer, e.g. through Ollama or LM Studio, such as Qwen or the Polish [Bielik](https://bielik.ai/).
 - **models for analysing images and point clouds** - neural networks run locally on your computer. They detect objects on orthophotos or assign LiDAR points to classes.
-- **classic machine learning** - algorithms such as random forests (Random Forest) or regression, which learn relationships from sample data. They are used, among other things, to classify land cover from satellite images or to predict values in space.
+- **classic machine learning** - algorithms such as random forests or regression, which learn relationships from sample data. They are used, among other things, to classify land cover from satellite images or for spatial prediction (estimating values at unmeasured locations).
 
 In this overview we focus on the first two groups.
 ________________________________________
@@ -47,7 +47,7 @@ ________________________________________
 ### 🔌 QGIS MCP - QGIS controlled by an AI agent
 **MCP (Model Context Protocol)** is an open standard through which an AI assistant can use external programs. The **QGIS MCP** plugin by Nicolas Karasiak gives the assistant access to more than 100 QGIS tools: project and layer management, editing of features and attributes, styling, Processing algorithms, SQL queries, PostgreSQL connections, print layouts and map rendering.
 
-In practice you type an instruction in plain language, e.g. “load the plots layer and colour them by area”, and the agent itself calls the appropriate tools in the open QGIS.
+In practice you type an instruction in plain language, e.g. “load the parcel layer and colour the parcels by area”, and the agent itself calls the appropriate tools in the running QGIS session.
 
 - **AI clients** - the plugin is not tied to a single provider. It works with Claude Desktop, Claude Code, Cursor, VS Code, Gemini CLI, Codex CLI and LM Studio, among others.
 - **Installation** - you install the plugin from the QGIS repository (QGIS 3.28 or later, including QGIS 4). You also need an MCP server run by the `uv` tool. The configuration window suggests the command for the selected client.
@@ -60,7 +60,7 @@ ________________________________________
 ### 🛰️ OpenGeoAgent - a multimodal agent for spatial analysis
 **OpenGeoAgent** (author: Qiusheng Wu, opengeos project) is an AI agent with a chat panel in QGIS. It is **multimodal**, meaning it understands both text and images: you can attach a screenshot of a map and ask what it shows. The agent can:
 - **describe the current project** - layers, extent, map navigation,
-- **load data** - vector, raster and XYZ tiles, including remote Cloud Optimized GeoTIFF files,
+- **load data** - vector and raster data and XYZ tiles, including remote Cloud Optimized GeoTIFF files,
 - **search for satellite imagery** in STAC catalogues (Microsoft Planetary Computer by default) for the current map view,
 - **run Processing algorithms**, and when there is no ready-made tool, write a PyQGIS script that runs only after the user confirms it.
 
@@ -82,7 +82,7 @@ The **GeoAI** plugin (also by Qiusheng Wu) brings together in one menu ready-mad
 - **Moondream** - a model that describes an image and answers questions about its content,
 - **semantic segmentation and instance segmentation (Mask R-CNN)** - with the option of training your own model on your data and running it on a new image.
 
-Semantic segmentation needs a trained model (a `.pth` file). The screenshot below shows the **Inference** tab, where you select it. The sample training data covers buildings and field boundaries, among other things. You can read more about building detection in the article [Detecting building outlines on orthophotos](/blog/6-ai-buildings-detections).
+Semantic segmentation needs a trained model (a `.pth` file). The screenshot below shows the **Inference** tab, where you select it. The sample training data covers buildings and field boundaries, among other things. You can read more about building detection in the article [Building footprints from orthophotos](/blog/6-ai-buildings-detections).
 
 - **Installation** - from the QGIS repository. On first launch the plugin installs the libraries, including GPU support, into a separate folder by itself (usually 10-15 minutes). It works on Windows, macOS and Linux.
 - **Hardware** - a graphics card with CUDA (NVIDIA) is recommended. SAM 3 requires one; the other models also run on a processor, though more slowly.

@@ -39,15 +39,15 @@ Zastosowania:
 - Szybka ocena pokrycia roślinnego.
 - Wstępne analizy porównawcze wegetacji.
 
-**🍂 NDRE (Red Edge NDVI)**
-NDRE wykorzystuje pasmo RedEdge zamiast czerwonego, by dokładniej ocenić zawartość chlorofilu w roślinach.
+**🍂 NDRE (Normalized Difference Red Edge)**
+NDRE wykorzystuje pasmo red-edge (krawędzi czerwieni) zamiast czerwonego, by dokładniej ocenić zawartość chlorofilu w roślinach.
 
 Zastosowania:
 - Monitorowanie kondycji upraw.
 - Wczesna detekcja niedoboru składników odżywczych.
 
 **🌱 EVI (Enhanced Vegetation Index)**
-EVI jest rozszerzoną wersją NDVI, stworzony z myślą o poprawie dokładności analizy wegetacji w trudnych warunkach, takich jak obszary o dużej wilgotności, obecność pyłów atmosferycznych lub na terenach o dużym zróżnicowaniu wegetacyjnym. Dzięki wprowadzeniu korekcji na wpływ atmosfery oraz zmienne wagi dla kanałów spektralnych (NIR, Red, Blue), EVI oferuje większą odporność na zakłócenia i jest bardziej precyzyjny w takich warunkach.
+EVI jest rozszerzoną wersją NDVI, stworzony z myślą o poprawie dokładności analizy wegetacji w trudnych warunkach, takich jak obszary o dużej wilgotności, obecność pyłów atmosferycznych lub na terenach o dużym zróżnicowaniu wegetacyjnym. Dzięki wprowadzeniu korekcji na wpływ atmosfery oraz współczynniki dla pasm czerwonego i niebieskiego, EVI oferuje większą odporność na zakłócenia i jest bardziej precyzyjny w takich warunkach.
 
 Zastosowania:
 - Analizy w gęstych lasach tropikalnych.
@@ -57,7 +57,7 @@ Zastosowania:
 ![EVI](/images/blog/images/5/EVI.jpg)
 
 **🧪 CVI (Chlorophyll Vegetation Index)**
-CVI szacuje zawartość chlorofilu w roślinach, opierając się na relacji NIR i pasma zielonego.
+CVI szacuje zawartość chlorofilu w roślinach, opierając się na relacji pasm NIR, czerwonego i zielonego.
 
 Zastosowania:
 - Identyfikacja zmian zdrowia roślin.
@@ -68,7 +68,7 @@ TVI modyfikuje klasyczny NDVI, aby zmniejszyć efekt nasycenia w terenach o wyso
 
 Zastosowania:
 - Lepsza analiza intensywnej roślinności.
-- Zwiększona czułość na różnice w biomase.
+- Zwiększona czułość na różnice w biomasie.
 
 **🌾 RVI (Ratio Vegetation Index)**
 RVI to klasyczny wskaźnik stosunku odbicia NIR do Red, wykorzystywany do oceny roślinności.
@@ -104,7 +104,6 @@ NDWI jest wskaźnikiem stosowanym do wykrywania obszarów wilgotnych i powierzch
 Zastosowania:
 - Monitoring poziomu wód w rzekach i jeziorach.
 - Mapowanie terenów zalanych.
-- Ocena stresu wodnego roślin.
 
 ![NDWI](/images/blog/images/5/NDWI.jpg)
 
@@ -115,8 +114,8 @@ Zastosowania:
 - Analiza roślinności w strefach suchych.
 - Monitorowanie pustynnienia i degradacji gleby.
 
-**❄️ DPSI (Difference Polar Snow Index)**
-DPSI wykorzystuje niebieskie i NIR pasmo do detekcji pokrywy śnieżnej lub lodowej.
+**❄️ NDSI (Normalized Difference Snow Index)**
+NDSI wykorzystuje pasmo zielone i krótkofalowej podczerwieni (SWIR) do detekcji pokrywy śnieżnej lub lodowej.
 
 Zastosowania:
 - Monitoring śniegu i zlodzenia powierzchni.

@@ -19,7 +19,7 @@ thumbnail: /images/blog/thumbnails/qgis-vs-geolibre-rustgis-terrio-thumbnail.jpg
 thumbnailAlt: "cztery okna programów z różnymi mapami połączone liniami miniaturka"
 ---
 
-**Cztery narzędzia GIS 🧭** w jednym zestawieniu: QGIS, czyli standard otwartego GIS-u na desktopie, oraz trzy projekty z organizacji opengeos, które w ciągu ostatnich miesięcy opisaliśmy osobno. Każdy z nich dostał właśnie nową wersję: RustGIS 0.4.0 wyszedł 25 października, terrio 0.5.0 dzień wcześniej, GeoLibre 3.5.2 28 października, a QGIS 4.4 był zapowiedziany na 30 października i w chwili pisania (31 października) jeszcze się nie pojawił.
+**Cztery narzędzia GIS 🧭** w jednym zestawieniu: QGIS, czyli standard otwartego GIS-u na desktopie, oraz trzy projekty z organizacji opengeos, które w ciągu ostatnich miesięcy opisaliśmy osobno. Każdy z tych trzech dostał właśnie nową wersję: RustGIS 0.4.0 wyszedł 25 października, terrio 0.5.0 dzień wcześniej, GeoLibre 3.5.2 28 października, a QGIS 4.4 był zapowiedziany na 30 października i w chwili pisania (31 października) jeszcze się nie pojawił.
 
 Porównujemy funkcje, zastosowania, szybkość (z własnym testem), rozmiar instalacji, popularność i to, jak dane i projekty przechodzą między programami. Nie szukamy zwycięzcy, tylko odpowiedzi na pytanie, które narzędzie wybrać do osiągnięcia określonego celu.
 
@@ -32,7 +32,7 @@ ________________________________________
 - **RustGIS 0.4.0** - natywny desktopowy GIS napisany w Ruście, z interfejsem wstążkowym jak w ArcGIS Pro, wersją w przeglądarce i silnikiem poleceń, który pozwala sterować programem z wiersza poleceń, Pythona i asystenta AI. Licencja Apache 2.0. Opisaliśmy go we wpisie [RustGIS - lekki desktopowy GIS w Ruście](/blog/13-rustgis-vs-qgis).
 - **terrio 0.5.0** - nie program, lecz biblioteka i narzędzie wiersza poleceń do czytania, konwersji i reprojekcji danych: zamiennik GDAL, PROJ i PDAL w ich najczęstszych zadaniach, bez bibliotek w C. Licencja MIT. Więcej we wpisie [terrio - GDAL bez GDAL](/blog/14-terrio-vs-qgis).
 
-Autorem trzech ostatnich projektów jest dr Qiusheng Wu z University of Tennessee, powstających głównie z pomocą modelu AI pod nadzorem człowieka, co autor deklaruje w każdym README. QGIS od października 2026 r. nie przyjmuje do głównego repozytorium kodu pisanego z pomocą AI. To dwa skrajnie różne modele rozwoju, co widać w tempie zmian i w dojrzałości.
+Autorem trzech ostatnich projektów jest dr Qiusheng Wu z University of Tennessee. Powstają one głównie z pomocą modelu AI pod nadzorem człowieka, co autor deklaruje w każdym README. QGIS od października 2026 r. nie przyjmuje do głównego repozytorium kodu pisanego z pomocą AI. To dwa skrajnie różne modele rozwoju, co widać w tempie zmian i w dojrzałości.
 ________________________________________
 
 ### 📅 Co się zmieniło od naszych wpisów?
@@ -48,7 +48,7 @@ QGIS 4.4.0 trafił do repozytorium projektu 20 listopada 2026 r., trzy tygodnie 
 - **Dostępność** - 29 listopada strona pobierania QGIS nadal podaje 4.2.3 jako wersję bieżącą i 3.44.15 jako LTR. Wydanie 4.4.0 jest oznaczone w repozytorium, ale instalatorów na stronie jeszcze nie ogłoszono.
 - **LTR dopiero w marcu** - 4.4 jest kandydatem na wydanie długoterminowe. Według harmonogramu do repozytoriów LTR trafi jako 4.4.4 26 marca 2027 r., razem z QGIS 4.6.0. W październiku zespół podawał 5 marca. Do tego czasu wydaniem długoterminowym pozostaje 3.44.
 - **DB Manager poza programem** - wbudowany menedżer baz danych został usunięty. W jego miejscu QGIS pokazuje komunikat z odsyłaczem do wtyczki społecznościowej `db_manager_community`. Kto pracuje z PostGIS przez DB Manager, po przejściu na 4.4 powinien ją doinstalować.
-- **Hydrologia bez SAGA** - QGIS dostał własne wersje narzędzi SAGA: sieć rzeczną i zlewnie, kierunek spływu D8, rzędy Strahlera, obszar zasilania oraz interpolację funkcjami sklejanymi (thin plate spline). W naszym teście z wpisu o [pakietach Python z opengeos](/blog/16-opengeos-python-packages) SAGA z QGIS 3.40.2 liczyła hydrologię dziesięć razy wolniej niż Whitebox. Nowych algorytmów jeszcze nie mierzyliśmy.
+- **Hydrologia bez SAGA** - QGIS dostał własne wersje narzędzi SAGA: sieć rzeczną i zlewnie, kierunek spływu D8, rzędy Strahlera, obszar zasilania oraz interpolację funkcjami sklejanymi (thin plate spline). W naszym teście z wpisu o [pakietach Python z opengeos](/blog/16-opengeos-python-packages) SAGA z QGIS 3.40.2 liczyła hydrologię od 6 do 16 razy wolniej niż Whitebox. Nowych algorytmów jeszcze nie mierzyliśmy.
 - **Dane** - eksport GeoJSON ma teraz profile do wyboru, w tym RFC 7946 i JSON-FG (o tym, czym RFC 7946 różni się od starszego wariantu GeoJSON, pisaliśmy we wpisie o [formatach danych przestrzennych](/blog/18-spatial-data-formats)). Kafle XYZ można zapisać do GeoPackage i w formacie WebP, a nowy algorytm czyści pokrycia poligonowe (wymaga GEOS 3.14).
 - **Kartografia i 3D** - rastry można rysować jako pole wektorowe (strzałki, linie prądu, chorągiewki wiatru), symbolizację 3D da się utworzyć z gotowej symbolizacji 2D, a etykiety zaznaczonych obiektów są wyróżnione na mapie.
 - **Automatyzacja** - projektant modeli podpowiada pasujące algorytmy, `qgis_process` pozwala wskazać profil użytkownika, a QGIS Server udostępnia JSON-FG i wymiar czasu w OGC API Features.
@@ -79,7 +79,7 @@ Jeśli pracujesz w QGIS, nie musisz nic zmieniać. Są jednak sytuacje, w który
 - **Komputer bez uprawnień administratora, Chromebook, tablet** - GeoLibre lub RustGIS w przeglądarce. Nic się nie instaluje, dane nie opuszczają urządzenia.
 - **Szybki podgląd danych chmurowych** - sceny Sentinel-2 z AWS, budynki Overture, ortofotomapa w COG: wszystkie trzy nowe narzędzia czytają je fragmentami, bez pobierania. W QGIS też się da (GDAL przez `/vsicurl/`), ale wymaga więcej klikania.
 - **Seryjne mapy i konwersje w skryptach** - RustGIS (`rustgis-cli render`) do map PNG i PDF bez okna programu, terrio do konwersji, reprojekcji i COG w potoku CI lub na serwerze bez GDAL. W QGIS odpowiednikiem jest `qgis_process`, który w naszym teście niżej potrzebował kilku sekund na sam start.
-- **LiDAR i NMT z GUGiK w skrypcie** - terrio: `terrio grid` zrobi NMT z punktów gruntu, `terrio dem` cieniowanie i spadki z arkuszy ASCII Grid. W QGIS to te same operacje przez PDAL i GDAL, tylko z interfejsem. O produktach z chmur punktów pisaliśmy w artykułach [DTM, DSM i nDSM](/blog/3-dtm-dsm-ndsm) i [Klasyfikacja chmury punktów LiDAR](/blog/10-lidar-classification-qgis).
+- **LiDAR i NMT z GUGiK w skrypcie** - terrio: `terrio grid` zrobi NMT z punktów gruntu, `terrio dem` cieniowanie i spadki z arkuszy ASCII Grid. W QGIS to te same operacje przez PDAL i GDAL, tylko z interfejsem. O produktach z chmur punktów pisaliśmy w artykułach [NMT, NMPT i zNMPT](/blog/3-dtm-dsm-ndsm) i [Klasyfikacja chmury punktów LiDAR](/blog/10-lidar-classification-qgis).
 - **Przesiadka z ArcGIS Pro** - RustGIS ze wstążką, ModelBuilderem i słownictwem Esri. Dla kogoś, kto traci licencję ArcGIS, próg wejścia może być niższy niż w QGIS.
 - **Agenci AI pracujący na danych** - RustGIS i terrio przez MCP dają asystentowi zestaw opisanych poleceń zamiast dowolnego kodu Pythona, z historią i cofaniem.
 
@@ -92,8 +92,8 @@ Z czterech narzędzi tylko terrio da się uczciwie zmierzyć w taki sam sposób 
 ![wykres słupkowy z czasami ośmiu operacji w GDAL i terrio: warp, konwersja do COG, konwersje Shapefile do GeoPackage i GeoParquet oraz info - nasz pomiar](/images/blog/images/15/gdal-vs-terrio-benchmark.jpg "full invert")
 
 Co z tego wynika:
-- **Rastry: terrio szybsze o 50-120 procent.** Warp do PL-1992 najbliższym sąsiadem 0,26 s zamiast 0,40 s, konwersja do COG 0,17 s zamiast 0,38 s. Wyniki warpu najbliższym sąsiadem i COG były **identyczne co do piksela** (sprawdzone sumami kontrolnymi `gdalinfo -checksum`). Jedyna różnica w COG: piramidy terrio mają o jeden piksel inne wymiary.
-- **Warp dwuliniowy daje inne piksele.** Czas 0,28 s wobec 0,46 s, ale sumy kontrolne się różnią, a średnie jasności pasm odbiegają na czwartym miejscu po przecinku. To ta sama rozbieżność, którą nowe benchmarki autora wykryły i opisały w zgłoszeniu nr 253.
+- **Rastry: terrio szybsze o 50-120 procent.** Reprojekcja (warp) do PL-1992 metodą najbliższego sąsiada 0,26 s zamiast 0,40 s, konwersja do COG 0,17 s zamiast 0,38 s. Wyniki tej reprojekcji i COG były **identyczne co do piksela** (sprawdzone sumami kontrolnymi `gdalinfo -checksum`). Jedyna różnica w COG: piramidy terrio mają o jeden piksel inne wymiary.
+- **Reprojekcja z interpolacją dwuliniową (ang. *bilinear*) daje inne piksele.** W tej metodzie każdy nowy piksel jest średnią ważoną czterech najbliższych pikseli oryginału, a wynik w obu programach trochę się różni. Czas 0,28 s wobec 0,46 s, ale sumy kontrolne się różnią, a średnie jasności pasm odbiegają na czwartym miejscu po przecinku. To ta sama rozbieżność, którą nowe benchmarki autora wykryły i opisały w zgłoszeniu nr 253.
 - **Wektory: remis.** Shapefile do GeoPackage 0,30 s wobec 0,33 s, do GeoParquet 0,32 s wobec 0,27 s, szesnaście województw do PL-1992 0,23 s wobec 0,17 s. Przy plikach rzędu dziesiątek megabajtów start procesu i zapis na dysk liczą się bardziej niż silnik. Liczby obiektów i zasięgi były identyczne, choć terrio zapisuje w GeoPackage typ geometrii „dowolny” zamiast „poligon”.
 - **Opis pliku ze statystykami: GDAL szybszy** (0,07 s wobec 0,19 s).
 - **Ten sam warp przez `qgis_process`** z QGIS 3.40.2 trwał 6,6 s, a reprojekcja warstwy wektorowej narzędziem `native:reprojectlayer` od 6,7 do 13 s. Wynik był identyczny z czystym GDAL. Różnica to czas uruchomienia środowiska QGIS, który przy pojedynczym zadaniu dominuje, a przy modelu z dziesiątkami kroków przestaje mieć znaczenie.
@@ -132,7 +132,7 @@ ________________________________________
 Dobra wiadomość: wszystkie cztery narzędzia czytają i zapisują te same otwarte formaty, więc dane przechodzą między nimi bez konwersji: GeoPackage, GeoParquet, FlatGeobuf, Shapefile, GeoJSON, KML, GPX, CSV i GeoTIFF (w tym COG). Gorzej z projektami i stylami:
 - **GeoLibre** importuje projekty `.qgs` i `.qgz` z warstwami, grupami i stylami oraz wymienia style przez QML i SLD. W drugą stronę nie zapisuje.
 - **RustGIS 0.4** otwiera projekt QGIS jako mapę i stosuje style QML, wypisując, co narysował inaczej. Nie zapisuje projektów QGIS. Strona porównania projektu w sekcji pytań wciąż twierdzi, że projektów QGIS otworzyć nie można, bo nie nadążyła za wydaniem.
-- **terrio** nie ma projektów ani stylów, ale ma te same nazwy opcji co `gdalwarp` i `ogr2ogr`, więc polecenia z zakładki Processing w QGIS przenosi się prawie jeden do jednego.
+- **terrio** nie ma projektów ani stylów, ale ma te same nazwy opcji co `gdalwarp` i `ogr2ogr`, więc polecenia z Przybornika Processing w QGIS przenosi się prawie jeden do jednego.
 
 Rozsądny układ, który sami stosujemy: QGIS do pracy właściwej, terrio do przygotowania danych w skryptach, GeoLibre do pokazywania wyników, RustGIS jako poligon doświadczalny dla automatyzacji i agentów AI.
 ________________________________________
@@ -140,7 +140,7 @@ ________________________________________
 ### ⚠️ Na co uważać
 - **Tempo zmian** - GeoLibre wydaje nową wersję co tydzień, RustGIS i terrio co kilka dni. Dokumentacja nie nadąża (sami znaleźliśmy sprzeczności w RustGIS i terrio), a szkolenie sprzed miesiąca może być nieaktualne.
 - **Układy współrzędnych w RustGIS** - wektory w WGS 84 bez siatek korekcyjnych. Do prac geodezyjnych w PL-2000 to dyskwalifikujące.
-- **Różnice wyników** - warp dwuliniowy w terrio daje inne piksele niż GDAL, a EPSG:4087 pokazuje, że nawet dwie wersje PROJ potrafią się różnić o kilometry. Krytyczne operacje porównuj między narzędziami.
+- **Różnice wyników** - reprojekcja z interpolacją dwuliniową w terrio daje inne piksele niż w GDAL, a EPSG:4087 pokazuje, że nawet dwie wersje PROJ potrafią się różnić o kilometry. Krytyczne operacje porównuj między narzędziami.
 - **Pamięć przeglądarki** - GeoLibre i webowy RustGIS mają sufit w postaci pamięci karty. Duże pliki lokalne to nadal domena desktopu.
 - **Klucze API** - asystenci AI w GeoLibre i RustGIS wysyłają nazwy warstw, pól i odczytane wiersze do dostawcy modelu. W RustGIS, według recenzji wersji 0.3, klucz leżał na dysku bez szyfrowania.
 - **Brak polskiego interfejsu** we wszystkich trzech nowych narzędziach.
@@ -151,7 +151,7 @@ ________________________________________
 - **QGIS 4.2** pozostaje narzędziem pierwszego wyboru: pełny PROJ, edycja w bazach, kartografia, wtyczki i 24 lata dojrzałości. Żadne z trzech nowych narzędzi nie próbuje go zastąpić i każde pisze to wprost.
 - **GeoLibre 3.5.2** to najlepszy sposób, żeby pokazać wynik pracy z QGIS bez instalowania czegokolwiek, i jedyny z czterech, który działa na telefonie bez osobnej aplikacji.
 - **RustGIS 0.4** nadrobił w tydzień dwie duże luki (wierzchołki, spatial join) i otwiera projekty QGIS, ale wektory w WGS 84 nadal wykluczają go z prac pomiarowych.
-- **terrio 0.5** w naszym teście był **o 50-120 procent szybszy od GDAL w operacjach rastrowych** przy identycznych pikselach, a w wektorowych na równi. To kandydat na zamiennik GDAL w skryptach i na serwerach, nie na zamiennik QGIS.
+- **terrio 0.5** w naszym teście był **o 50-120 procent szybszy od GDAL w operacjach rastrowych**, a w wektorowych na równi. Piksele wyniku były identyczne, z wyjątkiem reprojekcji z interpolacją dwuliniową (bilinear). To kandydat na zamiennik GDAL w skryptach i na serwerach, nie na zamiennik QGIS.
 - Instalatory nowych narzędzi mają 16-45 MB wobec 610 MB QGIS, ale część funkcji dostają dopiero po doinstalowaniu GDAL lub w wersji desktopowej.
 - Najlepsza strategia na dziś: zostań w QGIS, a nowe narzędzia dobieraj do konkretnych zadań. Za kwartał, po QGIS 4.4 i kolejnych wydaniach opengeos, to zestawienie będzie wymagało aktualizacji.
 ________________________________________

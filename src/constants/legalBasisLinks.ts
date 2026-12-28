@@ -11,21 +11,21 @@ export const legalBasisLinks: LegalBasis[] = [
   {
     name: {
       pl: "Rozporządzenie Ministra Rozwoju z dnia 18 sierpnia 2020 r. w sprawie standardów technicznych wykonywania geodezyjnych pomiarów sytuacyjnych i wysokościowych oraz opracowywania i przekazywania wyników tych pomiarów do państwowego zasobu geodezyjnego i kartograficznego",
-      en: "Regulation of the Minister of Development of 18 August 2020 on technical standards for topographic and height surveys and for processing their results and submitting them to the national geodetic and cartographic resource",
+      en: "Regulation of the Minister of Development of 18 August 2020 on technical standards for geodetic planimetric and height surveys and for processing their results and submitting them to the national geodetic and cartographic resource",
     },
     link: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220001670",
   },
 
   {
     name: {
-      pl: "Ustawa z dnia 21.08.1997 r. o gospodarce nieruchomościami",
+      pl: "Ustawa z dnia 21 sierpnia 1997 r. o gospodarce nieruchomościami",
       en: "Act of 21 August 1997 on Real Estate Management",
     },
     link: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=wdu19971150741",
   },
   {
     name: {
-      pl: "Rozporządzenie Rady Ministrów z dnia 07.12.2004 w sprawie sposobu i trybu dokonywania podziałów nieruchomości",
+      pl: "Rozporządzenie Rady Ministrów z dnia 7 grudnia 2004 r. w sprawie sposobu i trybu dokonywania podziałów nieruchomości",
       en: "Regulation of the Council of Ministers of 7 December 2004 on the manner and procedure of property subdivision",
     },
     link: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20042682663",
@@ -33,7 +33,7 @@ export const legalBasisLinks: LegalBasis[] = [
 
   {
     name: {
-      pl: "Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne",
+      pl: "Ustawa z dnia 17 maja 1989 r. – Prawo geodezyjne i kartograficzne",
       en: "Act of 17 May 1989 – Geodetic and Cartographic Law",
     },
     link: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19890300163",

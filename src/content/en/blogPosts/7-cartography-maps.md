@@ -19,7 +19,7 @@ Cartography distinguishes two main approaches:
 ________________________________________
 
 ### Qualitative methods
-They are used to show the occurrence and kind of a phenomenon, without information about its intensity. Suitable when we want to answer the question: “what? Where?”.
+They are used to show the occurrence and kind of a phenomenon, without information about its intensity. Suitable when we want to answer the question: “What? Where?”.
 
 ________________________________________
 
@@ -32,9 +32,9 @@ Uses point, line or area symbols to show the occurrence and distribution of obje
 
 Examples: 
 - on a tourist map – a mountain hut icon, a viewing tower symbol, a castle as the symbol of a historic monument, 
-- a stop symbol on a topographic map.
+- a public transport stop symbol on a topographic map.
 
-![map of stops](/images/blog/images/7/mapa-przystankow.jpg)
+![map of public transport stops](/images/blog/images/7/mapa-przystankow.jpg)
 
 ________________________________________
 
@@ -58,7 +58,7 @@ The boundaries of the phenomena are continuous and complete (e.g. boundaries of 
 ________________________________________
 
 ### Quantitative methods
-Used when we want to present the number, intensity or distribution of values. Suitable when we ask: “how many? How much? How intense?”.
+Used when we want to present the number, intensity or distribution of values. Suitable when we ask: “How many? How much? How intense?”.
 
 ________________________________________
 **Choropleth method**
@@ -74,7 +74,7 @@ ________________________________________
 **Diagram map method**
 Combines the presentation of a spatial phenomenon with charts or diagrams placed at the appropriate locations. Diagrams (pie, bar) showing numerical values are placed on the map. Examples:
 - pie charts in cities showing the share of energy sources,
-- bars at ports illustrating the volume of cargo handled,
+- bar charts at ports illustrating the volume of cargo handled,
 - diagrams next to counties presenting the employment structure.
 
 ________________________________________
@@ -94,14 +94,14 @@ Covers the map with dots, where each dot symbolizes a certain number of objects 
 
 - population distribution in counties,
 - the number of cattle on farms (e.g. 1 dot = 10 cows),
-- the location of GPS objects in mobility studies.
+- the location of GPS-tracked objects in mobility studies.
 
 ________________________________________
 
 **Flow method (flow map)**
 Presents movement or directions of flow (e.g. of people, goods, energy, vehicles) using arrows or lines. The thickness of the line denotes the intensity of the flow. Examples:
 
-- population migration between provinces,
+- population migration between voivodeships (provinces),
 - rail transport (traffic volume),
 - air traffic in Europe (maps from Flightradar24),
 - trade flows between countries.
@@ -122,7 +122,7 @@ ________________________________________
 **Qualitative methods** are great when we want to show the character and distribution of phenomena – e.g. soil types, plant species, the extent of national parks.
 **Quantitative methods** are suitable when we are interested in size and intensity – e.g. population, land prices, road traffic volume.
 
-Modern GIS systems (QGIS, ArcGIS, MapLibre, Leaflet) make it possible to combine both approaches – for example, a single map can show the range of a species (qualitative method) and, at the same time, its population density (quantitative method). This makes the map not only attractive but also analytically rich.
+Modern GIS software and web mapping libraries (QGIS, ArcGIS, MapLibre, Leaflet) make it possible to combine both approaches – for example, a single map can show the range of a species (qualitative method) and, at the same time, its population density (quantitative method). This makes the map not only attractive but also analytically rich.
 
 ![bdot](/images/blog/images/7/bdot.jpg)
 

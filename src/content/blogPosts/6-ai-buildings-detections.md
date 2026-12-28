@@ -7,7 +7,7 @@ keywords:
     - geodezja
     - it
     - ai
-summary: "Jak szybko i efektywnie wydobyć z ortofotomapy obrysy budynków oraz budowli z pomocą sztuczną inteligencji?"
+summary: "Jak szybko i efektywnie wydobyć z ortofotomapy obrysy budynków oraz budowli z pomocą sztucznej inteligencji?"
 thumbnail: /images/blog/thumbnails/ai-building-thumbnail.jpg
 thumbnailAlt: "automatyczna detekcja budynków AI miniaturka"
 ---
@@ -35,7 +35,7 @@ Modele mogą być trenowane zarówno na danych RGB, jak i wielospektralnych czy 
 - **🏠 Budynki** – w tym domy jednorodzinne, bloki, hale przemysłowe
 - **🚗 Drogi i ścieżki** – utwardzone i nieutwardzone, parkingi
 - **🚉 Infrastruktura transportowa** – tory kolejowe, przystanki, mosty
-- **🌊 Cieki wodne** – rzeki, jeziora, stawy, kanały
+- **🌊 Wody powierzchniowe** – rzeki, jeziora, stawy, kanały
 - **🌾 Pokrycie terenu** – pola uprawne, lasy, nieużytki
 - **🪧 Elementy małej infrastruktury** – ogrodzenia, place składowe
 - **⚡ Infrastruktura techniczna** – słupy energetyczne, turbiny wiatrowe, farmy PV
@@ -59,7 +59,7 @@ Automatyczna detekcja obiektów oznacza:
 
 Dzięki algorytmom automatycznej detekcji obiektów AI realnie zmienia sposób pracy geodetów, urbanistów, planistów, urzędników, a nawet prywatnych inwestorów. Finalna weryfikacja wciąż należy do człowieka, ale technologia już dziś potrafi przygotować 80–90% analizy w pełni automatycznie.
 
-![bdot500](/images/blog/images/6/bdot.jpg)
+![mapa topograficzna centrum Warszawy na podstawie BDOT10k](/images/blog/images/6/bdot.jpg)
 ________________________________________
 
 **Soft-Data** specjalizuje się w automatycznym wykrywaniu obiektów na ortofotomapach, zdjęciach lotniczych oraz obrazach satelitarnych. Dzięki połączeniu najnowszych algorytmów sztucznej inteligencji, metod teledetekcji i doświadczenia zespołu, Soft-Data dostarcza kompleksowe opracowania geoinformatyczne, obejmujące zarówno detekcję budynków, dróg i infrastruktury, jak i analizę pokrycia terenu czy monitoring zmian w czasie.
