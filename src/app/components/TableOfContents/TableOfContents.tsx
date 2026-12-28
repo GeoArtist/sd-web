@@ -8,9 +8,29 @@ import styles from "./TableOfContents.module.scss";
 /** A section is being read once its heading has passed this share of the window. */
 const READING_LINE = 0.35;
 
-/** The section that is being read, by the position of the headings. */
+/**
+ * Where that line is now, from the top of the window. Near the end of the page the last
+ * headings cannot rise as far as the line, so it comes down to meet them: over the last
+ * stretch of the scroll it travels to the bottom of the window.
+ */
+function readingLine() {
+  const page = document.documentElement;
+  const line = window.innerHeight * READING_LINE;
+  const below = page.scrollHeight - window.innerHeight - window.scrollY;
+  return line + Math.max(0, window.innerHeight - line - below);
+}
+
+/** What a visitor does to scroll on their own. */
+const OWN_SCROLL = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+
+/**
+ * The section that is being read, by the position of the headings. A section chosen in
+ * the list stays the current one until the visitor scrolls on: two short sections at the
+ * end of a page are in view together, and their position does not tell which was meant.
+ */
 function useCurrentSection(sections: PostSection[]) {
   const [current, setCurrent] = useState(sections[0]?.id);
+  const chosen = useRef<string | null>(null);
 
   useEffect(() => {
     const headings = sections
@@ -20,7 +40,8 @@ function useCurrentSection(sections: PostSection[]) {
 
     const update = () => {
       frame = 0;
-      const line = window.innerHeight * READING_LINE;
+      if (chosen.current) return;
+      const line = readingLine();
       const passed = headings.findLast(
         (heading) => heading.getBoundingClientRect().top < line,
       );
@@ -30,17 +51,31 @@ function useCurrentSection(sections: PostSection[]) {
       frame ||= requestAnimationFrame(update);
     };
 
+    const release = () => {
+      chosen.current = null;
+    };
+
     request();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
+    // in the capture phase: a press on a link of the list comes before its click
+    const early = { passive: true, capture: true };
+    OWN_SCROLL.forEach((type) => window.addEventListener(type, release, early));
     return () => {
       cancelAnimationFrame(frame);
+      OWN_SCROLL.forEach((type) =>
+        window.removeEventListener(type, release, early),
+      );
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
   }, [sections]);
 
-  return current;
+  const choose = (id: string) => {
+    chosen.current = id;
+    setCurrent(id);
+  };
+  return { current, choose };
 }
 
 /**
@@ -49,7 +84,7 @@ function useCurrentSection(sections: PostSection[]) {
  */
 export function TableOfContents({ sections }: { sections: PostSection[] }) {
   const t = useTranslations("blog");
-  const current = useCurrentSection(sections);
+  const { current, choose } = useCurrentSection(sections);
   const folded = useRef<HTMLDetailsElement>(null);
 
   function openSection(event: React.MouseEvent, id: string) {
@@ -57,6 +92,7 @@ export function TableOfContents({ sections }: { sections: PostSection[] }) {
     const newTab = event.ctrlKey || event.metaKey || event.shiftKey;
     if (!heading || newTab) return;
     event.preventDefault();
+    choose(id);
     if (folded.current) folded.current.open = false;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -141,6 +141,37 @@ test.describe("post", () => {
     ).toHaveAttribute("aria-current", "true");
   });
 
+  test("the short last sections are marked too: chosen in the list and scrolled to", async ({
+    page,
+  }) => {
+    test.skip(isNarrow(page), "the list is folded on a narrow screen");
+    // both last sections are in view at once: neither rises to the reading line
+    await page.setViewportSize({ width: 1440, height: 1100 });
+    await openPage(page, "/blog/21-ai-context-memory");
+    const links = page
+      .getByRole("navigation", { name: "W tym wpisie" })
+      .getByRole("link");
+    const count = await links.count();
+    for (const index of [count - 1, count - 2, count - 1]) {
+      await links.nth(index).click();
+      await expect(links.nth(index)).toHaveAttribute("aria-current", "true");
+      // still so when the page has stopped moving
+      await page.waitForTimeout(700);
+      await expect(links.nth(index)).toHaveAttribute("aria-current", "true");
+    }
+    // without a choice the last section is the current one at the end of the page
+    await links.first().click();
+    await page.mouse.move(700, 500);
+    await expect(async () => {
+      await page.mouse.wheel(0, 4000);
+      await expect(links.nth(count - 1)).toHaveAttribute(
+        "aria-current",
+        "true",
+        { timeout: 200 },
+      );
+    }).toPass();
+  });
+
   test("the cover is not repeated in the text", async ({ page }) => {
     await openPage(page, "/blog/21-ai-context-memory");
     await expect(
