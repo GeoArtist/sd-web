@@ -1,5 +1,6 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
   ariaCurrent,
@@ -32,6 +33,7 @@ const groupClass = {
 };
 
 function MenuItems({ onNavigate, offer }: MenuItemsProps) {
+  const t = useTranslations("nav");
   const currentPath = useCurrentPath();
   // Escape closes the dropdown, which CSS opens; it opens again once it has been left
   const [dismissed, setDismissed] = useState(false);
@@ -79,7 +81,7 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
               aria-current={ariaCurrent(link, currentPath)}
               onClick={onNavigate}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
             {variant && (
               <OfferDropdown
@@ -97,8 +99,9 @@ function MenuItems({ onNavigate, offer }: MenuItemsProps) {
 
 /** The row of links in the top bar (wide screens). */
 export function DesktopMenu() {
+  const t = useTranslations("nav");
   return (
-    <nav className={styles.desktopMenu} aria-label="Menu główne">
+    <nav className={styles.desktopMenu} aria-label={t("label")}>
       <MenuItems offer="dropdown" />
     </nav>
   );
@@ -106,6 +109,7 @@ export function DesktopMenu() {
 
 /** The panel that slides in from the right (narrow screens), opened by the hamburger. */
 export function MobileMenu() {
+  const t = useTranslations("nav");
   const { open, close } = useMenu();
 
   // The panel is hidden by CSS on wide viewports: close it there,
@@ -145,7 +149,7 @@ export function MobileMenu() {
     <nav
       id={MOBILE_MENU_ID}
       className={`${styles.mobileMenu} ${open ? styles.open : ""}`}
-      aria-label="Menu główne"
+      aria-label={t("label")}
       inert={!open}
     >
       {/* dims the page; a click on it closes the menu */}

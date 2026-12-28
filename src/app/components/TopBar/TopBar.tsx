@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { TOP_BAR_TRANSITION } from "@/constants/transitions";
 import { Navbar } from "@/components/Navbar/Navbar";
 import { Wordmark } from "@/components/Wordmark/Wordmark";

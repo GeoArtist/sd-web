@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import styles from "./CookieBanner.module.scss";
 import { Button } from "@/components/Button/Button";
@@ -30,6 +31,7 @@ function measure(banner: HTMLDivElement) {
 }
 
 function Banner() {
+  const t = useTranslations("cookies");
   const { setConsent, askedAgain } = useCookieConsent();
   const banner = useRef<HTMLDivElement>(null);
 
@@ -63,21 +65,24 @@ function Banner() {
       className={styles.cookieBanner}
       style={{ viewTransitionName: COOKIE_BANNER_TRANSITION }}
       role="region"
-      aria-label="Zgoda na pliki cookies"
+      aria-label={t("label")}
     >
       <p className={styles.cookieBanner__text}>
-        Za Twoją zgodą używamy cookies do analizy ruchu. Więcej w{" "}
-        <Link href="/regulaminy/polityka-prywatnosci">
-          polityce prywatności
-        </Link>{" "}
-        i <Link href="/regulaminy/polityka-cookies">polityce cookies</Link>.
+        {t.rich("text", {
+          privacy: (text) => (
+            <Link href="/regulaminy/polityka-prywatnosci">{text}</Link>
+          ),
+          cookies: (text) => (
+            <Link href="/regulaminy/polityka-cookies">{text}</Link>
+          ),
+        })}
       </p>
       <div className={styles.cookieBanner__buttons}>
         <Button tone="danger" onClick={() => answer(false)}>
-          Odrzuć
+          {t("reject")}
         </Button>
         <Button variant="primary" tone="success" onClick={() => answer(true)}>
-          Zaakceptuj
+          {t("accept")}
         </Button>
       </div>
     </div>

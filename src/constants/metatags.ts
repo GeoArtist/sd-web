@@ -73,22 +73,6 @@ export const GenerateMetatags = (
   };
 };
 
-/**
- * Metadata of a 404 page. It replaces what the page would inherit from the root
- * layout: the title, the canonical address and the cards of the home page.
- */
-export function notFoundMetadata(title: string): Metadata {
-  return {
-    title: `${title} | ${company.name}`,
-    description: null,
-    alternates: null,
-    openGraph: null,
-    twitter: null,
-    // Next.js adds its own `noindex`
-    robots: null,
-  };
-}
-
 type SocialImage = { src: string; width: number; height: number };
 
 /** The same metadata with a picture of its own on the cards of social media. */

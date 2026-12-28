@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendMail } from "@/api/send_email";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";

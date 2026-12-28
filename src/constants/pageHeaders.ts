@@ -13,9 +13,16 @@ type HeaderArt =
   | "blog";
 
 type PageHeaderContent = {
-  title: string;
-  /** One line under the title. */
-  tagline?: string;
+  /** Key of the title in the messages. */
+  title:
+    | "nav.offer"
+    | "nav.about"
+    | "nav.technologies"
+    | "nav.contact"
+    | "nav.blog"
+    | `regulations.${(typeof regulations)[number]["path"]}`;
+  /** Key of one line under the title. */
+  tagline?: "headers.aboutTagline";
   /** For titles of several words: a smaller size. */
   long?: boolean;
   /** Picture on the right side of the header, behind the title. */
@@ -42,29 +49,29 @@ const offerHeaders: Record<
 
 const pages: Record<string, PageHeaderContent> = {
   "/o-nas": {
-    title: "O nas",
-    tagline: "Geodezja | GIS | Geoinformatyka | Programowanie | AI",
+    title: "nav.about",
+    tagline: "headers.aboutTagline",
     art: "o-nas",
     isHeading: true,
     place: [0.42, 0.78],
   },
   "/technologie": {
-    title: "Technologie",
+    title: "nav.technologies",
     art: "technologie",
     isHeading: true,
     place: [0.74, 0.16],
   },
   "/kontakt": {
-    title: "Kontakt",
+    title: "nav.contact",
     art: "kontakt",
     isHeading: true,
     place: [0.62, 0.74],
   },
   ...Object.fromEntries(
-    regulations.map(({ path, navName }, index) => [
+    regulations.map(({ path }, index) => [
       `/regulaminy/${path}`,
       {
-        title: navName,
+        title: `regulations.${path}` as const,
         long: true,
         isHeading: true,
         place: [0.3 + index * 0.06, 0.55] as [number, number],
@@ -79,11 +86,11 @@ export function pageHeaderFor(path: string): PageHeaderContent | undefined {
   if (section === "oferta") {
     if (!Object.hasOwn(offerHeaders, part ?? "")) return undefined;
     const look = offerHeaders[part as CategorySlug];
-    return { title: "Oferta", isHeading: false, ...look };
+    return { title: "nav.offer", isHeading: false, ...look };
   }
   if (section === "blog") {
     return {
-      title: "Blog",
+      title: "nav.blog",
       art: "blog",
       isHeading: part === "strona",
       place: [0.44, 0.27],

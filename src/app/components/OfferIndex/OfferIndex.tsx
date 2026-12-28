@@ -1,7 +1,7 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { useState, ViewTransition } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { serviceTransition } from "@/constants/transitions";
 import { opensAtTop } from "@/contexts/CurrentPathContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";

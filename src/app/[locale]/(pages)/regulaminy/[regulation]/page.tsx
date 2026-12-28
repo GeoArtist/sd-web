@@ -25,7 +25,7 @@ export async function generateMetadata({
 }
 
 export default async function RegulationsPage(
-  props: PageProps<"/regulaminy/[regulation]">,
+  props: PageProps<"/[locale]/regulaminy/[regulation]">,
 ) {
   const path = (await props.params).regulation;
   const regulation = regulations.find((reg) => reg.path === path);

@@ -10,7 +10,8 @@ export const COOKIE_BANNER_ID = "cookie-banner";
 export const COOKIE_SETTINGS_ID = "cookie-settings";
 
 type MainMenuLink = {
-  label: string;
+  /** Key of the label in the messages (`nav`). */
+  label: "home" | "offer" | "about" | "technologies" | "contact" | "blog";
   href: string;
   /** Start of the paths that belong to this item; the item itself matches exactly when omitted. */
   section?: string;
@@ -19,17 +20,17 @@ type MainMenuLink = {
 };
 
 export const mainMenuLinks: MainMenuLink[] = [
-  { label: "Strona główna", href: "/" },
+  { label: "home", href: "/" },
   {
-    label: "Oferta",
+    label: "offer",
     href: categoryHref("geodezja"),
     section: "/oferta",
     hasOfferDropdown: true,
   },
-  { label: "O nas", href: "/o-nas" },
-  { label: "Technologie", href: "/technologie" },
-  { label: "Kontakt", href: "/kontakt" },
-  { label: "Blog", href: blogPageHref(1), section: "/blog" },
+  { label: "about", href: "/o-nas" },
+  { label: "technologies", href: "/technologie" },
+  { label: "contact", href: "/kontakt" },
+  { label: "blog", href: blogPageHref(1), section: "/blog" },
 ];
 
 export function isCurrent(link: MainMenuLink, path: string) {

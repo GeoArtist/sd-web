@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/blog/[postName]">,
+  props: PageProps<"/[locale]/blog/[postName]">,
 ): Promise<Metadata> {
   const { postName } = await props.params;
   const post = await getPost(postName);
@@ -52,7 +52,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function BlogPost(props: PageProps<"/blog/[postName]">) {
+export default async function BlogPost(
+  props: PageProps<"/[locale]/blog/[postName]">,
+) {
   const { postName } = await props.params;
   const post = await getPost(postName);
   if (!post) notFound();

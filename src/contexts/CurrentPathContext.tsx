@@ -1,9 +1,11 @@
 "use client";
 import { createContext, useContext, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
+import { internalPath } from "@/i18n/paths";
 
 const CurrentPath = createContext("/");
 
+/** The Polish path of the open page, whatever its language (see i18n/paths.ts). */
 export function useCurrentPath() {
   return useContext(CurrentPath);
 }
@@ -26,7 +28,7 @@ function scrollsAfterNavigation(href: string, scroll: () => void) {
     scroll: false,
     onNavigate: () => {
       // the page already open does not change the path: nothing to wait for
-      if (window.location.pathname === href) scroll();
+      if (internalPath(window.location.pathname) === href) scroll();
       else afterNavigation = { href, scroll };
     },
   };
@@ -65,7 +67,7 @@ export const CurrentPathProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const currentPath = usePathname();
+  const currentPath = internalPath(usePathname());
 
   // before the first frame of the new page: the change of pages is animated from the
   // place the page opens at, not from where the old one was

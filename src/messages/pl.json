@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "label": "Menu główne",
+    "home": "Strona główna",
+    "offer": "Oferta",
+    "about": "O nas",
+    "technologies": "Technologie",
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "menu": "Menu",
+    "close": "Zamknij",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "language": "Język strony",
+    "chooseService": "Wybierz usługę"
+  },
+  "offerCategories": {
+    "geodezja": "Geodezja",
+    "gis": "GIS",
+    "analiza-danych": "Analiza danych",
+    "programowanie": "Programowanie",
+    "uslugi-ai": "Usługi AI"
+  },
+  "regulations": {
+    "polityka-prywatnosci": "Polityka prywatności",
+    "polityka-cookies": "Polityka cookies"
+  },
+  "headers": {
+    "aboutTagline": "Geodezja | GIS | Geoinformatyka | Programowanie | AI"
+  },
+  "cookies": {
+    "settings": "Ustawienia cookies",
+    "label": "Zgoda na pliki cookies",
+    "text": "Za Twoją zgodą używamy cookies do analizy ruchu. Więcej w <privacy>polityce prywatności</privacy> i <cookies>polityce cookies</cookies>.",
+    "reject": "Odrzuć",
+    "accept": "Zaakceptuj"
+  },
+  "status": {
+    "notFound": "Strony nie znaleziono",
+    "error": "Wystąpił błąd",
+    "retry": "Spróbuj ponownie",
+    "home": "Powrót do strony głównej",
+    "blog": "Wpisy na blogu"
+  }
+}

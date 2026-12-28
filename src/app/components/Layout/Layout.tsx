@@ -9,13 +9,19 @@ import { CookieConsentProvider } from "@/contexts/CookieConsentContext";
 
 import styles from "./Layout.module.scss";
 
-export function Layout({ children }: { children: React.ReactNode }) {
+type LayoutProps = {
+  children: React.ReactNode;
+  /** The address has no page: nothing to head. */
+  missing?: boolean;
+};
+
+export function Layout({ children, missing = false }: LayoutProps) {
   return (
     <CurrentPathProvider>
       <CookieConsentProvider>
         <TopBar />
         <main className={styles.main}>
-          <PageHeader />
+          {!missing && <PageHeader />}
           <PageTransition>{children}</PageTransition>
         </main>
         <Lightbox />

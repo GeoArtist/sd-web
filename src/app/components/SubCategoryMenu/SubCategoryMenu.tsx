@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { OFFER_CONTENT_ID } from "@/constants/offerNav";
 import { opensAt, useCurrentPath } from "@/contexts/CurrentPathContext";
 import type { OfferMenuCategory } from "@/types/offerCategory";

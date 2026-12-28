@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import gugik from "@/public/logos/certificates/GUGiK_logo.svg";
 import fme from "@/public/logos/certificates/fme_logo.png";
 import python from "@/public/logos/certificates/python_institute_logo.svg";

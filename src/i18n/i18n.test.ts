@@ -1,0 +1,89 @@
+import { describe, expect, test } from "vite-plus/test";
+import { regulations } from "@/constants/regulations";
+import { offerServices } from "@/constants/offerCategories";
+import { serviceHref } from "@/constants/offerNav";
+import { internalPath, localizePath } from "@/i18n/paths";
+import { pathnames } from "@/i18n/routing";
+import { visitorLocale } from "@/i18n/visitorLocale";
+import en from "@/messages/en.json";
+import pl from "@/messages/pl.json";
+
+describe("addresses", () => {
+  test("Polish ones stay as they are", () => {
+    for (const path of ["/", "/kontakt", "/blog/strona/2", "/blog/x?a=1#b"]) {
+      expect(localizePath(path, "pl")).toBe(path);
+    }
+  });
+
+  test.each([
+    ["/", "/en"],
+    ["/?a=1", "/en?a=1"],
+    ["/kontakt#form", "/en/contact#form"],
+    ["/blog/strona/2", "/en/blog/page/2"],
+    ["/blog/3-dtm-dsm-ndsm", "/en/blog/3-dtm-dsm-ndsm"],
+    ["/oferta/gis/ai-w-gis", "/en/services/gis/ai-in-gis"],
+  ])("%s is %s in English", (polish, english) => {
+    expect(localizePath(polish, "en")).toBe(english);
+  });
+
+  test("anything but a path of the site is left alone", () => {
+    for (const href of [
+      "#oferta",
+      "mailto:a@b.pl",
+      "https://x.pl/kontakt",
+      "//x.pl",
+    ]) {
+      expect(localizePath(href, "en")).toBe(href);
+    }
+  });
+
+  test("the public and the inner address give the same Polish path", () => {
+    for (const path of ["/", ...Object.keys(pathnames)]) {
+      const page = path.replace("[page]", "3");
+      expect(internalPath(localizePath(page, "en"))).toBe(page);
+      expect(internalPath(page)).toBe(page);
+      for (const locale of ["pl", "en"]) {
+        expect(internalPath(`/${locale}${page === "/" ? "" : page}`)).toBe(
+          page,
+        );
+      }
+    }
+    expect(internalPath("/english")).toBe("/english");
+  });
+
+  test("every service and document has an English address of its own", () => {
+    const paths = [
+      ...offerServices.map(({ category, path }) => serviceHref(category, path)),
+      ...regulations.map(({ path }) => `/regulaminy/${path}`),
+    ];
+    for (const path of paths) expect(pathnames, path).toHaveProperty([path]);
+    const english = Object.values(pathnames).map((item) => item.en);
+    expect(new Set(english).size).toBe(english.length);
+  });
+});
+
+describe("language of the home page on a first visit", () => {
+  test.each([
+    [undefined, "pl-PL,pl;q=0.9,en;q=0.8", "pl"],
+    [undefined, "en-GB,en;q=0.9,pl;q=0.5", "pl"],
+    [undefined, "de-DE,de;q=0.9,en;q=0.8", "en"],
+    [undefined, "en,pl;q=0", "en"],
+    [undefined, "*", "pl"],
+    [undefined, null, "pl"],
+    ["pl", "en-US", "pl"],
+    ["en", "pl-PL", "en"],
+    ["xx", "en-US", "en"],
+  ])("picked %s, browser %s: %s", (picked, header, expected) => {
+    expect(visitorLocale(picked, header)).toBe(expected);
+  });
+});
+
+test("both languages have the same messages with the same placeholders", () => {
+  const flat = (value: unknown, key = ""): [string, string][] =>
+    typeof value === "string"
+      ? [[key, [...value.matchAll(/\{\w+|<\w+>/g)].map(String).sort().join()]]
+      : Object.entries(value as object).flatMap(([name, item]) =>
+          flat(item, `${key}.${name}`),
+        );
+  expect(Object.fromEntries(flat(en))).toEqual(Object.fromEntries(flat(pl)));
+});

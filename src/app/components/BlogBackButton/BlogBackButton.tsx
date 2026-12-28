@@ -1,8 +1,10 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { blogPageHref } from "@/constants/blog";
+import { internalPath, localizePath } from "@/i18n/paths";
 
 type HistoryEntry = { index: number; url: string | null };
 type NavigationHistory = {
@@ -21,7 +23,9 @@ function cameFromBlogList(): boolean {
   const index = history?.currentEntry?.index ?? 0;
   const previous = index > 0 ? history?.entries()[index - 1]?.url : null;
   return previous
-    ? new URL(previous).pathname.startsWith(blogPageHref(1).replace(/1$/, ""))
+    ? internalPath(new URL(previous).pathname).startsWith(
+        blogPageHref(1).replace(/1$/, ""),
+      )
     : false;
 }
 
@@ -32,12 +36,11 @@ function cameFromBlogList(): boolean {
  */
 export function BlogBackButton() {
   const router = useRouter();
+  const list = localizePath(blogPageHref(1), useLocale());
 
   return (
     <Button
-      onClick={() =>
-        cameFromBlogList() ? router.back() : router.push(blogPageHref(1))
-      }
+      onClick={() => (cameFromBlogList() ? router.back() : router.push(list))}
     >
       Powrót
     </Button>

@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { COOKIE_SETTINGS_ID } from "@/constants/mainMenu";
 import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
@@ -11,17 +12,18 @@ import { Wordmark } from "@/components/Wordmark/Wordmark";
 
 import styles from "./FooterLinks.module.scss";
 
-const links = [
-  { href: "/kontakt", label: "Kontakt" },
-  ...regulations.map((regulation) => ({
-    href: `/regulaminy/${regulation.path}`,
-    label: regulation.navName,
-  })),
-];
-
 export function FooterLinks({ year }: { year: number }) {
+  const t = useTranslations();
   const currentPath = useCurrentPath();
   const { resetConsent } = useCookieConsent();
+
+  const links = [
+    { href: "/kontakt", label: t("nav.contact") },
+    ...regulations.map(({ path }) => ({
+      href: `/regulaminy/${path}`,
+      label: t(`regulations.${path}`),
+    })),
+  ];
 
   return (
     <div className={styles.footer__wrapper}>
@@ -47,7 +49,7 @@ export function FooterLinks({ year }: { year: number }) {
         ))}
         {/* withdrawing a consent must be as easy as giving it: the banner asks again */}
         <button id={COOKIE_SETTINGS_ID} type="button" onClick={resetConsent}>
-          Ustawienia cookies
+          {t("cookies.settings")}
         </button>
       </section>
       <section className={styles.footer__socials}>

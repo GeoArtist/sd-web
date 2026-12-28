@@ -7,14 +7,14 @@ describe("pageHeaderFor", () => {
       expect(pageHeaderFor(path)?.isHeading, path).toBe(true);
     }
     expect(pageHeaderFor("/blog/strona/2")).toMatchObject({
-      title: "Blog",
+      title: "nav.blog",
       isHeading: true,
     });
   });
 
   test("where the content has a heading, the title is none", () => {
     expect(pageHeaderFor("/oferta/gis/geoportale")).toMatchObject({
-      title: "Oferta",
+      title: "nav.offer",
       art: "oferta-gis",
       isHeading: false,
     });

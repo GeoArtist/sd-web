@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "offer": "Services",
+    "about": "About us",
+    "technologies": "Technologies",
+    "contact": "Contact",
+    "blog": "Blog",
+    "menu": "Menu",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Site language",
+    "chooseService": "Choose a service"
+  },
+  "offerCategories": {
+    "geodezja": "Land surveying",
+    "gis": "GIS",
+    "analiza-danych": "Data analysis",
+    "programowanie": "Software",
+    "uslugi-ai": "AI services"
+  },
+  "regulations": {
+    "polityka-prywatnosci": "Privacy policy",
+    "polityka-cookies": "Cookie policy"
+  },
+  "headers": {
+    "aboutTagline": "Land surveying | GIS | Geoinformatics | Software | AI"
+  },
+  "cookies": {
+    "settings": "Cookie settings",
+    "label": "Cookie consent",
+    "text": "With your consent, we use cookies to analyse traffic. Read more in our <privacy>privacy policy</privacy> and <cookies>cookie policy</cookies>.",
+    "reject": "Reject",
+    "accept": "Accept"
+  },
+  "status": {
+    "notFound": "Page not found",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "home": "Back to the home page",
+    "blog": "Blog posts"
+  }
+}

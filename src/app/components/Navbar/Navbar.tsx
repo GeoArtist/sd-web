@@ -1,4 +1,5 @@
 import { Hamburger } from "@/components/Hamburger/Hamburger";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { DesktopMenu, MobileMenu } from "@/components/MainMenu/MainMenu";
 
 /**
@@ -9,6 +10,7 @@ export function Navbar() {
   return (
     <>
       <DesktopMenu />
+      <LanguageSwitch />
       <Hamburger />
       <MobileMenu />
     </>

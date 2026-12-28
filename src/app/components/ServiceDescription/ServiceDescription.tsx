@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
 import { serviceTransition } from "@/constants/transitions";
 import { legalBasisLinks } from "@/constants/legalBasisLinks";

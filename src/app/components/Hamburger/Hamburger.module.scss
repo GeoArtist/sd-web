@@ -23,6 +23,14 @@
     @include ui.focus-ring(-1px, 0.6em);
 }
 
+// on a phone the logo and the language switch take its place; the button keeps its name
+// for assistive tech (aria-label)
+.toggle__word {
+    @media (width < 30em) {
+        display: none;
+    }
+}
+
 .toggle__lines {
     position: relative;
     inline-size: 1.4em;

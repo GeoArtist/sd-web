@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/blog/strona/[page]">,
+  props: PageProps<"/[locale]/blog/strona/[page]">,
 ): Promise<Metadata> {
   const { page } = await props.params;
 
@@ -29,7 +29,7 @@ export async function generateMetadata(
 }
 
 export default async function BlogListPage(
-  props: PageProps<"/blog/strona/[page]">,
+  props: PageProps<"/[locale]/blog/strona/[page]">,
 ) {
   const { page } = await props.params;
   const blogPage = await getBlogPage(Number(page));

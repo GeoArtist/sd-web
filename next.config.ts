@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+import { localizePath } from "./src/i18n/paths";
 import { countBlogPages } from "./src/utils/publishedPosts";
 
 // 'unsafe-eval' is needed only by the development tooling of Next.js
@@ -22,6 +24,8 @@ const cspHeader = `
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   poweredByHeader: false,
+  // the 404 page: src/app/global-not-found.tsx
+  experimental: { globalNotFound: true },
   images: {
     qualities: [60, 75],
     // AVIF first: WebP keeps the transparency of the drawings of the hero without loss,
@@ -47,6 +51,18 @@ const nextConfig: NextConfig = {
         destination: `/oferta/${service}`,
         permanent: false,
       })),
+      ...[
+        ["/en/services", "geodezja/mapa-do-celow-projektowych"],
+        ["/en/services/surveying", "geodezja/mapa-do-celow-projektowych"],
+        ["/en/services/gis", "gis/opracowania-rastrowe"],
+        ["/en/services/data-analysis", "analiza-danych/przetwarzanie-danych"],
+        ["/en/services/software", "programowanie/strony-i-aplikacje"],
+        ["/en/services/ai-services", "uslugi-ai/agenci-i-automatyzacja"],
+      ].map(([source, service]) => ({
+        source,
+        destination: localizePath(`/oferta/${service}`, "en"),
+        permanent: false,
+      })),
       // Old client-side pagination (/blog?page=N) -> prerendered pages; must precede the rule below
       {
         source: "/blog",
@@ -65,9 +81,15 @@ const nextConfig: NextConfig = {
               destination: `/blog/strona/${lastPage}`,
               permanent: false,
             },
+            {
+              source: `/en/blog/page/:page((?!(?:${pages.join("|")})$)[1-9]\\d*)`,
+              destination: `/en/blog/page/${lastPage}`,
+              permanent: false,
+            },
           ]),
       // The list itself lives at /blog/strona/<n>; temporary, so /blog stays free for a future landing page
       { source: "/blog", destination: "/blog/strona/1", permanent: false },
+      { source: "/en/blog", destination: "/en/blog/page/1", permanent: false },
     ];
   },
 
@@ -108,4 +130,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin()(nextConfig);

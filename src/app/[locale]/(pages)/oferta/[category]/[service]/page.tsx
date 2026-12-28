@@ -25,7 +25,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/oferta/[category]/[service]">,
+  props: PageProps<"/[locale]/oferta/[category]/[service]">,
 ): Promise<Metadata> {
   const { service, category } = await props.params;
   const offer = findOffer(category, service);
@@ -37,7 +37,7 @@ export async function generateMetadata(
 }
 
 export default async function Offer(
-  props: PageProps<"/oferta/[category]/[service]">,
+  props: PageProps<"/[locale]/oferta/[category]/[service]">,
 ) {
   const { service, category } = await props.params;
   const offer = findOffer(category, service);

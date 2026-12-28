@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { StatusScreen } from "@/components/StatusScreen/StatusScreen";
 
 type ErrorProps = {
@@ -9,15 +10,16 @@ type ErrorProps = {
 };
 
 export default function Error({ error, retry }: ErrorProps) {
+  const t = useTranslations("status");
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
     <StatusScreen
-      title="Wystąpił błąd"
-      retry={{ label: "Spróbuj ponownie", onClick: retry }}
-      action={{ href: "/", label: "Powrót do strony głównej" }}
+      title={t("error")}
+      retry={{ label: t("retry"), onClick: retry }}
+      action={{ href: "/", label: t("home") }}
     />
   );
 }

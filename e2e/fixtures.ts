@@ -49,7 +49,15 @@ export const test = base.extend<Fixtures>({
 
   problems: [
     async (
-      { page, context, consent, analyticsRequests, baseURL, browserName },
+      {
+        page,
+        context,
+        consent,
+        analyticsRequests,
+        baseURL,
+        browserName,
+        locale,
+      },
       provide,
     ) => {
       // The site tells browsers to use https only (HSTS, upgrade-insecure-requests).
@@ -64,7 +72,14 @@ export const test = base.extend<Fixtures>({
             if (route.request().resourceType() !== "document") {
               return route.fallback();
             }
-            const response = await route.fetch({ maxRedirects: 0 });
+            const response = await route.fetch({
+              maxRedirects: 0,
+              // WebKit adds it after this point; the home page depends on it
+              headers: {
+                ...route.request().headers(),
+                "accept-language": locale ?? "pl-PL",
+              },
+            });
             const headers = { ...response.headers() };
             // a redirect cannot be answered by hand: send the browser on with a page
             if (response.status() >= 300 && response.status() < 400) {

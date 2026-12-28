@@ -1,14 +1,11 @@
-import { MarkdownPaths } from "@/types/markdown";
-
-export const regulations: MarkdownPaths[] = [
+/** The documents; their names are in the messages (`regulations`). */
+export const regulations = [
   {
     path: "polityka-prywatnosci",
     mdFileName: "rodo",
-    navName: "Polityka prywatności",
   },
   {
     path: "polityka-cookies",
     mdFileName: "cookies",
-    navName: "Polityka cookies",
   },
-];
+] as const;

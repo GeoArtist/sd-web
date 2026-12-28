@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { company } from "@/constants/company";
 
 import styles from "./ContactLinks.module.scss";

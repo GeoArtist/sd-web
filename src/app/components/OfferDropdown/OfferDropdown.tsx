@@ -1,5 +1,6 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
+import { useTranslations } from "next-intl";
 import {
   categoryHref,
   categoryPath,
@@ -24,11 +25,12 @@ export function OfferDropdown({
   onNavigate,
   inert,
 }: OfferDropdownProps) {
+  const t = useTranslations("offerCategories");
   const currentPath = useCurrentPath();
 
   return (
     <ul className={styles[variant]} inert={inert}>
-      {offerCategoryNav.map(({ slug, name }) => {
+      {offerCategoryNav.map(({ slug }) => {
         const href = categoryHref(slug);
         const inCategory = currentPath.startsWith(`${categoryPath(slug)}/`);
         return (
@@ -43,7 +45,7 @@ export function OfferDropdown({
                 currentPath === href ? "page" : inCategory ? "true" : undefined
               }
             >
-              {name}
+              {t(slug)}
             </Link>
           </li>
         );

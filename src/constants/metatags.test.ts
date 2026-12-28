@@ -1,16 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { notFoundMetadata, pageMetadata, withSocialImage } from "./metatags";
-
-test("a 404 page takes nothing over from the home page", () => {
-  expect(notFoundMetadata("Strony nie znaleziono")).toEqual({
-    title: "Strony nie znaleziono | Soft-Data",
-    description: null,
-    alternates: null,
-    openGraph: null,
-    twitter: null,
-    robots: null,
-  });
-});
+import { pageMetadata, withSocialImage } from "./metatags";
 
 test("a picture of the page replaces the logo on the social cards only", () => {
   const plain = pageMetadata("gis/geoportale");
