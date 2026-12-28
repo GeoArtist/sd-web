@@ -3,6 +3,15 @@
 // Scroll distance over which the planes move apart.
 $scroll-range: 0 85vh;
 
+// Below this width the scene stands under the text (the columns of HomeHero.module.scss).
+// It is still in view when most of the range has been scrolled, so its planes travel a
+// shorter way: over the full one the satellite would sink into the terrain.
+@mixin stacked {
+    @media (width < 62em) {
+        @content;
+    }
+}
+
 @keyframes plane-in {
     from {
         opacity: 0;
@@ -63,6 +72,13 @@ $scroll-range: 0 85vh;
     --to-x: 14cqi;
     --to-y: 58cqi;
     --turn: 14deg;
+
+    @include stacked {
+        --to-x: 7cqi;
+        --to-y: 17cqi;
+        --turn: 7deg;
+    }
+
     inset-block-start: 0;
     inset-inline-end: 2%;
     inline-size: 36%;
@@ -71,6 +87,11 @@ $scroll-range: 0 85vh;
 
 .terrain {
     --to-y: 22cqi;
+
+    @include stacked {
+        --to-y: 10cqi;
+    }
+
     inset-block-end: 2%;
     inset-inline: 0;
 }
@@ -80,6 +101,13 @@ $scroll-range: 0 85vh;
     --to-x: -30cqi;
     --to-y: -30cqi;
     --turn: -14deg;
+
+    @include stacked {
+        --to-x: -13cqi;
+        --to-y: -10cqi;
+        --turn: -7deg;
+    }
+
     inset-block-start: 9%;
     inset-inline-start: 15%;
     inline-size: 41%;
@@ -89,6 +117,12 @@ $scroll-range: 0 85vh;
 .window {
     --to-x: 6cqi;
     --to-y: -78cqi;
+
+    @include stacked {
+        --to-x: 3cqi;
+        --to-y: -24cqi;
+    }
+
     inset-block-end: 0;
     inset-inline-end: 8%;
     inline-size: 39%;

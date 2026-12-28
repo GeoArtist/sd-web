@@ -494,3 +494,37 @@ test.describe("keyboard", () => {
     ).toBe(true);
   });
 });
+
+test.describe("the scene of the home page", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("keeps the satellite above the terrain under the text of a narrow screen", async ({
+    page,
+  }) => {
+    for (const [width, height] of [
+      [360, 640],
+      [390, 844],
+      [768, 1024],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await openPage(page, "/");
+      for (const top of [0, 300, 520]) {
+        await page.evaluate(
+          (y) => window.scrollTo({ top: y, behavior: "instant" }),
+          top,
+        );
+        const above = () =>
+          page.evaluate(() => {
+            const topOf = (name: string) =>
+              document
+                .querySelector(`img[src*="${name}"]`)!
+                .parentElement!.getBoundingClientRect().top;
+            return topOf("hero-terrain") - topOf("hero-satellite");
+          });
+        await expect
+          .poll(above, `${width}px wide, scrolled ${top}px`)
+          .toBeGreaterThan(width * 0.1);
+      }
+    }
+  });
+});
