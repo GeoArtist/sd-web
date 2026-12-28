@@ -63,8 +63,8 @@ ________________________________________
 
 ### Visualization 🎨
 Once a CHM has been created, we usually save it as a GeoTIFF raster. By default such a raster is black and white – each pixel corresponds to the height of the vegetation in metres.
-- Dark pixels → taller trees 🌳
-- Light pixels → lower vegetation 🌿
+- Light pixels → taller trees 🌳
+- Dark pixels → lower vegetation 🌿
 
 To make the raster easier to read, you can “colour” it in GIS software or in Python:
 - QGIS / ArcGIS – a colour gradient can be applied (e.g. light green → dark green)

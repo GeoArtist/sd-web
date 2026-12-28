@@ -66,7 +66,7 @@ Pakiet whitebox najłatwiej porównać z QGIS, bo QGIS liczy teren narzędziami 
 
 Co z tego wynika:
 - **Cieniowanie i spadki: GDAL i Whitebox na równi.** Przy 16 milionach komórek oba mieszczą się w pół sekundy, przy 64 milionach GDAL jest szybszy w cieniowaniu (0,9 s wobec 1,9 s), a w spadkach wynik jest identyczny (1,5 s). SAGA potrzebowała 4,3 s i 7,6 s.
-- **Hydrologia: Whitebox dziesięć razy szybszy od SAGA.** Wypełnianie zagłębień 1,7 s wobec 17,2 s, akumulacja spływu 0,8 s wobec 12,6 s; na większym pliku 10,8 s wobec 68 s i 3,2 s wobec 44 s. GDAL tych operacji nie ma, w QGIS robi się je właśnie przez SAGA lub GRASS.
+- **Hydrologia: Whitebox od 6 do 16 razy szybszy od SAGA.** Wypełnianie zagłębień 1,7 s wobec 17,2 s, akumulacja spływu 0,8 s wobec 12,6 s; na większym pliku 10,8 s wobec 68 s i 3,2 s wobec 44 s. GDAL tych operacji nie ma, w QGIS robi się je właśnie przez SAGA lub GRASS.
 - **Wyniki są zgodne tam, gdzie powinny.** Wypełnione NMT z Whitebox i SAGA (metoda Wanga i Liu) różnią się średnio o 1 cm i nigdzie o więcej niż metr. Spadki Whitebox i GDAL różnią się średnio o 0,4 stopnia, bo oba liczą inną maską sąsiedztwa. Akumulacja spływu różni się mocno na terenach płaskich, bo każdy silnik inaczej prowadzi wodę przez płaskie dno wąwozu; to normalne i dotyczy też GRASS.
 - **Pułapka na start:** cieniowanie z Whitebox ma skalę 0-32767, a z GDAL 0-255. Jeśli ktoś przeniesie styl warstwy z QGIS, zobaczy biały prostokąt.
 - **Ten sam hillshade przez `qgis_process`** z QGIS 3.40 trwał 24 s przy zimnym starcie i 5,8 s przy drugim uruchomieniu. To koszt uruchomienia środowiska QGIS, o którym pisaliśmy przy terrio: w skrypcie, który ma policzyć sto arkuszy, Whitebox lub GDAL z Pythona wygrywają samym brakiem narzutu.
@@ -138,7 +138,7 @@ ________________________________________
 ________________________________________
 
 ### Podsumowanie 🎯
-- **leafmap i whitebox** to dwa pakiety, które warto znać niezależnie od tego, czy używa się QGIS: pierwszy pokazuje każde dane w notatniku i w HTML dla klienta, drugi liczy teren i hydrologię w naszym teście **do dziesięciu razy szybciej niż SAGA w QGIS** i na równi z GDAL.
+- **leafmap i whitebox** to dwa pakiety, które warto znać niezależnie od tego, czy używa się QGIS: pierwszy pokazuje każde dane w notatniku i w HTML dla klienta, drugi liczy teren i hydrologię w naszym teście **od 5 do 16 razy szybciej niż SAGA w QGIS** i na równi z GDAL.
 - **segment-geospatial** wycina obiekty z ortofotomapy GUGiK w sekundy i zapisuje je w GeoPackage w układzie PL-1992, ale wymaga karty NVIDIA i cierpliwości przy instalacji. **geoai** to warsztat dla tych, którzy chcą trenować własne modele.
 - **geemap** jest największy, ale tylko dla posiadaczy konta Google Earth Engine; **GeoAgent** dokłada do wszystkiego asystenta AI, z klasycznymi zastrzeżeniami o kluczach i danych.
 - **anymap, HyperCoast, lidar, whiteboxgui, geospatial i pygis** to narzędzia pomocnicze i niszowe; **mapwidget, geospatial-ml i open-buildings** można pominąć.

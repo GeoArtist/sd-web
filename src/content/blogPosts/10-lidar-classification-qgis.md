@@ -49,8 +49,8 @@ ________________________________________
 
 ### 🧠 Dwa modele sztucznej inteligencji
 Pod maską pracują dwie sieci neuronowe, które nauczyły się rozpoznawać obiekty na wcześniej opisanych danych:
-- **LitePT-L** to model domyślny. Opracowano go na politechnice ETH w Zurychu, a na zbiorze DALES (lotniczy LiDAR z USA) wytrenował go autor wtyczki. Pracuje w rozdzielczości 10 cm, rozróżnia 8 klas i wymaga karty graficznej NVIDIA. Na karcie RTX 3090 przetwarza około 60 tys. punktów na sekundę.
-- **SegFormer 3D** pochodzi z projektu TreeAIBox kanadyjskiej agencji Natural Resources Canada. Pracuje w rozdzielczości 30 cm, rozróżnia 7 klas i **działa także na zwykłym procesorze**, bez karty graficznej. Na samym procesorze liczy wyraźnie wolniej niż na karcie graficznej, ale uruchomisz go na każdym komputerze.
+- **LitePT-L** to model domyślny. Opracowano go na politechnice ETH w Zurychu, a na zbiorze DALES (lotniczy LiDAR z USA) wytrenował go autor wtyczki. Pracuje w rozdzielczości 10 cm, rozróżnia 8 klas (samochody i ciężarówki osobno) i wymaga karty graficznej NVIDIA. Na karcie RTX 3090 przetwarza około 60 tys. punktów na sekundę.
+- **SegFormer 3D** pochodzi z projektu TreeAIBox kanadyjskiej agencji Natural Resources Canada. Pracuje w rozdzielczości 30 cm, rozróżnia 7 klas (wszystkie pojazdy razem) i **działa także na zwykłym procesorze**, bez karty graficznej. Na samym procesorze liczy wyraźnie wolniej niż na karcie graficznej, ale uruchomisz go na każdym komputerze.
 
 Wtyczka sama sprawdza, który model zadziała na danym komputerze. Jeśli wybrany model nie może się uruchomić, wyjaśnia dlaczego i jednym kliknięciem przełącza na drugi.
 ________________________________________

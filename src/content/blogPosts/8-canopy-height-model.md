@@ -63,8 +63,8 @@ ________________________________________
 
 ### Wizualizacja 🎨
 Po utworzeniu CHM zwykle zapisujemy go jako raster GeoTIFF. Domyślnie taki raster jest czarno-biały – każdy piksel odpowiada wysokości roślinności w metrach.
-- Ciemne piksele → wyższe drzewa 🌳
-- Jasne piksele → niższa roślinność 🌿
+- Jasne piksele → wyższe drzewa 🌳
+- Ciemne piksele → niższa roślinność 🌿
 
 Aby raster był bardziej czytelny, można go "pokolorować" w programach GIS lub w Python-ie:
 - QGIS / ArcGIS – możliwość zastosowania gradientu kolorów (np. jasnozielony → ciemnozielony)

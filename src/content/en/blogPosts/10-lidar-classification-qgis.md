@@ -48,8 +48,8 @@ ________________________________________
 
 ### 🧠 Two artificial intelligence models
 Under the hood there are two neural networks that have learned to recognize objects from previously labelled data:
-- **LitePT-L** is the default model. It was developed at ETH Zurich, and the plugin's author trained it on the DALES dataset (aerial LiDAR from the USA). It works at a resolution of 10 cm, distinguishes 8 classes and requires an NVIDIA graphics card. On an RTX 3090 it processes about 60 thousand points per second.
-- **SegFormer 3D** comes from the TreeAIBox project of the Canadian agency Natural Resources Canada. It works at a resolution of 30 cm, distinguishes 7 classes and **also runs on an ordinary processor**, without a graphics card. On the processor alone it is noticeably slower than on a graphics card, but you can run it on any computer.
+- **LitePT-L** is the default model. It was developed at ETH Zurich, and the plugin's author trained it on the DALES dataset (aerial LiDAR from the USA). It works at a resolution of 10 cm, distinguishes 8 classes (cars and lorries separately) and requires an NVIDIA graphics card. On an RTX 3090 it processes about 60 thousand points per second.
+- **SegFormer 3D** comes from the TreeAIBox project of the Canadian agency Natural Resources Canada. It works at a resolution of 30 cm, distinguishes 7 classes (all vehicles together) and **also runs on an ordinary processor**, without a graphics card. On the processor alone it is noticeably slower than on a graphics card, but you can run it on any computer.
 
 The plugin checks for itself which model will work on a given computer. If the selected model cannot run, it explains why and switches to the other one with a single click.
 ________________________________________

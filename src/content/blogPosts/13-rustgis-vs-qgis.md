@@ -16,7 +16,7 @@ thumbnail: /images/blog/thumbnails/rustgis-vs-qgis-thumbnail.jpg
 thumbnailAlt: "okno programu z globusem obok koła zębatego miniaturka"
 ---
 
-**RustGIS 🦀** to kolejny nowy, darmowy program GIS od autora GeoLibre, tym razem napisany w całości w języku Rust. Instaluje się jako jeden plik o rozmiarze kilkudziesięciu megabajtów skompilowany do WebAssembly, ma interfejs wstążkowy znany z ArcGIS Pro i działa również w przeglądarce. Każdy przycisk interfejsu jest poleceniem, które można uruchomić z wiersza poleceń, z Pythona albo zlecić asystentowi AI.
+**RustGIS 🦀** to kolejny nowy, darmowy program GIS od autora GeoLibre, tym razem napisany w całości w języku Rust. Instaluje się jako jeden natywny program o rozmiarze kilkudziesięciu megabajtów i ma interfejs wstążkowy znany z ArcGIS Pro, a dzięki wersji skompilowanej do WebAssembly działa również w przeglądarce. Każdy przycisk interfejsu jest poleceniem, które można uruchomić z wiersza poleceń, z Pythona albo zlecić asystentowi AI.
 
 Projekt jest bardzo młody: repozytorium powstało 10 października 2026 r., a w chwili pisania artykułu aktualna jest wersja **0.3.0** z 16 października. Niedawno opisywaliśmy [GeoLibre](/blog/12-geolibre-vs-qgis), dziś sprawdzamy jego „rodzeństwo”: co RustGIS potrafi, jak się go instaluje, gdzie ma sens i czym różni się od QGIS 4.2.
 

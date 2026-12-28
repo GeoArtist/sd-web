@@ -66,7 +66,7 @@ The whitebox package is the easiest to compare with QGIS, because QGIS processes
 
 What this shows:
 - **Hillshade and slope: GDAL and Whitebox are level.** At 16 million cells both finish within half a second; at 64 million GDAL is faster at hillshade (0.9 s versus 1.9 s), while for slope the result is identical (1.5 s). SAGA needed 4.3 s and 7.6 s.
-- **Hydrology: Whitebox is ten times faster than SAGA.** Depression filling took 1.7 s versus 17.2 s, flow accumulation 0.8 s versus 12.6 s; on the larger file 10.8 s versus 68 s and 3.2 s versus 44 s. GDAL does not have these operations; in QGIS you run them through SAGA or GRASS.
+- **Hydrology: Whitebox is 6 to 16 times faster than SAGA.** Depression filling took 1.7 s versus 17.2 s, flow accumulation 0.8 s versus 12.6 s; on the larger file 10.8 s versus 68 s and 3.2 s versus 44 s. GDAL does not have these operations; in QGIS you run them through SAGA or GRASS.
 - **The results agree where they should.** The filled DTMs from Whitebox and SAGA (the Wang and Liu method) differ by 1 cm on average and nowhere by more than a metre. Slopes from Whitebox and GDAL differ by 0.4 degrees on average, because the two use different neighbourhood kernels. Flow accumulation differs a lot in flat areas, because each engine routes water across the flat gully floor differently; this is normal and applies to GRASS too.
 - **A trap at the start:** hillshade from Whitebox has a scale of 0-32767, and from GDAL 0-255. Anyone who carries over a layer style from QGIS will see a white rectangle.
 - **The same hillshade through `qgis_process`** from QGIS 3.40 took 24 s on a cold start and 5.8 s on the second run. That is the cost of starting the QGIS environment, which we wrote about in the terrio post: in a script that has to process a hundred map sheets, Whitebox or GDAL called from Python win simply by not having that overhead.
@@ -138,7 +138,7 @@ ________________________________________
 ________________________________________
 
 ### Summary 🎯
-- **leafmap and whitebox** are the two packages worth knowing whether or not you use QGIS: the first displays any data in a notebook and in HTML for the client, the second calculates terrain and hydrology, in our test **up to ten times faster than SAGA in QGIS** and on a par with GDAL.
+- **leafmap and whitebox** are the two packages worth knowing whether or not you use QGIS: the first displays any data in a notebook and in HTML for the client, the second calculates terrain and hydrology, in our test **5 to 16 times faster than SAGA in QGIS** and on a par with GDAL.
 - **segment-geospatial** cuts objects out of a GUGiK orthophoto in seconds and saves them to a GeoPackage in PL-1992, but it needs an NVIDIA card and patience during installation. **geoai** is a workshop for those who want to train their own models.
 - **geemap** is the biggest, but only for holders of a Google Earth Engine account; **GeoAgent** adds an AI assistant to everything, with the usual caveats about keys and data.
 - **anymap, HyperCoast, lidar, whiteboxgui, geospatial and pygis** are helper and niche tools; **mapwidget, geospatial-ml and open-buildings** can be skipped.
