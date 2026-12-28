@@ -46,17 +46,28 @@ function LegalBasis({ acts }: { acts: string[] }) {
       <ul className={styles.service__acts}>
         {acts.map((act) => {
           // an act without a known address is still named, as plain text
-          const link = legalBasisLinks.find(
-            (basis) => basis.name[locale] === act,
-          )?.link;
+          const basis = legalBasisLinks.find(
+            ({ name }) => name[locale] === act,
+          );
           return (
             <li key={act}>
-              {link ? (
-                <Link href={link} target="_blank" rel="noopener noreferrer">
+              {basis ? (
+                <Link
+                  href={basis.link}
+                  hrefLang="pl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {act}
                 </Link>
               ) : (
                 act
+              )}
+              {/* a translated title is not official: the original one names the act */}
+              {basis && locale !== "pl" && (
+                <span lang="pl" className={styles.service__original}>
+                  {basis.name.pl}
+                </span>
               )}
             </li>
           );

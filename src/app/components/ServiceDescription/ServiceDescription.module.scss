@@ -102,3 +102,12 @@
         @include ui.focus-ring(3px, 0.25em);
     }
 }
+
+// the Polish title under its translation
+.service__original {
+    display: block;
+    margin-block-start: 0.2em;
+    color: var(--clr-muted);
+    font-size: 0.875em;
+    font-style: italic;
+}

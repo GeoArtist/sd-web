@@ -113,3 +113,21 @@ test("an unknown English address is a 404 in English", async ({
   await page.getByRole("link", { name: "Back to the home page" }).click();
   await expect(page).toHaveURL("/en");
 });
+
+test("legal acts have their Polish title under the English one", async ({
+  page,
+}) => {
+  const polish =
+    "Ustawa z dnia 17.05.1989 r. Prawo geodezyjne i kartograficzne";
+  await openPage(page, "/en/services/surveying/boundary-restoration");
+  const act = page.getByRole("listitem").filter({ hasText: polish });
+  await expect(
+    act.getByRole("link", {
+      name: "Act of 17 May 1989 – Geodetic and Cartographic Law",
+    }),
+  ).toHaveAttribute("href", /isap\.sejm\.gov\.pl/);
+  await expect(act.locator("[lang=pl]")).toHaveText(polish);
+  // on the Polish page the title stands once
+  await openPage(page, "/oferta/geodezja/wznowienia-granic");
+  await expect(page.locator("main").getByText(polish)).toHaveCount(1);
+});
