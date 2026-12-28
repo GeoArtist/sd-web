@@ -49,3 +49,6 @@ export function ariaCurrent(
   if (path === link.href) return "page";
   return isCurrent(link, path) ? "true" : undefined;
 }
+
+/** Id of the link past the menu; out of reach while the menu covers the page. */
+export const SKIP_LINK_ID = "skip-link";

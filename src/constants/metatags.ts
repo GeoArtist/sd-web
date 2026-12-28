@@ -161,7 +161,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Podziały nieruchomości", en: "Property subdivision" },
     {
       pl: "Podział nieruchomości z decyzją lub podział rolny. Dokumentacja do ewidencji gruntów i ksiąg wieczystych, nowe punkty graniczne.",
-      en: "Property subdivision in Poland, by administrative decision or as an agricultural subdivision. New boundary points and documents for the registers.",
+      en: "Property subdivision in Poland, by administrative decision or as an agricultural subdivision. New boundary points, documents for land registers.",
     },
   ],
   [

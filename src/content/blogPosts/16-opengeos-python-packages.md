@@ -153,4 +153,4 @@ ________________________________________
 - wersje i zależności z [PyPI](https://pypi.org), pobrania z [pypistats](https://pypistats.org), gwiazdki z API GitHuba (31 października 2026 r.),
 - dane testowe: NMT 1 m i ortofotomapa 25 cm z usług WCS i WMS [Geoportalu GUGiK](https://www.geoportal.gov.pl),
 - nasz test: GDAL 3.9.3 i SAGA 9.5.1 z instalacji QGIS 3.40.2, WhiteboxTools 2.4.0 przez pakiet whitebox 2.3.6, segment-geospatial 1.4.2 z PyTorch 2.14 (CUDA 12.6) na karcie RTX 4070 Ti.
-- Zrzuty map leafmap i panele z wynikami pochodzą z naszych skryptów; diagram pakietów i wykresy są wizualizacjami poglądowymi na podstawie dokumentacji i naszych pomiarów.
+- Zrzuty map leafmap i panele z wynikami pochodzą z naszych skryptów; diagram pakietów jest wizualizacją poglądową, a wykresy powstały na podstawie naszych pomiarów i dokumentacji.

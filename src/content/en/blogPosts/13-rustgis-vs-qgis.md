@@ -12,7 +12,7 @@ keywords:
     - rust
     - open source
 summary: "RustGIS 0.3 - a free GIS written in Rust, with a ribbon interface, a browser version and an AI assistant. Features, installation, drawbacks, user opinions and a comparison with QGIS 4.2"
-seoDescription: "RustGIS 0.3 is a free GIS written in Rust with a ribbon, a browser version and an AI assistant. Features, installation, drawbacks and a comparison with QGIS."
+seoDescription: "RustGIS 0.3 is a free Rust GIS with a ribbon interface, a browser version and an AI assistant. Features, installation, drawbacks and a comparison with QGIS."
 thumbnail: /images/blog/thumbnails/rustgis-vs-qgis-thumbnail.jpg
 thumbnailAlt: "program window with a globe next to a gear wheel, thumbnail"
 ---

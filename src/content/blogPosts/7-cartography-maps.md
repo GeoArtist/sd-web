@@ -80,9 +80,9 @@ ________________________________________
 ________________________________________
 **Metoda izarytmiczna (izolinie)**
 Wykorzystuje izarytmy (izolinie) — linie łączące punkty o jednakowej wartości danego zjawiska. Przykłady:
-- Izobary: Połączone punkty o tym samym ciśnieniu. 
-- Izotermy: Połączone punkty o tej samej temperaturze. 
-- Izohipsy (poziomice): Połączone punkty o tej samej wysokości. 
+- Izobary: linie łączące punkty o tym samym ciśnieniu. 
+- Izotermy: linie łączące punkty o tej samej temperaturze. 
+- Izohipsy (poziomice): linie łączące punkty o tej samej wysokości. 
 
 
 ![izolinie](/images/blog/images/7/izolinie.jpg)

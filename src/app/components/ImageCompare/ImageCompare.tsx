@@ -65,7 +65,8 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
 
   function moveLensByKey(event: React.KeyboardEvent) {
     const step = ARROWS[event.key];
-    if (!step) return;
+    // with a modifier it is a shortcut of the browser (Alt + left: back)
+    if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     setCentre(({ x, y }) => ({
       x: toShare(x + step[0], 100),

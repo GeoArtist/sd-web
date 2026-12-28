@@ -81,7 +81,7 @@
     "lensSize": "Wielkość lupy",
     "lensArea": "Lupa na zdjęciu: przesuwanie strzałkami",
     "value": "{split}% obrazu to wynik",
-    "lensHint": "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła. Na klawiaturze przesuwają ją strzałki.",
+    "lensHint": "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła. Na klawiaturze lupę przesuwają strzałki.",
     "sliderHint": "Przeciągnij uchwyt albo użyj strzałek na klawiaturze.",
     "note": "Ilustracja poglądowa."
   },

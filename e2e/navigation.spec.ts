@@ -395,7 +395,19 @@ test("the first press of Tab offers a way past the menu", async ({
   await skip.focus();
   await expect(skip).toBeInViewport();
   await page.keyboard.press("Enter");
-  await expect(page.locator("main")).toBeFocused();
+  await expect(page.locator("main > :first-child")).toBeFocused();
+});
+
+test("a press on the text does not move Tab back to the top of the page", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "needs a keyboard");
+  await openPage(page, "/o-nas");
+  await page.locator("main p").last().click();
+  expect(
+    await page.evaluate(() => document.activeElement?.closest("main") ?? null),
+  ).toBeNull();
 });
 
 test.describe("logo and footer", () => {

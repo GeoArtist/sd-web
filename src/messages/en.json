@@ -81,7 +81,7 @@
     "lensSize": "Magnifier size",
     "lensArea": "Magnifier on the photo: move it with the arrow keys",
     "value": "{split}% of the picture is the result",
-    "lensHint": "Hover over the photo or move a finger across it: the result shows inside the circle. On the keyboard, use the arrow keys.",
+    "lensHint": "Hover over the photo or move a finger across it: the result shows inside the circle. On the keyboard, the arrow keys move the magnifier.",
     "sliderHint": "Drag the handle or use the arrow keys.",
     "note": "For illustration only."
   },

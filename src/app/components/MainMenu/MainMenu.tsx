@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ariaCurrent,
   COOKIE_BANNER_ID,
+  SKIP_LINK_ID,
   isCurrent,
   mainMenuLinks,
   MOBILE_MENU_ID,
@@ -128,7 +129,7 @@ export function MobileMenu() {
   useEffect(() => {
     if (!open) return;
     const covered = document.querySelectorAll<HTMLElement>(
-      `main, footer, #${COOKIE_BANNER_ID}`,
+      `main, footer, #${COOKIE_BANNER_ID}, #${SKIP_LINK_ID}`,
     );
     covered.forEach((element) => (element.inert = true));
 

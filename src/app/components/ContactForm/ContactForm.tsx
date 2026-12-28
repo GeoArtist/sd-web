@@ -93,10 +93,10 @@ export function ContactForm() {
     toast.error(t("failed", { email: company.email }), { id });
   }
 
-  // The other errors belong to a field, which gets the focus by itself.
+  // The form gives the focus to the first field with an error, but this one belongs to
+  // no field. It comes alone: the schema looks at it once every field is right.
   function onInvalid(found: typeof errors) {
-    const [first, ...others] = Object.keys(found);
-    if (first === "telephoneOremail" && !others.length) setFocus("email");
+    if (found.telephoneOremail) setFocus("email");
   }
 
   // neither an e-mail address nor a phone number: one of them is required

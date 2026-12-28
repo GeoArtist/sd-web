@@ -181,6 +181,9 @@ test.describe("offer", () => {
       .first();
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
+    // the empty edge of the panel belongs to the menu
+    await page.locator("#offer-menu").click({ position: { x: 5, y: 5 } });
+    await expect(button).toHaveAttribute("aria-expanded", "true");
     await page.getByRole("banner").click({ position: { x: 4, y: 4 } });
     await expect(button).toHaveAttribute("aria-expanded", "false");
   });

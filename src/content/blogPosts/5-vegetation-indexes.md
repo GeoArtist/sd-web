@@ -64,11 +64,11 @@ Zastosowania:
 - Monitorowanie wzrostu upraw.
 
 **🌤️ TVI (Transformed Vegetation Index)**
-TVI przekształca klasyczny NDVI (pierwiastek z NDVI + 0,5), aby uniknąć wartości ujemnych.
+TVI przekształca klasyczny NDVI (pierwiastek kwadratowy z sumy NDVI i 0,5), aby uniknąć wartości ujemnych.
 
 Zastosowania:
-- Lepsza analiza intensywnej roślinności.
-- Zwiększona czułość na różnice w biomasie.
+- Analiza statystyczna wartości wskaźnika.
+- Porównywanie terenów, na których NDVI bywa ujemny.
 
 **🌾 RVI (Ratio Vegetation Index)**
 RVI to klasyczny wskaźnik stosunku odbicia NIR do Red, wykorzystywany do oceny roślinności.

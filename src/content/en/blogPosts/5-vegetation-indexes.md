@@ -64,11 +64,11 @@ Applications:
 - Monitoring crop growth.
 
 **🌤️ TVI (Transformed Vegetation Index)**
-TVI transforms the classic NDVI (the square root of NDVI + 0.5) to avoid negative values.
+TVI transforms the classic NDVI (the square root of the sum of NDVI and 0.5) to avoid negative values.
 
 Applications:
-- Better analysis of dense vegetation.
-- Greater sensitivity to differences in biomass.
+- Statistical analysis of the index values.
+- Comparing areas where the NDVI can be negative.
 
 **🌾 RVI (Ratio Vegetation Index)**
 RVI is a classic index of the ratio of NIR to Red reflectance, used to assess vegetation.

@@ -18,3 +18,12 @@
         translate: 0 -200%;
     }
 }
+
+.start {
+    position: absolute;
+    inset-block-start: 0;
+
+    &:focus {
+        outline: none;
+    }
+}
