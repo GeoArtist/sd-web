@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import { ViewTransition } from "react";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import Image from "next/image";
@@ -18,6 +19,8 @@ import styles from "./BlogPostView.module.scss";
 // Server component: the post is compiled and rendered to HTML at build time.
 // No onError: a broken .mdx post fails the build instead of shipping an error box.
 export function BlogPostView({ post }: { post: BlogPost }) {
+  const t = useTranslations("blog");
+  const locale = useLocale();
   const { title, addDate, cover, slug } = post;
   const { sections, minutes } = outlinePost(post.content);
 
@@ -31,9 +34,9 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         <h1 className={styles.blogPost__title}>{title}</h1>
         <p className={styles.blogPost__meta}>
           <time dateTime={addDate.toISOString().slice(0, 10)}>
-            {formatDate(addDate)}
+            {formatDate(addDate, locale)}
           </time>
-          <span>{minutes} min czytania</span>
+          <span>{t("minutes", { minutes })}</span>
         </p>
         {cover && (
           <ImageZoom {...cover} className={styles.blogPost__cover}>
@@ -63,7 +66,7 @@ export function BlogPostView({ post }: { post: BlogPost }) {
                 remarkPlugins: [remarkGfm, remarkSectionIds],
               },
             }}
-            components={createBlogMdxComponents(post.images)}
+            components={createBlogMdxComponents(post.images, locale)}
           />
         </Prose>
         <BlogBackButton />

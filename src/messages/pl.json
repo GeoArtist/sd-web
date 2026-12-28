@@ -41,5 +41,140 @@
     "retry": "Spróbuj ponownie",
     "home": "Powrót do strony głównej",
     "blog": "Wpisy na blogu"
+  },
+  "home": {
+    "slogan": "więcej niż dane",
+    "lead1": "Geodezja, GIS, analiza danych i oprogramowanie.",
+    "lead2": "Od pomiaru w terenie po działającą aplikację.",
+    "seeOffer": "Zobacz ofertę",
+    "write": "Napisz do nas",
+    "offerId": "oferta",
+    "offer": "Czym się zajmujemy",
+    "terrain": "Od pomiaru do gotowych odpowiedzi",
+    "features": "Dlaczego Soft-Data",
+    "tech": "Technologie, z którymi pracujemy",
+    "techLead": "Aplikacje webowe, bazy danych, analiza danych i narzędzia AI.",
+    "allTech": "Wszystkie technologie",
+    "pauseStrip": "Zatrzymaj pasek",
+    "resumeStrip": "Wznów pasek",
+    "blog": "Ostatnio na blogu",
+    "allPosts": "Wszystkie wpisy",
+    "contact": "Zadzwoń do nas lub wyślij e-mail"
+  },
+  "aiGis": {
+    "label": "Przykład usługi",
+    "heading": "AI w GIS: ze zdjęcia lotniczego do gotowej mapy",
+    "lead": "Model AI znajduje na ortofotomapie budynki, drogi, drzewa i panele fotowoltaiczne, a my sprawdzamy wynik i oddajemy go jako warstwę GIS. To jedna z naszych usług: zakres prac i sposób kontroli opisujemy w ofercie.",
+    "action": "Zobacz usługę AI w GIS",
+    "slider": "Podział między wynikiem a zdjęciem lotniczym",
+    "photo": "Zdjęcie lotnicze",
+    "photoAlt": "Zdjęcie lotnicze osiedla domów jednorodzinnych z drogą, lasem i stawem",
+    "result": "Wynik z AI",
+    "resultAlt": "To samo miejsce z obrysami wykrytych budynków, dróg, drzew, paneli fotowoltaicznych i stawu"
+  },
+  "compare": {
+    "morePhoto": "Więcej zdjęcia",
+    "half": "Pół na pół",
+    "moreResult": "Więcej wyniku",
+    "lens": "Lupa",
+    "lensSize": "Wielkość lupy",
+    "value": "{split}% obrazu to wynik",
+    "lensHint": "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła.",
+    "sliderHint": "Przeciągnij uchwyt albo użyj strzałek na klawiaturze.",
+    "note": "Ilustracja poglądowa."
+  },
+  "terrain": {
+    "classes": "Klasy punktów na modelu",
+    "ground": "grunt",
+    "trees": "drzewa",
+    "houses": "budynki",
+    "random": "Wylosuj punkt",
+    "layers": "Warstwy przykładowej mapy",
+    "layerLines": "Warstwice",
+    "layerHouses": "Budynki",
+    "layerTrees": "Drzewa",
+    "layerWater": "Rzeka",
+    "inRiver": "Ten punkt leży już w rzece.",
+    "toRiver": "Woda dopływa do rzeki po {cells} {cells, plural, one {komórce} other {komórkach}} siatki.",
+    "leaves": "Woda opuszcza ten teren po {cells} {cells, plural, one {komórce} other {komórkach}} siatki."
+  },
+  "service": {
+    "question": "Masz pytania o ofertę?",
+    "description": "Opis usługi:",
+    "time": "Czas realizacji:",
+    "legalBasis": "Podstawa prawna:",
+    "crumb": "Oferta: {category}"
+  },
+  "about": {
+    "photoAlt": "ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
+  },
+  "technologies": {
+    "heading": "Narzędzia dobieramy do konkretnego zadania",
+    "lead": "Poniżej znajdziesz te, z których korzystamy najczęściej, z krótkim opisem zastosowania.",
+    "filters": "Pokaż technologie z grupy",
+    "all": "Wszystkie",
+    "choose": "Wybierz grupę, żeby zawęzić listę."
+  },
+  "blog": {
+    "description": "Artykuły o geodezji, GIS, analizie danych i AI: poradniki, porównania narzędzi i przykłady z praktyki.",
+    "pageTitle": "Blog – strona {page} | Soft-Data",
+    "pageDescription": "{description} Strona {page}.",
+    "more": "Czytaj więcej",
+    "moreAbout": "Czytaj więcej: {title}",
+    "back": "Powrót",
+    "contents": "W tym wpisie",
+    "minutes": "{minutes} min czytania",
+    "pages": "Strony bloga",
+    "previous": "Poprzednia strona",
+    "next": "Następna strona",
+    "page": "Strona {page}"
+  },
+  "zoom": {
+    "open": "Powiększ obraz",
+    "openNamed": "Powiększ obraz: {alt}",
+    "enlarged": "Powiększony obraz",
+    "close": "Zamknij powiększenie"
+  },
+  "toasts": {
+    "label": "Powiadomienia",
+    "close": "Zamknij powiadomienie"
+  },
+  "contact": {
+    "heading": "Skontaktuj się z nami!",
+    "phone": "Telefon:",
+    "email": "E-mail:",
+    "address": "Adres:",
+    "country": "Polska",
+    "nip": "NIP:",
+    "regon": "REGON:",
+    "form": "Formularz kontaktowy",
+    "formHint": "Podaj imię i wiadomość oraz e-mail albo telefon.",
+    "name": "Imię:",
+    "message": "Wiadomość:",
+    "trap": "Pozostaw to pole puste",
+    "note": "Podane dane wykorzystamy wyłącznie do udzielenia odpowiedzi lub przygotowania wyceny.",
+    "controller": "Administrator danych: {name}.",
+    "send": "Wyślij",
+    "sending": "Wysyłanie wiadomości...",
+    "sent": "Wiadomość została wysłana",
+    "failed": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na {email}.",
+    "tooMany": "Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na {email}.",
+    "popupPhone": "tel.",
+    "popupClose": "Zamknij dymek",
+    "zoomIn": "Przybliż mapę",
+    "zoomOut": "Oddal mapę",
+    "office": "Siedziba {name}"
+  },
+  "contactErrors": {
+    "nameMissing": "Podaj swoje imię",
+    "nameLong": "Imię może mieć najwyżej 100 znaków",
+    "phoneLong": "Numer telefonu może mieć najwyżej 30 znaków",
+    "phoneCharacters": "Numer telefonu może zawierać cyfry, spacje, nawiasy, myślniki i znak +",
+    "phoneShort": "Numer telefonu musi mieć co najmniej 9 cyfr",
+    "emailLong": "Adres e-mail może mieć najwyżej 254 znaki",
+    "emailInvalid": "Nieprawidłowy format adresu e-mail",
+    "messageMissing": "Wprowadź treść wiadomości",
+    "messageLong": "Wiadomość może mieć najwyżej 5000 znaków",
+    "contactMissing": "Podaj adres e-mail lub numer telefonu"
   }
 }

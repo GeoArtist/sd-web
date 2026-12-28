@@ -1,7 +1,6 @@
 "use server";
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
-import { company } from "@/constants/company";
 import { contactFormSchema } from "@/schemas/contactForm";
 import { EmailResponse } from "@/types/email";
 import { buildContactMail } from "@/utils/contactMail";
@@ -52,10 +51,8 @@ function logOnce(reason: string) {
   if (mayLog(reason)) console.warn(`Contact form: ${reason}`);
 }
 
-const SENT: EmailResponse = {
-  status: 200,
-  message: "Wiadomość wysłana pomyślnie",
-};
+// The form says what happened, in the language of the page: only the status goes back.
+const SENT: EmailResponse = { status: 200 };
 
 /**
  * Address of the sender: the last entry of X-Forwarded-For. That is the address the
@@ -71,18 +68,13 @@ async function senderAddress(): Promise<string> {
   return forwardedFor?.split(",").at(-1)?.trim() || "unknown";
 }
 
-function tooManyMessages(): EmailResponse {
-  return {
-    status: 429,
-    message: `Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na ${company.email}.`,
-  };
-}
+const TOO_MANY: EmailResponse = { status: 429 };
 
 // A server action is a public endpoint: the payload may not come from our form, so it is validated here again
 export async function sendMail(payload: unknown): Promise<EmailResponse> {
   const parsed = contactFormSchema.safeParse(payload);
   if (!parsed.success) {
-    return { status: 400, message: "Nieprawidłowe dane formularza" };
+    return { status: 400 };
   }
   // The honeypot field is hidden from people: only a bot fills it in. It gets the
   // answer of a sent message and learns nothing.
@@ -94,14 +86,14 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
   const sender = await senderAddress();
   const now = Date.now();
   if (!allowSender(sender, now)) {
-    return tooManyMessages();
+    return TOO_MANY;
   }
   if (!allowSite(SITE, now)) {
     allowSender.takeBack(sender, now);
     logOnce(
       "the limit of the whole site is used up: the form refuses everyone",
     );
-    return tooManyMessages();
+    return TOO_MANY;
   }
 
   const mail = buildContactMail(parsed.data, new Date());
@@ -126,11 +118,7 @@ export async function sendMail(payload: unknown): Promise<EmailResponse> {
         error instanceof Error ? error.message : "unknown error",
       );
     }
-    return {
-      status: 500,
-      message:
-        "Błąd, nie udało się wysłać wiadomości. Spróbuj ponownie później",
-    };
+    return { status: 500 };
   }
   return SENT;
 }

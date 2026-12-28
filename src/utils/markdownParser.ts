@@ -6,6 +6,21 @@ import html from "remark-html";
 import { getContentPath } from "@/utils/paths";
 import { MarkdownOfferContent } from "@/types/markdown";
 import remarkGfm from "remark-gfm";
+import { localizePath } from "@/i18n/paths";
+import type { Locale } from "@/i18n/routing";
+
+/**
+ * Links between pages are written with their Polish paths in every language and lead to
+ * the page in the language of the text. `/pl/...` leads to the Polish page on purpose.
+ */
+export function localizeLinks(html: string, locale: Locale): string {
+  return html.replace(/href="(\/[^"]*)"/g, (_match, href: string) =>
+    href.startsWith("/pl/")
+      ? `href="${href.slice(3)}" hreflang="pl"`
+      : `href="${localizePath(href, locale)}"`,
+  );
+}
+
 /**
  * Universal function to get Markdown file content
  */
@@ -13,12 +28,14 @@ async function getMarkdownFile({
   subfolder,
   slug,
   toHtml = false,
+  locale,
 }: {
   subfolder?: string;
   slug: string;
   toHtml?: boolean;
+  locale: Locale;
 }) {
-  const dir = getContentPath(subfolder);
+  const dir = getContentPath(subfolder, locale);
 
   // Get  Markdown file name
   const fileNames = fs.readdirSync(dir);
@@ -37,7 +54,7 @@ async function getMarkdownFile({
   let processedContent = content;
   if (toHtml) {
     const processed = await remark().use(remarkGfm).use(html).process(content);
-    processedContent = processed.toString();
+    processedContent = localizeLinks(processed.toString(), locale);
   }
 
   return { data, content: processedContent };
@@ -48,11 +65,13 @@ async function getMarkdownFile({
  */
 export async function getOfferContent(
   fileName: string,
-  subfolder?: string,
+  subfolder: string,
+  locale: Locale,
 ): Promise<MarkdownOfferContent | null> {
   const result = await getMarkdownFile({
     subfolder,
     slug: fileName,
+    locale,
     toHtml: false,
   });
 
@@ -75,11 +94,13 @@ export async function getOfferContent(
  */
 export async function getSelectedContentHTML(
   fileName: string,
-  subfolder?: string,
+  subfolder: string,
+  locale: Locale,
 ): Promise<string> {
   const result = await getMarkdownFile({
     subfolder,
     slug: fileName,
+    locale,
     toHtml: true,
   });
 

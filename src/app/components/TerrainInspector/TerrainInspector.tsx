@@ -1,4 +1,5 @@
 "use client";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { loadTerrain } from "@/terrain/loadTerrain";
@@ -19,24 +20,22 @@ const MAP = 3;
 const NEAR = "100px";
 
 const pointClasses = [
-  { name: "grunt", className: styles.ground },
-  { name: "drzewa", className: styles.trees },
-  { name: "budynki", className: styles.houses },
-];
+  { name: "ground", className: styles.ground },
+  { name: "trees", className: styles.trees },
+  { name: "houses", className: styles.houses },
+] as const;
 
-const mapLayers: { id: MapLayer; name: string }[] = [
-  { id: "lines", name: "Warstwice" },
-  { id: "houses", name: "Budynki" },
-  { id: "trees", name: "Drzewa" },
-  { id: "water", name: "Rzeka" },
-];
+const mapLayers = [
+  { id: "lines", name: "layerLines" },
+  { id: "houses", name: "layerHouses" },
+  { id: "trees", name: "layerTrees" },
+  { id: "water", name: "layerWater" },
+] as const satisfies { id: MapLayer; name: string }[];
 
-function describeFlow({ river, cells }: FlowPath) {
-  if (river && cells === 1) return "Ten punkt leży już w rzece.";
-  const way = `po ${cells} ${cells === 1 ? "komórce" : "komórkach"} siatki.`;
-  return river
-    ? `Woda dopływa do rzeki ${way}`
-    : `Woda opuszcza ten teren ${way}`;
+/** Key of the message that says where the water goes. */
+function flowMessage({ river, cells }: FlowPath) {
+  if (river && cells === 1) return "inRiver";
+  return river ? "toRiver" : "leaves";
 }
 
 /**
@@ -46,10 +45,12 @@ function describeFlow({ river, cells }: FlowPath) {
  * water runs, in "Wizualizacja" the layers of the map can be switched.
  */
 export function TerrainInspector() {
+  const t = useTranslations("terrain");
+  const locale = useLocale();
   const [stage, setStage] = useState(0);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
-  const [flowText, setFlowText] = useState("");
+  const [flow, setFlow] = useState<FlowPath | null>(null);
   const [hidden, setHidden] = useState<MapLayer[]>([]);
 
   const box = useRef<HTMLDivElement>(null);
@@ -112,7 +113,7 @@ export function TerrainInspector() {
 
   function showFlow(node: number) {
     const path = view.current?.showFlow(node);
-    if (path) setFlowText(describeFlow(path));
+    if (path) setFlow(path);
   }
 
   // The first visit to the analysis shows an example at once, or as soon as the model
@@ -123,7 +124,7 @@ export function TerrainInspector() {
     if (!analysed || exampleShown.current || !world.current) return;
     exampleShown.current = true;
     const path = view.current?.showFlow(world.current.start);
-    if (path) setFlowText(describeFlow(path));
+    if (path) setFlow(path);
   }, [analysed]);
 
   function toggleLayer(layer: MapLayer, shown: boolean) {
@@ -169,15 +170,11 @@ export function TerrainInspector() {
   // what each stage adds under its text
   const extras = [
     null,
-    <ul
-      key="classes"
-      className={styles.legend}
-      aria-label="Klasy punktów na modelu"
-    >
+    <ul key="classes" className={styles.legend} aria-label={t("classes")}>
       {pointClasses.map(({ name, className }) => (
         <li key={name}>
           <span className={className} />
-          {name}
+          {t(name)}
         </li>
       ))}
     </ul>,
@@ -190,14 +187,16 @@ export function TerrainInspector() {
             world.current && showFlow(randomFlowStart(world.current))
           }
         >
-          Wylosuj punkt
+          {t("random")}
         </Button>
-        <output aria-live="polite">{flowText}</output>
+        <output aria-live="polite">
+          {flow && t(flowMessage(flow), { cells: flow.cells })}
+        </output>
       </div>
     ),
     !failed && (
       <fieldset key="layers" className={styles.layers}>
-        <legend>Warstwy przykładowej mapy</legend>
+        <legend>{t("layers")}</legend>
         {mapLayers.map(({ id, name }) => (
           <label key={id}>
             <input
@@ -205,7 +204,7 @@ export function TerrainInspector() {
               checked={!hidden.includes(id)}
               onChange={(event) => toggleLayer(id, event.target.checked)}
             />
-            {name}
+            {t(name)}
           </label>
         ))}
       </fieldset>
@@ -266,7 +265,7 @@ export function TerrainInspector() {
                     onClick={() => setStage(index)}
                   >
                     <span className={styles.step__number}>{index + 1}</span>
-                    <span className={styles.step__title}>{title}</span>
+                    <span className={styles.step__title}>{title[locale]}</span>
                   </button>
                 </h3>
                 <div
@@ -276,8 +275,8 @@ export function TerrainInspector() {
                 >
                   <div className={styles.step__content}>
                     <p className={styles.step__text}>
-                      {text}
-                      {hint && !failed && ` ${hint}`}
+                      {text[locale]}
+                      {hint && !failed && ` ${hint[locale]}`}
                     </p>
                     {extras[index]}
                   </div>

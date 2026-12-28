@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
@@ -42,6 +43,7 @@ export function LogoStrip({
   /** Shown under the strip, in one row with the button that stops it. */
   children?: React.ReactNode;
 }) {
+  const t = useTranslations("home");
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLUListElement>(null);
@@ -274,7 +276,7 @@ export function LogoStrip({
           <button
             type="button"
             className={styles.pause}
-            aria-label={paused ? "Wznów pasek" : "Zatrzymaj pasek"}
+            aria-label={t(paused ? "resumeStrip" : "pauseStrip")}
             onClick={togglePause}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">

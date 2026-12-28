@@ -1,6 +1,8 @@
 import { company } from "@/constants/company";
 import { absoluteUrl, BASE_URL } from "@/constants/site";
 import { socialLinks } from "@/constants/socialLinks";
+import { localizePath } from "@/i18n/paths";
+import type { Locale } from "@/i18n/routing";
 import type { BlogPost, BlogPostMeta } from "@/types/blogPost";
 
 // schema.org structured data. Plain objects, rendered by components/JsonLd.
@@ -11,7 +13,7 @@ const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 const organizationRef = { "@id": ORGANIZATION_ID };
 
 /** The company: shown on every page. */
-export function organizationJsonLd() {
+export function organizationJsonLd(locale: Locale) {
   const [latitude, longitude] = company.position;
   return {
     "@context": CONTEXT,
@@ -19,7 +21,7 @@ export function organizationJsonLd() {
     "@id": ORGANIZATION_ID,
     name: company.name,
     legalName: company.legalName,
-    url: BASE_URL,
+    url: absoluteUrl(localizePath("/", locale)),
     logo: absoluteUrl(company.logoPath),
     image: absoluteUrl(company.logoPath),
     telephone: company.phone,
@@ -40,7 +42,7 @@ export function organizationJsonLd() {
 type Crumb = { name: string; path: string };
 
 /** The way from the home page to the page that is open. */
-export function breadcrumbJsonLd(crumbs: Crumb[]) {
+export function breadcrumbJsonLd(locale: Locale, crumbs: Crumb[]) {
   return {
     "@context": CONTEXT,
     "@type": "BreadcrumbList",
@@ -48,7 +50,7 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: absoluteUrl(crumb.path),
+      item: absoluteUrl(localizePath(crumb.path, locale)),
     })),
   };
 }
@@ -63,26 +65,30 @@ type ServiceInput = {
 };
 
 /** One service of the offer. */
-export function serviceJsonLd(service: ServiceInput) {
+export function serviceJsonLd(locale: Locale, service: ServiceInput) {
   return {
     "@context": CONTEXT,
     "@type": "Service",
     name: service.name,
     description: service.description,
     serviceType: service.category,
-    url: absoluteUrl(service.path),
+    url: absoluteUrl(localizePath(service.path, locale)),
     image: service.imagePath ? absoluteUrl(service.imagePath) : undefined,
     provider: organizationRef,
-    areaServed: { "@type": "Country", name: "Polska" },
+    areaServed: {
+      "@type": "Country",
+      name: locale === "pl" ? "Polska" : "Poland",
+    },
   };
 }
 
 /** A blog post. */
 export function blogPostingJsonLd(
   post: BlogPostMeta & Pick<BlogPost, "cover">,
+  locale: Locale,
 ) {
   const picture = post.cover ?? post.thumbnail;
-  const url = absoluteUrl(`/blog/${post.slug}`);
+  const url = absoluteUrl(localizePath(`/blog/${post.slug}`, locale));
   return {
     "@context": CONTEXT,
     "@type": "BlogPosting",
@@ -94,7 +100,7 @@ export function blogPostingJsonLd(
     datePublished: post.addDate.toISOString(),
     dateModified: post.modifyDate.toISOString(),
     keywords: post.keywords.length ? post.keywords.join(", ") : undefined,
-    inLanguage: "pl-PL",
+    inLanguage: locale === "pl" ? "pl-PL" : "en-GB",
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
     author: organizationRef,

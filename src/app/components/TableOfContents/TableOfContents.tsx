@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { PostSection } from "@/utils/postSections";
 
@@ -47,6 +48,7 @@ function useCurrentSection(sections: PostSection[]) {
  * chosen section is scrolled to smoothly and its heading lights up for a moment.
  */
 export function TableOfContents({ sections }: { sections: PostSection[] }) {
+  const t = useTranslations("blog");
   const current = useCurrentSection(sections);
   const folded = useRef<HTMLDetailsElement>(null);
 
@@ -90,13 +92,13 @@ export function TableOfContents({ sections }: { sections: PostSection[] }) {
       <nav className={styles.beside} aria-labelledby="post-contents">
         {/* not a heading: it stands before the title of the post */}
         <p id="post-contents" className={styles.heading}>
-          W tym wpisie
+          {t("contents")}
         </p>
         {list}
       </nav>
       <details ref={folded} className={styles.folded}>
-        <summary>W tym wpisie</summary>
-        <nav aria-label="W tym wpisie">{list}</nav>
+        <summary>{t("contents")}</summary>
+        <nav aria-label={t("contents")}>{list}</nav>
       </details>
     </>
   );

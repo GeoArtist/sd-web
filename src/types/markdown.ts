@@ -6,9 +6,3 @@ export type MarkdownOfferContent = {
   legalBasis: string[];
   content: string;
 };
-
-export type MarkdownPaths = {
-  path: string;
-  mdFileName: string;
-  navName: string;
-};

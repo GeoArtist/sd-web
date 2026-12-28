@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/Link";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { COOKIE_SETTINGS_ID } from "@/constants/mainMenu";
 import { regulations } from "@/constants/regulations";
 import { socialLinks } from "@/constants/socialLinks";
@@ -14,6 +14,7 @@ import styles from "./FooterLinks.module.scss";
 
 export function FooterLinks({ year }: { year: number }) {
   const t = useTranslations();
+  const locale = useLocale();
   const currentPath = useCurrentPath();
   const { resetConsent } = useCookieConsent();
 
@@ -61,7 +62,7 @@ export function FooterLinks({ year }: { year: number }) {
             key={socialLink.url}
             className={`${styles.social} ${styles[`social--${socialLink.shape}`]}`}
           >
-            <Image src={socialLink.icon} alt={socialLink.alt} />
+            <Image src={socialLink.icon} alt={socialLink.alt[locale]} />
           </Link>
         ))}
       </section>

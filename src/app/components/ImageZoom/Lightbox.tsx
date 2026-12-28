@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +16,7 @@ const lightDismiss = { closedby: "any" } as object;
  * browsers without `closedby`; Esc and the back gesture come with the native dialog.
  */
 export function Lightbox() {
+  const t = useTranslations("zoom");
   const dialog = useRef<HTMLDialogElement>(null);
   const [source, setSource] = useState<ZoomSource | null>(null);
 
@@ -44,14 +46,14 @@ export function Lightbox() {
       ref={dialog}
       className={styles.lightbox}
       tabIndex={-1}
-      aria-label={source?.alt || "Powiększony obraz"}
+      aria-label={source?.alt || t("enlarged")}
       onClick={() => dialog.current?.close()}
       {...lightDismiss}
     >
       <button
         type="button"
         className={styles.lightbox__close}
-        aria-label="Zamknij powiększenie"
+        aria-label={t("close")}
       />
       {source &&
         (source.width && source.height ? (

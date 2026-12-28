@@ -26,7 +26,7 @@ describe("links into the offer", () => {
     }
   });
 
-  test.each(offerTiles.map((tile) => [tile.title, tile.href]))(
+  test.each(offerTiles.map((tile) => [tile.title.pl, tile.href]))(
     "the home tile %s leads to a service",
     (_title, href) => {
       expect(servicePages).toContain(href);
@@ -54,7 +54,7 @@ describe("links into the offer", () => {
 
 describe("pages of the blog list", () => {
   test("only those past the last one are redirected, to the last one", async () => {
-    const { totalPages } = (await getBlogPage(1))!;
+    const { totalPages } = (await getBlogPage(1, "pl"))!;
     const redirect = (await nextConfig.redirects!()).find(({ source }) =>
       source.startsWith("/blog/strona/:page"),
     )!;

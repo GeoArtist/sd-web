@@ -1,9 +1,14 @@
 import { z } from "zod";
+import type messages from "@/messages/pl.json";
 
 // Zod speeds parsing up with generated code and first checks whether it may run
 // one (`new Function`). The policy of the site forbids that (no 'unsafe-eval'), and
 // the browser reports even the attempt as a violation: skip the attempt.
 z.config({ jitless: true });
+
+/** Messages are keys: the form shows them in the language of the page (`contactErrors`). */
+export type ContactErrorKey = keyof (typeof messages)["contactErrors"];
+const error = (key: ContactErrorKey) => key;
 
 const PHONE_CHARACTERS = /^\+?[\d\s()-]+$/;
 const MIN_PHONE_DIGITS = 9;
@@ -17,33 +22,33 @@ export const contactFormSchema = z
     name: z
       .string()
       .trim()
-      .min(1, "Podaj swoje imię")
-      .max(100, "Imię może mieć najwyżej 100 znaków"),
+      .min(1, error("nameMissing"))
+      .max(100, error("nameLong")),
     telephone: z
       .string()
       .trim()
-      .max(30, "Numer telefonu może mieć najwyżej 30 znaków")
+      .max(30, error("phoneLong"))
       .refine(
         emptyOr((value) => PHONE_CHARACTERS.test(value)),
-        "Numer telefonu może zawierać cyfry, spacje, nawiasy, myślniki i znak +",
+        error("phoneCharacters"),
       )
       .refine(
         emptyOr((value) => value.replace(/\D/g, "").length >= MIN_PHONE_DIGITS),
-        `Numer telefonu musi mieć co najmniej ${MIN_PHONE_DIGITS} cyfr`,
+        error("phoneShort"),
       ),
     email: z
       .string()
       .trim()
-      .max(254, "Adres e-mail może mieć najwyżej 254 znaki")
+      .max(254, error("emailLong"))
       .refine(
         emptyOr((value) => z.email().safeParse(value).success),
-        "Nieprawidłowy format adresu e-mail",
+        error("emailInvalid"),
       ),
     message: z
       .string()
       .trim()
-      .min(1, "Wprowadź treść wiadomości")
-      .max(5000, "Wiadomość może mieć najwyżej 5000 znaków"),
+      .min(1, error("messageMissing"))
+      .max(5000, error("messageLong")),
     /**
      * Honeypot: hidden from people, so only a bot fills it in (see send_email).
      * The name means nothing on purpose: browsers and password managers fill in
@@ -52,7 +57,7 @@ export const contactFormSchema = z
     sd_confirm: z.string().max(200).optional(),
   })
   .refine((data) => data.telephone || data.email, {
-    message: "Podaj adres e-mail lub numer telefonu",
+    message: error("contactMissing"),
     path: ["telephoneOremail"],
   });
 

@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import { ContactCta } from "@/components/ContactCta/ContactCta";
 import { OfferMenu } from "@/components/OfferMenu/OfferMenu";
 import { OfferCategories } from "@/constants/offerCategories";
@@ -6,16 +7,20 @@ import { PageSection } from "@/components/PageSection/PageSection";
 
 import styles from "./ServiceLayoutView.module.scss";
 
-const menuCategories = OfferCategories.map(({ name, path, subcategories }) => ({
-  name,
-  path,
-  subcategories: subcategories.map((service) => ({
-    path: service.path,
-    navName: service.navName,
-  })),
-}));
-
 export function ServiceLayoutView({ children }: { children: React.ReactNode }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const menuCategories = OfferCategories.map(
+    ({ slug, path, subcategories }) => ({
+      name: t(`offerCategories.${slug}`),
+      path,
+      subcategories: subcategories.map((service) => ({
+        path: service.path,
+        navName: service.navName[locale],
+      })),
+    }),
+  );
+
   return (
     <>
       <PageSection className={styles.layout}>
@@ -26,7 +31,7 @@ export function ServiceLayoutView({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </PageSection>
-      <ContactCta title="Masz pytania o ofertę?" />
+      <ContactCta title={t("service.question")} />
     </>
   );
 }

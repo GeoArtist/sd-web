@@ -18,6 +18,7 @@ const shellMessages = ({
   headers,
   cookies,
   status,
+  zoom,
 }: typeof pl) => ({
   nav,
   offerCategories,
@@ -25,6 +26,7 @@ const shellMessages = ({
   headers,
   cookies,
   status,
+  zoom,
 });
 
 // An English address waits for its language instead of showing Polish for a moment.

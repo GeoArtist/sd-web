@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import aboutUs from "@/public/images/about-us-v5-min.jpg";
 import { getSelectedContentHTML } from "@/utils/markdownParser";
@@ -10,10 +11,12 @@ import { Prose } from "@/components/Prose/Prose";
 import styles from "./AboutUsDescription.module.scss";
 
 export async function AboutUsDescription() {
+  const locale = await getLocale();
+  const photoAlt = (await getTranslations("about"))("photoAlt");
   const [aboutCompany, aboutCertificates, aboutWork] = await Promise.all([
-    getSelectedContentHTML("aboutUsP1", "aboutUs"),
-    getSelectedContentHTML("aboutUsCertificates", "aboutUs"),
-    getSelectedContentHTML("aboutUsP2", "aboutUs"),
+    getSelectedContentHTML("aboutUsP1", "aboutUs", locale),
+    getSelectedContentHTML("aboutUsCertificates", "aboutUs", locale),
+    getSelectedContentHTML("aboutUsP2", "aboutUs", locale),
   ]);
 
   return (
@@ -23,13 +26,13 @@ export async function AboutUsDescription() {
         <PointerTilt className={styles.about__frame}>
           <ImageZoom
             src={aboutUs}
-            alt="ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
+            alt={photoAlt}
             width={aboutUs.width}
             height={aboutUs.height}
           >
             <Image
               src={aboutUs}
-              alt="ilustracja stanowiska pracy: pionowy monitor z chmurą punktów, szeroki zakrzywiony monitor z mapą warstwicową, mały ekran z wykresem, klawiatura i mysz"
+              alt={photoAlt}
               className={styles.about__image}
               sizes="(max-width: 60em) 100vw, 620px"
               placeholder="blur"

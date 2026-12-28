@@ -15,9 +15,10 @@ Niniejsza Polityka określa zasady przechowywania i uzyskiwania dostępu do info
 4.	Cookies trwałe – pliki przechowywane na Urządzeniu Użytkownika do momentu ich ręcznego usunięcia lub wygaśnięcia ustawionego czasu przechowywania.
 
 ## III. Cele stosowania plików Cookies
-Pliki Cookies wykorzystywane są wyłącznie do analizy danych – zbierania statystyk dotyczących odwiedzin Witryny, zachowania Użytkowników oraz używanych urządzeń. Pliki te są zapisywane dopiero po wyrażeniu zgody.
+1.	Analiza danych – zbieranie statystyk dotyczących odwiedzin Witryny, zachowania Użytkowników oraz używanych urządzeń. Pliki te są zapisywane dopiero po wyrażeniu zgody.
+2.	Język Witryny – gdy Użytkownik wybierze język przełącznikiem PL/EN, wybór jest zapisywany na rok w pliku własnym NEXT_LOCALE, dzięki czemu strona główna otwiera się w tym języku. Plik ten jest niezbędny do wykonania wyboru Użytkownika i nie wymaga zgody; nie służy do analizy.
 
-Decyzja Użytkownika w sprawie plików Cookies jest zapamiętywana w pamięci przeglądarki (localStorage) na jego Urządzeniu i nie jest nigdzie przesyłana.
+Decyzja Użytkownika w sprawie plików Cookies służących do analizy jest zapamiętywana w pamięci przeglądarki (localStorage) na jego Urządzeniu i nie jest nigdzie przesyłana.
 
 ## IV. Zarządzanie plikami Cookies
 1.	Zgoda – Użytkownik wyraża ją lub odmawia jej przy pierwszej wizycie. Może ją wycofać w każdej chwili przyciskiem „Ustawienia cookies” w stopce Witryny.

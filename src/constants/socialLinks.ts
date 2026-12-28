@@ -5,13 +5,13 @@ import { SocialLinks } from "@/types/socialLinks";
 export const socialLinks: SocialLinks[] = [
   {
     url: "https://www.facebook.com/profile.php?id=61568871523118",
-    alt: "Soft-Data na Facebooku",
+    alt: { pl: "Soft-Data na Facebooku", en: "Soft-Data on Facebook" },
     icon: fb,
     shape: "circle",
   },
   {
     url: "https://www.linkedin.com/company/soft-data-pl/",
-    alt: "Soft-Data na LinkedIn",
+    alt: { pl: "Soft-Data na LinkedIn", en: "Soft-Data on LinkedIn" },
     icon: li,
     shape: "square",
   },

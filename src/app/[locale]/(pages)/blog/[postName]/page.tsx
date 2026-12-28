@@ -1,13 +1,10 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { BlogPostView } from "@/views/BlogPostView/BlogPostView";
 import { getAllPostsMeta, getPost } from "@/utils/blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import {
-  BLOG_DESCRIPTION,
-  blogPageHref,
-  POST_TITLE_SUFFIX,
-} from "@/constants/blog";
+import { blogPageHref, POST_TITLE_SUFFIX } from "@/constants/blog";
 import { GenerateMetatags } from "@/constants/metatags";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
 
@@ -16,7 +13,7 @@ import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const posts = await getAllPostsMeta();
+  const posts = await getAllPostsMeta(await getLocale());
   return posts.map((post) => ({
     postName: post.slug,
   }));
@@ -26,13 +23,15 @@ export async function generateMetadata(
   props: PageProps<"/[locale]/blog/[postName]">,
 ): Promise<Metadata> {
   const { postName } = await props.params;
-  const post = await getPost(postName);
+  const locale = await getLocale();
+  const post = await getPost(postName, locale);
   if (!post) notFound();
 
   const metadata = GenerateMetatags(
     post.title + POST_TITLE_SUFFIX,
-    post.summary || BLOG_DESCRIPTION,
+    post.summary || (await getTranslations("blog"))("description"),
     `/blog/${postName}`,
+    locale,
     {
       publishedTime: post.addDate,
       modifiedTime: post.modifyDate,
@@ -56,16 +55,18 @@ export default async function BlogPost(
   props: PageProps<"/[locale]/blog/[postName]">,
 ) {
   const { postName } = await props.params;
-  const post = await getPost(postName);
+  const locale = await getLocale();
+  const post = await getPost(postName, locale);
   if (!post) notFound();
 
+  const t = await getTranslations("nav");
   return (
     <>
-      <JsonLd data={blogPostingJsonLd(post)} />
+      <JsonLd data={blogPostingJsonLd(post, locale)} />
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Strona główna", path: "/" },
-          { name: "Blog", path: blogPageHref(1) },
+        data={breadcrumbJsonLd(locale, [
+          { name: t("home"), path: "/" },
+          { name: t("blog"), path: blogPageHref(1) },
           { name: post.title, path: `/blog/${post.slug}` },
         ])}
       />

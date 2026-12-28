@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import Image, { type StaticImageData } from "next/image";
 import { useId, useState } from "react";
 import { Button } from "@/components/Button/Button";
@@ -26,6 +27,7 @@ const LENS = { min: 6, max: 24, start: 11 };
  * magnifier shows the result in a circle whose centre is the pointer.
  */
 export function ImageCompare({ source, result, label }: ImageCompareProps) {
+  const t = useTranslations("compare");
   const [split, setSplit] = useState(START);
   const [lens, setLens] = useState(false);
   const [lensShare, setLensShare] = useState(LENS.start);
@@ -54,13 +56,13 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
     <div className={styles.compare}>
       <div className={styles.controls}>
         <Button size="sm" onClick={() => chooseSplit(12)}>
-          Więcej zdjęcia
+          {t("morePhoto")}
         </Button>
         <Button size="sm" onClick={() => chooseSplit(START)}>
-          Pół na pół
+          {t("half")}
         </Button>
         <Button size="sm" onClick={() => chooseSplit(88)}>
-          Więcej wyniku
+          {t("moreResult")}
         </Button>
         <Button
           size="sm"
@@ -68,11 +70,11 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
           aria-pressed={lens}
           onClick={() => setLens(!lens)}
         >
-          Lupa
+          {t("lens")}
         </Button>
         {lens && (
           <label className={styles.controls__size}>
-            Wielkość lupy
+            {t("lensSize")}
             <input
               type="range"
               min={LENS.min}
@@ -133,7 +135,7 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
               value={split}
               onChange={(event) => setSplit(Number(event.target.value))}
               aria-label={label}
-              aria-valuetext={`${split}% obrazu to wynik`}
+              aria-valuetext={t("value", { split })}
               aria-describedby={hintId}
               className={styles.range}
             />
@@ -141,10 +143,7 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
         )}
       </div>
       <p id={hintId} className={styles.hint}>
-        {lens
-          ? "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła."
-          : "Przeciągnij uchwyt albo użyj strzałek na klawiaturze."}{" "}
-        Ilustracja poglądowa.
+        {t(lens ? "lensHint" : "sliderHint")} {t("note")}
       </p>
     </div>
   );

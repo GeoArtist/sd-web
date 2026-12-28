@@ -69,7 +69,7 @@ describe("blog frontmatter", () => {
 
 describe("blog posts of the repository", () => {
   test("have a title that a search engine shows whole", async () => {
-    for (const { slug, title, seoTitle } of await getAllPostsMeta()) {
+    for (const { slug, title, seoTitle } of await getAllPostsMeta("pl")) {
       const shown = (seoTitle ?? title) + POST_TITLE_SUFFIX;
       expect(
         shown.length,
@@ -79,7 +79,7 @@ describe("blog posts of the repository", () => {
   });
 
   test("are listed newest first, each with a real date", async () => {
-    const posts = await getAllPostsMeta();
+    const posts = await getAllPostsMeta("pl");
     expect(posts.length).toBeGreaterThan(0);
     for (const [index, post] of posts.entries()) {
       expect(post.addDate.getFullYear(), post.slug).toBeGreaterThan(2000);
@@ -94,24 +94,64 @@ describe("blog posts of the repository", () => {
   });
 
   test("are split into pages of a fixed size", async () => {
-    const posts = await getAllPostsMeta();
-    const first = await getBlogPage(1);
+    const posts = await getAllPostsMeta("pl");
+    const first = await getBlogPage(1, "pl");
     expect(first?.totalPages).toBe(Math.ceil(posts.length / POSTS_PER_PAGE));
     expect(first?.posts).toHaveLength(Math.min(posts.length, POSTS_PER_PAGE));
 
-    const last = await getBlogPage(first!.totalPages);
+    const last = await getBlogPage(first!.totalPages, "pl");
     expect(last?.posts.at(-1)?.slug).toBe(posts.at(-1)?.slug);
   });
 
   test("a page outside the range does not exist", async () => {
-    const { totalPages } = (await getBlogPage(1))!;
+    const { totalPages } = (await getBlogPage(1, "pl"))!;
     for (const page of [0, -1, 1.5, totalPages + 1, Number.NaN]) {
-      expect(await getBlogPage(page), String(page)).toBeNull();
+      expect(await getBlogPage(page, "pl"), String(page)).toBeNull();
     }
   });
 
   test("a slug is looked up among the post files, never used as a path", async () => {
-    expect(await getPost("../regulations/rodo")).toBeNull();
-    expect(await getPost("nie-ma-takiego-wpisu")).toBeNull();
+    expect(await getPost("../regulations/rodo", "pl")).toBeNull();
+    expect(await getPost("nie-ma-takiego-wpisu", "pl")).toBeNull();
+  });
+});
+
+describe("the English version of the blog", () => {
+  const count = (text: string, pattern: RegExp) =>
+    (text.match(pattern) ?? []).length;
+
+  test("has the same posts, with the same dates and pictures", async () => {
+    const shared = async (locale: "pl" | "en") =>
+      (await getAllPostsMeta(locale)).map((post) => ({
+        slug: post.slug,
+        id: post.id,
+        addDate: post.addDate,
+        modifyDate: post.modifyDate,
+        thumbnail: post.thumbnail?.src.replace("/images/en/", "/images/"),
+      }));
+    expect(await shared("en")).toEqual(await shared("pl"));
+  });
+
+  test("leaves out no section, picture or table row", async () => {
+    for (const { slug } of await getAllPostsMeta("pl")) {
+      const [polish, english] = await Promise.all([
+        getPost(slug, "pl"),
+        getPost(slug, "en"),
+      ]);
+      const shape = (post: typeof polish) => ({
+        headings: count(post!.content, /^#{2,6} /gm),
+        rows: count(post!.content, /^\|/gm),
+        code: count(post!.content, /^```/gm),
+        images: Object.keys(post!.images),
+      });
+      expect(shape(english), slug).toEqual(shape(polish));
+    }
+  });
+
+  test("has titles that a search engine shows whole", async () => {
+    for (const { slug, title, seoTitle } of await getAllPostsMeta("en")) {
+      const shown = (seoTitle ?? title) + POST_TITLE_SUFFIX;
+      expect(shown.length, slug).toBeLessThanOrEqual(MAX_PAGE_TITLE);
+    }
   });
 });

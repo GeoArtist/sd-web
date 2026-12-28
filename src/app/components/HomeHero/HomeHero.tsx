@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { BrandName } from "@/components/BrandName/BrandName";
 import { ButtonLink } from "@/components/Button/Button";
@@ -6,6 +7,8 @@ import { HeroScene } from "@/components/HeroScene/HeroScene";
 import styles from "./HomeHero.module.scss";
 
 export function HomeHero() {
+  const t = useTranslations("home");
+
   return (
     <section className={styles.hero}>
       <div className={styles.hero__art} aria-hidden="true" />
@@ -27,17 +30,17 @@ export function HomeHero() {
           <h1 className={styles.hero__title}>
             <BrandName />
           </h1>
-          <p className={styles.hero__slogan}>więcej niż dane</p>
+          <p className={styles.hero__slogan}>{t("slogan")}</p>
           <p className={styles.hero__lead}>
-            <span>Geodezja, GIS, analiza danych i oprogramowanie.</span>
-            <span>Od pomiaru w terenie po działającą aplikację.</span>
+            <span>{t("lead1")}</span>
+            <span>{t("lead2")}</span>
           </p>
           <div className={styles.hero__actions}>
-            <ButtonLink href="#oferta" variant="primary" size="lg">
-              Zobacz ofertę
+            <ButtonLink href={`#${t("offerId")}`} variant="primary" size="lg">
+              {t("seeOffer")}
             </ButtonLink>
             <ButtonLink href="/kontakt" size="lg">
-              Napisz do nas
+              {t("write")}
             </ButtonLink>
           </div>
         </div>

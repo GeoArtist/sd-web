@@ -1,43 +1,40 @@
 "use client";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { startTransition, useState, ViewTransition } from "react";
+import { inLocale } from "@/types/localized";
 import { technologies, technologyGroups } from "@/constants/technologies";
 
 import styles from "./TechnologyGrid.module.scss";
 
 const ALL = "wszystkie";
 
-const filters = [
-  { id: ALL, title: "Wszystkie", count: technologies.length },
-  ...technologyGroups.map(({ id, title, items }) => ({
-    id,
-    title,
-    count: items.length,
-  })),
-];
-
 /** The tools as tiles; a filter leaves one group and the tiles glide to new places. */
 export function TechnologyGrid() {
+  const t = useTranslations("technologies");
+  const locale = useLocale();
   const [filter, setFilter] = useState(ALL);
   const group = technologyGroups.find(({ id }) => id === filter);
   const shown = technologyGroups.filter(
     ({ id }) => filter === ALL || id === filter,
   );
 
+  const filters = [
+    { id: ALL, title: t("all"), count: technologies.length },
+    ...technologyGroups.map(({ id, title, items }) => ({
+      id,
+      title: title[locale],
+      count: items.length,
+    })),
+  ];
+
   return (
     <section aria-labelledby="technology-grid">
       <h2 id="technology-grid" className={styles.heading}>
-        Narzędzia dobieramy do konkretnego zadania
+        {t("heading")}
       </h2>
-      <p className={styles.lead}>
-        Poniżej znajdziesz te, z których korzystamy najczęściej, z krótkim
-        opisem zastosowania.
-      </p>
-      <div
-        className={styles.filters}
-        role="group"
-        aria-label="Pokaż technologie z grupy"
-      >
+      <p className={styles.lead}>{t("lead")}</p>
+      <div className={styles.filters} role="group" aria-label={t("filters")}>
         {filters.map(({ id, title, count }) => (
           <button
             key={id}
@@ -51,13 +48,13 @@ export function TechnologyGrid() {
         ))}
       </div>
       <p className={styles.about} aria-live="polite">
-        {group?.text ?? "Wybierz grupę, żeby zawęzić listę."}
+        {group?.text[locale] ?? t("choose")}
       </p>
       <ul className={styles.grid}>
         {shown.flatMap(({ title, items }) =>
           items.map(({ name, text, href, logo }) => (
             <ViewTransition
-              key={name}
+              key={inLocale(name, "pl")}
               enter="tile"
               exit="tile"
               update="tile"
@@ -67,13 +64,17 @@ export function TechnologyGrid() {
                 <span className={styles.tile__logo}>
                   <Image src={logo} alt="" width={64} height={64} />
                 </span>
-                <span className={styles.tile__group}>{title}</span>
+                <span className={styles.tile__group}>{title[locale]}</span>
                 <h3 className={styles.tile__name}>
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {name}
+                  <a
+                    href={inLocale(href, locale)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {inLocale(name, locale)}
                   </a>
                 </h3>
-                <p className={styles.tile__text}>{text}</p>
+                <p className={styles.tile__text}>{text[locale]}</p>
               </li>
             </ViewTransition>
           )),

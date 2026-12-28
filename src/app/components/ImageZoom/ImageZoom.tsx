@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { requestZoom, ZoomSource } from "./zoomEvent";
 
@@ -29,6 +30,7 @@ export function ImageZoom({
   watchArrival = false,
   ...source
 }: ImageZoomProps) {
+  const t = useTranslations("zoom");
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -57,9 +59,7 @@ export function ImageZoom({
       className={`${styles.trigger} ${className}`}
       style={style}
       data-invert={source.invert ? "" : undefined}
-      aria-label={
-        source.alt ? `Powiększ obraz: ${source.alt}` : "Powiększ obraz"
-      }
+      aria-label={source.alt ? t("openNamed", { alt: source.alt }) : t("open")}
       onClick={() => requestZoom(source)}
     >
       {children}

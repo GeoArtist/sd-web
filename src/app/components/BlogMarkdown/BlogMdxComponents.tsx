@@ -1,4 +1,6 @@
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
+import { localizePath } from "@/i18n/paths";
+import type { Locale } from "@/i18n/routing";
 import { BlogImage } from "@/components/BlogMarkdown/BlogImage";
 import { ImageZoom } from "@/components/ImageZoom/ImageZoom";
 
@@ -11,8 +13,15 @@ import { BlogImageSizes } from "@/types/blogPost";
  * - Any other component added here can be used as JSX in .mdx posts,
  *   e.g. `<MyChart data="..." />`, without importing it in the post.
  */
-export function createBlogMdxComponents(images: BlogImageSizes): MDXComponents {
+export function createBlogMdxComponents(
+  images: BlogImageSizes,
+  locale: Locale,
+): MDXComponents {
   return {
+    // Posts name other pages by their Polish paths, in every language
+    a: ({ href, ...props }) => (
+      <a href={href && localizePath(href, locale)} {...props} />
+    ),
     // Local images go through next/image with build-time dimensions
     // The Markdown title holds display hints, separated by spaces:
     // `![alt](src "full")` lifts the height cap, `"invert"` shows a light diagram
@@ -32,7 +41,6 @@ export function createBlogMdxComponents(images: BlogImageSizes): MDXComponents {
       const hints = String(props.title ?? "").split(/\s+/);
       return (
         <BlogImage
-          src={src as string}
           alt={alt ?? ""}
           full={hints.includes("full")}
           invert={hints.includes("invert")}

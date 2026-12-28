@@ -20,7 +20,10 @@ export type BlogPostMeta = {
 };
 
 // Intrinsic size of each local image used in a post body, keyed by its Markdown src
-export type BlogImageSizes = Record<string, { width: number; height: number }>;
+export type BlogImageSizes = Record<
+  string,
+  { src: string; width: number; height: number }
+>;
 
 export type BlogPost = BlogPostMeta & {
   content: string; // raw Markdown/MDX body

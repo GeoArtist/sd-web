@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
@@ -14,14 +15,17 @@ export const HOME_POSTS = 5;
 
 /** The newest posts of the blog as a bento grid: the first one is the largest. */
 export function HomeBlog({ posts }: { posts: BlogPostMeta[] }) {
+  const t = useTranslations("home");
+  const locale = useLocale();
+
   return (
     <section className={styles.blog} aria-labelledby="home-blog">
       <div className={styles.blog__inner}>
         <div className={styles.blog__header}>
           <h2 id="home-blog" className={styles.blog__heading}>
-            Ostatnio na blogu
+            {t("blog")}
           </h2>
-          <ButtonLink href={blogPageHref(1)}>Wszystkie wpisy</ButtonLink>
+          <ButtonLink href={blogPageHref(1)}>{t("allPosts")}</ButtonLink>
         </div>
         <ul className={styles.bento}>
           {posts.map(({ slug, title, summary, addDate, thumbnail }) => (
@@ -43,7 +47,9 @@ export function HomeBlog({ posts }: { posts: BlogPostMeta[] }) {
                 </ViewTransition>
               )}
               <div className={styles.tile__text}>
-                <p className={styles.tile__date}>{formatDate(addDate)}</p>
+                <p className={styles.tile__date}>
+                  {formatDate(addDate, locale)}
+                </p>
                 <h3 className={styles.tile__title}>
                   <Link href={`/blog/${slug}`} className={styles.tile__link}>
                     {title}

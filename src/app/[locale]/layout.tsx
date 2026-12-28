@@ -13,10 +13,12 @@ import { BASE_URL } from "@/constants/site";
 import { locales } from "@/i18n/routing";
 import { organizationJsonLd } from "@/utils/structuredData";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  ...pageMetadata("home"),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(BASE_URL),
+    ...pageMetadata("home", await getLocale()),
+  };
+}
 
 // any other first segment is an address without a page
 export const dynamicParams = false;
@@ -26,14 +28,12 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout(props: LayoutProps<"/[locale]">) {
+  const locale = await getLocale();
   return (
     // Font variables sit on <html>: the tokens in theme.scss (:root) read them.
-    <html
-      lang={await getLocale()}
-      className={`${roboto.variable} ${archivo.variable}`}
-    >
+    <html lang={locale} className={`${roboto.variable} ${archivo.variable}`}>
       <body>
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={organizationJsonLd(locale)} />
         <NextIntlClientProvider>
           <Layout>{props.children}</Layout>
         </NextIntlClientProvider>

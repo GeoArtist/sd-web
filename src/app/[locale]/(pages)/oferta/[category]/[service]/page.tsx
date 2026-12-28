@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { ViewTransition } from "react";
 import { Metadata } from "next/types";
 import { notFound } from "next/navigation";
@@ -30,9 +31,10 @@ export async function generateMetadata(
   const { service, category } = await props.params;
   const offer = findOffer(category, service);
   if (!offer) notFound();
-  const metadata = pageMetadata(`${category}/${service}`);
+  const locale = await getLocale();
+  const metadata = pageMetadata(`${category}/${service}`, locale);
   return offer.imgUrl
-    ? withSocialImage(metadata, offer.imgUrl, offer.imgAlt ?? "")
+    ? withSocialImage(metadata, offer.imgUrl, offer.imgAlt?.[locale] ?? "")
     : metadata;
 }
 
@@ -46,15 +48,21 @@ export default async function Offer(
   );
   if (!offer || !offerCategory) notFound();
 
+  const locale = await getLocale();
+  const t = await getTranslations();
   const content = await getOfferContent(
     offer.mdFileName,
     `offer/${offer.category}`,
+    locale,
   );
   if (!content) notFound();
 
   const path = `${offerCategory.path}/${offer.path}`;
   const description =
-    pageMetadata(`${offer.category}/${offer.path}`).description ?? undefined;
+    pageMetadata(`${offer.category}/${offer.path}`, locale).description ??
+    undefined;
+
+  const categoryName = t(`offerCategories.${offerCategory.slug}`);
 
   return (
     // The text of one service gives way to the next; the menu beside it stays.
@@ -62,19 +70,19 @@ export default async function Offer(
       <div>
         <ServiceDescription content={content} offer={offer} />
         <JsonLd
-          data={serviceJsonLd({
+          data={serviceJsonLd(locale, {
             name: content.title,
             description,
-            category: offerCategory.name,
+            category: categoryName,
             path,
             imagePath: offer.imgUrl?.src,
           })}
         />
         <JsonLd
-          data={breadcrumbJsonLd([
-            { name: "Strona główna", path: "/" },
+          data={breadcrumbJsonLd(locale, [
+            { name: t("nav.home"), path: "/" },
             {
-              name: `Oferta: ${offerCategory.name}`,
+              name: t("service.crumb", { category: categoryName }),
               path: `${offerCategory.path}/${offerCategory.mainCategoryPage}`,
             },
             { name: content.title, path },

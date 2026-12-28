@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
@@ -16,6 +17,8 @@ type BlogCardProps = {
 };
 
 export function BlogCard({ post, index }: BlogCardProps) {
+  const t = useTranslations("blog");
+  const locale = useLocale();
   const href = `/blog/${post.slug}`;
 
   return (
@@ -27,7 +30,9 @@ export function BlogCard({ post, index }: BlogCardProps) {
       <h2 className={styles.blogCard__title}>
         <Link href={href}>{post.title}</Link>
       </h2>
-      <p className={styles.blogCard__date}>{formatDate(post.addDate)}</p>
+      <p className={styles.blogCard__date}>
+        {formatDate(post.addDate, locale)}
+      </p>
       {/* the image repeats the link of the title: skipped by Tab and by assistive tech */}
       {post.thumbnail && (
         <Link href={href} tabIndex={-1} aria-hidden="true">
@@ -55,9 +60,9 @@ export function BlogCard({ post, index }: BlogCardProps) {
         href={href}
         size="sm"
         className={styles.blogCard__more}
-        aria-label={`Czytaj więcej: ${post.title}`}
+        aria-label={t("moreAbout", { title: post.title })}
       >
-        Czytaj więcej
+        {t("more")}
       </ButtonLink>
     </GlassCard>
   );

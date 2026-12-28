@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/Link";
 import { blogPageHref } from "@/constants/blog";
 import { paginationItems } from "@/utils/pagination";
@@ -39,15 +40,16 @@ function Step({ page, rel, label, children }: StepProps) {
 
 /** Pages of the blog list: plain links, so crawlers reach every page and no script is needed. */
 export function Pagination({ currentPage, totalPages }: PaginationProps) {
+  const t = useTranslations("blog");
   if (totalPages < 2) return null;
 
   return (
-    <nav className={styles.pagination} aria-label="Strony bloga">
+    <nav className={styles.pagination} aria-label={t("pages")}>
       <ul className={styles.pagination__container}>
         <Step
           page={currentPage > 1 ? currentPage - 1 : null}
           rel="prev"
-          label="Poprzednia strona"
+          label={t("previous")}
         >
           «
         </Step>
@@ -65,7 +67,7 @@ export function Pagination({ currentPage, totalPages }: PaginationProps) {
             >
               <Link
                 href={blogPageHref(item)}
-                aria-label={`Strona ${item}`}
+                aria-label={t("page", { page: item })}
                 aria-current={item === currentPage ? "page" : undefined}
               >
                 {item}
@@ -76,7 +78,7 @@ export function Pagination({ currentPage, totalPages }: PaginationProps) {
         <Step
           page={currentPage < totalPages ? currentPage + 1 : null}
           rel="next"
-          label="Następna strona"
+          label={t("next")}
         >
           »
         </Step>

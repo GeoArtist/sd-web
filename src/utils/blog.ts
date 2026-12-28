@@ -4,6 +4,7 @@ import { cache } from "react";
 import matter from "gray-matter";
 import sharp from "sharp";
 import { z } from "zod";
+import { defaultLocale, type Locale } from "@/i18n/routing";
 import { getContentPath } from "@/utils/paths";
 import { isPublished, pagesFor, POST_FILE } from "@/utils/publishedPosts";
 import {
@@ -19,7 +20,7 @@ import {
   POSTS_PER_PAGE,
 } from "@/constants/blog";
 
-const POSTS_DIR = getContentPath("blogPosts");
+const postsDir = (locale: Locale) => getContentPath("blogPosts", locale);
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 // A broken frontmatter fails the build instead of rendering "undefined" or "Invalid Date"
@@ -55,9 +56,9 @@ type Frontmatter = z.infer<typeof frontmatterSchema>;
 type PostFile = { fileName: string; format: BlogPost["format"] };
 
 // slug -> file; `.md` is plain Markdown, `.mdx` may also use JSX components
-function listPostFiles(): Map<string, PostFile> {
+function listPostFiles(locale: Locale): Map<string, PostFile> {
   const files = new Map<string, PostFile>();
-  for (const fileName of fs.readdirSync(POSTS_DIR)) {
+  for (const fileName of fs.readdirSync(postsDir(locale))) {
     const match = fileName.match(POST_FILE);
     if (!match) continue;
     const [, slug, format] = match;
@@ -67,6 +68,16 @@ function listPostFiles(): Map<string, PostFile> {
     files.set(slug, { fileName, format: format as PostFile["format"] });
   }
   return files;
+}
+
+/**
+ * The picture in the language of the page. One with Polish words may have an English copy
+ * under `public/images/en/`, at the same path; the posts name the Polish one in both languages.
+ */
+function pictureIn(locale: Locale, src: string): string {
+  if (locale === defaultLocale) return src;
+  const translated = src.replace(/^\/images\//, `/images/${locale}/`);
+  return fs.existsSync(path.join(PUBLIC_DIR, translated)) ? translated : src;
 }
 
 async function readImageSize(slug: string, src: string) {
@@ -82,14 +93,19 @@ async function readImageSize(slug: string, src: string) {
 async function readBodyImages(
   slug: string,
   content: string,
+  locale: Locale,
 ): Promise<BlogImageSizes> {
   const srcs = new Set(
     [...content.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)/g)].map((match) => match[1]),
   );
   const entries = await Promise.all(
-    [...srcs].map(
-      async (src) => [src, await readImageSize(slug, src)] as const,
-    ),
+    [...srcs].map(async (src) => {
+      const shown = pictureIn(locale, src);
+      return [
+        src,
+        { src: shown, ...(await readImageSize(slug, shown)) },
+      ] as const;
+    }),
   );
   return Object.fromEntries(entries);
 }
@@ -97,13 +113,15 @@ async function readBodyImages(
 async function readThumbnail(
   slug: string,
   frontmatter: Frontmatter,
+  locale: Locale,
 ): Promise<BlogPostThumbnail | undefined> {
   if (!frontmatter.thumbnail) return undefined;
 
+  const src = pictureIn(locale, frontmatter.thumbnail);
   return {
-    src: frontmatter.thumbnail,
+    src,
     alt: frontmatter.thumbnailAlt ?? frontmatter.title,
-    ...(await readImageSize(slug, frontmatter.thumbnail)),
+    ...(await readImageSize(slug, src)),
   };
 }
 
@@ -116,15 +134,22 @@ async function readCover(
   slug: string,
   content: string,
   thumbnail: BlogPostThumbnail | undefined,
+  locale: Locale,
 ): Promise<Pick<BlogPost, "content" | "cover">> {
   const lead = leadPicture(content);
-  if (!lead || !thumbnail || !(await isSamePicture(thumbnail.src, lead.src))) {
+  const src = lead && pictureIn(locale, lead.src);
+  if (
+    !lead ||
+    !src ||
+    !thumbnail ||
+    !(await isSamePicture(thumbnail.src, src))
+  ) {
     return { content, cover: thumbnail };
   }
-  const size = await readImageSize(slug, lead.src);
+  const size = await readImageSize(slug, src);
   return {
     content: withoutPicture(content, lead.markdown),
-    cover: { src: lead.src, alt: lead.alt || thumbnail.alt, ...size },
+    cover: { src, alt: lead.alt || thumbnail.alt, ...size },
   };
 }
 
@@ -136,16 +161,17 @@ type ReadMeta = BlogPostMeta & Draft;
 const readPostMeta = cache(
   async (
     slug: string,
+    locale: Locale,
   ): Promise<{
     meta: ReadMeta;
     content: string;
     format: BlogPost["format"];
   } | null> => {
     // Only known file names: the slug comes from the URL and must not become an arbitrary path
-    const file = listPostFiles().get(slug);
+    const file = listPostFiles(locale).get(slug);
     if (!file) return null;
 
-    const filePath = path.join(POSTS_DIR, file.fileName);
+    const filePath = path.join(postsDir(locale), file.fileName);
     const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
     const parsed = frontmatterSchema.safeParse(data);
     if (!parsed.success) {
@@ -154,7 +180,7 @@ const readPostMeta = cache(
       );
     }
     const frontmatter = parsed.data;
-    const thumbnail = await readThumbnail(slug, frontmatter);
+    const thumbnail = await readThumbnail(slug, frontmatter, locale);
 
     const meta = {
       slug,
@@ -173,15 +199,15 @@ const readPostMeta = cache(
 );
 
 const readPost = cache(
-  async (slug: string): Promise<(BlogPost & Draft) | null> => {
-    const file = await readPostMeta(slug);
+  async (slug: string, locale: Locale): Promise<(BlogPost & Draft) | null> => {
+    const file = await readPostMeta(slug, locale);
     if (!file) return null;
     const { meta, content, format } = file;
     return {
       ...meta,
-      ...(await readCover(slug, content, meta.thumbnail)),
+      ...(await readCover(slug, content, meta.thumbnail, locale)),
       format,
-      images: await readBodyImages(slug, content),
+      images: await readBodyImages(slug, content, locale),
     };
   },
 );
@@ -189,26 +215,32 @@ const readPost = cache(
 /**
  * Published posts without their body, newest first.
  */
-export const getAllPostsMeta = cache(async (): Promise<BlogPostMeta[]> => {
-  const posts = await Promise.all(
-    [...listPostFiles().keys()].map(
-      async (slug) => (await readPostMeta(slug))!.meta,
-    ),
-  );
-  return posts
-    .filter(isPublished)
-    .sort(
-      (a, b) =>
-        b.addDate.getTime() - a.addDate.getTime() || (b.id ?? 0) - (a.id ?? 0),
-    )
-    .map(({ draft: _draft, ...meta }) => meta);
-});
+export const getAllPostsMeta = cache(
+  async (locale: Locale): Promise<BlogPostMeta[]> => {
+    const posts = await Promise.all(
+      [...listPostFiles(locale).keys()].map(
+        async (slug) => (await readPostMeta(slug, locale))!.meta,
+      ),
+    );
+    return posts
+      .filter(isPublished)
+      .sort(
+        (a, b) =>
+          b.addDate.getTime() - a.addDate.getTime() ||
+          (b.id ?? 0) - (a.id ?? 0),
+      )
+      .map(({ draft: _draft, ...meta }) => meta);
+  },
+);
 
 /**
  * A single published post, or null when the slug does not exist.
  */
-export async function getPost(slug: string): Promise<BlogPost | null> {
-  const post = await readPost(slug);
+export async function getPost(
+  slug: string,
+  locale: Locale,
+): Promise<BlogPost | null> {
+  const post = await readPost(slug, locale);
   if (!post || !isPublished(post)) return null;
   const { draft: _draft, ...rest } = post;
   return rest;
@@ -217,8 +249,8 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
 /**
  * One page of the post list (1-based), or null when the page does not exist.
  */
-export async function getBlogPage(page: number) {
-  const posts = await getAllPostsMeta();
+export async function getBlogPage(page: number, locale: Locale) {
+  const posts = await getAllPostsMeta(locale);
   const totalPages = pagesFor(posts.length);
   if (!Number.isInteger(page) || page < 1 || page > totalPages) return null;
 

@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
@@ -37,14 +38,16 @@ function Description({ lines }: { lines: string[] }) {
 }
 
 function LegalBasis({ acts }: { acts: string[] }) {
+  const t = useTranslations("service");
+  const locale = useLocale();
   return (
     <>
-      <h2 className={styles.service__label}>Podstawa prawna:</h2>
+      <h2 className={styles.service__label}>{t("legalBasis")}</h2>
       <ul className={styles.service__acts}>
         {acts.map((act) => {
           // an act without a known address is still named, as plain text
           const link = legalBasisLinks.find(
-            (basis) => basis.name === act,
+            (basis) => basis.name[locale] === act,
           )?.link;
           return (
             <li key={act}>
@@ -73,6 +76,8 @@ export function ServiceDescription({
   content,
   offer,
 }: ServiceDescriptionProps) {
+  const t = useTranslations("service");
+  const imgAlt = offer.imgAlt?.[useLocale()] ?? "";
   const { title, description, time, legalBasis } = content;
 
   return (
@@ -81,7 +86,7 @@ export function ServiceDescription({
       {offer.imgUrl && (
         <ImageZoom
           src={offer.imgUrl}
-          alt={offer.imgAlt ?? ""}
+          alt={imgAlt}
           width={offer.imgUrl.width}
           height={offer.imgUrl.height}
           className={styles.service__zoom}
@@ -93,7 +98,7 @@ export function ServiceDescription({
           >
             <Image
               src={offer.imgUrl}
-              alt={offer.imgAlt ?? ""}
+              alt={imgAlt}
               placeholder="blur"
               sizes="(max-width: 62em) 100vw, 1200px"
               loading="eager"
@@ -104,11 +109,11 @@ export function ServiceDescription({
         </ImageZoom>
       )}
       <div className={styles.service__body}>
-        <h2 className={styles.service__label}>Opis usługi:</h2>
+        <h2 className={styles.service__label}>{t("description")}</h2>
         <Description lines={description} />
         {time && (
           <>
-            <h2 className={styles.service__label}>Czas realizacji:</h2>
+            <h2 className={styles.service__label}>{t("time")}</h2>
             <p className={styles.paragraph}>{time}</p>
           </>
         )}

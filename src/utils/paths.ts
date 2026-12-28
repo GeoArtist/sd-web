@@ -1,8 +1,17 @@
 import path from "path";
+import { defaultLocale, type Locale } from "@/i18n/routing";
 
-export function getContentPath(subfolder?: string): string {
-  // Return the path of the content directory with the subfolder if provided
-  const contentDir = path.join(process.cwd(), "src", "content");
+/** Directory of the content: Polish in `src/content`, English under the same names in `src/content/en`. */
+export function getContentPath(
+  subfolder?: string,
+  locale: Locale = defaultLocale,
+): string {
+  const contentDir = path.join(
+    process.cwd(),
+    "src",
+    "content",
+    ...(locale === defaultLocale ? [] : [locale]),
+  );
   if (subfolder) {
     return path.join(contentDir, subfolder);
   } else {

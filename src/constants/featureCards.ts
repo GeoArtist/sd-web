@@ -7,31 +7,43 @@ import { FeatureCard } from "@/types/featureCard";
 
 export const featureCards: FeatureCard[] = [
   {
-    title: "Szybka realizacja",
+    title: { pl: "Szybka realizacja", en: "Fast delivery" },
     icon: clock,
-    description: "Podajemy realne terminy i ich dotrzymujemy.",
+    description: {
+      pl: "Podajemy realne terminy i ich dotrzymujemy.",
+      en: "We give realistic deadlines and keep them.",
+    },
   },
   {
-    title: "Wieloletnie doświadczenie",
+    title: { pl: "Wieloletnie doświadczenie", en: "Years of experience" },
     icon: experience,
-    description:
-      "Od wielu lat pracujemy w geodezji, geoinformatyce i programowaniu.",
+    description: {
+      pl: "Od wielu lat pracujemy w geodezji, geoinformatyce i programowaniu.",
+      en: "We have worked in surveying, geoinformatics and programming for many years.",
+    },
   },
   {
-    title: "Rzetelność",
+    title: { pl: "Rzetelność", en: "Reliability" },
     icon: hand,
-    description:
-      "Pracujemy zgodnie z przepisami i standardami technicznymi, a wyniki kontrolujemy.",
+    description: {
+      pl: "Pracujemy zgodnie z przepisami i standardami technicznymi, a wyniki kontrolujemy.",
+      en: "We work in line with regulations and technical standards, and we check the results.",
+    },
   },
   {
-    title: "Elastyczność",
+    title: { pl: "Elastyczność", en: "Flexibility" },
     icon: agile,
-    description: "Zakres prac i formę wyniku dopasowujemy do potrzeb klienta.",
+    description: {
+      pl: "Zakres prac i formę wyniku dopasowujemy do potrzeb klienta.",
+      en: "We adapt the scope of work and the form of the result to your needs.",
+    },
   },
   {
-    title: "Nowoczesne technologie",
+    title: { pl: "Nowoczesne technologie", en: "Modern technologies" },
     icon: software,
-    description:
-      "Łączymy pomiary satelitarne, drony, własne oprogramowanie i narzędzia AI.",
+    description: {
+      pl: "Łączymy pomiary satelitarne, drony, własne oprogramowanie i narzędzia AI.",
+      en: "We combine satellite surveying, drones, our own software and AI tools.",
+    },
   },
 ];

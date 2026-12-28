@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { blogPageHref } from "@/constants/blog";
@@ -35,6 +35,7 @@ function cameFromBlogList(): boolean {
  * opened from elsewhere, e.g. from a search engine.
  */
 export function BlogBackButton() {
+  const t = useTranslations("blog");
   const router = useRouter();
   const list = localizePath(blogPageHref(1), useLocale());
 
@@ -42,7 +43,7 @@ export function BlogBackButton() {
     <Button
       onClick={() => (cameFromBlogList() ? router.back() : router.push(list))}
     >
-      Powrót
+      {t("back")}
     </Button>
   );
 }

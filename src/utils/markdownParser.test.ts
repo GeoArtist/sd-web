@@ -1,12 +1,21 @@
 import { describe, expect, test } from "vite-plus/test";
 import { regulations } from "@/constants/regulations";
-import { getSelectedContentHTML } from "./markdownParser";
+import { locales } from "@/i18n/routing";
+import { getSelectedContentHTML, localizeLinks } from "./markdownParser";
 
 describe("getSelectedContentHTML", () => {
-  test.each(regulations.map((item) => item.mdFileName))(
-    "renders the document %s to HTML that starts with its title",
-    async (fileName) => {
-      const html = await getSelectedContentHTML(fileName, "regulations");
+  test.each(
+    regulations.flatMap((item) =>
+      locales.map((locale) => [item.mdFileName, locale] as const),
+    ),
+  )(
+    "renders the document %s (%s) to HTML that starts with its title",
+    async (fileName, locale) => {
+      const html = await getSelectedContentHTML(
+        fileName,
+        "regulations",
+        locale,
+      );
       expect(html).toMatch(/^<h1>[^<]+<\/h1>/);
       // remark-html sanitises: no scripts or inline handlers reach the page
       expect(html).not.toMatch(/<script|onerror=|javascript:/i);
@@ -16,6 +25,18 @@ describe("getSelectedContentHTML", () => {
   );
 
   test("returns an empty string for a file that does not exist", async () => {
-    expect(await getSelectedContentHTML("nie-ma", "regulations")).toBe("");
+    expect(await getSelectedContentHTML("nie-ma", "regulations", "pl")).toBe(
+      "",
+    );
   });
+});
+
+test("links lead to the language of the text, unless Polish is asked for", () => {
+  const html = '<a href="/technologie">a</a><a href="/pl/kontakt">b</a>';
+  expect(localizeLinks(html, "en")).toBe(
+    '<a href="/en/technologies">a</a><a href="/kontakt" hreflang="pl">b</a>',
+  );
+  expect(localizeLinks('<a href="/technologie">', "pl")).toBe(
+    '<a href="/technologie">',
+  );
 });

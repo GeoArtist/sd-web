@@ -1,8 +1,11 @@
+import { getLocale } from "next-intl/server";
 import { ContactView } from "@/views/ContactView/ContactView";
 import { pageMetadata } from "@/constants/metatags";
 import { Metadata } from "next/types";
 
-export const metadata: Metadata = pageMetadata("kontakt");
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("kontakt", await getLocale());
+}
 
 export default function KontaktPage() {
   return <ContactView />;

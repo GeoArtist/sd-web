@@ -35,7 +35,7 @@ describe("contactFormSchema", () => {
     expect(errorsOf({ ...valid, email: "" })).toEqual({});
     expect(errorsOf({ ...valid, telephone: "" })).toEqual({});
     expect(errorsOf({ ...valid, email: "", telephone: "" })).toEqual({
-      telephoneOremail: ["Podaj adres e-mail lub numer telefonu"],
+      telephoneOremail: ["contactMissing"],
     });
   });
 
@@ -48,28 +48,26 @@ describe("contactFormSchema", () => {
 
   test("refuses a phone number with letters or markup", () => {
     expect(errorsOf({ ...valid, telephone: "<b>abc</b> x" }).telephone).toEqual(
-      expect.arrayContaining([
-        "Numer telefonu może zawierać cyfry, spacje, nawiasy, myślniki i znak +",
-      ]),
+      expect.arrayContaining(["phoneCharacters"]),
     );
   });
 
   test("counts digits, not characters, in a phone number", () => {
     expect(errorsOf({ ...valid, telephone: "12 34 - 56" }).telephone).toEqual([
-      "Numer telefonu musi mieć co najmniej 9 cyfr",
+      "phoneShort",
     ]);
   });
 
   test("refuses a malformed e-mail address", () => {
     expect(errorsOf({ ...valid, email: "jan@" }).email).toEqual([
-      "Nieprawidłowy format adresu e-mail",
+      "emailInvalid",
     ]);
   });
 
   test("requires the name and the message", () => {
     const errors = errorsOf({ ...valid, name: "   ", message: "" });
-    expect(errors.name).toEqual(["Podaj swoje imię"]);
-    expect(errors.message).toEqual(["Wprowadź treść wiadomości"]);
+    expect(errors.name).toEqual(["nameMissing"]);
+    expect(errors.message).toEqual(["messageMissing"]);
   });
 
   test("limits the length of every text field", () => {

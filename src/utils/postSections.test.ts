@@ -50,8 +50,8 @@ test("the plugin puts the same ids on the headings of the text", async () => {
 });
 
 test("every post has sections with unique ids", async () => {
-  for (const { slug } of await getAllPostsMeta()) {
-    const { sections } = outlinePost((await getPost(slug))!.content);
+  for (const { slug } of await getAllPostsMeta("pl")) {
+    const { sections } = outlinePost((await getPost(slug, "pl"))!.content);
     expect(sections.length, slug).toBeGreaterThan(1);
     expect(new Set(sections.map(({ id }) => id)).size, slug).toBe(
       sections.length,

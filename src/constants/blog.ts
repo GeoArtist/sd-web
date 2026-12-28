@@ -11,7 +11,3 @@ export const POST_TITLE_SUFFIX = " | Blog Soft-Data";
 
 /** A search engine cuts a longer title of a page. */
 export const MAX_PAGE_TITLE = 65;
-
-/** Meta description of the blog list, and of a post without a summary. */
-export const BLOG_DESCRIPTION =
-  "Artykuły o geodezji, GIS, analizie danych i AI: poradniki, porównania narzędzi i przykłady z praktyki.";

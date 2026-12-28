@@ -46,8 +46,8 @@ describe("withoutPicture", () => {
 });
 
 test("no post has two rules in a row", async () => {
-  for (const { slug } of await getAllPostsMeta()) {
-    const { children } = remark().parse((await getPost(slug))!.content);
+  for (const { slug } of await getAllPostsMeta("pl")) {
+    const { children } = remark().parse((await getPost(slug, "pl"))!.content);
     const twice = children.some(
       (node, index) =>
         node.type === "thematicBreak" &&
@@ -75,8 +75,8 @@ test("the same picture is recognised in another size", async () => {
 });
 
 test("no post shows its cover again in the text", async () => {
-  for (const { slug, thumbnail } of await getAllPostsMeta()) {
-    const post = (await getPost(slug))!;
+  for (const { slug, thumbnail } of await getAllPostsMeta("pl")) {
+    const post = (await getPost(slug, "pl"))!;
     const lead = leadPicture(post.content);
     if (!lead || !thumbnail) continue;
     expect(await isSamePicture(thumbnail.src, lead.src), slug).toBe(false);

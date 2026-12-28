@@ -1,4 +1,5 @@
+import type { Localized } from "@/types/localized";
 export type LegalBasis = {
-  name: string;
+  name: Localized;
   link: string;
 };

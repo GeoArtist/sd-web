@@ -1,3 +1,4 @@
+import { getLocale } from "next-intl/server";
 import { RegulationView } from "@/views/RegulationView/RegulationView";
 import { pageMetadata } from "@/constants/metatags";
 import { regulations } from "@/constants/regulations";
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const regulation = (await params).regulation;
 
   if (!regulations.some((item) => item.path === regulation)) notFound();
-  return pageMetadata(regulation);
+  return pageMetadata(regulation, await getLocale());
 }
 
 export default async function RegulationsPage(
@@ -34,6 +35,7 @@ export default async function RegulationsPage(
   const html = await getSelectedContentHTML(
     regulation.mdFileName,
     "regulations",
+    await getLocale(),
   );
   // the document opens with its title, which the header of the page already shows
   return <RegulationView html={html.replace(/<h1>[\s\S]*?<\/h1>/, "")} />;

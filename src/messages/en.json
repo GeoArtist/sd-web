@@ -41,5 +41,140 @@
     "retry": "Try again",
     "home": "Back to the home page",
     "blog": "Blog posts"
+  },
+  "home": {
+    "slogan": "more than data",
+    "lead1": "Land surveying, GIS, data analysis and software.",
+    "lead2": "From a field survey to a working application.",
+    "seeOffer": "See our services",
+    "write": "Write to us",
+    "offerId": "services",
+    "offer": "What we do",
+    "terrain": "From measurement to ready answers",
+    "features": "Why Soft-Data",
+    "tech": "Technologies we work with",
+    "techLead": "Web applications, databases, data analysis and AI tools.",
+    "allTech": "All technologies",
+    "pauseStrip": "Pause the strip",
+    "resumeStrip": "Resume the strip",
+    "blog": "Latest from the blog",
+    "allPosts": "All posts",
+    "contact": "Call us or send an e-mail"
+  },
+  "aiGis": {
+    "label": "Example of a service",
+    "heading": "AI in GIS: from an aerial photo to a finished map",
+    "lead": "An AI model finds buildings, roads, trees and solar panels on an orthophoto; we check the result and deliver it as a GIS layer. This is one of our services: the scope of work and the way we check it are described in our offer.",
+    "action": "See the AI in GIS service",
+    "slider": "Border between the result and the aerial photo",
+    "photo": "Aerial photo",
+    "photoAlt": "Aerial photo of a housing estate of detached houses with a road, a forest and a pond",
+    "result": "AI result",
+    "resultAlt": "The same place with outlines of the detected buildings, roads, trees, solar panels and pond"
+  },
+  "compare": {
+    "morePhoto": "More photo",
+    "half": "Half and half",
+    "moreResult": "More result",
+    "lens": "Magnifier",
+    "lensSize": "Magnifier size",
+    "value": "{split}% of the picture is the result",
+    "lensHint": "Point at the photo or move a finger over it: the result shows inside the circle.",
+    "sliderHint": "Drag the handle or use the arrow keys.",
+    "note": "For illustration only."
+  },
+  "terrain": {
+    "classes": "Classes of points on the model",
+    "ground": "ground",
+    "trees": "trees",
+    "houses": "buildings",
+    "random": "Pick a random point",
+    "layers": "Layers of the example map",
+    "layerLines": "Contour lines",
+    "layerHouses": "Buildings",
+    "layerTrees": "Trees",
+    "layerWater": "River",
+    "inRiver": "This point is already in the river.",
+    "toRiver": "The water reaches the river after {cells} grid {cells, plural, one {cell} other {cells}}.",
+    "leaves": "The water leaves this area after {cells} grid {cells, plural, one {cell} other {cells}}."
+  },
+  "service": {
+    "question": "Questions about our services?",
+    "description": "Service description:",
+    "time": "Delivery time:",
+    "legalBasis": "Legal basis (acts in Polish):",
+    "crumb": "Services: {category}"
+  },
+  "about": {
+    "photoAlt": "illustration of a workstation: a vertical monitor with a point cloud, a wide curved monitor with a contour map, a small screen with a chart, a keyboard and a mouse"
+  },
+  "technologies": {
+    "heading": "We choose tools to suit the task",
+    "lead": "Below are the ones we use most often, with a short note on what we use them for.",
+    "filters": "Show technologies from a group",
+    "all": "All",
+    "choose": "Choose a group to narrow the list."
+  },
+  "blog": {
+    "description": "Articles on surveying, GIS, data analysis and AI: guides, tool comparisons and examples from practice.",
+    "pageTitle": "Blog – page {page} | Soft-Data",
+    "pageDescription": "{description} Page {page}.",
+    "more": "Read more",
+    "moreAbout": "Read more: {title}",
+    "back": "Back",
+    "contents": "In this post",
+    "minutes": "{minutes} min read",
+    "pages": "Blog pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "zoom": {
+    "open": "Enlarge image",
+    "openNamed": "Enlarge image: {alt}",
+    "enlarged": "Enlarged image",
+    "close": "Close enlarged image"
+  },
+  "toasts": {
+    "label": "Notifications",
+    "close": "Close notification"
+  },
+  "contact": {
+    "heading": "Get in touch!",
+    "phone": "Phone:",
+    "email": "E-mail:",
+    "address": "Address:",
+    "country": "Poland",
+    "nip": "Tax ID (NIP):",
+    "regon": "Business ID (REGON):",
+    "form": "Contact form",
+    "formHint": "Enter your name, a message, and an e-mail address or phone number.",
+    "name": "Name:",
+    "message": "Message:",
+    "trap": "Leave this field empty",
+    "note": "We will use your details only to reply to you or prepare a quote.",
+    "controller": "Data controller: {name}.",
+    "send": "Send",
+    "sending": "Sending the message...",
+    "sent": "The message has been sent",
+    "failed": "The message could not be sent. Try again or write to {email}.",
+    "tooMany": "Too many messages. Try again later or write to {email}.",
+    "popupPhone": "phone",
+    "popupClose": "Close popup",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "office": "{name} office"
+  },
+  "contactErrors": {
+    "nameMissing": "Enter your name",
+    "nameLong": "The name can have at most 100 characters",
+    "phoneLong": "The phone number can have at most 30 characters",
+    "phoneCharacters": "The phone number can contain digits, spaces, brackets, hyphens and the + sign",
+    "phoneShort": "The phone number must have at least 9 digits",
+    "emailLong": "The e-mail address can have at most 254 characters",
+    "emailInvalid": "Invalid e-mail address",
+    "messageMissing": "Enter your message",
+    "messageLong": "The message can have at most 5000 characters",
+    "contactMissing": "Enter an e-mail address or a phone number"
   }
 }

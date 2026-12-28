@@ -1,26 +1,22 @@
-// Categories of the offer and the addresses of its pages. No images here, so the
+// Categories of the offer (their names are in the messages, `offerCategories`) and the addresses of its pages. No images here, so the
 // menus of the top bar can use it without pulling the whole offer into the browser.
 
 export const offerCategoryNav = [
   {
     slug: "geodezja",
-    name: "Geodezja",
     firstService: "mapa-do-celow-projektowych",
   },
-  { slug: "gis", name: "GIS", firstService: "opracowania-rastrowe" },
+  { slug: "gis", firstService: "opracowania-rastrowe" },
   {
     slug: "analiza-danych",
-    name: "Analiza danych",
     firstService: "przetwarzanie-danych",
   },
   {
     slug: "programowanie",
-    name: "Programowanie",
     firstService: "strony-i-aplikacje",
   },
   {
     slug: "uslugi-ai",
-    name: "Usługi AI",
     firstService: "agenci-i-automatyzacja",
   },
 ] as const;

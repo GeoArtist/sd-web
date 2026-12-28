@@ -12,7 +12,7 @@ const BASE = "https://example.test";
 
 describe("organizationJsonLd", () => {
   test("describes the company with absolute URLs and its address", () => {
-    const data = organizationJsonLd();
+    const data = organizationJsonLd("pl");
     expect(data["@type"]).toBe("LocalBusiness");
     expect(data["@id"]).toBe(`${BASE}/#organization`);
     expect(data.url).toBe(BASE);
@@ -25,7 +25,7 @@ describe("organizationJsonLd", () => {
 
 describe("breadcrumbJsonLd", () => {
   test("numbers the items from 1 and makes their URLs absolute", () => {
-    const { itemListElement } = breadcrumbJsonLd([
+    const { itemListElement } = breadcrumbJsonLd("pl", [
       { name: "Strona główna", path: "/" },
       { name: "Blog", path: "/blog/strona/1" },
     ]);
@@ -43,7 +43,7 @@ describe("breadcrumbJsonLd", () => {
 
 describe("serviceJsonLd", () => {
   test("points to the company instead of repeating it", () => {
-    const data = serviceJsonLd({
+    const data = serviceJsonLd("pl", {
       name: "Geoportale",
       category: "GIS",
       path: "/oferta/gis/geoportale",
@@ -66,7 +66,7 @@ describe("blogPostingJsonLd", () => {
 
   test("a headline of over 110 characters gives way to the short title", () => {
     const headline = (length: number, seoTitle?: string) =>
-      blogPostingJsonLd({ ...post, title: "x".repeat(length), seoTitle })
+      blogPostingJsonLd({ ...post, title: "x".repeat(length), seoTitle }, "pl")
         .headline;
     expect(headline(110, "Krótki")).toBe("x".repeat(110));
     expect(headline(111, "Krótki")).toBe("Krótki");
@@ -74,7 +74,7 @@ describe("blogPostingJsonLd", () => {
   });
 
   test("fills the dates, keywords and URL of the post", () => {
-    const data = blogPostingJsonLd(post);
+    const data = blogPostingJsonLd(post, "pl");
     expect(data.url).toBe(`${BASE}/blog/1-test`);
     expect(data.datePublished).toBe("2026-01-02T00:00:00.000Z");
     expect(data.dateModified).toBe("2026-02-03T00:00:00.000Z");
@@ -83,12 +83,28 @@ describe("blogPostingJsonLd", () => {
 
   test("leaves out what the post does not have", () => {
     const cover = { src: "/images/cover.jpg", alt: "", width: 1, height: 1 };
-    expect(blogPostingJsonLd({ ...post, cover }).image).toBe(
+    expect(blogPostingJsonLd({ ...post, cover }, "pl").image).toBe(
       "https://example.test/images/cover.jpg",
     );
-    const data = blogPostingJsonLd({ ...post, keywords: [] });
+    const data = blogPostingJsonLd({ ...post, keywords: [] }, "pl");
     expect(data.description).toBeUndefined();
     expect(data.image).toBeUndefined();
     expect(data.keywords).toBeUndefined();
+  });
+});
+
+test("English pages give English addresses and their language", () => {
+  expect(
+    breadcrumbJsonLd("en", [{ name: "Contact", path: "/kontakt" }])
+      .itemListElement[0].item,
+  ).toBe(`${BASE}/en/contact`);
+  const service = {
+    name: "x",
+    category: "GIS",
+    path: "/oferta/gis/geoportale",
+  };
+  expect(serviceJsonLd("en", service)).toMatchObject({
+    url: `${BASE}/en/services/gis/geoportals`,
+    areaServed: { name: "Poland" },
   });
 });

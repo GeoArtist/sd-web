@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { BrandName } from "@/components/BrandName/BrandName";
 import {
   MapContainer,
@@ -22,30 +23,17 @@ const IconMarker = icon({
   iconAnchor: [sizeMarkerIcon / 2, sizeMarkerIcon / 2],
   popupAnchor: [0, -sizeMarkerIcon / 3],
 });
-const popupDescription = (
-  <>
-    <p className={styles.name}>{company.legalName}</p>
-    <p>{company.street}</p>
-    <p>
-      {company.postalCode} {company.city}
-    </p>
-    <p>tel. {company.phoneLabel}</p>
-    <span>
-      {" "}
-      e-mail: <a href={`mailto:${company.email}`}>{company.email}</a>
-    </span>
-  </>
-);
-
 /** Leaflet names the button in English and has no option for it. */
-function nameCloseButton(popup: LeafletPopup) {
+function nameCloseButton(popup: LeafletPopup, name: string) {
   popup
     .getElement()
     ?.querySelector(".leaflet-popup-close-button")
-    ?.setAttribute("aria-label", "Zamknij dymek");
+    ?.setAttribute("aria-label", name);
 }
 
 export function ContactMap() {
+  const t = useTranslations("contact");
+
   return (
     <MapContainer
       className={styles.map}
@@ -53,10 +41,10 @@ export function ContactMap() {
       zoom={13}
       // the map spans the page: the wheel must keep scrolling the page over it
       scrollWheelZoom={false}
-      // replaced by one with Polish names
+      // replaced by one with names in the language of the page
       zoomControl={false}
     >
-      <ZoomControl zoomInTitle="Przybliż mapę" zoomOutTitle="Oddal mapę" />
+      <ZoomControl zoomInTitle={t("zoomIn")} zoomOutTitle={t("zoomOut")} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -64,10 +52,25 @@ export function ContactMap() {
       <Marker
         icon={IconMarker}
         position={homePosition}
-        alt={`Siedziba ${company.name}`}
-        eventHandlers={{ popupopen: ({ popup }) => nameCloseButton(popup) }}
+        alt={t("office", { name: company.name })}
+        eventHandlers={{
+          popupopen: ({ popup }) => nameCloseButton(popup, t("popupClose")),
+        }}
       >
-        <Popup>{popupDescription}</Popup>
+        <Popup>
+          <p className={styles.name}>{company.legalName}</p>
+          <p>{company.street}</p>
+          <p>
+            {company.postalCode} {company.city}
+          </p>
+          <p>
+            {t("popupPhone")} {company.phoneLabel}
+          </p>
+          <span>
+            {" "}
+            e-mail: <a href={`mailto:${company.email}`}>{company.email}</a>
+          </span>
+        </Popup>
         <Tooltip
           className={styles.bold}
           direction="bottom"

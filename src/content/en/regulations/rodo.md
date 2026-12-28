@@ -1,0 +1,61 @@
+# Privacy Policy
+
+*This is a translation provided for information. The [Polish version](/pl/regulaminy/polityka-prywatnosci) is binding.*
+
+## I. Personal Data Controller
+The controller of personal data is
+
+**SOFT-DATA Marek Szczepkowski**
+**ul. Marii Dąbrowskiej 13/52, 10-685 Olsztyn, Poland**,
+**NIP (tax ID): 739-387-00-60 REGON (statistical number): 281628752**
+
+You can contact the controller:
+- E-mail: **kontakt@soft-data.pl**
+- Phone: **+48 535 154 251**
+- Postal address: **ul. Marii Dąbrowskiej 13/52, 10-685 Olsztyn, Poland**
+
+## II. Scope and Purposes of Personal Data Processing
+When you use our website, we process personal data only to the extent necessary and for the following purposes:
+1.	Handling the contact form – processing data in order to answer users’ enquiries, on the basis of Article 6(1)(b) GDPR (necessary in order to take steps prior to entering into a contract).
+2.	Promoting the company’s activity on social media – through links to portals such as Facebook, LinkedIn, GitHub, GitLab and others (Article 6(1)(f) GDPR – legitimate interests of the controller).
+3.	Analysing traffic on the website and optimising it – on the basis of cookies, only with the user’s consent (Article 6(1)(a) GDPR).
+
+## III. Types of Data Processed
+Depending on the function of the website, the following may be processed:
+1.	Data given in the contact form (e.g. first name, surname, e-mail address, phone number, content of the message).
+2.	Technical data collected automatically (e.g. IP address, browser type, operating system).
+3.	Information about interaction with links to social media (if the user clicks the links).
+
+## IV. Recipients of Personal Data
+Personal data may be made available to the following categories of recipients:
+1.	Entities cooperating with the controller in the technical operation of the website (e.g. hosting companies, providers of analytics systems).
+2.	Entities providing legal, accounting or advisory services.
+3.	The OpenStreetMap Foundation – the “Contact” page downloads map images from its servers, so it receives the user’s IP address.
+4.	Public authorities, if such an obligation results from the law.
+
+## V. Data Retention Period
+1.	Data from the contact form – until the enquiry has been handled.
+2.	Technical data – for the period necessary for statistical analysis or optimisation of the website.
+3.	Data processed on the basis of consent – until the consent is withdrawn.
+
+## VI. Rights of Data Subjects
+Every data subject has the right to:
+1.	Access their data (Article 15 GDPR),
+2.	Rectification of their data (Article 16 GDPR),
+3.	Erasure of data (“right to be forgotten”, Article 17 GDPR),
+4.	Restriction of processing (Article 18 GDPR),
+5.	Data portability (Article 20 GDPR),
+6.	Object to the processing of data (Article 21 GDPR),
+7.	Withdraw consent at any time (Article 7(3) GDPR),
+8.	Lodge a complaint with the supervisory authority – the President of the Personal Data Protection Office in Poland (PUODO).
+
+## VII. Links to Social Media and Repositories
+The website contains links to external services such as Facebook, LinkedIn, GitHub, GitLab and other websites.
+Clicking these links may result in personal data being passed to the operators of those services.
+We recommend reading their privacy policies before interacting with those sites.
+
+## VIII. Contact Regarding Personal Data
+Any questions about the processing of personal data can be sent to:
+- E-mail: **kontakt@soft-data.pl**
+- Phone: **+48 535 154 251**
+- Postal address: **ul. Marii Dąbrowskiej 13/52, 10-685 Olsztyn, Poland**

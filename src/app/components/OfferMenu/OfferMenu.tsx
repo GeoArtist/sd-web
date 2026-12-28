@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import type { OfferMenuCategory } from "@/types/offerCategory";
 import { SubCategoryMenu } from "@/components/SubCategoryMenu/SubCategoryMenu";
@@ -18,6 +19,7 @@ export function OfferMenu({
   /** Names and addresses only: the pictures of the services stay on the server. */
   categories: OfferMenuCategory[];
 }) {
+  const t = useTranslations("nav");
   const currentPath = useCurrentPath();
   const current = categories.find((category) =>
     currentPath.startsWith(`${category.path}/`),
@@ -41,7 +43,7 @@ export function OfferMenu({
 
   return (
     <nav
-      aria-label="Oferta"
+      aria-label={t("offer")}
       className={styles.menu}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !unfolded) return;
@@ -58,8 +60,8 @@ export function OfferMenu({
         onClick={() => setUnfoldedOn(unfolded ? null : currentPath)}
       >
         <span>
-          <small>{current?.name ?? "Oferta"}</small>
-          {service?.navName ?? "Wybierz usługę"}
+          <small>{current?.name ?? t("offer")}</small>
+          {service?.navName ?? t("chooseService")}
         </span>
       </button>
       <ul

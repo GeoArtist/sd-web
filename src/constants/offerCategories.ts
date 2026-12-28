@@ -32,236 +32,307 @@ export const offerServices: OfferSubCategory[] = [
   {
     path: "mapa-do-celow-projektowych",
     mdFileName: "mdcp",
-    navName: "Mapa do celów projektowych",
+    navName: {
+      pl: "Mapa do celów projektowych",
+      en: "Maps for design purposes",
+    },
     category: "geodezja",
     imgUrl: mdcp,
-    imgAlt:
-      "mapa do celów projektowych: granice działki, sieci uzbrojenia terenu, rzeźba terenu i obrys projektowanego budynku",
+    imgAlt: {
+      pl: "mapa do celów projektowych: granice działki, sieci uzbrojenia terenu, rzeźba terenu i obrys projektowanego budynku",
+      en: "map for design purposes: plot boundaries, utility networks, terrain relief and the outline of the planned building",
+    },
   },
   {
     path: "tyczenia-obiektow-budowlanych",
     mdFileName: "tyczenia",
-    navName: "Tyczenie obiektów budowlanych",
+    navName: {
+      pl: "Tyczenie obiektów budowlanych",
+      en: "Construction setting out",
+    },
     category: "geodezja",
     imgUrl: tyczenia,
-    imgAlt:
-      "tyczenie budynku: tachimetr na placu budowy, wytyczone narożniki i osie budynku",
+    imgAlt: {
+      pl: "tyczenie budynku: tachimetr na placu budowy, wytyczone narożniki i osie budynku",
+      en: "setting out a building: a total station on a construction site, marked corners and axes of the building",
+    },
   },
   {
     path: "pomiary-inwentaryzacyjne",
     mdFileName: "inwentaryzacje",
-    navName: "Pomiary inwentaryzacyjne",
+    navName: { pl: "Pomiary inwentaryzacyjne", en: "As-built surveys" },
     category: "geodezja",
     imgUrl: inwentaryzacje,
-    imgAlt:
-      "inwentaryzacja powykonawcza: wybudowany dom, przyłącza pod ziemią i odbiornik GNSS",
+    imgAlt: {
+      pl: "inwentaryzacja powykonawcza: wybudowany dom, przyłącza pod ziemią i odbiornik GNSS",
+      en: "as-built survey: a finished house, underground service connections and a GNSS receiver",
+    },
   },
   {
     path: "wznowienia-granic",
     mdFileName: "wznowienia",
-    navName: "Wznowienie i wyznaczenie granic",
+    navName: {
+      pl: "Wznowienie i wyznaczenie granic",
+      en: "Boundary restoration and marking",
+    },
     category: "geodezja",
     imgUrl: wznowienia,
-    imgAlt:
-      "wznowienie granic: kamienny znak graniczny, linia granicy i dokumentacja z zasobu",
+    imgAlt: {
+      pl: "wznowienie granic: kamienny znak graniczny, linia granicy i dokumentacja z zasobu",
+      en: "boundary restoration: a stone boundary marker, the boundary line and archive documentation",
+    },
   },
   {
     path: "podzialy-nieruchomosci",
     mdFileName: "podzialy",
-    navName: "Podziały nieruchomości",
+    navName: { pl: "Podziały nieruchomości", en: "Property subdivision" },
     category: "geodezja",
     imgUrl: podzialy,
-    imgAlt:
-      "podział nieruchomości: działka pierwotna podzielona na nowe działki z drogą dojazdową",
+    imgAlt: {
+      pl: "podział nieruchomości: działka pierwotna podzielona na nowe działki z drogą dojazdową",
+      en: "property subdivision: the original plot divided into new plots with an access road",
+    },
   },
   {
     path: "rozgraniczenie-nieruchomosci",
     mdFileName: "rozgraniczenie",
-    navName: "Rozgraniczenie nieruchomości",
+    navName: {
+      pl: "Rozgraniczenie nieruchomości",
+      en: "Boundary delimitation",
+    },
     category: "geodezja",
     imgUrl: rozgraniczenie,
-    imgAlt:
-      "rozgraniczenie nieruchomości: dwie sąsiednie posesje, pas sporny i ustalona granica",
+    imgAlt: {
+      pl: "rozgraniczenie nieruchomości: dwie sąsiednie posesje, pas sporny i ustalona granica",
+      en: "boundary delimitation: two neighbouring properties, the disputed strip and the established boundary",
+    },
   },
   {
     path: "mapa-do-celow-prawnych",
     mdFileName: "prawne",
-    navName: "Mapa do celów prawnych",
+    navName: { pl: "Mapa do celów prawnych", en: "Maps for legal purposes" },
     category: "geodezja",
     imgUrl: prawne,
-    imgAlt:
-      "mapa do celów prawnych: projekt podziału, służebność gruntowa, połączenie działek oraz wykazy i rejestry",
+    imgAlt: {
+      pl: "mapa do celów prawnych: projekt podziału, służebność gruntowa, połączenie działek oraz wykazy i rejestry",
+      en: "map for legal purposes: subdivision design, land easement, merged plots, lists and registers",
+    },
   },
   {
     path: "inne-opracowania",
     mdFileName: "inne",
-    navName: "Inne opracowania",
+    navName: { pl: "Inne opracowania", en: "Other surveys" },
     category: "geodezja",
     imgUrl: inne,
-    imgAlt:
-      "inne opracowania: pomiar dronem, numeryczny model terenu, objętość mas ziemnych i inwentaryzacja drzew",
+    imgAlt: {
+      pl: "inne opracowania: pomiar dronem, numeryczny model terenu, objętość mas ziemnych i inwentaryzacja drzew",
+      en: "other surveys: drone survey, digital terrain model, earthwork volume and tree inventory",
+    },
   },
   {
     path: "obiektowanie-map",
     mdFileName: "obiektowanie",
-    navName: "Obiektowanie map",
+    navName: { pl: "Obiektowanie map", en: "Object-based maps" },
     category: "geodezja",
     imgUrl: obiektowanie,
-    imgAlt:
-      "obiektowanie map: budynek, sieć i działka wyodrębnione z mapy jako obiekty z atrybutami",
+    imgAlt: {
+      pl: "obiektowanie map: budynek, sieć i działka wyodrębnione z mapy jako obiekty z atrybutami",
+      en: "object-based maps: a building, a network and a plot extracted from a map as objects with attributes",
+    },
   },
   {
     path: "opracowania-rastrowe",
     mdFileName: "rastrowe",
-    navName: "Opracowania rastrowe",
+    navName: { pl: "Opracowania rastrowe", en: "Raster data" },
     category: "gis",
     imgUrl: raster,
-    imgAlt:
-      "dane rastrowe: model terenu z komórek rastra, kanały spektralne i mapa roślinności",
+    imgAlt: {
+      pl: "dane rastrowe: model terenu z komórek rastra, kanały spektralne i mapa roślinności",
+      en: "raster data: a terrain model made of raster cells, spectral bands and a vegetation map",
+    },
   },
   {
     path: "opracowania-wektorowe",
     mdFileName: "wektorowe",
-    navName: "Opracowania wektorowe",
+    navName: { pl: "Opracowania wektorowe", en: "Vector data" },
     category: "gis",
     imgUrl: vector,
-    imgAlt:
-      "dane wektorowe: punkt, linia i poligon na mapie miasta, z tabelą atrybutów",
+    imgAlt: {
+      pl: "dane wektorowe: punkt, linia i poligon na mapie miasta, z tabelą atrybutów",
+      en: "vector data: a point, a line and a polygon on a city map, with an attribute table",
+    },
   },
   {
     path: "analizy-przestrzenne",
     mdFileName: "analizyPrzestrzenne",
-    navName: "Analizy przestrzenne",
+    navName: { pl: "Analizy przestrzenne", en: "Spatial analysis" },
     category: "gis",
     imgUrl: spatialAnalysis,
-    imgAlt:
-      "analizy przestrzenne: strefa buforowa, najkrótsza trasa, mapa gęstości, teren zalewowy i analiza wielokryterialna",
+    imgAlt: {
+      pl: "analizy przestrzenne: strefa buforowa, najkrótsza trasa, mapa gęstości, teren zalewowy i analiza wielokryterialna",
+      en: "spatial analysis: buffer zone, shortest route, density map, flood-prone area and multi-criteria analysis",
+    },
   },
   {
     path: "przestrzenne-bazy-danych",
     mdFileName: "spatialDB",
-    navName: "Przestrzenne bazy danych",
+    navName: { pl: "Przestrzenne bazy danych", en: "Spatial databases" },
     category: "gis",
     imgUrl: spatialDB,
-    imgAlt:
-      "przestrzenna baza danych: warstwy danych, indeks przestrzenny, zapytanie i wynik na mapie",
+    imgAlt: {
+      pl: "przestrzenna baza danych: warstwy danych, indeks przestrzenny, zapytanie i wynik na mapie",
+      en: "spatial database: data layers, a spatial index, a query and its result on a map",
+    },
   },
   {
     path: "geoportale",
     mdFileName: "geoportale",
-    navName: "Geoportale",
+    navName: { pl: "Geoportale", en: "Geoportals" },
     category: "gis",
     imgUrl: geoportale,
-    imgAlt:
-      "geoportal: mapa z warstwami tematycznymi, pomiarem odległości, osią czasu i logowaniem",
+    imgAlt: {
+      pl: "geoportal: mapa z warstwami tematycznymi, pomiarem odległości, osią czasu i logowaniem",
+      en: "geoportal: a map with thematic layers, distance measurement, a timeline and a sign-in panel",
+    },
   },
   {
     path: "ai-w-gis",
     mdFileName: "aiWGis",
-    navName: "AI w GIS",
+    navName: { pl: "AI w GIS", en: "AI in GIS" },
     category: "gis",
     imgUrl: aiWGis,
-    imgAlt:
-      "AI w GIS: ortofotomapa, detekcja obiektów i wykryte zmiany oraz warstwa wektorowa GIS",
+    imgAlt: {
+      pl: "AI w GIS: ortofotomapa, detekcja obiektów i wykryte zmiany oraz warstwa wektorowa GIS",
+      en: "AI in GIS: an orthophoto, detected objects and changes, and a GIS vector layer",
+    },
   },
 
   {
     path: "przetwarzanie-danych",
     mdFileName: "przetwarzanie",
-    navName: "Przetwarzanie danych",
+    navName: { pl: "Przetwarzanie danych", en: "Data processing" },
     category: "analiza-danych",
     imgUrl: przetwarzanie,
-    imgAlt:
-      "schemat przetwarzania danych: czyszczenie, transformacja, łączenie, nowe atrybuty i eksport",
+    imgAlt: {
+      pl: "schemat przetwarzania danych: czyszczenie, transformacja, łączenie, nowe atrybuty i eksport",
+      en: "diagram of data processing: cleaning, transformation, joining, new attributes and export",
+    },
   },
   {
     path: "harmonizacja-danych",
     mdFileName: "harmonizacja",
-    navName: "Harmonizacja danych",
+    navName: { pl: "Harmonizacja danych", en: "Data harmonization" },
     category: "analiza-danych",
     imgUrl: harmonizacja,
-    imgAlt:
-      "schemat harmonizacji danych: różne formaty i układy współrzędnych sprowadzone do jednego spójnego źródła",
+    imgAlt: {
+      pl: "schemat harmonizacji danych: różne formaty i układy współrzędnych sprowadzone do jednego spójnego źródła",
+      en: "diagram of data harmonization: different formats and coordinate systems brought into one consistent source",
+    },
   },
   {
     path: "wizualizacje-danych",
     mdFileName: "wizualizacje",
-    navName: "Wizualizacje danych",
+    navName: { pl: "Wizualizacje danych", en: "Data visualization" },
     category: "analiza-danych",
     imgUrl: wizualizacje,
-    imgAlt:
-      "wizualizacja danych: mapa 3D, mapa ciepła, dashboard i wykresy z komentarzem AI",
+    imgAlt: {
+      pl: "wizualizacja danych: mapa 3D, mapa ciepła, dashboard i wykresy z komentarzem AI",
+      en: "data visualization: a 3D map, a heat map, a dashboard and charts with an AI commentary",
+    },
   },
   {
     path: "prognozy-i-decyzje",
     mdFileName: "prognozy",
-    navName: "Prognozy i decyzje",
+    navName: { pl: "Prognozy i decyzje", en: "Forecasting and decisions" },
     category: "analiza-danych",
     imgUrl: prognozy,
-    imgAlt:
-      "schemat prognozy: dane historyczne, wykryta anomalia, prognoza z przedziałem błędu i trzy scenariusze",
+    imgAlt: {
+      pl: "schemat prognozy: dane historyczne, wykryta anomalia, prognoza z przedziałem błędu i trzy scenariusze",
+      en: "diagram of a forecast: historical data, a detected anomaly, a forecast with an error range and three scenarios",
+    },
   },
   {
     path: "duze-zbiory-i-czujniki",
     mdFileName: "duzeZbiory",
-    navName: "Duże zbiory i dane z czujników",
+    navName: {
+      pl: "Duże zbiory i dane z czujników",
+      en: "Big data and sensors",
+    },
     category: "analiza-danych",
     imgUrl: duzeZbiory,
-    imgAlt:
-      "schemat: dane z czujników terenowych trafiają do bazy kolumnowej, obok wykres szeregów czasowych i mapa punktów pomiarowych",
+    imgAlt: {
+      pl: "schemat: dane z czujników terenowych trafiają do bazy kolumnowej, obok wykres szeregów czasowych i mapa punktów pomiarowych",
+      en: "diagram: data from field sensors goes to a columnar database, next to a time series chart and a map of measurement points",
+    },
   },
 
   {
     path: "strony-i-aplikacje",
     mdFileName: "stronyIAplikacje",
-    navName: "Strony internetowe i aplikacje",
+    navName: {
+      pl: "Strony internetowe i aplikacje",
+      en: "Websites and applications",
+    },
     category: "programowanie",
     imgUrl: stronyIAplikacje,
-    imgAlt:
-      "telefon ze stroną firmową, laptop z aplikacją z mapą i monitor z aplikacją desktopową, w tle kod i testy",
+    imgAlt: {
+      pl: "telefon ze stroną firmową, laptop z aplikacją z mapą i monitor z aplikacją desktopową, w tle kod i testy",
+      en: "a phone with a company website, a laptop with a map application and a monitor with a desktop application, code and tests in the background",
+    },
   },
   {
     path: "integracje-ai",
     mdFileName: "integracjeAi",
-    navName: "Integracje AI",
+    navName: { pl: "Integracje AI", en: "AI integrations" },
     category: "programowanie",
     imgUrl: integracjeAi,
-    imgAlt:
-      "schemat integracji: model AI połączony przez serwer MCP z bazą danych, systemem zgłoszeń, repozytorium kodu, CRM i dokumentami",
+    imgAlt: {
+      pl: "schemat integracji: model AI połączony przez serwer MCP z bazą danych, systemem zgłoszeń, repozytorium kodu, CRM i dokumentami",
+      en: "diagram of an integration: an AI model connected through an MCP server with a database, an issue tracker, a code repository, a CRM and documents",
+    },
   },
 
   {
     path: "agenci-i-automatyzacja",
     mdFileName: "agenci",
-    navName: "Agenci i automatyzacja",
+    navName: { pl: "Agenci i automatyzacja", en: "Agents and automation" },
     category: "uslugi-ai",
     imgUrl: agenci,
-    imgAlt:
-      "schemat procesu agenta AI: dokumenty i poczta, narzędzia firmy, szkic raportu i zatwierdzenie przez człowieka",
+    imgAlt: {
+      pl: "schemat procesu agenta AI: dokumenty i poczta, narzędzia firmy, szkic raportu i zatwierdzenie przez człowieka",
+      en: "diagram of an AI agent’s process: documents and mail, company tools, a draft report and human approval",
+    },
   },
   {
     path: "dokumenty-i-baza-wiedzy",
     mdFileName: "bazaWiedzy",
-    navName: "Dokumenty i baza wiedzy",
+    navName: {
+      pl: "Dokumenty i baza wiedzy",
+      en: "Documents and knowledge base",
+    },
     category: "uslugi-ai",
     imgUrl: bazaWiedzy,
-    imgAlt:
-      "schemat bazy wiedzy: dokumenty i skany odczytane do bazy, pytanie i odpowiedź ze wskazaniem dokumentu źródłowego",
+    imgAlt: {
+      pl: "schemat bazy wiedzy: dokumenty i skany odczytane do bazy, pytanie i odpowiedź ze wskazaniem dokumentu źródłowego",
+      en: "diagram of a knowledge base: documents and scans read into a database, a question and an answer that indicates the source document",
+    },
   },
   {
     path: "doradztwo-i-szkolenia",
     mdFileName: "doradztwo",
-    navName: "Doradztwo i szkolenia",
+    navName: { pl: "Doradztwo i szkolenia", en: "Consulting and training" },
     category: "uslugi-ai",
     imgUrl: doradztwo,
-    imgAlt:
-      "trzy etapy doradztwa: przegląd procesów, prototyp z oceną kosztu i ryzyka, warsztaty zespołu",
+    imgAlt: {
+      pl: "trzy etapy doradztwa: przegląd procesów, prototyp z oceną kosztu i ryzyka, warsztaty zespołu",
+      en: "three stages of consulting: process review, prototype with a cost and risk assessment, team workshops",
+    },
   },
 ];
 
 export const OfferCategories: OfferCategory[] = offerCategoryNav.map(
-  ({ slug, name, firstService }) => ({
-    name,
+  ({ slug, firstService }) => ({
+    slug,
     path: categoryPath(slug),
     mainCategoryPage: firstService,
     subcategories: offerServices.filter((offer) => offer.category === slug),

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, test } from "vite-plus/test";
 import { regulations } from "@/constants/regulations";
 import { offerServices } from "@/constants/offerCategories";
@@ -81,9 +83,42 @@ describe("language of the home page on a first visit", () => {
 test("both languages have the same messages with the same placeholders", () => {
   const flat = (value: unknown, key = ""): [string, string][] =>
     typeof value === "string"
-      ? [[key, [...value.matchAll(/\{\w+|<\w+>/g)].map(String).sort().join()]]
+      ? [
+          [
+            key,
+            [...value.matchAll(/(?<!(?:one|other) )\{\w+|<\w+>/g)]
+              .map(String)
+              .sort()
+              .join(),
+          ],
+        ]
       : Object.entries(value as object).flatMap(([name, item]) =>
           flat(item, `${key}.${name}`),
         );
   expect(Object.fromEntries(flat(en))).toEqual(Object.fromEntries(flat(pl)));
+});
+
+/** Polish names that stay as they are in English texts. */
+const POLISH_NAMES = /Dąbrowskiej|Puławy|Łódź/g;
+const POLISH_LETTERS = /[ąćęłńóśźż]/i;
+
+test("no Polish is left in the English messages and content", () => {
+  const folder = "src/content/en";
+  const texts: [string, string][] = [
+    ["messages", JSON.stringify(en)],
+    ...fs
+      .readdirSync(folder, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.mdx?$/.test(file))
+      .map((file): [string, string] => [
+        file,
+        fs.readFileSync(path.join(folder, file), "utf8"),
+      ]),
+  ];
+  for (const [name, text] of texts) {
+    const polish = text
+      .replace(POLISH_NAMES, "")
+      .split("\n")
+      .filter((line) => POLISH_LETTERS.test(line));
+    expect(polish, name).toEqual([]);
+  }
 });

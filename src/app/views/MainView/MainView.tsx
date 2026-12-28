@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { getAllPostsMeta } from "@/utils/blog";
 import { HomeAiGis } from "@/components/HomeAiGis/HomeAiGis";
 import { HOME_POSTS, HomeBlog } from "@/components/HomeBlog/HomeBlog";
@@ -9,7 +10,9 @@ import { HomeTech } from "@/components/HomeTech/HomeTech";
 import { ContactCta } from "@/components/ContactCta/ContactCta";
 
 export async function MainView() {
-  const posts = await getAllPostsMeta();
+  const posts = await getAllPostsMeta(await getLocale());
+
+  const t = await getTranslations("home");
 
   return (
     <>
@@ -20,7 +23,7 @@ export async function MainView() {
       <HomeFeatures />
       <HomeBlog posts={posts.slice(0, HOME_POSTS)} />
       <HomeTech />
-      <ContactCta title="Zadzwoń do nas lub wyślij e-mail" />
+      <ContactCta title={t("contact")} />
     </>
   );
 }

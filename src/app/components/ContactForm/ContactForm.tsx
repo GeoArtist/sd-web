@@ -1,9 +1,14 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/Link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendMail } from "@/api/send_email";
-import { contactFormSchema, ContactFormValues } from "@/schemas/contactForm";
+import {
+  type ContactErrorKey,
+  contactFormSchema,
+  ContactFormValues,
+} from "@/schemas/contactForm";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useForm, useWatch } from "react-hook-form";
@@ -22,6 +27,12 @@ const emptyForm: ContactFormValues = {
 };
 
 export function ContactForm() {
+  const t = useTranslations("contact");
+  const tError = useTranslations("contactErrors");
+  const tDocument = useTranslations("regulations");
+  /** The schema gives keys of messages. */
+  const say = (key?: string) => key && tError(key as ContactErrorKey);
+
   const { register, handleSubmit, formState, control, reset } =
     useForm<ContactFormValues>({
       resolver: zodResolver(contactFormSchema),
@@ -55,26 +66,22 @@ export function ContactForm() {
 
   async function onSubmit(formData: ContactFormValues) {
     // one toast for the whole attempt: it changes from "sending" to the result
-    const id = toast.loading("Wysyłanie wiadomości...");
+    const id = toast.loading(t("sending"));
     try {
       const response = await sendMail(formData);
       if (response.status === 200) {
         setSent((count) => count + 1);
-        toast.success("Wiadomość została wysłana", { id });
+        toast.success(t("sent"), { id });
         return;
       }
-      // too many messages: the server says what to do
       if (response.status === 429) {
-        toast.error(response.message, { id });
+        toast.error(t("tooMany", { email: company.email }), { id });
         return;
       }
     } catch (error) {
       console.error("Contact form: the request failed", error);
     }
-    toast.error(
-      `Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na ${company.email}.`,
-      { id },
-    );
+    toast.error(t("failed", { email: company.email }), { id });
   }
 
   // neither an e-mail address nor a phone number: one of them is required
@@ -95,8 +102,8 @@ export function ContactForm() {
     >
       <FormField
         id="name"
-        label="Imię:"
-        errors={[errors.name?.message]}
+        label={t("name")}
+        errors={[say(errors.name?.message)]}
         control={{
           ...register("name"),
           autoComplete: "name",
@@ -105,8 +112,8 @@ export function ContactForm() {
       />
       <FormField
         id="email"
-        label="E-mail:"
-        errors={[errors.email?.message]}
+        label={t("email")}
+        errors={[say(errors.email?.message)]}
         invalid={Boolean(contactError)}
         describedBy={contactError ? "telephone-error" : undefined}
         control={{
@@ -117,10 +124,10 @@ export function ContactForm() {
       />
       <FormField
         id="telephone"
-        label="Telefon:"
+        label={t("phone")}
         errors={[
-          errors.telephone?.message,
-          contactError ? errors.telephoneOremail?.message : undefined,
+          say(errors.telephone?.message),
+          contactError ? say(errors.telephoneOremail?.message) : undefined,
         ]}
         control={{
           ...register("telephone"),
@@ -130,15 +137,15 @@ export function ContactForm() {
       />
       <FormField
         id="message"
-        label="Wiadomość:"
-        errors={[errors.message?.message]}
+        label={t("message")}
+        errors={[say(errors.message?.message)]}
         multiline
         control={{ ...register("message"), "aria-required": true }}
       />
 
       {/* Honeypot: hidden from people and from assistive tech; a bot fills it in */}
       <div className={styles.form__trap} aria-hidden="true">
-        <label htmlFor="sd-confirm">Pozostaw to pole puste</label>
+        <label htmlFor="sd-confirm">{t("trap")}</label>
         <input
           type="text"
           id="sd-confirm"
@@ -149,13 +156,12 @@ export function ContactForm() {
       </div>
 
       <p className={styles.form__note}>
-        Podane dane wykorzystamy wyłącznie do udzielenia odpowiedzi lub
-        przygotowania wyceny.
+        {t("note")}
         <br />
-        Administrator danych: {company.legalName}.
+        {t("controller", { name: company.legalName })}
         <br />
         <Link href="/regulaminy/polityka-prywatnosci">
-          Polityka prywatności
+          {tDocument("polityka-prywatnosci")}
         </Link>
       </p>
 
@@ -165,7 +171,7 @@ export function ContactForm() {
         className={styles.form__submit}
         disabled={!isDirty || isSubmitting}
       >
-        Wyślij
+        {t("send")}
       </Button>
     </form>
   );
