@@ -17,7 +17,7 @@ You can contact the controller:
 ## II. Scope and Purposes of Personal Data Processing
 When you use our website, we process personal data only to the extent necessary and for the following purposes:
 1.	Handling the contact form – processing data in order to answer users’ enquiries, on the basis of Article 6(1)(b) GDPR (necessary in order to take steps prior to entering into a contract).
-2.	Promoting the company’s activity on social media – through links to portals such as Facebook, LinkedIn, GitHub, GitLab and others (Article 6(1)(f) GDPR – legitimate interests of the controller).
+2.	Promoting the company’s activity on social media – through links to portals such as Facebook and LinkedIn (Article 6(1)(f) GDPR – legitimate interests of the controller).
 3.	Analysing traffic on the website and optimizing it – on the basis of cookies, only with the user’s consent (Article 6(1)(a) GDPR).
 
 ## III. Types of Data Processed
@@ -28,10 +28,16 @@ Depending on the function of the website, the following may be processed:
 
 ## IV. Recipients of Personal Data
 Personal data may be made available to the following categories of recipients:
-1.	Entities cooperating with the controller in the technical operation of the website (e.g. hosting companies, providers of analytics systems).
-2.	Entities providing legal, accounting or advisory services.
-3.	The OpenStreetMap Foundation – the “Contact” page downloads map images from its servers, so it receives the user’s IP address.
-4.	Public authorities, if such an obligation results from the law.
+1.	Vercel Inc. (USA) – hosting of the website; it receives the technical data (e.g. IP address) of every user and processes the content of the form that is sent.
+2.	Google (Google Ireland Limited and Google LLC, USA) – Google Tag Manager and Google Analytics, i.e. statistics on visits; only with the user’s consent.
+3.	Other entities cooperating with the controller in the technical operation of the website and e-mail.
+4.	Entities providing legal, accounting or advisory services.
+5.	The OpenStreetMap Foundation – the “Contact” page downloads map images from its servers, so it receives the user’s IP address.
+6.	Public authorities, if such an obligation results from the law.
+
+Vercel and Google may process data in the United States, i.e. outside the European Economic Area. The basis for the transfer is:
+- Vercel – the standard contractual clauses adopted by the European Commission (Article 46(2)(c) GDPR),
+- Google – the adequacy decision of the European Commission for the EU-U.S. Data Privacy Framework, in which Google LLC participates (Article 45 GDPR).
 
 ## V. Data Retention Period
 1.	Data from the contact form – until the enquiry has been handled.
@@ -49,8 +55,8 @@ Every data subject has the right to:
 7.	withdraw consent at any time (Article 7(3) GDPR),
 8.	lodge a complaint with the supervisory authority – the President of the Personal Data Protection Office in Poland (PUODO).
 
-## VII. Links to Social Media and Repositories
-The website contains links to external services such as Facebook, LinkedIn, GitHub, GitLab and other websites.
+## VII. Links to Social Media and Other Websites
+The website contains links to external services such as Facebook and LinkedIn, and to other websites.
 Clicking these links may result in personal data being passed to the operators of those services.
 We recommend reading their privacy policies before interacting with those sites.
 
