@@ -81,7 +81,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: tyczenia, en: tyczeniaEn },
     imgAlt: {
       pl: "tyczenie budynku: tachimetr na placu budowy, wytyczone narożniki i osie budynku",
-      en: "setting out a building: a total station on a construction site, marked corners and axes of the building",
+      en: "setting out a building: a total station on a construction site, the set-out corners and axes of the building",
     },
   },
   {

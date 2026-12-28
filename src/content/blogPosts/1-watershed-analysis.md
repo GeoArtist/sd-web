@@ -45,7 +45,7 @@ Analizy hydrologiczne w GIS to nie tylko akademickie ćwiczenia – mają one og
 -  **renaturyzacja rzek** 🏞️ – przywracanie naturalnych koryt, aby zwiększyć bioróżnorodność i poprawić retencję.
 ________________________________________
 ### Woda rzeźbi naszą planetę 🌎✨
-Rzeki to nie tylko ciek wodny – to dynamiczny system, który kształtuje krajobraz, wpływa na życie ludzi i przyrody. Dzięki GIS możemy lepiej zrozumieć te procesy, przewidywać ich skutki i podejmować decyzje, które pozwolą na zrównoważone zarządzanie wodą.
+Rzeki to nie tylko cieki wodne – to dynamiczny system, który kształtuje krajobraz, wpływa na życie ludzi i przyrody. Dzięki GIS możemy lepiej zrozumieć te procesy, przewidywać ich skutki i podejmować decyzje, które pozwolą na zrównoważone zarządzanie wodą.
 Następnym razem, gdy spojrzysz na mapę, zwróć uwagę na sieć rzeczną – zobaczysz w niej ukryty wzór natury, przypominający drzewo, które od milionów lat rzeźbi naszą planetę. 🌍🌿
 
 ________________________________________

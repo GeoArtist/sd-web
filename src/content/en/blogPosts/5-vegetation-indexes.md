@@ -149,7 +149,7 @@ ________________________________________
 
 ### Data sources and processing
 Spectral indices are universal analytical tools that describe in numbers what a satellite or drone sees. In an era of climate change their importance is growing – they give us an insight into the condition of the planet and help us make better decisions.
-The values of spectral indices are calculated from data acquired from a variety of remote sensing sources – from satellites such as Sentinel-2, Landsat and MODIS to images from drones and multispectral cameras. Proper calibration and image processing are crucial here to ensure high-quality analyses.
+The values of spectral indices are calculated from data acquired from a variety of remote sensing sources – from satellites and sensors such as Sentinel-2, Landsat and MODIS to images from drones and multispectral cameras. Proper calibration and image processing are crucial here to ensure high-quality analyses.
 
 ________________________________________
 **Soft-Data** specializes in preparing comprehensive studies of this kind, covering both the processing and the analysis of spectral data. With modern GIS tools and expert knowledge, we create reports, thematic maps and visualizations tailored to the client's individual needs – from precision agriculture, through forestry, to environmental monitoring and spatial planning.

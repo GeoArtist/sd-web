@@ -194,4 +194,4 @@ ________________________________________
 - [GeoLibre w Google Play](https://play.google.com/store/apps/details?id=org.geolibre.app), 
 - [changelog QGIS 4.2](https://changelog.qgis.org/en/version/4.2/), 
 - [zmiana harmonogramu LTR na blogu QGIS](https://blog.qgis.org/2026/10/03/release-schedule-changes-for-next-qgis-ltr/). 
-- Zrzuty ekranu z GeoLibre pochodzą z README projektu oraz część wykonaliśmy sami w wersji webowej 18 października 2026 r.
+- Część zrzutów ekranu z GeoLibre pochodzi z README projektu, pozostałe wykonaliśmy sami w wersji webowej 18 października 2026 r.

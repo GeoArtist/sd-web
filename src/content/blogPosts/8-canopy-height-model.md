@@ -18,7 +18,7 @@ Jest to kluczowy produkt w analizach lasów, planowaniu przestrzennym, monitorin
 ________________________________________
 
 ### Źródła danych📡
-Najczęściej CHM tworzy się na podstawie chmury punktów LiDAR (Light Detection and Ranging), które mierzą odległość od urządzenia do obiektów za pomocą laserów 🔦.
+Najczęściej CHM tworzy się na podstawie chmury punktów LiDAR (Light Detection and Ranging), czyli z pomiaru odległości od urządzenia do obiektów za pomocą lasera 🔦.
 Typowe źródła danych:
 1. Publiczne bazy LiDAR:
     - [USGS 3DEP](https://www.usgs.gov/core-science-systems/ngp/3dep)
@@ -54,7 +54,7 @@ ________________________________________
 2. Filtracja punktów – używamy punktów wegetacji (klasy 3–5) i gruntowych (klasa 2).
 3. Budowa DTM (Digital Terrain Model) – interpolacja wysokości gruntu z punktów klasy ground.
 4. Obliczenie HAG (Height Above Ground) – wysokość roślinności nad terenem.
-5. Rasteryzacja – interpolacja wartości HAG do siatki pikseli (np. 0.5 m).
+5. Rasteryzacja – interpolacja wartości HAG do siatki pikseli (np. 0,5 m).
 6. Zapis do GeoTIFF – wynikowy CHM można wczytać w QGIS, ArcGIS lub użyć w dalszych analizach.
 
 Przykład tworzenia CHM w Pythonie: [CHM - Soft-Data - Kaggle notebook](https://www.kaggle.com/code/marekszczepkowski/chm-generator-soft-data)

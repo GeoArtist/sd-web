@@ -47,7 +47,7 @@ Zastosowania:
 - Wczesna detekcja niedoboru składników odżywczych.
 
 **🌱 EVI (Enhanced Vegetation Index)**
-EVI jest rozszerzoną wersją NDVI, stworzony z myślą o poprawie dokładności analizy wegetacji w trudnych warunkach, takich jak obszary o dużej wilgotności, obecność pyłów atmosferycznych lub na terenach o dużym zróżnicowaniu wegetacyjnym. Dzięki wprowadzeniu korekcji na wpływ atmosfery oraz współczynniki dla pasm czerwonego i niebieskiego, EVI oferuje większą odporność na zakłócenia i jest bardziej precyzyjny w takich warunkach.
+EVI jest rozszerzoną wersją NDVI, stworzoną z myślą o poprawie dokładności analizy wegetacji w trudnych warunkach, takich jak obszary o dużej wilgotności, obecność pyłów atmosferycznych lub na terenach o dużym zróżnicowaniu wegetacyjnym. Dzięki wprowadzeniu korekcji na wpływ atmosfery oraz współczynniki dla pasm czerwonego i niebieskiego, EVI oferuje większą odporność na zakłócenia i jest bardziej precyzyjny w takich warunkach.
 
 Zastosowania:
 - Analizy w gęstych lasach tropikalnych.
@@ -149,7 +149,7 @@ ________________________________________
 
 ### Źródła danych i opracowania
 Wskaźniki spektralne to uniwersalne narzędzia analityczne, które pozwalają w liczbach opisać to, co widzi satelita czy dron. W dobie zmian klimatycznych ich znaczenie rośnie – dają nam wgląd w kondycję planety i pomagają podejmować lepsze decyzje.
-Wartości wskaźników spektralnych wyliczane są na podstawie danych pozyskiwanych z różnorodnych źródeł teledetekcyjnych – od satelitów takich jak Sentinel-2, Landsat czy MODIS, po zdjęcia pozyskiwane z dronów i kamer multispektralnych. Kluczowe znaczenie ma tu odpowiednia kalibracja i przetwarzanie obrazów, aby zapewnić wysoką jakość analiz.
+Wartości wskaźników spektralnych wyliczane są na podstawie danych pozyskiwanych z różnorodnych źródeł teledetekcyjnych – od satelitów i sensorów takich jak Sentinel-2, Landsat czy MODIS po zdjęcia pozyskiwane z dronów i kamer multispektralnych. Kluczowe znaczenie ma tu odpowiednia kalibracja i przetwarzanie obrazów, aby zapewnić wysoką jakość analiz.
 
 ________________________________________
 **Soft-Data** specjalizuje się w przygotowywaniu kompleksowych opracowań tego typu, obejmujących przetworzenie oraz analizę danych spektralnych. Dzięki nowoczesnym narzędziom GIS i wiedzy eksperckiej tworzymy raporty, mapy tematyczne oraz wizualizacje dostosowane do indywidualnych potrzeb klienta – od rolnictwa precyzyjnego, przez leśnictwo, po monitoring środowiskowy i planowanie przestrzenne.

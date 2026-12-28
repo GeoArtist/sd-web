@@ -8,9 +8,9 @@ description:
 - '- service connections.'
 
 - 'When an as-built survey is needed in Poland:'
-- '- **Mandatory** — for structures that require a building permit, and for those listed in the Construction Law that are built on notification, including detached houses, networks and service connections,'
+- '- **Mandatory** — for structures that require a building permit, and for those listed in the Construction Law that are built on notification, including detached houses, utility networks and service connections,'
 - '- **Since 2026 also** — for some structures that do not have to be set out, including vehicle charging stations and certain industrial buildings, garages and warehouses,'
-- '- **Before covering** — networks and other elements that will be buried or built over are measured before they disappear underground,'
+- '- **Before covering** — utility networks and other elements that will be buried or built over are measured before they disappear underground,'
 - '- **At the request of the authority** — it may extend this obligation to other structures built on notification.'
 
 - 'After the survey we prepare the geodetic and cartographic documentation needed for the final acceptance of the structure and for putting it into use.'

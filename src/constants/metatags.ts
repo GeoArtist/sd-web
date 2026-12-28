@@ -169,7 +169,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Rozgraniczenie nieruchomości", en: "Boundary delimitation" },
     {
       pl: "Ustalenie spornych granic nieruchomości przez geodetę uprawnionego: czynności na gruncie, protokół graniczny lub akt ugody.",
-      en: "Establishing disputed property boundaries by a licensed surveyor: work on the ground, a boundary report or a settlement deed.",
+      en: "Establishing disputed property boundaries by a licensed surveyor: work on the ground, a boundary report or a settlement agreement.",
     },
   ],
   [
@@ -321,7 +321,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Doradztwo i szkolenia AI", en: "AI consulting and training" },
     {
       pl: "Przegląd możliwości AI w firmie, prototyp w dwa tygodnie, warsztaty i wdrażanie agentów kodujących w zespołach.",
-      en: "A review of AI opportunities in your company, a prototype in two weeks, workshops and coding agents for development teams.",
+      en: "A review of AI opportunities in your company, a prototype in two weeks, workshops and introducing coding agents in development teams.",
     },
   ],
 ];

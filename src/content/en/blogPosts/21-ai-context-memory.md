@@ -141,7 +141,7 @@ ________________________________________
 Claude Code has several commands for working with the context:
 - **`/context`** - shows what is taking up the window.
 - **`/compact`** - summarizes the conversation so far and replaces the history with the summary. You can add what the summary should focus on, e.g. **`/compact keep the decisions about the database structure`**. Permanent compaction rules can be saved in a “Compact instructions” section in `CLAUDE.md`.
-- **Automatic compaction** - on models with a 1 million token window it starts by default at around 367,000 tokens (the threshold is set with **`/autocompact`**). After compaction the system prompt still applies. Claude Code reloads `CLAUDE.md`, rules and memory from disk, gives the model the paths of up to five recently changed files (not their contents) and restores the contents of the skills used.
+- **Automatic compaction** - on models with a 1 million token window it starts by default at around 367,000 tokens (the threshold is set with **`/autocompact`**). After compaction the system prompt still applies. Claude Code reloads `CLAUDE.md`, rules and memory from disk, gives the model the paths of the five most recently changed files (not their contents) and restores the contents of the skills used.
 - **`/clear`** (also **`/reset`**, **`/new`**) - clears the context and starts a new conversation. The previous one is saved and you can go back to it.
 - **`/rewind`** - takes the conversation (and optionally the file changes) back to an earlier point. Better than compaction when you have gone down a blind alley: you return to a prefix that is already in the cache.
 - **`/resume`** or **`claude -c`** - resumes an earlier conversation with its entire context.

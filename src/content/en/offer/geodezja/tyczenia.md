@@ -8,7 +8,7 @@ description:
 - '- service connections.'
 
 - 'When setting out is needed in Poland:'
-- '- **Mandatory** — for structures that require a building permit, and for those listed in the Construction Law that are built on notification, including detached houses, networks and service connections,'
+- '- **Mandatory** — for structures that require a building permit, and for those listed in the Construction Law that are built on notification, including detached houses, utility networks and service connections,'
 - '- **Exception** — a service connection does not have to be set out when it joins a network on the same or a neighbouring parcel,'
 - '- **At the request of the authority** — it may extend this obligation to other structures built on notification.'
 

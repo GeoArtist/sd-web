@@ -42,7 +42,7 @@ ________________________________________
 Wyróżniamy trzy podstawowe rodzaje modeli wysokościowych:
 - Numeryczny Model Terenu (NMT)
 - Numeryczny Model Pokrycia Terenu (NMPT)
-- Znormalizowany Model Pokrycia Terenu (zNMPT)
+- Znormalizowany Numeryczny Model Pokrycia Terenu (zNMPT)
 
 Każdy z nich dostarcza unikalnych informacji, a ich wybór zależy od charakteru projektu i celu analizy.
 
@@ -81,7 +81,7 @@ Zastosowania NMPT:
 - 📡 Modelowanie propagacji sygnałów radiowych i telekomunikacyjnych.
 - 🌾 Monitorowanie zmian w zagospodarowaniu terenu.
 ________________________________________
-### Znormalizowany Model Pokrycia Terenu (zNMPT) 🌲
+### Znormalizowany Numeryczny Model Pokrycia Terenu (zNMPT) 🌲
 zNMPT powstaje poprzez odjęcie NMT od NMPT, co pozwala otrzymać wysokości obiektów ponad gruntem. Jest to kluczowy model, gdy interesuje nas struktura przestrzenna obiektów, a nie ich absolutne położenie względem poziomu morza.
 
 ![znormalizowany numeryczny model pokrycia terenu](/images/blog/images/3/ndsm.jpg)

@@ -56,7 +56,7 @@ These three companies hold the top places in most rankings today. Each has a sim
 - **Claude Fable 5.2** (9 November 2026) - the most powerful, for demanding reasoning and long tasks. $8 per million input tokens and $40 for output.
 - **Claude Opus 5.5** - the model Anthropic recommends starting with for most work. $4/20.
 - **Claude Sonnet 5.5** - faster, $2/10. **Claude Haiku 5.5** - the smallest, from $0.10/0.50.
-- There is also **Claude Mythos 5.2**: the same model as Fable, but available only to verified organizations, for example for cybersecurity work and for researchers in biology and the life sciences.
+- There is also **Claude Mythos 5.2**: the same model as Fable, but available only to verified organizations, for example those working in cybersecurity, and to researchers in biology and the life sciences.
 - Application: a free plan, Pro ($20 a month), Max ($100) and Ultra ($200).
 - Claude models return only text. Anthropic does not have its own model for generating images, video or sound. Claude models can, however, produce vector graphics (SVG), a chart or a simple interface in code, or call an external generator, for example through an MCP server.
 
