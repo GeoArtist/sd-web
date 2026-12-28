@@ -38,7 +38,6 @@ The **LiDAR data formats** most commonly used in GIS are:
 
 **LAS/LAZ files** contain a lot of information, but for creating a CHM the most important items are:
 - XYZ coordinates of the points,
-- Return intensity,
 - Point classifications (ground, low vegetation, high vegetation, buildings etc.) 
 
 

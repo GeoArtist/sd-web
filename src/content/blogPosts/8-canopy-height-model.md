@@ -36,9 +36,8 @@ Typowe źródła danych:
 - LAS – standardowy format chmury punktów, nieskompresowany.
 - LAZ – skompresowana wersja LAS, mniejszy rozmiar pliku.
 
-**Pliki LAS/LAZ** zawierają wiele informacji, lecz na potrzeby tworzenia CHM najbardziej kluczowe są:
+**Pliki LAS/LAZ** zawierają wiele informacji, lecz na potrzeby tworzenia CHM kluczowe są:
 - Współrzędne XYZ punktów,
-- Intensywność odbicia (intensity),
 - Klasyfikacje punktów (ground, low vegetation, high vegetation, buildings itp.) 
 
 

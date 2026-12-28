@@ -114,7 +114,7 @@ It eliminates the problem of “artificial” administrative boundaries. Example
 
 - a population map in a 1×1 km grid (EUROSTAT, Statistics Poland),
 - the distribution of air pollution in cities,
-- the distribution of precipitation interpolated from measurement points.
+- the distribution of population within residential areas.
 
 
 ________________________________________

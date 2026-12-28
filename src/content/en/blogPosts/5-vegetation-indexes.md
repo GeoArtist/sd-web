@@ -68,7 +68,7 @@ TVI transforms the classic NDVI (the square root of the sum of NDVI and 0.5) to 
 
 Applications:
 - Statistical analysis of the index values.
-- Comparing areas where the NDVI can be negative.
+- Estimating the biomass of grazing land (what the index was made for).
 
 **🌾 RVI (Ratio Vegetation Index)**
 RVI is a classic index of the ratio of NIR to Red reflectance, used to assess vegetation.

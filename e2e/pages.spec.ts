@@ -281,6 +281,18 @@ test.describe("home page: AI in GIS", () => {
     const after = (await ring.boundingBox())!;
     expect(after.x).toBeGreaterThan(before.x + 5);
     expect(after.y).toBeLessThan(before.y - 5);
+    // with a modifier it is a shortcut of the browser
+    const left = await area.evaluate((element) =>
+      element.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowLeft",
+          altKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+    );
+    expect(left).toBe(true);
   });
 
   test("the size of the magnifier can be changed", async ({ page }) => {

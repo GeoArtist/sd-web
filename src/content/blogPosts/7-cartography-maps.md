@@ -114,7 +114,7 @@ Eliminuje problem „sztuczności” granic administracyjnych. Przykłady:
 
 - mapa zaludnienia w siatce 1×1 km (EUROSTAT, GUS),
 - rozkład zanieczyszczeń powietrza w miastach,
-- rozkład opadów atmosferycznych interpolowanych z punktów pomiarowych.
+- rozkład ludności na terenach zabudowy mieszkaniowej.
 
 
 ________________________________________

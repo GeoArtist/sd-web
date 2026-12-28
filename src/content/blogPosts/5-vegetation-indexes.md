@@ -68,7 +68,7 @@ TVI przekształca klasyczny NDVI (pierwiastek kwadratowy z sumy NDVI i 0,5), aby
 
 Zastosowania:
 - Analiza statystyczna wartości wskaźnika.
-- Porównywanie terenów, na których NDVI bywa ujemny.
+- Szacowanie biomasy pastwisk (do tego wskaźnik powstał).
 
 **🌾 RVI (Ratio Vegetation Index)**
 RVI to klasyczny wskaźnik stosunku odbicia NIR do Red, wykorzystywany do oceny roślinności.

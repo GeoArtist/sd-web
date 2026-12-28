@@ -114,6 +114,16 @@ test("an unknown English address is a 404 in English", async ({
   await expect(page).toHaveURL("/en");
 });
 
+test("an unknown English address is shown also when its scripts do not come", async ({
+  page,
+  problems,
+}) => {
+  problems.ignore(/404|Failed to|Load failed|ERR_/i);
+  await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
+  await page.goto("/en/nope");
+  await expect(page.locator("h1")).toBeVisible();
+});
+
 test("a page that does not exist follows the switch of the language", async ({
   page,
   problems,

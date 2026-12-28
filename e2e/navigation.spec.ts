@@ -249,6 +249,7 @@ test.describe("menu of the top bar (narrow screen)", () => {
     ).toBeVisible();
     // the page under the menu is out of reach
     await expect(page.locator("main")).toHaveAttribute("inert", "");
+    await expect(page.locator("#skip-link")).toHaveAttribute("inert", "");
 
     await toggle(page).click();
     await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
