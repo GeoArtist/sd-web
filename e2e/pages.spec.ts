@@ -243,6 +243,32 @@ test.describe("home page: AI in GIS", () => {
     }
   });
 
+  test("the magnifier stays at the edge the pointer left by", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await openPage(page, "/");
+    await page.getByRole("button", { name: "Lupa" }).click();
+    await box(page).evaluate((element) =>
+      element.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const area = (await box(page).boundingBox())!;
+    const y = Math.round(area.y + area.height * 0.3);
+    await page.mouse.move(area.x + area.width / 2, y);
+    // one jump, as with a fast hand: no move is reported at the edge itself
+    await page.mouse.move(area.x - 15, y);
+    const ring = box(page).locator('span[aria-hidden="true"]');
+    await expect
+      .poll(async () => {
+        const place = (await ring.boundingBox())!;
+        return Math.abs(place.x + place.width / 2 - area.x);
+      })
+      .toBeLessThan(1.5);
+    const place = (await ring.boundingBox())!;
+    expect(Math.abs(place.y + place.height / 2 - y)).toBeLessThan(1.5);
+  });
+
   test("the size of the magnifier can be changed", async ({ page }) => {
     await openPage(page, "/");
     const size = page.getByRole("slider", { name: "Wielkość lupy" });

@@ -22,6 +22,11 @@ const START = 50;
 /** Radius of the magnifier, in hundredths of the width of the pictures. */
 const LENS = { min: 6, max: 24, start: 11 };
 
+/** A distance in hundredths of the whole, never outside it. */
+function toShare(distance: number, whole: number) {
+  return Math.min(100, Math.max(0, (distance / whole) * 100));
+}
+
 /**
  * Two pictures of the same place. The slider moves the border between them; the
  * magnifier shows the result in a circle whose centre is the pointer.
@@ -31,13 +36,23 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
   const [split, setSplit] = useState(START);
   const [lens, setLens] = useState(false);
   const [lensShare, setLensShare] = useState(LENS.start);
-  const [centre, setCentre] = useState<{ x: number; y: number } | null>(null);
+  const [centre, setCentre] = useState({ x: START, y: START });
   const hintId = useId();
 
   function moveLens(event: React.PointerEvent<HTMLDivElement>) {
     // measured on every move: the box travels with the page
     const box = event.currentTarget.getBoundingClientRect();
-    setCentre({ x: event.clientX - box.left, y: event.clientY - box.top });
+    // in hundredths of the box, so that the place survives a change of its size
+    setCentre({
+      x: toShare(event.clientX - box.left, box.width),
+      y: toShare(event.clientY - box.top, box.height),
+    });
+  }
+
+  /** The magnifier waits at the edge the mouse left by. */
+  function parkLens(event: React.PointerEvent<HTMLDivElement>) {
+    // a finger that starts a scroll may report 0, 0: the last place stays then
+    if (event.pointerType === "mouse") moveLens(event);
   }
 
   function chooseSplit(value: number) {
@@ -48,8 +63,8 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
   const place = {
     "--split": `${split}%`,
     "--lens-share": lensShare,
-    "--lens-x": centre ? `${centre.x}px` : "50%",
-    "--lens-y": centre ? `${centre.y}px` : "50%",
+    "--lens-x": `${centre.x}%`,
+    "--lens-y": `${centre.y}%`,
   } as React.CSSProperties;
 
   return (
@@ -91,7 +106,7 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
         style={place}
         onPointerMove={lens ? moveLens : undefined}
         onPointerDown={lens ? moveLens : undefined}
-        onPointerLeave={() => setCentre(null)}
+        onPointerLeave={lens ? parkLens : undefined}
       >
         <Image
           src={source.image}
