@@ -9,10 +9,19 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.6em;
+
+    // no room for one row: two equal rows, not a magnifier left alone at the edge
+    @container (max-width: 40em) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 .controls__lens {
-    margin-inline-start: auto;
+    // apart from the three buttons that move the border
+    @container (min-width: 40.01em) {
+        margin-inline-start: auto;
+    }
 
     &[aria-pressed="true"] {
         --button-fill: #{ui.solid(
@@ -31,7 +40,16 @@
     font-weight: 700;
     font-size: 0.85em;
 
+    @container (max-width: 40em) {
+        grid-column: 1 / -1;
+    }
+
     & input {
+        // the whole width that is left, when it has a row of its own
+        @container (max-width: 40em) {
+            flex: 1;
+        }
+
         appearance: none;
         inline-size: 11em;
         block-size: 2em;
