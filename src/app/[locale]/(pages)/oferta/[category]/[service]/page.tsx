@@ -34,7 +34,11 @@ export async function generateMetadata(
   const locale = await getLocale();
   const metadata = pageMetadata(`${category}/${service}`, locale);
   return offer.imgUrl
-    ? withSocialImage(metadata, offer.imgUrl, offer.imgAlt?.[locale] ?? "")
+    ? withSocialImage(
+        metadata,
+        offer.imgUrl[locale],
+        offer.imgAlt?.[locale] ?? "",
+      )
     : metadata;
 }
 
@@ -75,7 +79,7 @@ export default async function Offer(
             description,
             category: categoryName,
             path,
-            imagePath: offer.imgUrl?.src,
+            imagePath: offer.imgUrl?.[locale].src,
           })}
         />
         <JsonLd

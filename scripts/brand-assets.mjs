@@ -1,5 +1,6 @@
 // Renders the brand assets (logos, covers for social media, the link preview) into
-// `brand/` as PNG + JPG, and copies the link preview to `public/logos/social_logo.png`.
+// `brand/` as PNG + JPG, and copies the link previews to `public/logos/social_logo.png`
+// (Polish) and `social_logo_en.png`.
 //
 // The pictures are drawn in headless Edge on a page of the running site, so they use
 // its fonts, feather and backgrounds: start `npm run dev` first, then
@@ -129,6 +130,12 @@ const assets = {
     h: 630,
     html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:0">${wordmark(120)}<div class="disp" style="font-size:44px;color:#eaf3ff;font-weight:300;margin-top:-6px">więcej niż dane</div><div style="font:400 26px var(--font-roboto),Arial;color:#a3b6d2;margin-top:44px">Geodezja | GIS | Analiza danych | Programowanie | AI</div></div>`,
   },
+  // the same for the English pages
+  "link-preview-en-1200x630": {
+    w: 1200,
+    h: 630,
+    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:0">${wordmark(120)}<div class="disp" style="font-size:44px;color:#eaf3ff;font-weight:300;margin-top:-6px">more than data</div><div style="font:400 26px var(--font-roboto),Arial;color:#a3b6d2;margin-top:44px">Land surveying | GIS | Data analysis | Software | AI</div></div>`,
+  },
   // LinkedIn company cover 6:1 (1128x191 at 2x)
   "linkedin-tlo-2256x382": {
     w: 2256,
@@ -177,6 +184,11 @@ if (!only || "og-1200x630".includes(only))
   fs.copyFileSync(
     path.join(outDir, "og-1200x630.png"),
     "public/logos/social_logo.png",
+  );
+if (!only || "link-preview-en-1200x630".includes(only))
+  fs.copyFileSync(
+    path.join(outDir, "link-preview-en-1200x630.png"),
+    "public/logos/social_logo_en.png",
   );
 ws.close();
 p.kill();

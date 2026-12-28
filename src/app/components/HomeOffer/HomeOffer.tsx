@@ -17,7 +17,7 @@ const rowsIn = (locale: Locale): OfferRow[] =>
       title: title[locale],
       text: text[locale],
       href,
-      image: service.imgUrl!,
+      image: service.imgUrl![locale],
       path: service.path,
     };
   });

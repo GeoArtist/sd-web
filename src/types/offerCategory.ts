@@ -8,7 +8,7 @@ export type OfferSubCategory = {
   navName: Localized;
   category: CategorySlug;
   /** Picture under the title; a service may have none. */
-  imgUrl?: StaticImageData;
+  imgUrl?: Localized<StaticImageData>;
   imgAlt?: Localized;
 };
 

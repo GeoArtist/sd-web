@@ -12,12 +12,13 @@ type ArticleMetadata = {
   image?: { url: string; width: number; height: number; alt: string };
 };
 
-const DEFAULT_SOCIAL_IMAGE = {
-  url: company.logoPath,
+/** Picture of link previews for pages without one of their own. */
+const defaultSocialImage = (locale: Locale) => ({
+  url: locale === "pl" ? company.logoPath : "/logos/social_logo_en.png",
   width: 1200,
   height: 630,
   alt: company.name,
-};
+});
 
 const OG_LOCALE: Localized = { pl: "pl_PL", en: "en_GB" };
 
@@ -46,7 +47,7 @@ export const GenerateMetatags = (
   article?: ArticleMetadata,
 ): Metadata => {
   const url = absoluteUrl(localizePath(path, locale));
-  const image = article?.image ?? DEFAULT_SOCIAL_IMAGE;
+  const image = article?.image ?? defaultSocialImage(locale);
   const imageUrl = absoluteUrl(image.url);
 
   return {

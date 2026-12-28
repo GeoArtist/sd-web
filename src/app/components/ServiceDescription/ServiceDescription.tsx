@@ -77,18 +77,20 @@ export function ServiceDescription({
   offer,
 }: ServiceDescriptionProps) {
   const t = useTranslations("service");
-  const imgAlt = offer.imgAlt?.[useLocale()] ?? "";
+  const locale = useLocale();
+  const image = offer.imgUrl?.[locale];
+  const imgAlt = offer.imgAlt?.[locale] ?? "";
   const { title, description, time, legalBasis } = content;
 
   return (
     <article className={styles.service}>
       <h1 className={styles.service__title}>{title}</h1>
-      {offer.imgUrl && (
+      {image && (
         <ImageZoom
-          src={offer.imgUrl}
+          src={image}
           alt={imgAlt}
-          width={offer.imgUrl.width}
-          height={offer.imgUrl.height}
+          width={image.width}
+          height={image.height}
           className={styles.service__zoom}
         >
           <ViewTransition
@@ -97,7 +99,7 @@ export function ServiceDescription({
             default="none"
           >
             <Image
-              src={offer.imgUrl}
+              src={image}
               alt={imgAlt}
               placeholder="blur"
               sizes="(max-width: 62em) 100vw, 1200px"
