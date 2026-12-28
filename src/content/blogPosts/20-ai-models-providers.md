@@ -62,7 +62,7 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 ![zrzut ekranu z dokumentacji Claude: tabela Latest models z czterema modelami - Claude Fable 5.2, Opus 5.5, Sonnet 5.5 i Haiku 5.5 - ich cenami za milion tokenów, oknem kontekstu 1M tokenów i maksymalną długością odpowiedzi 128K tokenów](/images/blog/images/20/claude-models-overview-screenshot.jpg "full")
 
 **OpenAI (GPT, ChatGPT).** Firma założona w 2015 r., również z San Francisco. To ona w listopadzie 2022 r. wypuściła ChatGPT i zapoczątkowała obecny boom na AI. Nazwy modeli składają się z numeru wersji i słowa oznaczającego poziom: Astra, Sol, Terra, Luna.
-- **GPT-6.3 Astra** (11 grudnia 2026 r.) - najmocniejszy, 8/40 USD. Zastąpił starszy o niecały miesiąc GPT-6.3 Astra.
+- **GPT-6.3 Astra** (11 grudnia 2026 r.) - najmocniejszy, 8/40 USD. Zastąpił starszy o niecały miesiąc GPT-6.2 Astra.
 - **GPT-6.2 Sol** - do codziennej pracy, 2/10 USD.
 - **GPT-6.1 Terra** - szybki i tańszy, 1/5 USD. **GPT-6 Luna** - najmniejszy, 0,10/0,50 USD.
 - Aplikacja ChatGPT ma cennik w złotych: plan darmowy, Go (34,99 zł miesięcznie), Plus (99,99 zł) i Pro (od 439 zł, w trzech poziomach limitów).

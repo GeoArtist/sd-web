@@ -62,7 +62,7 @@ These three companies hold the top places in most rankings today. Each has a sim
 ![screenshot of the Claude documentation: the Latest models table with four models - Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 - their prices per million tokens, a context window of 1M tokens and a maximum answer length of 128K tokens](/images/blog/images/20/claude-models-overview-screenshot.jpg "full")
 
 **OpenAI (GPT, ChatGPT).** A company founded in 2015, also from San Francisco. It was OpenAI that released ChatGPT in November 2022 and set off the current AI boom. Model names consist of a version number and a word for the tier: Astra, Sol, Terra, Luna.
-- **GPT-6.3 Astra** (11 December 2026) - the most powerful, $8/40. It replaced GPT-6.3 Astra, which was less than a month older.
+- **GPT-6.3 Astra** (11 December 2026) - the most powerful, $8/40. It replaced GPT-6.2 Astra, which was less than a month older.
 - **GPT-6.2 Sol** - for everyday work, $2/10.
 - **GPT-6.1 Terra** - fast and cheaper, $1/5. **GPT-6 Luna** - the smallest, $0.10/0.50.
 - The ChatGPT application has a price list in Polish zloty: a free plan, Go (PLN 34.99 a month), Plus (PLN 99.99) and Pro (from PLN 439, with three levels of limits).
