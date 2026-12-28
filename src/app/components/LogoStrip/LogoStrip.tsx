@@ -189,7 +189,8 @@ export function LogoStrip({
   }
 
   function onClickCapture(event: React.MouseEvent) {
-    if (dragged.current) event.preventDefault();
+    // Enter on a focused logo (no `detail`) is never the end of a drag
+    if (dragged.current && event.detail > 0) event.preventDefault();
     dragged.current = false;
   }
 

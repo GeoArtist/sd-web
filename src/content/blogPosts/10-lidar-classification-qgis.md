@@ -24,7 +24,7 @@ ________________________________________
 
 ### 🧩 Po co klasyfikować chmurę punktów?
 Z surowej chmury punktów trudno cokolwiek policzyć. Dopiero punkty podzielone na klasy pozwalają, np.:
-- wygenerować **Numeryczny Model Terenu** z samych punktów gruntu (więcej w artykule [DTM, DSM i nDSM](/blog/3-dtm-dsm-ndsm)),
+- wygenerować **Numeryczny Model Terenu** z samych punktów gruntu (więcej w artykule [NMT, NMPT, zNMPT](/blog/3-dtm-dsm-ndsm)),
 - zbudować **model wysokości roślinności** i policzyć drzewa (zobacz [Canopy Height Model](/blog/8-canopy-height-model) i [wykrywanie drzew z CHM](/blog/9-trees-detection)),
 - wyodrębnić **budynki** do modeli 3D miast i inwentaryzacji,
 - sprawdzić **linie energetyczne**, np. czy gałęzie nie zbliżają się do przewodów.

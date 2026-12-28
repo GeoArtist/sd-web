@@ -18,7 +18,7 @@ A **LiDAR point cloud ☁️** is millions of points measured with a laser from 
 
 A new, free QGIS plugin, **Aerial LiDAR Classifier**, does it automatically with the help of artificial intelligence 🤖. In this article we show what it can do and what to watch out for when using it.
 
-![LiDAR point cloud before and after classification - schematic view](/images/blog/images/10/lidar-before-after-classification.jpg)
+![LiDAR point cloud before and after classification - for illustration only](/images/blog/images/10/lidar-before-after-classification.jpg)
 ________________________________________
 
 ### 🧩 Why classify a point cloud?

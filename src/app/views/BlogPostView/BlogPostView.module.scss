@@ -87,9 +87,16 @@
             outline: none;
         }
 
-        // chosen in the contents: lights up while the page arrives there
+        // chosen in the contents: marked; with motion allowed it lights up instead,
+        // while the page arrives there
+        &[data-chosen] {
+            text-decoration: underline 2px;
+            text-underline-offset: 0.25em;
+        }
+
         @include ui.motion-ok {
             &[data-chosen] {
+                text-decoration: none;
                 animation: heading-chosen 1.6s ease-out 0.35s backwards;
             }
         }

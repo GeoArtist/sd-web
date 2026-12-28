@@ -22,11 +22,12 @@ keywords:
     - duckdb
     - gugik
 summary: "More than seventy spatial data formats and databases in one place: vectors, rasters, point clouds, tiles and databases. For each one, the pros, cons, uses and programs that read it, plus our own measurements of size and speed on GUGiK data."
+seoDescription: "More than seventy spatial data formats and databases: pros, cons, uses and the programs that read them, plus our own measurements of size and speed."
 thumbnail: /images/blog/thumbnails/spatial-data-formats-thumbnail.jpg
 thumbnailAlt: "the same terrain as vector data, a raster and a point cloud, thumbnail"
 ---
 
-**The spatial data format 🗂️** decides whether a file will open for its recipient, how much space it takes up and whether anyone will still be able to read it in ten years. In our test the same buildings from BDOT10k (Poland's Topographic Objects Database) took up anywhere from 8 to 255 MB. The only difference was the file format.
+**The spatial data format 🗂️** decides whether a file will open for its recipient, how much space it takes up and whether anyone will still be able to read it in ten years. In our test the same buildings from BDOT10k (Poland's Database of Topographic Objects) took up anywhere from 8 to 255 MB. The only difference was the file format.
 
 We have gathered more than seventy formats and databases in one place: vector, raster, point clouds, tiles and spatial databases, from Shapefile of the 1990s to GeoParquet 2.0 of November 2026. For each one we say what it is for, what is good about it, where it falls short and which programs read it. At the end there is a cheat sheet on what to choose in typical situations. The test figures come from our own measurements on BDOT10k, a digital terrain model (DTM) and an orthophoto from GUGiK (Poland's Head Office of Geodesy and Cartography) for the area around Kazimierz Dolny.
 
@@ -46,7 +47,7 @@ Three terms come up throughout the text:
 - **GDAL** - an open source library through which QGIS, GeoPandas and many other programs read files. If GDAL has a driver for a format, QGIS will usually open it too.
 - **Cloud-native format** - a file laid out so that a program downloads only the fragment it needs over the network, not the whole thing. This is done with HTTP range requests.
 
-![diagram of the five format families described in the post: vector, raster, point clouds and 3D, tiles and databases, each divided into classic and modern, cloud-native formats - schematic view](/images/blog/images/18/spatial-formats-map.jpg "full invert")
+![diagram of the five format families described in the post: vector, raster, point clouds and 3D, tiles and databases, each divided into classic and modern, cloud-native formats - for illustration only](/images/blog/images/18/spatial-formats-map.jpg "full invert")
 ________________________________________
 
 ### 📁 Classic vector formats
@@ -77,7 +78,7 @@ ________________________________________
 
 The other vector formats in brief:
 - **GPX** - XML for GPS receivers: waypoints, routes and tracks in WGS 84, version 1.1 from 2004. By default GDAL skips fields outside the standard.
-- **DXF and DWG** - Autodesk's CAD formats. DXF has a published specification and GDAL reads it without add-ons. DWG is closed and requires the ODA libraries. Neither stores a coordinate reference system, and GDAL puts all objects into a single "entities" layer.
+- **DXF and DWG** - Autodesk's CAD formats. DXF has a published specification and GDAL reads it without add-ons. DWG is closed and requires the ODA libraries. Neither stores a coordinate reference system, and GDAL puts all features into a single "entities" layer.
 - **CSV with WKT** - a text table with geometry stored as WKT, that is, text such as `POINT(21.95 51.32)`. The binary equivalent is WKB, used inside databases and GeoParquet. Even a spreadsheet will open a CSV, but the file does not store column types or the coordinate reference system.
 - **MapInfo TAB and MIF/MID** - proprietary formats of the MapInfo program (now owned by Precisely) without a complete official specification. GDAL reads and writes them. Text fields have a fixed width, 254 characters by default.
 - **File Geodatabase (.gdb)** - a folder of Esri files, a proprietary format. By default it holds up to 1 TB per dataset and lets one person edit at a time. GDAL reads it, and since version 3.6 also writes it, so QGIS will open a geodatabase without ArcGIS.
@@ -287,4 +288,4 @@ ________________________________________
 - GUGiK: [BDOT10k](https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/) and [new BDOT10k formats](https://www.gov.pl/web/gugik/nowe-formaty-bdot10k-do-pobierania-w-serwisie-wwwgeoportalgovpl), [BDOO](https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-ogolnogeograficznych-bdoo/), [PRG](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/), [EGiB](https://www.geoportal.gov.pl/pl/dane/ewidencja-gruntow-i-budynkow-egib/), [DTM](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/), [DSM](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/), [orthophoto](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/), [LiDAR data](https://www.geoportal.gov.pl/pl/dane/dane-pomiarowe-lidar-lidar/),
 - Vortex (as of 29 November 2026): [project website](https://vortex.dev) and [frequently asked questions](https://vortex.dev/faq) (project benchmarks, format stability), [repository](https://github.com/vortex-data/vortex) and [releases](https://github.com/vortex-data/vortex/releases), [vortex-spatial package documentation](https://docs.rs/vortex-spatial/latest/vortex_spatial/) and [the vortex extension in DuckDB](https://duckdb.org/docs/2.0/core_extensions/vortex.html),
 - our test (23 November 2026): BDOT10k packages for Puławy County in GML, GeoPackage and Shapefile, plus DTM and orthophoto sheets M-34-32-B-b-2-3 from the server opendata.geoportal.gov.pl. Vectors: GeoPandas 1.2.0, pyogrio 0.13 with GDAL 3.12.4, pyarrow 26, DuckDB 2.0.1. Rasters: rasterio 1.5.2 with GDAL 3.12.2. Ryzen 7 5700X, Windows 11, median of three reads.
-- The illustration with the three data models and both charts come from our scripts, based on GUGiK data. The diagram of format families is an schematic view.
+- The illustration with the three data models and both charts come from our scripts, based on GUGiK data. The diagram of format families is for illustration only.

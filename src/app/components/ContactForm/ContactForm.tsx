@@ -9,7 +9,7 @@ import {
   contactFormSchema,
   ContactFormValues,
 } from "@/schemas/contactForm";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/Button/Button";
@@ -17,6 +17,8 @@ import { company } from "@/constants/company";
 import { FormField } from "@/components/FormField/FormField";
 
 import styles from "./ContactForm.module.scss";
+
+const never = () => () => {};
 
 const emptyForm: ContactFormValues = {
   name: "",
@@ -33,19 +35,18 @@ export function ContactForm() {
   /** The schema gives keys of messages. */
   const say = (key?: string) => key && tError(key as ContactErrorKey);
 
-  const { register, handleSubmit, formState, control, reset } =
+  const { register, handleSubmit, formState, control, reset, setFocus } =
     useForm<ContactFormValues>({
       resolver: zodResolver(contactFormSchema),
       // a field is checked when it is left, not on its first letter
       mode: "onTouched",
       defaultValues: emptyForm,
     });
-  const { errors, isDirty, isSubmitting } = formState;
+  const { errors, isSubmitting } = formState;
   const form = useRef<HTMLFormElement>(null);
 
   // What was typed (or filled in by the browser) before the page came alive is in the
-  // fields, but the form was drawn as an empty one: the button would stay disabled.
-  // A reset to these values, unlike `setValue`, always tells the form it has changed.
+  // fields, but the form was drawn as an empty one and must be told.
   useEffect(() => {
     if (!form.current) return;
     const typed = Object.fromEntries(new FormData(form.current));
@@ -54,12 +55,20 @@ export function ContactForm() {
     }
   }, [reset]);
 
+  // Until the page comes alive the browser itself would send the form, with everything
+  // that was typed in the address. Later the button is never disabled: it says what is
+  // missing, and keeps the focus while the message is on its way.
+  const alive = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+
   // number of messages sent: each one empties the form
   const [sent, setSent] = useState(0);
 
   // The form is reset in an effect, not in the submit handler: `handleSubmit` updates
-  // the form state after the handler returns, so a reset made there leaves the form
-  // dirty and the submit button enabled over empty fields.
+  // the form state after the handler returns, and would undo a reset made there.
   useEffect(() => {
     if (sent > 0) reset(emptyForm);
   }, [sent, reset]);
@@ -84,6 +93,12 @@ export function ContactForm() {
     toast.error(t("failed", { email: company.email }), { id });
   }
 
+  // The other errors belong to a field, which gets the focus by itself.
+  function onInvalid(found: typeof errors) {
+    const [first, ...others] = Object.keys(found);
+    if (first === "telephoneOremail" && !others.length) setFocus("email");
+  }
+
   // neither an e-mail address nor a phone number: one of them is required
   // (watched, so the message goes away as soon as one of them is filled in)
   const [email, telephone] = useWatch({
@@ -96,7 +111,10 @@ export function ContactForm() {
   return (
     <form
       ref={form}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!isSubmitting) void handleSubmit(onSubmit, onInvalid)(event);
+      }}
       className={styles.form}
       noValidate
     >
@@ -169,7 +187,8 @@ export function ContactForm() {
         type="submit"
         variant="primary"
         className={styles.form__submit}
-        disabled={!isDirty || isSubmitting}
+        disabled={!alive}
+        aria-disabled={isSubmitting}
       >
         {t("send")}
       </Button>

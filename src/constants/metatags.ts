@@ -112,7 +112,7 @@ export function withSocialImage(
 
 /** What follows the name of a service in the page title, by category of the offer. */
 const OFFER_TITLE_SUFFIX: Record<string, Localized> = {
-  geodezja: { pl: "geodeta Olsztyn", en: "surveyor in Olsztyn, Poland" },
+  geodezja: { pl: "geodeta Olsztyn", en: "surveyor in Olsztyn" },
   gis: { pl: "usługi GIS", en: "GIS services" },
   "analiza-danych": { pl: "analiza danych", en: "data analysis" },
   programowanie: { pl: "programowanie", en: "software" },
@@ -134,7 +134,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Tyczenie obiektów budowlanych", en: "Construction setting out" },
     {
       pl: "Tyczenie budynków, budowli, sieci i przyłączy. Wyznaczenie obiektu w terenie, szkic tyczenia i wpis w dzienniku budowy.",
-      en: "Setting out of buildings, structures, networks and service connections in Poland: marking on the ground, a setting-out sketch and a construction log entry.",
+      en: "Setting out of buildings, structures, utility networks and service connections in Poland, with a setting-out sketch and a construction log entry.",
     },
   ],
   [
@@ -142,18 +142,18 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Pomiary inwentaryzacyjne", en: "As-built surveys" },
     {
       pl: "Geodezyjna inwentaryzacja powykonawcza budynków, budowli, sieci i przyłączy. Dokumentacja potrzebna do odbioru obiektu.",
-      en: "As-built surveys of buildings, structures, networks and service connections. Documentation needed for final acceptance.",
+      en: "As-built surveys of buildings, structures, utility networks and service connections. Documentation needed for final acceptance.",
     },
   ],
   [
     "geodezja/wznowienia-granic",
     {
       pl: "Wznowienie i wyznaczenie granic",
-      en: "Boundary restoration and marking",
+      en: "Boundary restoration",
     },
     {
       pl: "Odszukanie lub odtworzenie punktów granicznych na podstawie dokumentacji, stabilizacja znaków w terenie i protokół.",
-      en: "Finding or restoring boundary points from documentation, permanent markers on the ground and a report.",
+      en: "Finding or restoring boundary points from documentation, permanent boundary markers on the ground and a report.",
     },
   ],
   [
@@ -161,7 +161,7 @@ const OFFER_PAGES: [string, Localized, Localized][] = [
     { pl: "Podziały nieruchomości", en: "Property subdivision" },
     {
       pl: "Podział nieruchomości z decyzją lub podział rolny. Dokumentacja do ewidencji gruntów i ksiąg wieczystych, nowe punkty graniczne.",
-      en: "Property subdivision in Poland, by decision or agricultural. Documents for the land and building register and land and mortgage registers, new boundary points.",
+      en: "Property subdivision in Poland, by administrative decision or as an agricultural subdivision. New boundary points and documents for the registers.",
     },
   ],
   [

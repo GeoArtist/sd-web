@@ -13,7 +13,7 @@ const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 const organizationRef = { "@id": ORGANIZATION_ID };
 
 /** The company: shown on every page. */
-export function organizationJsonLd(locale: Locale) {
+export function organizationJsonLd() {
   const [latitude, longitude] = company.position;
   return {
     "@context": CONTEXT,
@@ -21,7 +21,8 @@ export function organizationJsonLd(locale: Locale) {
     "@id": ORGANIZATION_ID,
     name: company.name,
     legalName: company.legalName,
-    url: absoluteUrl(localizePath("/", locale)),
+    // one company, so one address in every language
+    url: BASE_URL,
     logo: absoluteUrl(company.logoPath),
     image: absoluteUrl(company.logoPath),
     telephone: company.phone,

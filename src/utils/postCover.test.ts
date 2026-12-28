@@ -1,5 +1,6 @@
 import { remark } from "remark";
 import { describe, expect, test } from "vite-plus/test";
+import { locales } from "@/i18n/routing";
 import { getAllPostsMeta, getPost } from "./blog";
 import { isSamePicture, leadPicture, withoutPicture } from "./postCover";
 
@@ -45,9 +46,9 @@ describe("withoutPicture", () => {
   });
 });
 
-test("no post has two rules in a row", async () => {
-  for (const { slug } of await getAllPostsMeta("pl")) {
-    const { children } = remark().parse((await getPost(slug, "pl"))!.content);
+test.each(locales)("no post (%s) has two rules in a row", async (locale) => {
+  for (const { slug } of await getAllPostsMeta(locale)) {
+    const { children } = remark().parse((await getPost(slug, locale))!.content);
     const twice = children.some(
       (node, index) =>
         node.type === "thematicBreak" &&
@@ -74,9 +75,9 @@ test("the same picture is recognised in another size", async () => {
   ).toBe(false);
 });
 
-test("no post shows its cover again in the text", async () => {
-  for (const { slug, thumbnail } of await getAllPostsMeta("pl")) {
-    const post = (await getPost(slug, "pl"))!;
+test.each(locales)("no post (%s) shows its cover again", async (locale) => {
+  for (const { slug, thumbnail } of await getAllPostsMeta(locale)) {
+    const post = (await getPost(slug, locale))!;
     const lead = leadPicture(post.content);
     if (!lead || !thumbnail) continue;
     expect(await isSamePicture(thumbnail.src, lead.src), slug).toBe(false);

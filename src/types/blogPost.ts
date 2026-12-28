@@ -12,6 +12,8 @@ export type BlogPostMeta = {
   title: string;
   /** Shorter title for search engines and the browser tab, when `title` is long. */
   seoTitle?: string;
+  /** Shorter summary for search engines, when `summary` is long. */
+  seoDescription?: string;
   addDate: Date;
   modifyDate: Date;
   keywords: string[];

@@ -12,7 +12,7 @@ const BASE = "https://example.test";
 
 describe("organizationJsonLd", () => {
   test("describes the company with absolute URLs and its address", () => {
-    const data = organizationJsonLd("pl");
+    const data = organizationJsonLd();
     expect(data["@type"]).toBe("LocalBusiness");
     expect(data["@id"]).toBe(`${BASE}/#organization`);
     expect(data.url).toBe(BASE);

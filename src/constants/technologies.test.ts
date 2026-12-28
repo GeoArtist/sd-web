@@ -1,14 +1,19 @@
 import { expect, test } from "vite-plus/test";
+import { locales } from "@/i18n/routing";
+import { inLocale } from "@/types/localized";
 import {
   technologies,
   technologiesMixed,
   technologyGroups,
 } from "./technologies";
 
-test("every tool is listed once: its name is the key of its tile", () => {
-  const names = technologies.map(({ name }) => name);
-  expect(new Set(names).size).toBe(names.length);
-});
+test.each(locales)(
+  "every tool is listed once (%s): its name is a key",
+  (locale) => {
+    const names = technologies.map(({ name }) => inLocale(name, locale));
+    expect(new Set(names).size).toBe(names.length);
+  },
+);
 
 test("the strip holds the same tools and starts with one of each group", () => {
   expect(new Set(technologiesMixed)).toEqual(new Set(technologies));

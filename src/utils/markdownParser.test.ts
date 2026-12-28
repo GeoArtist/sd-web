@@ -1,7 +1,11 @@
 import { describe, expect, test } from "vite-plus/test";
 import { regulations } from "@/constants/regulations";
 import { locales } from "@/i18n/routing";
-import { getSelectedContentHTML, localizeLinks } from "./markdownParser";
+import {
+  getSelectedContentHTML,
+  localizeLinks,
+  markdownToHtml,
+} from "./markdownParser";
 
 describe("getSelectedContentHTML", () => {
   test.each(
@@ -17,8 +21,6 @@ describe("getSelectedContentHTML", () => {
         locale,
       );
       expect(html).toMatch(/^<h1>[^<]+<\/h1>/);
-      // remark-html sanitises: no scripts or inline handlers reach the page
-      expect(html).not.toMatch(/<script|onerror=|javascript:/i);
       // no template placeholders left in the published text
       expect(html).not.toMatch(/\[adres [^\]]*\]/);
     },
@@ -31,10 +33,21 @@ describe("getSelectedContentHTML", () => {
   });
 });
 
+test("no script or inline handler gets through", async () => {
+  const html = await markdownToHtml(
+    "a <script>alert(1)</script> <img src=x onerror=alert(1)> [x](javascript:alert(1))",
+  );
+  expect(html).toContain("a ");
+  expect(html).not.toMatch(/<script|onerror=|javascript:/i);
+});
+
 test("links lead to the language of the text, unless Polish is asked for", () => {
   const html = '<a href="/technologie">a</a><a href="/pl/kontakt">b</a>';
   expect(localizeLinks(html, "en")).toBe(
     '<a href="/en/technologies">a</a><a href="/kontakt" hreflang="pl">b</a>',
+  );
+  expect(localizeLinks('<a href="/pl">', "en")).toBe(
+    '<a href="/" hreflang="pl">',
   );
   expect(localizeLinks('<a href="/technologie">', "pl")).toBe(
     '<a href="/technologie">',

@@ -24,10 +24,10 @@ They are used to show the occurrence and kind of a phenomenon, without informati
 ________________________________________
 
 **Symbol method**
-Uses point, line or area symbols to show the occurrence and distribution of objects. Symbols can be: 
+Uses point, line or area symbols to show the occurrence and distribution of features. Symbols can be: 
 - Geometric: Geometric figures, e.g. squares for cities. 
-- Symbolic: Signs associated with the object, e.g. blue lines for rivers. 
-- Pictorial: Reflecting the external appearance of the object, e.g. a railway track symbol. 
+- Symbolic: Signs associated with the feature, e.g. blue lines for rivers. 
+- Pictorial: Reflecting the external appearance of the feature, e.g. a railway track symbol. 
 - Letter-based: Letters used to identify phenomena.  
 
 Examples: 
@@ -47,7 +47,7 @@ The boundaries can be conventional or approximate, sometimes dashed, and ranges 
 ________________________________________
 
 **Chorochromatic method (qualitative area method)**
-Surfaces (areas) are filled with different colours, patterns or textures – each colour denotes a kind or type of phenomenon, without indicating its intensity. This map shows “what occurs where”. 
+Areas are filled with different colours, patterns or textures – each colour denotes a kind or type of phenomenon, without indicating its intensity. This map shows “what occurs where”. 
 The boundaries of the phenomena are continuous and complete (e.g. boundaries of soils or plant formations). It does not, however, show “intensity” or “number”, only qualitative differences. Examples: 
 - a soil map of Poland,
 - a map of forest types in Europe, 
@@ -80,9 +80,9 @@ Combines the presentation of a spatial phenomenon with charts or diagrams placed
 ________________________________________
 **Isarithmic method (isolines)**
 Uses isarithms (isolines) — lines connecting points with the same value of a given phenomenon. Examples:
-- Isobars: Connected points with the same pressure. 
-- Isotherms: Connected points with the same temperature. 
-- Isohypses (contour lines): Connected points with the same elevation. 
+- Isobars: lines connecting points of equal pressure. 
+- Isotherms: lines connecting points of equal temperature. 
+- Isohypses (contour lines): lines connecting points of equal elevation. 
 
 
 ![isolines](/images/blog/images/7/izolinie.jpg)
@@ -124,7 +124,7 @@ ________________________________________
 
 Modern GIS software and web mapping libraries (QGIS, ArcGIS, MapLibre, Leaflet) make it possible to combine both approaches – for example, a single map can show the range of a species (qualitative method) and, at the same time, its population density (quantitative method). This makes the map not only attractive but also analytically rich.
 
-![bdot](/images/blog/images/7/bdot.jpg)
+![topographic map based on BDOT10k data](/images/blog/images/7/bdot.jpg)
 
 ________________________________________
 

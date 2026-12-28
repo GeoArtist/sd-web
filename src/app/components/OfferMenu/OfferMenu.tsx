@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { OfferMenuCategory } from "@/types/offerCategory";
 import { SubCategoryMenu } from "@/components/SubCategoryMenu/SubCategoryMenu";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
@@ -40,15 +40,33 @@ export function OfferMenu({
   const [unfoldedOn, setUnfoldedOn] = useState<string | null>(null);
   const unfolded = unfoldedOn === currentPath;
   const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
+
+  // it lies over the text of the service: a press beside it folds it
+  useEffect(() => {
+    if (!unfolded) return;
+    const onPress = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) setUnfoldedOn(null);
+    };
+    document.addEventListener("pointerdown", onPress);
+    return () => document.removeEventListener("pointerdown", onPress);
+  }, [unfolded]);
 
   return (
     <nav
+      ref={menu}
       aria-label={t("offer")}
       className={styles.menu}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !unfolded) return;
         setUnfoldedOn(null);
         button.current?.focus();
+      }}
+      onBlur={({ currentTarget, relatedTarget }) => {
+        // without a target the focus went nowhere: Safari does not focus a pressed button
+        if (relatedTarget && !currentTarget.contains(relatedTarget)) {
+          setUnfoldedOn(null);
+        }
       }}
     >
       <button

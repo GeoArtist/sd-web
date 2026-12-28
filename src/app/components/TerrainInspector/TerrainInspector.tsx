@@ -135,7 +135,7 @@ export function TerrainInspector() {
 
   function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
     // the map lies flat and is not turned
-    if (!view.current || stage === MAP) return;
+    if (!view.current || stage === MAP || event.button !== 0) return;
     drag.current = {
       x: event.clientX,
       angle: view.current.angle,
@@ -149,6 +149,11 @@ export function TerrainInspector() {
 
   function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     if (!drag.current) return;
+    // the button was released where the model could not hear it
+    if (event.buttons === 0) {
+      drag.current = null;
+      return;
+    }
     const distance = event.clientX - drag.current.x;
     if (Math.abs(distance) < 5 && !drag.current.moved) return;
     drag.current.moved = true;

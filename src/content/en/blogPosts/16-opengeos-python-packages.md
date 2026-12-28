@@ -17,6 +17,7 @@ keywords:
     - jupyter
     - qgis
 summary: "Fifteen Python packages from the opengeos organization in one place: what each one is for, how to install it, how big it is, whether it is difficult, and when it pays to reach for it instead of QGIS."
+seoDescription: "Fifteen Python packages from the opengeos organization: what each one is for, how to install it, how big it is and when to choose it instead of QGIS."
 thumbnail: /images/blog/thumbnails/opengeos-python-thumbnail.jpg
 thumbnailAlt: "open notebook with a map surrounded by software packages, thumbnail"
 ---
@@ -25,7 +26,7 @@ thumbnailAlt: "open notebook with a map surrounded by software packages, thumbna
 
 In this post we go through each of them: what it is for, how to install it, what it can do in a spatial analyst's work and how it differs from QGIS. We tested the three most important ones (leafmap, whitebox and segment-geospatial) on data from GUGiK (Poland's Head Office of Geodesy and Cartography): we timed WhiteboxTools against GDAL and SAGA from QGIS, and ran the SAM model on an orthophoto of Kazimierz Dolny.
 
-![fifteen opengeos packages in four groups: maps in Jupyter, terrain and hydrology, AI and imagery, installers and data - schematic view](/images/blog/images/16/opengeos-packages-map.jpg "full invert")
+![fifteen opengeos packages in four groups: maps in Jupyter, terrain and hydrology, AI and imagery, installers and data - for illustration only](/images/blog/images/16/opengeos-packages-map.jpg "full invert")
 ________________________________________
 
 ### 🗺️ Maps in Jupyter: leafmap, geemap, anymap, mapwidget
@@ -152,4 +153,4 @@ ________________________________________
 - versions and dependencies from [PyPI](https://pypi.org), downloads from [pypistats](https://pypistats.org), stars from the GitHub API (31 October 2026),
 - test data: 1 m DTM and 25 cm orthophoto from the WCS and WMS services of [GUGiK's Geoportal](https://www.geoportal.gov.pl),
 - our test: GDAL 3.9.3 and SAGA 9.5.1 from a QGIS 3.40.2 installation, WhiteboxTools 2.4.0 through the whitebox 2.3.6 package, segment-geospatial 1.4.2 with PyTorch 2.14 (CUDA 12.6) on an RTX 4070 Ti card.
-- The leafmap map screenshots and the result panels come from our scripts; the package diagram and the charts are schematic views based on the documentation and our measurements.
+- The leafmap map screenshots and the result panels come from our scripts; the package diagram is for illustration only, and the charts are based on our measurements and the documentation.

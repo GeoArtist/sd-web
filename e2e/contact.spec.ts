@@ -25,9 +25,12 @@ async function fillForm(page: Page, message = "Wiadomość z testu end-to-end.")
 const send = (page: Page) => page.getByRole("button", { name: "Wyślij" });
 
 test.describe("contact form", () => {
-  test("cannot be sent empty", async ({ page }) => {
+  test("sent empty, it says what is missing", async ({ page }) => {
     await openForm(page);
-    await expect(send(page)).toBeDisabled();
+    await send(page).click();
+    await expect(page.locator("#name-error")).toHaveText("Podaj swoje imię");
+    await expect(page.getByLabel("Imię:")).toBeFocused();
+    await expect(page.getByText("Wiadomość została wysłana")).toBeHidden();
   });
 
   test("says what is wrong with each field when it is left", async ({
@@ -74,6 +77,7 @@ test.describe("contact form", () => {
       "Podaj adres e-mail lub numer telefonu",
     );
     await expect(page.getByText("Wiadomość została wysłana")).toBeHidden();
+    await expect(page.getByLabel("E-mail:")).toBeFocused();
 
     // one of the two is enough
     await page.getByLabel("E-mail:").fill("e2e@example.com");
@@ -90,7 +94,8 @@ test.describe("contact form", () => {
     await expect(page.getByText("Wiadomość została wysłana")).toBeVisible();
     await expect(page.getByLabel("Imię:")).toHaveValue("");
     await expect(page.getByLabel("Wiadomość:")).toHaveValue("");
-    await expect(send(page)).toBeDisabled();
+    // an emptied form shows no errors
+    await expect(page.locator("#name-error")).toBeEmpty();
   });
 
   test("keeps what was typed before the page came alive", async ({ page }) => {

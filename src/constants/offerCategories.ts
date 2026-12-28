@@ -67,7 +67,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: mdcp, en: mdcpEn },
     imgAlt: {
       pl: "mapa do celów projektowych: granice działki, sieci uzbrojenia terenu, rzeźba terenu i obrys projektowanego budynku",
-      en: "map for design purposes: parcel boundaries, utility networks, terrain relief and the outline of the planned building",
+      en: "map for design purposes: parcel boundaries, utility networks, terrain relief and the footprint of the planned building",
     },
   },
   {
@@ -106,7 +106,7 @@ export const offerServices: OfferSubCategory[] = [
     imgUrl: { pl: wznowienia, en: wznowieniaEn },
     imgAlt: {
       pl: "wznowienie granic: kamienny znak graniczny, linia granicy i dokumentacja z zasobu",
-      en: "boundary restoration: a stone boundary marker, the boundary line and archive documentation",
+      en: "boundary restoration: a stone boundary marker, the boundary line and official survey records",
     },
   },
   {

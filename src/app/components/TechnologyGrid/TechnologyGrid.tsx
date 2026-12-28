@@ -1,29 +1,36 @@
 "use client";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { startTransition, useState, ViewTransition } from "react";
-import { inLocale } from "@/types/localized";
-import { technologies, technologyGroups } from "@/constants/technologies";
 
 import styles from "./TechnologyGrid.module.scss";
 
 const ALL = "wszystkie";
 
+/** A group of tools in the language of the page; `logo` is the address of the picture. */
+export type ToolGroup = {
+  id: string;
+  title: string;
+  text: string;
+  items: { name: string; text: string; href: string; logo: string }[];
+};
+
 /** The tools as tiles; a filter leaves one group and the tiles glide to new places. */
-export function TechnologyGrid() {
+export function TechnologyGrid({ groups }: { groups: ToolGroup[] }) {
   const t = useTranslations("technologies");
-  const locale = useLocale();
   const [filter, setFilter] = useState(ALL);
-  const group = technologyGroups.find(({ id }) => id === filter);
-  const shown = technologyGroups.filter(
-    ({ id }) => filter === ALL || id === filter,
-  );
+  const group = groups.find(({ id }) => id === filter);
+  const shown = groups.filter(({ id }) => filter === ALL || id === filter);
 
   const filters = [
-    { id: ALL, title: t("all"), count: technologies.length },
-    ...technologyGroups.map(({ id, title, items }) => ({
+    {
+      id: ALL,
+      title: t("all"),
+      count: groups.flatMap(({ items }) => items).length,
+    },
+    ...groups.map(({ id, title, items }) => ({
       id,
-      title: title[locale],
+      title,
       count: items.length,
     })),
   ];
@@ -48,13 +55,13 @@ export function TechnologyGrid() {
         ))}
       </div>
       <p className={styles.about} aria-live="polite">
-        {group?.text[locale] ?? t("choose")}
+        {group?.text ?? t("choose")}
       </p>
       <ul className={styles.grid}>
         {shown.flatMap(({ title, items }) =>
           items.map(({ name, text, href, logo }) => (
             <ViewTransition
-              key={inLocale(name, "pl")}
+              key={name}
               enter="tile"
               exit="tile"
               update="tile"
@@ -64,17 +71,13 @@ export function TechnologyGrid() {
                 <span className={styles.tile__logo}>
                   <Image src={logo} alt="" width={64} height={64} />
                 </span>
-                <span className={styles.tile__group}>{title[locale]}</span>
+                <span className={styles.tile__group}>{title}</span>
                 <h3 className={styles.tile__name}>
-                  <a
-                    href={inLocale(href, locale)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {inLocale(name, locale)}
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {name}
                   </a>
                 </h3>
-                <p className={styles.tile__text}>{text[locale]}</p>
+                <p className={styles.tile__text}>{text}</p>
               </li>
             </ViewTransition>
           )),

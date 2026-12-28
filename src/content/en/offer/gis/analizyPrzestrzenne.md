@@ -14,7 +14,7 @@ description:
 - '- **Terrain and water** — maps of slopes and gradients, catchments and flood-prone areas,'
 - '- **Intensity of phenomena** — density maps, heat maps and noise maps,'
 - '- **Statistics on a map** — choropleth maps and diagram maps,'
-- '- **Coverage** — maps of buffer zones, i.e. areas within a given distance of an object,'
+- '- **Proximity** — maps of buffer zones, i.e. areas within a given distance of a feature,'
 - '- **Tactile maps** — maps for blind and partially sighted people.'
 
 - 'What the results are used for:'

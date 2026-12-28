@@ -24,10 +24,11 @@ The data sources for building a Digital Terrain Model are varied and include bot
 - **spaceborne radar data (e.g. from the SRTM and TanDEM-X missions)** - makes it possible to obtain an elevation model on a global scale.
 ________________________________________
 ### Why is the grid model so effective?
-Simple, regular data structure – the division into squares makes mathematical processing, statistical analysis and integration with other spatial data easier.
-Space saving – a regular grid allows efficient compression and fast data reading. Easy visualization – grid data can be presented directly as a raster, as colour maps, hillshading or three-dimensional models.
-Versatility – the scale and resolution of the data can easily be converted to suit the needs of the analysis.
-Quick integration with GIS tools – full compatibility with popular programs such as QGIS, ArcGIS and GRASS GIS.
+- Simple, regular data structure – the division into squares makes mathematical processing, statistical analysis and integration with other spatial data easier.
+- Space saving – a regular grid allows efficient compression and fast data reading.
+- Easy visualization – grid data can be presented directly as a raster, as colour maps, hillshading or three-dimensional models.
+- Versatility – the scale and resolution of the data can easily be adjusted to suit the needs of the analysis.
+- Quick integration with GIS tools – full compatibility with popular programs such as QGIS, ArcGIS and GRASS GIS.
 ________________________________________
 ### The grid – what does it look like in practice?
 Imagine terrain divided into an even grid of squares, each with an assigned elevation in metres above sea level. These squares can vary in size (e.g. 1 m, 5 m, 10 m), and the smaller they are, the more accurate the model.

@@ -4,7 +4,7 @@ description:
 - 'On its own, a language model does not know your company’s data and cannot do anything in its systems. It becomes useful only once it has safe and controlled access to databases, documents and tools. That is what integrations are for: we connect AI with what already works in your company.'
 - 'This includes:'
 - '- **Connecting AI with your systems** — MCP servers (a standard for connecting AI models with tools and data) and API integrations: with a database, an issue tracker, a code repository, a CRM or your own software, with permissions, an activity log and documentation,'
-- '- **AI features in an existing application** — semantic search, summaries, classification, suggestions or chat, added to a system your company already uses,'
+- '- **AI features in an existing application** — semantic search, summaries, classification, suggestions or a chatbot, added to a system your company already uses,'
 - '- **A private AI assistant on your company’s server** — a model that runs locally, with an interface for employees; no data is sent to external services,'
 - '- **Repairing and taking over an AI solution** — a diagnosis of a deployment that does not work as it should, fixes, tests and documentation that allows further development.'
 

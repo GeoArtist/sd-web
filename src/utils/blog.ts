@@ -17,6 +17,7 @@ import { isSamePicture, leadPicture, withoutPicture } from "@/utils/postCover";
 import {
   MAX_PAGE_TITLE,
   POST_TITLE_SUFFIX,
+  MAX_PAGE_DESCRIPTION,
   POSTS_PER_PAGE,
 } from "@/constants/blog";
 
@@ -41,6 +42,8 @@ export const frontmatterSchema = z.object({
     .min(1)
     .max(MAX_PAGE_TITLE - POST_TITLE_SUFFIX.length)
     .optional(),
+  // for a long summary: a shorter one for search engines
+  seoDescription: z.string().min(1).max(MAX_PAGE_DESCRIPTION).optional(),
   addDate: dateField,
   // empty or absent: the post was not changed since it was added
   modifyDate: dateField.nullish(),
@@ -187,6 +190,7 @@ const readPostMeta = cache(
       id: frontmatter.id,
       title: frontmatter.title,
       seoTitle: frontmatter.seoTitle,
+      seoDescription: frontmatter.seoDescription,
       addDate: frontmatter.addDate,
       modifyDate: frontmatter.modifyDate ?? frontmatter.addDate,
       keywords: frontmatter.keywords,

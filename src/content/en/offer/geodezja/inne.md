@@ -3,7 +3,7 @@ title: "Other surveys"
 description:
 - 'We also carry out surveys and mapping work that does not fit our other services. We agree the scope with you.'
 - 'This includes:'
-- '- **Topographic surveys** — the position and height of objects and the shape of the terrain,'
+- '- **Topographic surveys** — the position and height of features and the shape of the terrain,'
 - '- **Utility coordination** — agreeing designs with network operators,'
 - '- **Maps** — digital, thematic and special-purpose,'
 - '- **Green space inventories** — surveys of gardens and trees (dendrological),'

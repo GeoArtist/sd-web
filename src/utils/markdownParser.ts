@@ -15,10 +15,15 @@ import type { Locale } from "@/i18n/routing";
  */
 export function localizeLinks(html: string, locale: Locale): string {
   return html.replace(/href="(\/[^"]*)"/g, (_match, href: string) =>
-    href.startsWith("/pl/")
-      ? `href="${href.slice(3)}" hreflang="pl"`
+    /^\/pl(\/|$)/.test(href)
+      ? `href="${href.slice(3) || "/"}" hreflang="pl"`
       : `href="${localizePath(href, locale)}"`,
   );
+}
+
+/** Sanitised: scripts and inline handlers do not get through. */
+export async function markdownToHtml(markdown: string): Promise<string> {
+  return String(await remark().use(remarkGfm).use(html).process(markdown));
 }
 
 /**
@@ -53,8 +58,7 @@ async function getMarkdownFile({
 
   let processedContent = content;
   if (toHtml) {
-    const processed = await remark().use(remarkGfm).use(html).process(content);
-    processedContent = localizeLinks(processed.toString(), locale);
+    processedContent = localizeLinks(await markdownToHtml(content), locale);
   }
 
   return { data, content: processedContent };

@@ -114,6 +114,23 @@ test("an unknown English address is a 404 in English", async ({
   await expect(page).toHaveURL("/en");
 });
 
+test("a page that does not exist follows the switch of the language", async ({
+  page,
+  problems,
+}) => {
+  problems.ignore(/404/);
+  await page.goto("/nie-ma-takiej-strony");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: "English" })
+    .first()
+    .click();
+  await expect(page).toHaveURL("/en/nie-ma-takiej-strony");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("h1")).toHaveText("Page not found");
+});
+
 test("legal acts have their Polish title under the English one", async ({
   page,
 }) => {

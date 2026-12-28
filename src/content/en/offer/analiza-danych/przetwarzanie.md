@@ -6,7 +6,7 @@ description:
 - '- **Data analysis** — we check the types, sources and formats of the data, gaps and errors, and whether the data is sufficient for the planned project,'
 - '- **Preparation** — we gather the data in one place, unify its types (text, numbers, dates) and fill gaps from other sources or with predictive algorithms,'
 - '- **Cleaning** — we remove empty and duplicated data and correct wrong names, units and values as well as geometry errors, e.g. unclosed or overlapping polygons, holes and repeated vertices,'
-- '- **Transformation** — we adapt the data to the model required by the target system and convert coordinates to the chosen coordinate reference system, e.g. WGS 84 or PL-1992 (EPSG:2180),'
+- '- **Transformation** — we adapt the data to the model required by the target system and transform coordinates to the chosen coordinate reference system, e.g. WGS 84 or PL-1992 (EPSG:2180),'
 - '- **Joining** — we combine data from different sources by common keys (e.g. identifiers, codes, names) or by location, e.g. by assigning features to municipalities,'
 - '- **New attributes and resources** — we calculate areas, distances, indicators and counts, and prepare spatial and statistical analyses and predictive models,'
 - '- **Saving and export** — we save the data in the format you need (e.g. CSV, GeoJSON, Shapefile, a spatial database) or make it available to GIS systems, data warehouses, APIs and applications.'

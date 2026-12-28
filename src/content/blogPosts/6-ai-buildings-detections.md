@@ -17,7 +17,7 @@ W ostatnich latach sztuczna inteligencja (AI) 🤖 z impetem wkroczyła do wielu
 ________________________________________
 
 ### 📷 Dlaczego ortofotomapa?
-Ortofotomapy dostarczają niezwykle dokładnych, aktualnych i georeferencyjnych informacji o powierzchni terenu. Tradycyjnie analiza takich zdjęć – np. w celu wyodrębnienia budynków – była żmudnym procesem wykonywanym ręcznie przez specjalistów 👷‍♂️. Dzięki AI możliwe stało się automatyczne wykrywanie obiektów na podstawie cech takich jak kształt, kolor, faktura, cień czy kontekst otoczenia 🧠🖼️.
+Ortofotomapy dostarczają niezwykle dokładnych i aktualnych informacji o powierzchni terenu, z georeferencją. Tradycyjnie analiza takich zdjęć – np. w celu wyodrębnienia budynków – była żmudnym procesem wykonywanym ręcznie przez specjalistów 👷‍♂️. Dzięki AI możliwe stało się automatyczne wykrywanie obiektów na podstawie cech takich jak kształt, kolor, faktura, cień czy kontekst otoczenia 🧠🖼️.
 
 ![wykrywanie budynków przez ai](/images/blog/images/6/ai_building.jpg)
 
@@ -26,7 +26,7 @@ ________________________________________
 ### 🧠 Jak AI „widzi” obiekty na ortofotomapie?
 Model AI uczy się rozpoznawać obiekty, analizując tysiące oznakowanych przykładów (tzw. dane treningowe). Proces ten obejmuje:
 - **Segmentację semantyczną** – każdy piksel obrazu zostaje przypisany do określonej klasy (np. budynek, droga, woda)
-- **Segmentację instance** – rozróżnienie poszczególnych obiektów w tej samej klasie (np. dwa budynki obok siebie)
+- **Segmentację instancji** – rozróżnienie poszczególnych obiektów w tej samej klasie (np. dwa budynki obok siebie)
 - **Klasyfikację obiektów** – przypisanie fragmentu obrazu do jednej z kilku kategorii (np. dom mieszkalny, magazyn, budynek przemysłowy).
 
 Modele mogą być trenowane zarówno na danych RGB, jak i wielospektralnych czy hiperspektralnych (np. z dronów lub satelitów). W geodezji często wykorzystuje się dodatkowe warstwy wysokościowe (np. NMT, NMPT z LiDAR), które pomagają w odróżnieniu obiektów o podobnym kolorze, ale różnej wysokości.

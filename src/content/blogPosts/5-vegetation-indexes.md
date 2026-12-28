@@ -15,7 +15,7 @@ thumbnailAlt: "indeksy wegetacyjne miniaturka"
 Dzięki obrazom satelitarnym, zdjęciom lotniczym i dronowym możemy dziś śledzić kondycję naszej planety z niezwykłą dokładnością. Wskaźniki spektralne – obliczane na podstawie odbicia światła w różnych zakresach promieniowania elektromagnetycznego – pozwalają na ocenę stanu roślinności, wilgotności, jakości wód, stopnia degradacji gleby, a nawet miejskich wysp ciepła.
 ________________________________________
 ### 💡 Dlaczego są tak ważne?
-Istnieje dziesiątki, jeśli nie setki wskaźników – każdy wyspecjalizowany w analizie określonego aspektu środowiska. Oto kilka przykładów:
+Istnieją dziesiątki, jeśli nie setki wskaźników – każdy wyspecjalizowany w analizie określonego aspektu środowiska. Oto kilka przykładów:
 
 **📊 NDVI (Normalized Difference Vegetation Index)**
 NDVI to jeden z najczęściej stosowanych wskaźników do monitorowania roślinności, oparty na analizie odbicia światła w pasmach bliskiej podczerwieni (NIR) oraz czerwonym (Red). Roślinność intensywnie odbija promieniowanie w paśmie NIR, podczas gdy w paśmie czerwonym je absorbuje. NDVI jest szeroko wykorzystywany do oceny zdrowia roślin, monitorowania stresu roślinnego oraz wykrywania zmian w pokryciu terenu. Zastosowania:
@@ -64,7 +64,7 @@ Zastosowania:
 - Monitorowanie wzrostu upraw.
 
 **🌤️ TVI (Transformed Vegetation Index)**
-TVI modyfikuje klasyczny NDVI, aby zmniejszyć efekt nasycenia w terenach o wysokiej wegetacji.
+TVI przekształca klasyczny NDVI (pierwiastek z NDVI + 0,5), aby uniknąć wartości ujemnych.
 
 Zastosowania:
 - Lepsza analiza intensywnej roślinności.
@@ -143,7 +143,7 @@ ________________________________________
 - Urbanistyka i planowanie przestrzenne – analiza zieleni miejskiej, identyfikacja nielegalnych wysypisk.
 - Monitorowanie zmian klimatu – śledzenie przesunięć stref roślinnych i zmian pokrycia terenu.
 
-![earth from space](/images/blog/images/5/space.jpg)
+![Ziemia widziana z kosmosu](/images/blog/images/5/space.jpg)
 
 ________________________________________
 

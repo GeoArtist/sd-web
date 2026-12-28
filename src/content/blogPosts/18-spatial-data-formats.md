@@ -22,6 +22,7 @@ keywords:
     - duckdb
     - gugik
 summary: "Ponad siedemdziesiąt formatów i baz danych przestrzennych w jednym miejscu: wektory, rastry, chmury punktów, kafle i bazy. Przy każdym zalety, wady, zastosowanie i programy, które go czytają, a do tego nasz pomiar rozmiaru i szybkości na danych GUGiK."
+seoDescription: "Ponad siedemdziesiąt formatów i baz danych przestrzennych: zalety, wady, zastosowanie i programy, a do tego nasz pomiar rozmiaru i szybkości."
 thumbnail: /images/blog/thumbnails/spatial-data-formats-thumbnail.jpg
 thumbnailAlt: "ten sam teren jako dane wektorowe, raster i chmura punktów miniaturka"
 ---

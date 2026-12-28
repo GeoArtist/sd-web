@@ -2,11 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vite-plus/test";
 import { regulations } from "@/constants/regulations";
+import { stages } from "@/components/TerrainInspector/stages";
+import { offerTiles } from "@/constants/homeOfferTiles";
+import { legalBasisLinks } from "@/constants/legalBasisLinks";
+import { featureCards } from "@/constants/featureCards";
 import { offerServices } from "@/constants/offerCategories";
+import { pageKeys, pageMetadata } from "@/constants/metatags";
+import { technologyGroups } from "@/constants/technologies";
 import { serviceHref } from "@/constants/offerNav";
 import { internalPath, localizePath } from "@/i18n/paths";
 import { pathnames } from "@/i18n/routing";
-import { visitorLocale } from "@/i18n/visitorLocale";
+import { isArrival, visitorLocale } from "@/i18n/visitorLocale";
 import en from "@/messages/en.json";
 import pl from "@/messages/pl.json";
 
@@ -80,6 +86,21 @@ describe("language of the home page on a first visit", () => {
   });
 });
 
+test.each([
+  [{}, true],
+  [{ "sec-fetch-site": "none", "sec-fetch-dest": "document" }, true],
+  [{ "sec-fetch-site": "cross-site", "sec-fetch-dest": "document" }, true],
+  [{ "sec-fetch-site": "same-origin", "sec-fetch-dest": "document" }, false],
+  [{ "sec-fetch-site": "same-origin", "sec-fetch-dest": "empty" }, false],
+  // browsers without the headers above
+  [{ referer: "https://www.google.com/" }, true],
+  [{ referer: "https://soft-data.pl/kontakt" }, false],
+])("headers %o: the visitor has just come: %s", (headers, expected) => {
+  expect(isArrival(new Headers({ host: "soft-data.pl", ...headers }))).toBe(
+    expected,
+  );
+});
+
 test("both languages have the same messages with the same placeholders", () => {
   const flat = (value: unknown, key = ""): [string, string][] =>
     typeof value === "string"
@@ -102,10 +123,33 @@ test("both languages have the same messages with the same placeholders", () => {
 const POLISH_NAMES = /Dąbrowskiej|Puławy|Łódź/g;
 const POLISH_LETTERS = /[ąćęłńóśźż]/i;
 
+/** Every `en` value anywhere in the data. */
+function englishIn(value: unknown): string[] {
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([key, item]) =>
+    key === "en" && typeof item === "string" ? [item] : englishIn(item),
+  );
+}
+
 test("no Polish is left in the English messages and content", () => {
   const folder = "src/content/en";
   const texts: [string, string][] = [
     ["messages", JSON.stringify(en)],
+    [
+      "constants",
+      englishIn([
+        offerServices,
+        featureCards,
+        offerTiles,
+        legalBasisLinks,
+        stages,
+        technologyGroups,
+      ]).join("\n"),
+    ],
+    ...pageKeys.map((key): [string, string] => [
+      key,
+      JSON.stringify(pageMetadata(key, "en")),
+    ]),
     ...fs
       .readdirSync(folder, { recursive: true, encoding: "utf8" })
       .filter((file) => /\.mdx?$/.test(file))

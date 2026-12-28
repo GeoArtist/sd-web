@@ -13,6 +13,7 @@ keywords:
     - rust
     - lidar
 summary: "terrio 0.5 - a free library and command-line tool in pure Rust for reading, converting and reprojecting rasters, vectors and point clouds. Features, installation, tests on Polish coordinate reference systems, drawbacks and a comparison with QGIS"
+seoDescription: "terrio 0.5 is a free Rust tool for converting and reprojecting rasters, vectors and point clouds. Installation, tests, drawbacks and a comparison with QGIS."
 thumbnail: /images/blog/thumbnails/terrio-vs-qgis-thumbnail.jpg
 thumbnailAlt: "terminal window with raster data, vector data and a point cloud flowing out of it into files, thumbnail"
 ---
@@ -143,7 +144,7 @@ This is like comparing a hammer with a workshop, so let us first establish what 
 - **Interface** - QGIS has a map, panels and dialogs. terrio has a command line, Python, JavaScript, Rust and an MCP server. You will not see your data in it, except through the Playground or in GeoLibre or RustGIS, which use it.
 - **Formats** - through GDAL, QGIS reads over 200 formats and databases. terrio has 51 drivers and no databases. On the other hand, most of them also work in the browser.
 - **Coordinate reference systems** - QGIS has full PROJ. terrio has 6354 EPSG systems with GDAL's operations, datum shift grids and geoids, and in our test it was identical to PROJ for PL-1992 and PL-2000. The edge-case bugs reported a week ago (ESRI codes in `.prj` files, systems without a code in WKT, writing WKT) were fixed in version 0.4.0.
-- **Analysis** - QGIS has GRASS, SAGA, its own algorithms and plugins. terrio has what GDAL and PDAL have (conversions, warp, mosaics, rasterization, terrain, map algebra, point cloud filters), and since 0.5.0 also basic vector operations: buffer, overlay, dissolve, geometry repair, contour lines, zonal statistics and sampling. These are planar operations on one or two layers, without the depth of GRASS or QGIS plugins.
+- **Analysis** - QGIS has GRASS, SAGA, its own algorithms and plugins. terrio has what GDAL and PDAL have (conversions, warp, mosaics, rasterization, terrain analysis, map algebra, point cloud filters), and since 0.5.0 also basic vector operations: buffer, overlay, dissolve, geometry repair, contour lines, zonal statistics and sampling. These are planar operations on one or two layers, without the depth of GRASS or QGIS plugins.
 - **Automation** - QGIS has `qgis_process`, PyQGIS and the Model Designer, but needs QGIS installed, which means hundreds of megabytes with Qt and Python. terrio is a single file and works where QGIS cannot be set up: in a serverless function, on an ARM router, in the browser.
 - **Performance** - after the benchmarks were corrected, terrio's advantage over GDAL (and so over the GDAL tools in QGIS Processing) in the verified cases is 1.2-1.65 times, not up to 13.6 times as in the first tables. On a laptop with a few cores the difference will be smaller still.
 - **Maturity** - QGIS is 24 years old, GDAL more than 25. terrio is less than two weeks old. Tens of thousands of conformance tests is a lot, but "consistent with GDAL on test files" is not the same as "proven on data from all over the world".

@@ -35,7 +35,7 @@ Models can be trained on RGB data as well as on multispectral or hyperspectral d
 - **🏠 Buildings** – including detached houses, blocks of flats, industrial buildings
 - **🚗 Roads and paths** – paved and unpaved, car parks
 - **🚉 Transport infrastructure** – railway tracks, stops, bridges
-- **🌊 Water features** – rivers, lakes, ponds, canals
+- **🌊 Surface waters** – rivers, lakes, ponds, canals
 - **🌾 Land cover** – arable fields, forests, wasteland
 - **🪧 Small infrastructure elements** – fences, storage yards
 - **⚡ Technical infrastructure** – power poles, wind turbines, PV farms
@@ -43,7 +43,7 @@ Models can be trained on RGB data as well as on multispectral or hyperspectral d
 ________________________________________
 
 ### 🛠️ Applications in practice
-- **Updating GIS databases** – quickly and cheaply completing and correcting data about objects.
+- **Updating GIS databases** – quickly and cheaply completing and correcting data about features.
 - **Spatial planning** – up-to-date knowledge of existing buildings and the transport layout.
 - **Crisis management** – analysing damage after a flood, fire or earthquake.
 - **Taxes and detection of unauthorized construction** – automatically checking for new buildings on the ground.
@@ -59,7 +59,7 @@ Automatic object detection means:
 
 With automatic object detection algorithms, AI is genuinely changing the way surveyors, urban designers, planners, officials and even private developers work. The final verification is still up to a human, but the technology can already prepare 80–90% of the analysis fully automatically.
 
-![topographic map of central Warsaw based on the Topographic Objects Database (BDOT10k)](/images/blog/images/6/bdot.jpg)
+![topographic map of central Warsaw based on the Database of Topographic Objects (BDOT10k)](/images/blog/images/6/bdot.jpg)
 ________________________________________
 
 **Soft-Data** specializes in the automatic detection of objects on orthophotos, aerial photographs and satellite images. By combining the latest artificial intelligence algorithms, remote sensing methods and the team's experience, Soft-Data delivers comprehensive geoinformation services, covering the detection of buildings, roads and infrastructure as well as land cover analysis and the monitoring of changes over time.

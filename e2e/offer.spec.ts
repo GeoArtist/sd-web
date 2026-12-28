@@ -170,6 +170,21 @@ test.describe("offer", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("on a narrow screen a press beside the open menu folds it", async ({
+    page,
+  }) => {
+    test.skip(!isNarrow(page), "the menu always stands beside the text");
+    await openPage(page, "/oferta/gis/ai-w-gis");
+    const button = page
+      .getByRole("navigation", { name: "Oferta" })
+      .getByRole("button")
+      .first();
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("banner").click({ position: { x: 4, y: 4 } });
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("a service page names the service in its only h1", async ({ page }) => {
     await openPage(page, "/oferta/programowanie/strony-i-aplikacje");
     await expect(page.locator("h1")).toHaveCount(1);

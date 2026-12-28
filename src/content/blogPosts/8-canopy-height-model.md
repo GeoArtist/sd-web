@@ -6,7 +6,7 @@ modifyDate: 2025-09-07
 keywords:
     - geodezja
     - it
-summary: "Numeryczny model roślinności - tworzenie i zastosowanie w GiS"
+summary: "Numeryczny model roślinności - tworzenie i zastosowanie w GIS"
 thumbnail: /images/blog/thumbnails/canopy-height-model-thumbnail.jpg
 thumbnailAlt: "model wysokości koron drzew miniaturka"
 ---
@@ -66,7 +66,7 @@ Po utworzeniu CHM zwykle zapisujemy go jako raster GeoTIFF. Domyślnie taki rast
 - Jasne piksele → wyższe drzewa 🌳
 - Ciemne piksele → niższa roślinność 🌿
 
-Aby raster był bardziej czytelny, można go "pokolorować" w programach GIS lub w Python-ie:
+Aby raster był bardziej czytelny, można go "pokolorować" w programach GIS lub w Pythonie:
 - QGIS / ArcGIS – możliwość zastosowania gradientu kolorów (np. jasnozielony → ciemnozielony)
 - Python – używając bibliotek takich jak matplotlib lub plotly, można stworzyć kolorowe wizualizacje 2D i 3D.
 
@@ -76,7 +76,7 @@ Kolorowanie rastra ułatwia interpretację wysokości roślinności i identyfika
 ________________________________________
 
 ### Zastosowania🌱 
-Canopy Height Model posiada bardzo szerokie zastosowanie w wielu dziedzinach, t.j.:
+Canopy Height Model posiada bardzo szerokie zastosowanie w wielu dziedzinach, takich jak:
 - Leśnictwo: ocena wysokości drzew, struktury lasu, biomasy.
 - Ekologia: badanie siedlisk zwierząt, monitoring sukcesji roślinności.
 - Planowanie przestrzenne: identyfikacja terenów zielonych, ocena cienia drzew w miastach.

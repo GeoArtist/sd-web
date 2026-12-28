@@ -11,3 +11,6 @@ export const POST_TITLE_SUFFIX = " | Blog Soft-Data";
 
 /** A search engine cuts a longer title of a page. */
 export const MAX_PAGE_TITLE = 65;
+
+/** And a longer description. */
+export const MAX_PAGE_DESCRIPTION = 160;

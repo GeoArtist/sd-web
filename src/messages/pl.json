@@ -1,5 +1,6 @@
 {
   "nav": {
+    "skip": "Przejdź do treści",
     "label": "Menu główne",
     "home": "Strona główna",
     "offer": "Oferta",
@@ -78,8 +79,9 @@
     "moreResult": "Więcej wyniku",
     "lens": "Lupa",
     "lensSize": "Wielkość lupy",
+    "lensArea": "Lupa na zdjęciu: przesuwanie strzałkami",
     "value": "{split}% obrazu to wynik",
-    "lensHint": "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła.",
+    "lensHint": "Najedź na zdjęcie albo przesuń po nim palcem: wynik widać wewnątrz koła. Na klawiaturze przesuwają ją strzałki.",
     "sliderHint": "Przeciągnij uchwyt albo użyj strzałek na klawiaturze.",
     "note": "Ilustracja poglądowa."
   },
@@ -159,7 +161,8 @@
     "sent": "Wiadomość została wysłana",
     "failed": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na {email}.",
     "tooMany": "Zbyt wiele wiadomości. Spróbuj ponownie później lub napisz na {email}.",
-    "popupPhone": "tel.",
+    "mapCredit": "współtwórcy {link}",
+    "map": "Mapa dojazdu",
     "popupClose": "Zamknij dymek",
     "zoomIn": "Przybliż mapę",
     "zoomOut": "Oddal mapę",

@@ -269,6 +269,20 @@ test.describe("home page: AI in GIS", () => {
     expect(Math.abs(place.y + place.height / 2 - y)).toBeLessThan(1.5);
   });
 
+  test("the arrow keys move the magnifier", async ({ page }) => {
+    await openPage(page, "/");
+    await page.getByRole("button", { name: "Lupa" }).click();
+    const area = page.getByRole("group", { name: /^Lupa na zdjęciu/ });
+    const ring = area.locator('span[aria-hidden="true"]');
+    await area.focus();
+    const before = (await ring.boundingBox())!;
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowUp");
+    const after = (await ring.boundingBox())!;
+    expect(after.x).toBeGreaterThan(before.x + 5);
+    expect(after.y).toBeLessThan(before.y - 5);
+  });
+
   test("the size of the magnifier can be changed", async ({ page }) => {
     await openPage(page, "/");
     const size = page.getByRole("slider", { name: "Wielkość lupy" });
@@ -503,7 +517,7 @@ test.describe("regulations", () => {
 });
 
 test.describe("keyboard", () => {
-  test("Tab reaches the menu first and shows where the focus is", async ({
+  test("Tab reaches the menu right after the way past it and shows where the focus is", async ({
     page,
     browserName,
   }) => {
@@ -512,8 +526,10 @@ test.describe("keyboard", () => {
       "Safari tabs to links only with a system setting",
     );
     await openPage(page, "/o-nas");
-    await page.keyboard.press("Tab");
     const focused = page.locator(":focus-visible");
+    await page.keyboard.press("Tab");
+    await expect(focused).toHaveText("Przejdź do treści");
+    await page.keyboard.press("Tab");
     await expect(focused).toHaveCount(1);
     expect(
       await focused.evaluate((element) => Boolean(element.closest("header"))),

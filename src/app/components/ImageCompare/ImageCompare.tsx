@@ -21,6 +21,14 @@ const SIZES = "(max-width: 100em) 92vw, 92em";
 const START = 50;
 /** Radius of the magnifier, in hundredths of the width of the pictures. */
 const LENS = { min: 6, max: 24, start: 11 };
+/** One press of an arrow key moves the magnifier by this many hundredths. */
+const LENS_STEP = 4;
+const ARROWS: Record<string, [x: number, y: number]> = {
+  ArrowLeft: [-LENS_STEP, 0],
+  ArrowRight: [LENS_STEP, 0],
+  ArrowUp: [0, -LENS_STEP],
+  ArrowDown: [0, LENS_STEP],
+};
 
 /** A distance in hundredths of the whole, never outside it. */
 function toShare(distance: number, whole: number) {
@@ -53,6 +61,16 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
   function parkLens(event: React.PointerEvent<HTMLDivElement>) {
     // a finger that starts a scroll may report 0, 0: the last place stays then
     if (event.pointerType === "mouse") moveLens(event);
+  }
+
+  function moveLensByKey(event: React.KeyboardEvent) {
+    const step = ARROWS[event.key];
+    if (!step) return;
+    event.preventDefault();
+    setCentre(({ x, y }) => ({
+      x: toShare(x + step[0], 100),
+      y: toShare(y + step[1], 100),
+    }));
   }
 
   function chooseSplit(value: number) {
@@ -104,6 +122,12 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
         className={styles.box}
         data-mode={lens ? "lens" : "slider"}
         style={place}
+        {...(lens && {
+          role: "group",
+          tabIndex: 0,
+          "aria-label": t("lensArea"),
+          onKeyDown: moveLensByKey,
+        })}
         onPointerMove={lens ? moveLens : undefined}
         onPointerDown={lens ? moveLens : undefined}
         onPointerLeave={lens ? parkLens : undefined}

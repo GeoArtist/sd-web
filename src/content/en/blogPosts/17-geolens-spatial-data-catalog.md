@@ -15,6 +15,7 @@ keywords:
     - geoportal
     - open source
 summary: "GeoLens 1.31 is an open-source spatial data catalogue and map builder that you run on your own server. It brings files, PostGIS tables, services and STAC assets into one search, records where each dataset came from and checks whether the source is up to date."
+seoDescription: "GeoLens 1.31 is an open-source spatial data catalogue and map builder for your own server. Files, PostGIS, services and STAC assets in one search."
 thumbnail: /images/blog/thumbnails/geolens-catalog-thumbnail.jpg
 thumbnailAlt: "dataset cards in a catalogue and a magnifying glass over a three-dimensional city map, thumbnail"
 ---
@@ -36,7 +37,7 @@ It has three parts:
 
 The project is under the Apache 2.0 licence, sends no telemetry and runs in Docker Compose. The first version, 1.0.0, came out on 3 May 2026, and there have been more than sixty releases since then.
 
-![three-column diagram: data sources (files, PostGIS tables, services, STAC catalogues), GeoLens (catalogue, map builder, open API) and consumers (browser, GIS programs, code, AI agents) - schematic view](/images/blog/images/17/geolens-architecture-diagram.jpg "full invert")
+![three-column diagram: data sources (files, PostGIS tables, services, STAC catalogues), GeoLens (catalogue, map builder, open API) and consumers (browser, GIS programs, code, AI agents) - for illustration only](/images/blog/images/17/geolens-architecture-diagram.jpg "full invert")
 ________________________________________
 
 ### 📥 Where it gets data from
@@ -134,4 +135,4 @@ ________________________________________
 - [GeoLens plugin for QGIS](https://github.com/geolens-io/qgis-geolens-plugin),
 - [public demo](https://demo.getgeolens.com), on which we ran API queries on 13 November 2026 (catalogue search, CQL2 filter, conformance classes, coordinate reference system),
 - star and release counts from the GitHub API (13 November 2026); we checked the `target_crs` export parameter in the source code.
-- Screenshots come from the GeoLens project README (Apache 2.0 licence). The three-column diagram is an schematic view based on the README.
+- Screenshots come from the GeoLens project README (Apache 2.0 licence). The three-column diagram is for illustration only, based on the README.

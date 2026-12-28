@@ -5,7 +5,9 @@ import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 
-const ROOT = path.join(process.cwd(), "public", "images", "blog");
+const PICTURES = path.join(process.cwd(), "public", "images");
+/** The pictures of the posts and their English copies. */
+const ROOTS = [path.join(PICTURES, "blog"), path.join(PICTURES, "en", "blog")];
 const LIMITS = { images: 2400, thumbnails: 1200 }; // max length of the longer edge, px
 const QUALITY = 82;
 const MIN_SAVING = 0.1;
@@ -44,13 +46,13 @@ async function optimize(file, maxEdge) {
 let before = 0;
 let after = 0;
 for (const [folder, maxEdge] of Object.entries(LIMITS)) {
-  for (const file of walk(path.join(ROOT, folder))) {
+  for (const file of ROOTS.flatMap((root) => walk(path.join(root, folder)))) {
     const [from, to] = await optimize(file, maxEdge);
     before += from;
     after += to;
     if (from !== to) {
       console.log(
-        `${path.relative(ROOT, file)}: ${(from / 1e6).toFixed(2)} MB -> ${(to / 1e6).toFixed(2)} MB`,
+        `${path.relative(PICTURES, file)}: ${(from / 1e6).toFixed(2)} MB -> ${(to / 1e6).toFixed(2)} MB`,
       );
     }
   }

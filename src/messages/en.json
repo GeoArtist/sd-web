@@ -1,5 +1,6 @@
 {
   "nav": {
+    "skip": "Skip to content",
     "label": "Main menu",
     "home": "Home",
     "offer": "Services",
@@ -78,8 +79,9 @@
     "moreResult": "More of the result",
     "lens": "Magnifier",
     "lensSize": "Magnifier size",
+    "lensArea": "Magnifier on the photo: move it with the arrow keys",
     "value": "{split}% of the picture is the result",
-    "lensHint": "Hover over the photo or move a finger across it: the result shows inside the circle.",
+    "lensHint": "Hover over the photo or move a finger across it: the result shows inside the circle. On the keyboard, use the arrow keys.",
     "sliderHint": "Drag the handle or use the arrow keys.",
     "note": "For illustration only."
   },
@@ -159,7 +161,8 @@
     "sent": "The message has been sent",
     "failed": "The message could not be sent. Try again or write to {email}.",
     "tooMany": "Too many messages. Try again later or write to {email}.",
-    "popupPhone": "phone",
+    "mapCredit": "{link} contributors",
+    "map": "Location map",
     "popupClose": "Close popup",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",

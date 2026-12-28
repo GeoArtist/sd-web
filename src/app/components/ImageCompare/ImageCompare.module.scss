@@ -99,7 +99,7 @@
         touch-action: pan-y;
     }
 
-    &:has(.range:focus-visible) {
+    &:is(:focus-visible, :has(.range:focus-visible)) {
         outline: 2px solid var(--clr-cyan);
         outline-offset: 4px;
     }

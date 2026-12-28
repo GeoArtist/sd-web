@@ -22,6 +22,7 @@ keywords:
     - second brain
     - poradnik
 summary: "Pierwsza część poradnika dla osób, które dopiero rozpoczynają swoją przygodę z AI. Na start bierzemy podstawy teoretyczne: czym różni się model od czatu, czat od agenta, a agent od harnessu, oraz co oznaczają narzędzia, MCP, ACP, A2A, skills, hooki i pluginy itd."
+seoDescription: "Podstawy AI dla początkujących: czym różni się model od czatu, czat od agenta, a agent od harnessu oraz co oznaczają MCP, ACP, A2A, skills i hooki."
 thumbnail: /images/blog/thumbnails/ai-basics-llm-agents-thumbnail.jpg
 thumbnailAlt: "robot AI otoczony świecącymi kartami z pojęciami LLM, model, agent, harness, skills, hooks, MCP i ACP miniaturka"
 ---

@@ -12,6 +12,7 @@ keywords:
     - rust
     - open source
 summary: "RustGIS 0.3 - darmowy GIS napisany w Ruście, z interfejsem wstążkowym, wersją w przeglądarce i asystentem AI. Funkcje, instalacja, wady, opinie i porównanie z QGIS 4.2"
+seoDescription: "RustGIS 0.3 to darmowy GIS w Ruście ze wstążką, wersją w przeglądarce i asystentem AI. Funkcje, instalacja, wady, opinie i porównanie z QGIS 4.2."
 thumbnail: /images/blog/thumbnails/rustgis-vs-qgis-thumbnail.jpg
 thumbnailAlt: "okno programu z globusem obok koła zębatego miniaturka"
 ---

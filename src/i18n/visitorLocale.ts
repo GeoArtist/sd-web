@@ -21,3 +21,22 @@ export function visitorLocale(
     ? "pl"
     : "en";
 }
+
+/**
+ * Whether the visitor has just come to the site. Not when a link of the site is followed:
+ * the logo on a Polish page leads to the Polish home page. Browsers say so in the
+ * `Sec-Fetch` headers; older ones only name the page the link stands on.
+ */
+export function isArrival(headers: Headers): boolean {
+  const site = headers.get("sec-fetch-site");
+  if (site) {
+    return (
+      site !== "same-origin" &&
+      (headers.get("sec-fetch-dest") ?? "document") === "document"
+    );
+  }
+  const referer = headers.get("referer") ?? "";
+  return (
+    !URL.canParse(referer) || new URL(referer).host !== headers.get("host")
+  );
+}

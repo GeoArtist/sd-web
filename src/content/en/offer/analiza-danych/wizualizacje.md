@@ -6,7 +6,7 @@ description:
 - '- **Static visualizations** — charts (e.g. line, bar, pie) for comparing values, proportions and changes over time, thematic maps, tables and diagrams that sum up the results of an analysis,'
 - '- **Dashboards** — interactive panels for browsing current data and moving from an overall result to the details with one click (drill-down),'
 - '- **Interactive maps** — with zooming, measurements, and overlaying and comparing data layers,'
-- '- **Spatial visualizations (GIS)** — 2D and 3D maps with the location of objects, coverage, routes and buffer zones, heat maps showing the intensity of events, and spatial models that take into account the terrain, the road network and infrastructure.'
+- '- **Spatial visualizations (GIS)** — 2D and 3D maps with the location of features, service areas, routes and buffer zones, heat maps showing the intensity of events, and spatial models that take into account the terrain, the road network and infrastructure.'
 
 - 'How we work:'
 - '- **Data preparation** — we clean and transform the data and select what should appear on the chart or map,'

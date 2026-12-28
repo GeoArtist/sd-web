@@ -383,6 +383,21 @@ test.describe("menu of the top bar (narrow screen)", () => {
   });
 });
 
+test("the first press of Tab offers a way past the menu", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "needs a keyboard");
+  await openPage(page, "/kontakt");
+  const skip = page.getByRole("link", { name: "Przejdź do treści" });
+  await expect(skip).not.toBeInViewport();
+  // the link itself takes the focus: Safari leaves links out of Tab by default
+  await skip.focus();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+});
+
 test.describe("logo and footer", () => {
   test("the logo of the top bar leads home", async ({ page }) => {
     await openPage(page, "/kontakt");

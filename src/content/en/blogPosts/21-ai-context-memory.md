@@ -21,6 +21,7 @@ keywords:
     - ai costs
     - guide
 summary: "The next part of our guide to the world of AI: what context is, what it consists of, how much it costs and how to manage it. Using Claude Code as an example, we explain the cache, /compact, /clear, handoff and persistent memory, and list the situations in which the model loads everything from scratch."
+seoDescription: "What the context of an AI model is, how much it costs and how to manage it. With Claude Code as an example: cache, /compact, /clear, handoff and memory."
 thumbnail: /images/blog/thumbnails/ai-context-memory-thumbnail.jpg
 thumbnailAlt: "robot at a laptop surrounded by cards: context window, cache, persistent memory and the commands /compact, /clear, /rewind, handoff, thumbnail"
 ---
@@ -33,7 +34,7 @@ In the [first part of the guide](/blog/19-ai-basics-llm-agents) we explained the
 ![illustration: a robot at a laptop, surrounded by the cards Context window, Cache and Persistent memory and the commands /compact, /clear, /rewind and handoff](/images/blog/images/21/ai-context-memory-hero.jpg "full")
 ________________________________________
 
-### 🧠 The model remembers nothing. The context does
+### 🧠 The model remembers nothing. It is the context that remembers
 A language model has two kinds of “knowledge”:
 - **Weights** - what it learned during training. They do not change while you are talking to it.
 - **Context** - everything it receives in the current request: instructions, your messages, its own earlier answers, file contents and tool results.
@@ -42,7 +43,7 @@ The model stores nothing between requests. The Claude Code documentation puts it
 
 In practice, then, the context is the model's **working memory**. If something is not in it, the model does not know it. And whatever is in it costs you with every question.
 
-![illustration: four layers of an AI model's memory - the model weights with knowledge from training, the context window as working memory, the cache as short-term memory for 5 minutes or an hour, and the persistent memory files CLAUDE.md, MEMORY.md and handoff - schematic view](/images/blog/images/21/ai-memory-layers.jpg "full invert")
+![illustration: four layers of an AI model's memory - the model weights with knowledge from training, the context window as working memory, the cache as short-term memory for 5 minutes or an hour, and the persistent memory files CLAUDE.md, MEMORY.md and handoff - for illustration only](/images/blog/images/21/ai-memory-layers.jpg "full invert")
 ________________________________________
 
 ### 📏 How big is the context window?
@@ -62,7 +63,7 @@ Before you type your first word, the window is already partly full. At the start
 - **Project instructions** - the `CLAUDE.md` file from your home directory and from the project directory. `CLAUDE.md` files from subfolders are loaded only when Claude reads files from those folders.
 - **Auto memory** - the first 200 lines (or 25 KB) of the `MEMORY.md` file, with notes Claude wrote on its own in earlier sessions.
 - **MCP servers** - by default only the tool names. Claude loads the full descriptions when it needs a tool (this is called tool search).
-- **Skills** - only the name and a short description of each skill (1,536 characters at most). The full instructions enter the context only once the skill is used, and stay there until the end of the conversation.
+- **Skills** - only the name and a short description of each skill (1536 characters at most). The full instructions enter the context only once the skill is used, and stay there until the end of the conversation.
 - **Information about the environment** - the working directory, the system, the state of the git repository.
 
 As the work goes on, this is joined by your messages, the model's answers, the files it has read, the results of commands and searches, and summaries from subagents. This part grows fastest: a single large log or file can take up more than everything loaded at the start.
@@ -71,7 +72,7 @@ So only names and descriptions go into the window at the start, and the full con
 
 The **`/context`** command shows how full the window currently is: a coloured grid broken down by category, with hints about what takes up the most space.
 
-![diagram of the context window in Claude Code: at the start the system prompt, CLAUDE.md, the auto memory (MEMORY.md), MCP tool names and skill descriptions, during work the messages, answers, files read, tool results and subagent summaries, and alongside them the items loaded on demand: full descriptions of MCP tools, skill contents and CLAUDE.md from subfolders - schematic view, the proportions are examples](/images/blog/images/21/ai-context-composition.jpg "full invert")
+![diagram of the context window in Claude Code: at the start the system prompt, CLAUDE.md, the auto memory (MEMORY.md), MCP tool names and skill descriptions, during work the messages, answers, files read, tool results and subagent summaries, and alongside them the items loaded on demand: full descriptions of MCP tools, skill contents and CLAUDE.md from subfolders - for illustration only, the proportions are examples](/images/blog/images/21/ai-context-composition.jpg "full invert")
 ________________________________________
 
 ### 💸 Context costs money: tokens, prices and limits
@@ -105,7 +106,7 @@ Prompt caching is a mechanism on the provider's side that makes sending the whol
 
 Remember: the cache lowers the price but **does not reduce the context**. Tokens read from the cache still take up space in the window and are still subject to context rot. The cache is also isolated: different organizations never share a cache, and in the Claude API each workspace has its own cache as well.
 
-![diagram of four successive requests in a conversation: each contains the previous one plus a new exchange at the end; in the second and third requests the earlier part is read from the cache and only the new part is processed from scratch; in the fourth, a change of model means that the whole request is processed and written again - schematic view](/images/blog/images/21/ai-prompt-cache-requests.jpg "full invert")
+![diagram of four successive requests in a conversation: each contains the previous one plus a new exchange at the end; in the second and third requests the earlier part is read from the cache and only the new part is processed from scratch; in the fourth, a change of model means that the whole request is processed and written again - for illustration only](/images/blog/images/21/ai-prompt-cache-requests.jpg "full invert")
 ________________________________________
 
 ### 🔄 When is everything loaded from scratch, and when from the cache?
@@ -133,7 +134,7 @@ This is the most important part of the post if you want to save money. The situa
 
 The conclusion from the documentation: choose the model and effort level at the start of a session, not halfway through a task.
 
-![summary in two columns: on the left the situations in which Claude Code loads the whole conversation from scratch (changing the model, changing the effort on older models, fast mode, compaction, /clear, a break longer than the cache lifetime, changing MCP servers without tool search, updating Claude Code), on the right the situations in which it uses the cache (the next message, editing files and CLAUDE.md, permission mode, skills and commands, /rewind, subagents) - schematic view](/images/blog/images/21/ai-cache-reset-vs-reuse.jpg "full invert")
+![summary in two columns: on the left the situations in which Claude Code loads the whole conversation from scratch (changing the model, changing the effort on older models, fast mode, compaction, /clear, a break longer than the cache lifetime, changing MCP servers without tool search, updating Claude Code), on the right the situations in which it uses the cache (the next message, editing files and CLAUDE.md, permission mode, skills and commands, /rewind, subagents) - for illustration only](/images/blog/images/21/ai-cache-reset-vs-reuse.jpg "full invert")
 ________________________________________
 
 ### 🧹 Managing the context: /context, /compact, /clear, /rewind
@@ -164,7 +165,7 @@ The advantage over **`/compact`**: the summary is written deliberately, in one p
 
 **Our recommendation:** if you want to try this method yourself, start with [handoff-skill](https://github.com/simplybychris/handoff-skill). Its author is Krzysztof Bohaczyk. It is a ready-made skill for Claude Code under the MIT licence, with two commands: **`/handoff`** saves a note from the session (summary, decisions, state of the work, next step and what not to do), and **`/pickup`** in a new session reads only the latest note and checks it against the state of the project. To install it, you copy the skill and the two commands to the `~/.claude` directory, and they then work in every project.
 
-![comparison of four methods: /compact summarizes the conversation in the same session, /clear starts with an empty window, /rewind takes the conversation back to an earlier point from the cache, and handoff with pickup saves a short file and starts a new session from that file alone; for each, when to use it and what happens to the cache - schematic view](/images/blog/images/21/ai-compact-clear-rewind-handoff.jpg "full invert")
+![comparison of four methods: /compact summarizes the conversation in the same session, /clear starts with an empty window, /rewind takes the conversation back to an earlier point from the cache, and handoff with pickup saves a short file and starts a new session from that file alone; for each, when to use it and what happens to the cache - for illustration only](/images/blog/images/21/ai-compact-clear-rewind-handoff.jpg "full invert")
 ________________________________________
 
 ### 💾 Persistent memory: CLAUDE.md, auto memory and memory in the application
@@ -203,4 +204,4 @@ ________________________________________
 - Anthropic, help centre: [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [memory and chat search](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context).
 - Context windows of other models and Ollama's default settings: based on the sources of the [previous part of the guide](/blog/20-ai-models-providers) (as of 14 December 2026) and the [Ollama documentation](https://docs.ollama.com/context-length).
 - handoff-skill: [https://github.com/simplybychris/handoff-skill](https://github.com/simplybychris/handoff-skill) - a skill for Claude Code with the **`/handoff`** and **`/pickup`** commands (MIT licence, author: Krzysztof Bohaczyk), which we recommend in the section on handoff.
-- The handoff and pickup skills are Soft-Data's own solution. The main image and the schematic diagrams were prepared by Soft-Data.
+- The handoff and pickup skills are Soft-Data's own solution. The main image and the illustrative diagrams were prepared by Soft-Data.

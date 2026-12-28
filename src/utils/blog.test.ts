@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vite-plus/test";
+import { locales } from "@/i18n/routing";
 import {
+  MAX_PAGE_DESCRIPTION,
   MAX_PAGE_TITLE,
   POST_TITLE_SUFFIX,
   POSTS_PER_PAGE,
@@ -115,6 +117,20 @@ describe("blog posts of the repository", () => {
     expect(await getPost("nie-ma-takiego-wpisu", "pl")).toBeNull();
   });
 });
+
+test.each(locales)(
+  "posts (%s) have a description that a search engine shows whole",
+  async (locale) => {
+    for (const { slug, summary, seoDescription } of await getAllPostsMeta(
+      locale,
+    )) {
+      expect(
+        (seoDescription ?? summary).length,
+        `${slug}: add a shorter seoDescription`,
+      ).toBeLessThanOrEqual(MAX_PAGE_DESCRIPTION);
+    }
+  },
+);
 
 describe("the English version of the blog", () => {
   const count = (text: string, pattern: RegExp) =>

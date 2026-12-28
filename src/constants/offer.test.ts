@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { legalBasisLinks } from "@/constants/legalBasisLinks";
+import { MAX_PAGE_DESCRIPTION, MAX_PAGE_TITLE } from "@/constants/blog";
 import { pageKeys, pageMetadata } from "@/constants/metatags";
 import { OfferCategories, offerServices } from "@/constants/offerCategories";
 import { locales } from "@/i18n/routing";
@@ -72,10 +73,12 @@ describe("offer data", () => {
 describe("page metadata", () => {
   test.each(
     pageKeys.flatMap((key) => locales.map((locale) => [key, locale] as const)),
-  )("%s (%s): the description fits a search result", (key, locale) => {
-    const description = String(pageMetadata(key, locale).description);
+  )("%s (%s): the title and description fit a search result", (key, locale) => {
+    const metadata = pageMetadata(key, locale);
+    expect(String(metadata.title).length).toBeLessThanOrEqual(MAX_PAGE_TITLE);
+    const description = String(metadata.description);
     expect(description.length).toBeGreaterThanOrEqual(50);
-    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description.length).toBeLessThanOrEqual(MAX_PAGE_DESCRIPTION);
   });
 
   test("titles are unique", () => {

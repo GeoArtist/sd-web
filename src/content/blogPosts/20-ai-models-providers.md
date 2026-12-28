@@ -26,6 +26,7 @@ keywords:
     - benchmarki
     - poradnik
 summary: "Druga część poradnika po świecie AI: kto obecnie tworzy modele sztucznej inteligencji, jakie modele oferuje, ile kosztują i jak wypadają w aktualnych rankingach. Do tego modele chińskie, modele uruchamiane lokalnie i nowa kategoria: modele decyzyjne."
+seoDescription: "Kto tworzy modele AI, jakie modele oferuje, ile kosztują i jak wypadają w rankingach. Także modele chińskie, lokalne i nowe modele decyzyjne."
 thumbnail: /images/blog/thumbnails/ai-models-providers-thumbnail.jpg
 thumbnailAlt: "kula ziemska otoczona kartami z nazwami dostawców AI: Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi i MiniMax miniaturka"
 ---

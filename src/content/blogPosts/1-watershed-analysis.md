@@ -6,7 +6,7 @@ modifyDate: 2025-08-16
 keywords:
     - geodezja
     - it
-summary: "Czym są: analizy przebiegu rzek, zlewni, gospodarki wodnej w GIS? Do czego służą i gdzie znajdują zastosowanie?"
+summary: "Czym są analizy przebiegu rzek, zlewni i gospodarki wodnej w GIS? Do czego służą i gdzie znajdują zastosowanie?"
 thumbnail: /images/blog/thumbnails/watershed-analsis-thumbnail.jpg
 thumbnailAlt: "analiza zlewni miniaturka"
 ---
@@ -15,7 +15,7 @@ thumbnailAlt: "analiza zlewni miniaturka"
 
 Kiedy spojrzymy na mapę sieci rzecznej, łatwo zauważymy, że układ rzek i ich dopływów przypomina system korzeniowy drzewa, a czasem nawet sieć naczyń krwionośnych. To nie przypadek – natura lubi powtarzać podobne wzory w różnych skalach, a nauka nazywa je strukturami fraktalnymi. Dzięki technologiom GIS możemy już dziś nie tylko je obserwować, ale również analizować i zrozumieć procesy, które stoją za kształtowaniem wodnego krajobrazu.
 
-![rivers watershed](/images/blog/images/1/rivers.jpg)
+![sieć rzeczna Ameryki Południowej](/images/blog/images/1/rivers.jpg)
 ________________________________________
 ### Zlewnie i dorzecza – serce hydrologii
 Podstawowym pojęciem w analizie sieci rzecznej jest zlewnia – obszar, z którego woda spływa do jednego cieku głównego. Granice zlewni wyznaczają działy wodne, czyli linie oddzielające wody płynące do różnych systemów rzecznych, np.:
@@ -27,7 +27,7 @@ Analiza zlewni pozwala zrozumieć, jak woda krąży w środowisku, gdzie może g
 ________________________________________
 ### GIS w zarządzaniu wodą
 Systemy informacji geograficznej (GIS) umożliwiają przeprowadzanie skomplikowanych analiz hydrologicznych, które dawniej wymagały lat badań w terenie. Obecnie w kilka minut możemy:
-- **wyznaczać zlewnie i sieć rzeczną** -  na podstawie cyfrowego modelu terenu (DEM).
+- **wyznaczać zlewnie i sieć rzeczną** -  na podstawie numerycznego modelu terenu (NMT).
 - **analizować przepływ wody** – czyli symulować, jak deszcz spływa po powierzchni i które miejsca są najbardziej narażone na podtopienia.
 - **prognozować powodzie** – łącząc dane o opadach, retencji terenu i sieci rzecznej.
 - **badać jakość wód** – śledząc źródła zanieczyszczeń i ich rozprzestrzenianie się wzdłuż koryta.
@@ -58,4 +58,4 @@ ________________________________________
 
 
 Dzięki połączeniu wiedzy hydrologicznej z nowoczesnymi narzędziami geoinformatycznymi pomagamy tworzyć rozwiązania, które łączą potrzeby człowieka z troską o środowisko.
-![watershed areas](/images/blog/images/1/watershed.jpg)
+![obszary zlewni na modelu terenu](/images/blog/images/1/watershed.jpg)

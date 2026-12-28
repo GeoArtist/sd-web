@@ -1,4 +1,8 @@
 // fills the space between the top bar and the footer, so the footer stays at the bottom
 .main {
     flex: 1;
+
+    &:focus {
+        outline: none;
+    }
 }

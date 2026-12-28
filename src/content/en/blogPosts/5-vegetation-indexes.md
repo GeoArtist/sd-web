@@ -64,7 +64,7 @@ Applications:
 - Monitoring crop growth.
 
 **🌤️ TVI (Transformed Vegetation Index)**
-TVI modifies the classic NDVI to reduce the saturation effect in areas with dense vegetation.
+TVI transforms the classic NDVI (the square root of NDVI + 0.5) to avoid negative values.
 
 Applications:
 - Better analysis of dense vegetation.
@@ -143,7 +143,7 @@ ________________________________________
 - Urban and spatial planning – analysing urban greenery, identifying illegal dumps.
 - Monitoring climate change – tracking shifts in vegetation zones and changes in land cover.
 
-![earth from space](/images/blog/images/5/space.jpg)
+![Earth seen from space](/images/blog/images/5/space.jpg)
 
 ________________________________________
 

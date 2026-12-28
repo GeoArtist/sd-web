@@ -15,11 +15,12 @@ keywords:
     - open source
     - porównanie
 summary: "QGIS 4.2.3, GeoLibre 3.5, RustGIS 0.4 i terrio 0.5 obok siebie: funkcje, zastosowania, szybkość w naszym teście, rozmiar instalacji, popularność i współpraca między programami. Przewodnik dla osoby pracującej w QGIS"
+seoDescription: "QGIS, GeoLibre, RustGIS i terrio obok siebie: funkcje, zastosowania, szybkość w naszym teście i współpraca. Przewodnik dla osób pracujących w QGIS."
 thumbnail: /images/blog/thumbnails/qgis-vs-geolibre-rustgis-terrio-thumbnail.jpg
 thumbnailAlt: "cztery okna programów z różnymi mapami połączone liniami miniaturka"
 ---
 
-**Cztery narzędzia GIS 🧭** w jednym zestawieniu: QGIS, czyli standard otwartego GIS-u na desktopie, oraz trzy projekty z organizacji opengeos, które w ciągu ostatnich miesięcy opisaliśmy osobno. Każdy z tych trzech dostał właśnie nową wersję: RustGIS 0.4.0 wyszedł 25 października, terrio 0.5.0 dzień wcześniej, GeoLibre 3.5.2 28 października, a QGIS 4.4 był zapowiedziany na 30 października i w chwili pisania (31 października) jeszcze się nie pojawił.
+**Cztery narzędzia GIS 🧭** w jednym zestawieniu: QGIS, czyli standard otwartego GIS-u na desktopie, oraz trzy projekty z organizacji opengeos, które w ciągu ostatnich tygodni opisaliśmy osobno. Każdy z tych trzech dostał właśnie nową wersję: RustGIS 0.4.0 wyszedł 25 października, terrio 0.5.0 dzień wcześniej, GeoLibre 3.5.2 28 października, a QGIS 4.4 był zapowiedziany na 30 października i w chwili pisania (31 października) jeszcze się nie pojawił.
 
 Porównujemy funkcje, zastosowania, szybkość (z własnym testem), rozmiar instalacji, popularność i to, jak dane i projekty przechodzą między programami. Nie szukamy zwycięzcy, tylko odpowiedzi na pytanie, które narzędzie wybrać do osiągnięcia określonego celu.
 
@@ -113,7 +114,7 @@ Dla administratora i dla kogoś z wolnym łączem to ma znaczenie:
 - **QGIS 4.2.3** - instalator MSI dla Windows ma 610 MB, obraz DMG dla macOS 1,6 GB, a po instalacji program zajmuje około 2,9 GB (zmierzyliśmy dla QGIS 3.40.2). W środku są Python, Qt, GDAL, GRASS i SAGA, dzięki czemu po instalacji „umie wszystko”.
 - **GeoLibre 3.5.2** - instalator na Windows 45 MB, aplikacja na Androida 55 MB, a wersja webowa nie wymaga pobierania niczego. Część narzędzi (konwersje, segmentacja AI, PostGIS) korzysta na desktopie z opcjonalnego procesu w Pythonie.
 - **RustGIS 0.4.0** - instalator na Windows 33 MB, przenośny ZIP 47 MB, pakiet Pythona 18 MB. Formaty, których nie czyta sam, dostaje po doinstalowaniu GDAL lub DuckDB.
-- **terrio 0.5.0** - jeden plik wykonywalny w archiwum o rozmiarze 16 MB, pakiet Pythona zależny tylko od NumPy, biblioteka JavaScript 4 MB po kompresji.
+- **terrio 0.5.0** - jeden plik wykonywalny w archiwum o rozmiarze 16 MB, pakiet Pythona zależny tylko od NumPy i affine, biblioteka JavaScript 4 MB po kompresji.
 
 Małe pliki mają cenę: GeoLibre i RustGIS rozkładają funkcje na „własny kod” i „jeśli masz zainstalowany GDAL”, więc przed wdrożeniem trzeba sprawdzić listę formatów dla swojej platformy. QGIS tego problemu nie ma.
 ________________________________________
@@ -149,7 +150,7 @@ ________________________________________
 
 ### Podsumowanie 🎯
 - **QGIS 4.2** pozostaje narzędziem pierwszego wyboru: pełny PROJ, edycja w bazach, kartografia, wtyczki i 24 lata dojrzałości. Żadne z trzech nowych narzędzi nie próbuje go zastąpić i każde pisze to wprost.
-- **GeoLibre 3.5.2** to najlepszy sposób, żeby pokazać wynik pracy z QGIS bez instalowania czegokolwiek, i jedyny z czterech, który działa na telefonie bez osobnej aplikacji.
+- **GeoLibre 3.5.2** to najlepszy sposób, żeby pokazać wynik pracy z QGIS bez instalowania czegokolwiek, a przy tym działa na telefonie bez osobnej aplikacji.
 - **RustGIS 0.4** nadrobił w tydzień dwie duże luki (wierzchołki, spatial join) i otwiera projekty QGIS, ale wektory w WGS 84 nadal wykluczają go z prac pomiarowych.
 - **terrio 0.5** w naszym teście był **o 50-120 procent szybszy od GDAL w operacjach rastrowych**, a w wektorowych na równi. Piksele wyniku były identyczne, z wyjątkiem reprojekcji z interpolacją dwuliniową (bilinear). To kandydat na zamiennik GDAL w skryptach i na serwerach, nie na zamiennik QGIS.
 - Instalatory nowych narzędzi mają 16-45 MB wobec 610 MB QGIS, ale część funkcji dostają dopiero po doinstalowaniu GDAL lub w wersji desktopowej.

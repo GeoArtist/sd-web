@@ -39,25 +39,31 @@ export function slugify(text: string): string {
 
 /** Every `###` heading of a parsed post with its title and an id unique in the post. */
 function findSections(tree: Node): (PostSection & { heading: Node })[] {
-  const taken = new Map<string, number>();
+  const taken = new Set<string>();
   return (tree.children ?? [])
     .filter((node) => node.type === "heading" && node.depth === 3)
     .map((heading) => {
       const title = titleOf(heading);
       const slug = slugify(title) || "rozdzial";
-      const count = (taken.get(slug) ?? 0) + 1;
-      taken.set(slug, count);
-      return { heading, title, id: count > 1 ? `${slug}-${count}` : slug };
+      let id = slug;
+      for (let count = 2; taken.has(id); count++) id = `${slug}-${count}`;
+      taken.add(id);
+      return { heading, title, id };
     });
 }
 
 /**
  * Remark plugin: gives the headings the ids that the table of contents links to. The
- * posts start their sections with `###`; on the page they follow its `h1` as `h2`.
+ * posts start their sections with `###`; on the page they follow its `h1` as `h2`, and
+ * the headings inside them move up with them.
  */
 export function remarkSectionIds() {
   return (tree: Node) => {
-    for (const { heading, id } of findSections(tree)) {
+    const sections = findSections(tree);
+    for (const node of tree.children ?? []) {
+      if (node.type === "heading" && node.depth! > 3) node.depth! -= 1;
+    }
+    for (const { heading, id } of sections) {
       heading.depth = 2;
       heading.data = {
         ...heading.data,

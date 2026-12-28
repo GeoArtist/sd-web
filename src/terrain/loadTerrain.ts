@@ -23,6 +23,12 @@ function computeInWorker(): Promise<World> {
 
 /** The terrain, computed once per visit, off the main thread where possible. */
 export function loadTerrain(): Promise<World> {
-  terrain ??= computeInWorker().catch(computeHere);
+  terrain ??= computeInWorker()
+    .catch(computeHere)
+    .catch((error) => {
+      // the connection was lost: the next page that shows it asks again
+      terrain = undefined;
+      throw error;
+    });
   return terrain;
 }

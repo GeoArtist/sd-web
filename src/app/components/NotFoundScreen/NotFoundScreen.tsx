@@ -1,5 +1,6 @@
 "use client";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { StatusScreen } from "@/components/StatusScreen/StatusScreen";
 import { blogPageHref } from "@/constants/blog";
@@ -24,6 +25,8 @@ export function NotFoundLanguage({
   messages: Record<Locale, Messages>;
   children: React.ReactNode;
 }) {
+  // drawn again when a link leads to another address without a page
+  usePathname();
   const locale = useSyncExternalStore(
     () => () => {},
     addressLocale,

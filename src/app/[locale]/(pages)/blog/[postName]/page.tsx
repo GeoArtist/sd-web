@@ -29,7 +29,9 @@ export async function generateMetadata(
 
   const metadata = GenerateMetatags(
     post.title + POST_TITLE_SUFFIX,
-    post.summary || (await getTranslations("blog"))("description"),
+    post.seoDescription ||
+      post.summary ||
+      (await getTranslations("blog"))("description"),
     `/blog/${postName}`,
     locale,
     {

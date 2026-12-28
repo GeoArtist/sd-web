@@ -30,11 +30,18 @@ const shellMessages = ({
 });
 
 // An English address waits for its language instead of showing Polish for a moment.
-// Without JavaScript nothing is hidden. The attribute: PENDING_ATTRIBUTE.
+// Without JavaScript nothing is hidden, and when the scripts of the page do not come, it
+// shows up in Polish after a while. The attribute: PENDING_ATTRIBUTE.
 const HIDE_UNTIL_TRANSLATED = `if (/^\\/en(\\/|$)/.test(location.pathname)) {
   document.documentElement.lang = "en";
   document.documentElement.setAttribute("data-language-pending", "");
 }`;
+
+const SHOW_ANYWAY = `[data-language-pending] body {
+  visibility: hidden;
+  animation: show-anyway 0s 3s forwards;
+}
+@keyframes show-anyway { to { visibility: visible } }`;
 
 /**
  * The 404 page of every address. Prerendered, so it is a whole page without JavaScript
@@ -51,7 +58,7 @@ export default function GlobalNotFound() {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_TRANSLATED }} />
-        <style>{`[data-language-pending] body { visibility: hidden }`}</style>
+        <style>{SHOW_ANYWAY}</style>
       </head>
       <body>
         <NotFoundLanguage

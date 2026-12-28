@@ -12,12 +12,12 @@ thumbnailAlt: "numeryczne modele powierzchni terenu miniaturka"
 ---
 
 **NMT, NMPT i zNMPT** – Kluczowe Narzędzia w Analizie Danych Przestrzennych
-Nowoczesna geoinformatyka zapewnia nam narzędzia do precyzyjnego modelowania powierzchni ziemi oraz wszystkich obiektów znajdujących się na niej. Interesujące dane, szczególnie dane geoprzestrzenne w postaci różnych modeli terenu, stanowią podstawę prac analitycznych w geodezji/GiS, planowaniu miast, inżynierii, monitorowaniu środowiskowym i wielu innych dziedzinach.
+Nowoczesna geoinformatyka zapewnia nam narzędzia do precyzyjnego modelowania powierzchni ziemi oraz wszystkich obiektów znajdujących się na niej. Interesujące dane, szczególnie dane geoprzestrzenne w postaci różnych modeli terenu, stanowią podstawę prac analitycznych w geodezji/GIS, planowaniu miast, inżynierii, monitorowaniu środowiskowym i wielu innych dziedzinach.
 
 ________________________________________
 
 ### Źródła danych
-Numeryczne modele terenu potrzebują danych wejściowych – współrzędnych charakterystycznych punktów terenu poziomych X, Y oraz wysokości. Dane te mogą zostać pozyskane bezpośrednio lub potrzebują specjalnego przetworzenia, aby mogły służyć do generowania modeli wysokościowych. Źródłami danych do tworzenia modeli terenu są m.in.:
+Numeryczne modele terenu potrzebują danych wejściowych – współrzędnych poziomych X, Y oraz wysokości charakterystycznych punktów terenu. Dane te mogą zostać pozyskane bezpośrednio lub potrzebują specjalnego przetworzenia, aby mogły służyć do generowania modeli wysokościowych. Źródłami danych do tworzenia modeli terenu są m.in.:
 1. **LiDAR (Light Detection and Ranging)** – pozyskiwany z różnych platform:
     - drony (UAV LiDAR),
     - helikoptery (ALS – Airborne Laser Scanning),
@@ -113,7 +113,7 @@ Każdy z modeli dostarcza innych informacji:
 W praktyce często łączy się te modele, aby uzyskać kompleksową analizę i maksymalną wartość informacyjną.
 
 ________________________________________
-Najlepsze efekty są osiągane, gdy proces tworzenia modeli terenu jest w pełni zautomatyzowany – od wczytania danych, przez filtrację i interpolację, aż po generowanie map i raportów. Dzięki Python-owi (GDAL, PDAL, PyLiDAR, Rasterio) oraz narzędziom GIS możliwe jest skrócenie czasu przetwarzania z dni do godzin.
+Najlepsze efekty są osiągane, gdy proces tworzenia modeli terenu jest w pełni zautomatyzowany – od wczytania danych, przez filtrację i interpolację, aż po generowanie map i raportów. Dzięki Pythonowi (GDAL, PDAL, PyLiDAR, Rasterio) oraz narzędziom GIS możliwe jest skrócenie czasu przetwarzania z dni do godzin.
 
 W **Soft-Data** tworzymy, przetwarzamy i analizujemy modele wysokościowe, korzystając z nowoczesnych technologii i źródeł danych. Łączymy wiedzę z zakresów: geodezji, GIS, data science i programowania, aby dostarczać kompleksowe, lekkie rozwiązania skrojone na miarę.
 Od pozyskania danych, przez przetwarzanie danych, po integrację z geoportalami i bazami danych – zapewniamy pełne wsparcie w każdym etapie projektu.

@@ -34,7 +34,7 @@ Przykłady:
 - na mapie turystycznej – ikona schroniska w górach, sygnatura wieży widokowej, zamek jako symbol zabytku, 
 - symbol przystanku na mapie topograficznej.
 
-![mapa przystankow](/images/blog/images/7/mapa-przystankow.jpg)
+![mapa przystanków](/images/blog/images/7/mapa-przystankow.jpg)
 
 ________________________________________
 
@@ -124,7 +124,7 @@ ________________________________________
 
 Współczesne systemy GIS (QGIS, ArcGIS, MapLibre, Leaflet) pozwalają na łączenie obu podejść – np. na jednej mapie można pokazać zasięg występowania gatunku (metoda jakościowa), a jednocześnie gęstość populacji (metoda ilościowa). To sprawia, że mapa staje się nie tylko estetyczna, ale i analitycznie bogata.
 
-![bdot](/images/blog/images/7/bdot.jpg)
+![mapa topograficzna na podstawie danych BDOT10k](/images/blog/images/7/bdot.jpg)
 
 ________________________________________
 

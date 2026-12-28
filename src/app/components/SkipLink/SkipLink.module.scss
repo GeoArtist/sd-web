@@ -1,0 +1,20 @@
+@use "../../styles/ui";
+
+// Out of sight above the window until it has the focus.
+.skip {
+    position: fixed;
+    inset-block-start: 0.6em;
+    inset-inline-start: 0.6em;
+    z-index: 20;
+    padding: 0.8em 1.3em;
+    border-radius: 999px;
+    background: var(--clr-bg);
+    color: var(--clr-cyan);
+    font-weight: 700;
+
+    @include ui.focus-ring;
+
+    &:not(:focus) {
+        translate: 0 -200%;
+    }
+}

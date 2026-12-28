@@ -11,7 +11,7 @@ thumbnail: /images/blog/thumbnails/orthophotomap-thumbnail.jpg
 thumbnailAlt: "ortofotomapa RGB i NIR miniaturka"
 ---
 
-**Ortofotomapa** to jedno z najważniejszych narzędzi w teledetekcji i systemach informacji geograficznej (GIS). Jest to zdjęcie lotnicze lub satelitarne, które zostało przetworzone w taki sposób, aby każdy jego punkt odpowiadał dokładnym współrzędnym na powierzchni Ziemi. W odróżnieniu od zwykłych fotografii lotniczych ortofotomapy są geometrycznie poprawne — można na nich wykonywać dokładne pomiary odległości, powierzchni, czy kątów  tak jak na mapach topograficznych.
+**Ortofotomapa** to jedno z najważniejszych narzędzi w teledetekcji i systemach informacji geograficznej (GIS). Jest to zdjęcie lotnicze lub satelitarne, które zostało przetworzone w taki sposób, aby każdy jego punkt odpowiadał dokładnym współrzędnym na powierzchni Ziemi. W odróżnieniu od zwykłych fotografii lotniczych ortofotomapy są geometrycznie poprawne — można na nich wykonywać dokładne pomiary odległości, powierzchni czy kątów, tak jak na mapach topograficznych.
 Proces tworzenia ortofotomapy polega na połączeniu metodami fotogrametrycznymi zdjęć  z danymi o wysokości terenu (np. z Numerycznego Modelu Terenu), co pozwala skorygować zniekształcenia wynikające z ukształtowania powierzchni i perspektywy aparatu. Efektem jest wierny, przeskalowany obraz terenu, który można bezpośrednio zintegrować z innymi danymi GIS.
 ________________________________________
 ### Rodzaje ortofotomap według kombinacji kanałów spektralnych

@@ -15,11 +15,12 @@ keywords:
     - open source
     - comparison
 summary: "QGIS 4.2.3, GeoLibre 3.5, RustGIS 0.4 and terrio 0.5 side by side: features, uses, speed in our test, installation size, popularity and how the programs work together. A guide for people who work in QGIS"
+seoDescription: "QGIS, GeoLibre, RustGIS and terrio side by side: features, uses, speed in our test and how they work together. A guide for people who work in QGIS."
 thumbnail: /images/blog/thumbnails/qgis-vs-geolibre-rustgis-terrio-thumbnail.jpg
 thumbnailAlt: "four program windows with different maps connected by lines, thumbnail"
 ---
 
-**Four GIS tools 🧭** side by side: QGIS, the standard for open source desktop GIS, and three projects from the opengeos organization that we have covered separately over the past few months. Each of the three has just received a new version: RustGIS 0.4.0 came out on 25 October, terrio 0.5.0 a day earlier, GeoLibre 3.5.2 on 28 October, while QGIS 4.4 was announced for 30 October and had not yet appeared at the time of writing (31 October).
+**Four GIS tools 🧭** side by side: QGIS, the standard for open source desktop GIS, and three projects from the opengeos organization that we have covered separately over the past few weeks. Each of the three has just received a new version: RustGIS 0.4.0 came out on 25 October, terrio 0.5.0 a day earlier, GeoLibre 3.5.2 on 28 October, while QGIS 4.4 was announced for 30 October and had not yet appeared at the time of writing (31 October).
 
 We compare features, uses, speed (with our own test), installation size, popularity, and how data and projects move between the programs. We are not looking for a winner, only for an answer to the question of which tool to choose for a particular goal.
 
@@ -51,7 +52,7 @@ QGIS 4.4.0 reached the project's repository on 20 November 2026, three weeks aft
 - **Hydrology without SAGA** - QGIS has gained its own versions of SAGA tools: channel network and drainage basins, D8 flow direction, Strahler order, catchment area and thin plate spline interpolation. In our test from the post on [Python packages from opengeos](/blog/16-opengeos-python-packages), SAGA from QGIS 3.40.2 was 6 to 16 times slower than Whitebox at hydrology. We have not yet timed the new algorithms.
 - **Data** - GeoJSON export now has a choice of profiles, including RFC 7946 and JSON-FG (we explained how RFC 7946 differs from the older GeoJSON variant in the post on [spatial data formats](/blog/18-spatial-data-formats)). XYZ tiles can be saved to GeoPackage and in WebP format, and a new algorithm cleans polygon coverages (it requires GEOS 3.14).
 - **Cartography and 3D** - rasters can be drawn as a vector field (arrows, streamlines, wind barbs), 3D symbology can be created from existing 2D symbology, and the labels of selected features are highlighted on the map.
-- **Automation** - the model designer suggests matching algorithms, `qgis_process` lets you specify a user profile, and QGIS Server offers JSON-FG and a time dimension in OGC API Features.
+- **Automation** - the Model Designer suggests matching algorithms, `qgis_process` lets you specify a user profile, and QGIS Server offers JSON-FG and a time dimension in OGC API Features.
 
 For our comparison this changes little. The speed test concerned GDAL from QGIS 3.40.2 and remains valid, and we do not know the size of the 4.4 installer, because the files are not yet on the download page. QGIS remains the tool of first choice.
 
@@ -61,7 +62,7 @@ ________________________________________
 ### 🧩 Functionality: who has what on board
 The matrix below is our own assessment based on the projects' documentation and our earlier posts. A green circle means a full feature, yellow a partial one or one available through add-ons, and grey means it is missing.
 
-![feature matrix of the four programs in fourteen categories, from graphical interface to maturity - schematic view based on documentation](/images/blog/images/15/four-tools-feature-matrix.jpg "full")
+![feature matrix of the four programs in fourteen categories, from graphical interface to maturity - for illustration only, based on documentation](/images/blog/images/15/four-tools-feature-matrix.jpg "full")
 
 The most important differences for a QGIS user:
 - **Coordinate reference systems** - QGIS has full PROJ: every CRS, datum transformations, datum shift grids, layers in their own systems. RustGIS still keeps vectors in WGS 84 and reprojects only rasters and the map view by EPSG code, and itself says that this "covers mapping and most analysis but not survey-grade work in a local datum". Since version 3.5 GeoLibre can draw the map in other systems, but the project itself admits that QGIS leads in projection edge cases. terrio, as a library, has 6354 systems from the EPSG database and datum shift grids, and in our test from post no. 14 the results for PL-1992 and PL-2000 were identical to PROJ's.
@@ -113,7 +114,7 @@ For an administrator, or for someone on a slow connection, this matters:
 - **QGIS 4.2.3** - the MSI installer for Windows is 610 MB, the DMG image for macOS 1.6 GB, and once installed the program takes up about 2.9 GB (measured for QGIS 3.40.2). Inside are Python, Qt, GDAL, GRASS and SAGA, which is why it "can do everything" once installed.
 - **GeoLibre 3.5.2** - the Windows installer is 45 MB, the Android app 55 MB, and the web version requires no download at all. On the desktop some tools (conversions, AI segmentation, PostGIS) use an optional Python process.
 - **RustGIS 0.4.0** - Windows installer 33 MB, portable ZIP 47 MB, Python package 18 MB. Formats it does not read itself become available once GDAL or DuckDB is installed.
-- **terrio 0.5.0** - a single executable in a 16 MB archive, a Python package that depends only on NumPy, and a JavaScript library of 4 MB compressed.
+- **terrio 0.5.0** - a single executable in a 16 MB archive, a Python package that depends only on NumPy and affine, and a JavaScript library of 4 MB compressed.
 
 Small files come at a price: GeoLibre and RustGIS split their features into "our own code" and "if you have GDAL installed", so before deployment you need to check the list of formats for your platform. QGIS does not have this problem.
 ________________________________________
@@ -149,7 +150,7 @@ ________________________________________
 
 ### Summary 🎯
 - **QGIS 4.2** remains the tool of first choice: full PROJ, editing in databases, cartography, plugins and 24 years of maturity. None of the three new tools tries to replace it, and each says so directly.
-- **GeoLibre 3.5.2** is the best way to show the results of work in QGIS without installing anything, and the only one of the four that works on a phone without a separate app.
+- **GeoLibre 3.5.2** is the best way to show the results of work in QGIS without installing anything, and it also works on a phone without a separate app.
 - **RustGIS 0.4** closed two big gaps in a week (vertices, spatial join) and opens QGIS projects, but vectors in WGS 84 still rule it out for survey work.
 - **terrio 0.5** was **50-120 per cent faster than GDAL in raster operations** in our test, and on a par in vector ones. The output pixels were identical, except when reprojecting with bilinear interpolation. It is a candidate to replace GDAL in scripts and on servers, not to replace QGIS.
 - The installers of the new tools are 16-45 MB versus 610 MB for QGIS, but some features only become available once GDAL is installed or in the desktop version.

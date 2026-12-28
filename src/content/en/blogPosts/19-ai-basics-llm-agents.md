@@ -22,6 +22,7 @@ keywords:
     - second brain
     - guide
 summary: "The first part of our guide for people just starting out with AI. We begin with the theory: how a model differs from a chatbot, a chatbot from an agent and an agent from a harness, and what tools, MCP, ACP, A2A, skills, hooks, plugins and similar terms mean."
+seoDescription: "AI basics for beginners: how a model differs from a chatbot, a chatbot from an agent and an agent from a harness, and what MCP, ACP, A2A and skills mean."
 thumbnail: /images/blog/thumbnails/ai-basics-llm-agents-thumbnail.jpg
 thumbnailAlt: "AI robot surrounded by glowing cards with the terms LLM, model, agent, harness, skills, hooks, MCP and ACP, thumbnail"
 ---
@@ -49,7 +50,7 @@ A few terms come up straight away:
 For the rest of this post, one thing is enough to remember: **the model itself does not run anything**. It cannot open a file, send an email or remember your previous conversation. It takes text in and gives text back. Everything that looks like “doing something” is done by the program around the model.
 
 
-![first the sentence “The surveyor measures the plot” split into seven tokens, then a context window bar divided into the system prompt, project instructions, tool and skill descriptions, conversation history, tool results and free space - schematic view, the split and proportions are examples](/images/blog/images/19/ai-tokens-context-window.jpg "full invert")
+![first the sentence “The surveyor measures the parcel” split into seven tokens, then a context window bar divided into the system prompt, project instructions, tool and skill descriptions, conversation history, tool results and free space - for illustration only, the split and proportions are examples](/images/blog/images/19/ai-tokens-context-window.jpg "full invert")
 ________________________________________
 
 ### 💬 Chatbot and agent
@@ -63,7 +64,7 @@ Anthropic divides such systems into two groups:
 
 The line between a chatbot and an agent is getting blurred, because chatbots can also search the web or run code. The difference lies in who is driving: in a chatbot you take the next step, in an agent the model does.
 
-![comparison: in a chatbot the question goes to the model and the answer comes back as text to the user, who acts on it; in an agent the goal enters a loop inside the harness, where the model calls a tool, the result returns to the context and the loop repeats until the changes are ready, with a report - schematic view](/images/blog/images/19/ai-chat-vs-agent-loop.jpg "full invert")
+![comparison: in a chatbot the question goes to the model and the answer comes back as text to the user, who acts on it; in an agent the goal enters a loop inside the harness, where the model calls a tool, the result returns to the context and the loop repeats until the changes are ready, with a report - for illustration only](/images/blog/images/19/ai-chat-vs-agent-loop.jpg "full invert")
 ________________________________________
 
 ### 🛠️ The harness: the program around the model
@@ -72,7 +73,7 @@ Since the model only generates text, something has to turn that text into action
 - enforces **permissions**: asks for your approval before the agent deletes a file or runs a command,
 - manages the context window: adds project instructions and, when the window fills up, summarizes the older part of the conversation.
 
-![diagram of three layers: in the middle the LLM, which only predicts the next tokens, around it the harness with the context window, project instructions and permissions, and on the outside the application (chatbot, terminal, editor); on the right the extensions connected to the harness: tools, MCP servers, skills, hooks and subagents, several of which can be packed into a plugin - schematic view](/images/blog/images/19/ai-layers-model-harness-app.jpg "full invert")
+![diagram of three layers: in the middle the LLM, which only predicts the next tokens, around it the harness with the context window, project instructions and permissions, and on the outside the application (chatbot, terminal, editor); on the right the extensions connected to the harness: tools, MCP servers, skills, hooks and subagents, several of which can be packed into a plugin - for illustration only](/images/blog/images/19/ai-layers-model-harness-app.jpg "full invert")
 
 Claude Code is a good example. Its documentation puts it plainly: Claude Code is the harness and Claude is the model inside it. Anthropic offers the same harness to developers as the Claude Agent SDK. Other well-known harnesses are Codex CLI from OpenAI, Gemini CLI from Google, Cursor and GitHub Copilot.
 
@@ -83,7 +84,7 @@ The harness reaches you through an **interface**:
 - **IDE** - a code editor, such as VS Code, with the agent in a side panel.
 - **Desktop application or browser** - the same thing, but in a window with buttons.
 
-![the same agent in three interfaces: on the left a terminal (CLI) with a command, the agent's successive steps, a code change and a request for approval, in the middle a code editor (IDE) with a file tree, a highlighted change and an agent panel with Accept and Reject buttons, on the right a browser chat with a question and an answer - schematic view, not a screenshot of a specific program](/images/blog/images/19/ai-interfaces-cli-ide-web.jpg "full")
+![the same agent in three interfaces: on the left a terminal (CLI) with a command, the agent's successive steps, a code change and a request for approval, in the middle a code editor (IDE) with a file tree, a highlighted change and an agent panel with Accept and Reject buttons, on the right a browser chatbot with a question and an answer - for illustration only, not a screenshot of a specific program](/images/blog/images/19/ai-interfaces-cli-ide-web.jpg "full")
 ________________________________________
 
 ### 🧩 Extensions: tools, skills, hooks, subagents, plugins
@@ -125,7 +126,7 @@ The protocols complement each other: when creating a session over ACP, the edito
 - **Safer sign-in** - the rules for authorization, that is, checking who is connecting to the server and with what permissions, have been tightened.
 
 
-![diagram: in the centre the agent (harness and model); on the left an editor connected to it through ACP, on the right another agent connected through A2A, at the bottom files, databases, QGIS, GitHub and services connected through MCP, and at the top a repository with AGENTS.md and skills, which the agent loads as files, without a protocol - schematic view, as of 30 November 2026](/images/blog/images/19/ai-protocols-mcp-acp-a2a.jpg "full invert")
+![diagram: in the centre the agent (harness and model); on the left an editor connected to it through ACP, on the right another agent connected through A2A, at the bottom files, databases, QGIS, GitHub and services connected through MCP, and at the top a repository with AGENTS.md and skills, which the agent loads as files, without a protocol - for illustration only, as of 30 November 2026](/images/blog/images/19/ai-protocols-mcp-acp-a2a.jpg "full invert")
 ________________________________________
 
 ### 📚 Other terms worth knowing
@@ -182,4 +183,4 @@ ________________________________________
 - ANI, AGI and ASI: [IBM, “Types of Artificial Intelligence”](https://www.ibm.com/think/topics/artificial-intelligence-types) and [IBM, “What is superalignment?”](https://www.ibm.com/think/topics/superalignment).
 - Second brain: [Andrej Karpathy, “LLM Wiki”](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 - A2A: [Agent2Agent on Wikipedia](https://en.wikipedia.org/wiki/Agent2Agent) and [LF AI & Data, “ACP Joins Forces with A2A”](https://lfaidata.foundation/communityblog/2025/08/29/acp-joins-forces-with-a2a-under-the-linux-foundations-lf-ai-data/) (29 August 2025, the merger with IBM's Agent Communication Protocol).
-- All figures are schematic diagrams and overviews prepared by Soft-Data. Facts as of 30 November 2026.
+- All figures are illustrative diagrams and overviews prepared by Soft-Data. Facts as of 30 November 2026.

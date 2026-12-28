@@ -33,7 +33,7 @@ export default async function RootLayout(props: LayoutProps<"/[locale]">) {
     // Font variables sit on <html>: the tokens in theme.scss (:root) read them.
     <html lang={locale} className={`${roboto.variable} ${archivo.variable}`}>
       <body>
-        <JsonLd data={organizationJsonLd(locale)} />
+        <JsonLd data={organizationJsonLd()} />
         <NextIntlClientProvider>
           <Layout>{props.children}</Layout>
         </NextIntlClientProvider>

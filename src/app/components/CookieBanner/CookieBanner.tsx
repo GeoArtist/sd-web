@@ -34,6 +34,8 @@ function Banner() {
   const t = useTranslations("cookies");
   const { setConsent, askedAgain } = useCookieConsent();
   const banner = useRef<HTMLDivElement>(null);
+  /** The page on which the button of the footer was pressed. */
+  const askedOn = useRef("");
 
   useLayoutEffect(() => measure(banner.current!), []);
 
@@ -42,13 +44,15 @@ function Banner() {
   // Every press of the button counts, also while the banner is there.
   useEffect(() => {
     if (!askedAgain) return;
+    askedOn.current = window.location.pathname;
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
     banner.current?.focus({ preventScroll: true });
   }, [askedAgain]);
 
   function answer(value: boolean) {
-    // the banner goes: the focus returns to the button that brought it back
-    if (askedAgain) {
+    // the banner goes: the focus returns to the button that brought it back, unless a
+    // policy was opened from the banner: the reader is then at the top of that page
+    if (askedAgain && askedOn.current === window.location.pathname) {
       document
         .getElementById(COOKIE_SETTINGS_ID)
         ?.focus({ preventScroll: true });

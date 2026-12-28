@@ -15,6 +15,7 @@ keywords:
     - geoportal
     - open source
 summary: "GeoLens 1.31 to otwarty katalog danych przestrzennych i kreator map do postawienia na własnym serwerze. Zbiera pliki, tabele PostGIS, usługi i zasoby STAC w jednej wyszukiwarce, zapisuje pochodzenie każdego zbioru i pilnuje, czy źródło jest aktualne."
+seoDescription: "GeoLens 1.31 to otwarty katalog danych przestrzennych i kreator map na własny serwer. Łączy pliki, PostGIS, usługi i STAC w jednej wyszukiwarce."
 thumbnail: /images/blog/thumbnails/geolens-catalog-thumbnail.jpg
 thumbnailAlt: "karty zbiorów danych w katalogu i lupa nad trójwymiarową mapą miasta miniaturka"
 ---
@@ -68,7 +69,7 @@ ________________________________________
 
 ### 🗺️ Kreator map
 - **Warstwy** - punkty, symbole, mapy cieplne, klastry, linie, strzałki, wypełnienia, bryły 3D, rastry i cieniowanie, ze stylami sterowanymi danymi, etykietami, filtrami i oknami z informacją o obiekcie.
-- **Teren 3D** - z własnych modeli wysokościowych. O tym, czym jest NMT, pisaliśmy we wpisie [DTM, DSM i nDSM](/blog/3-dtm-dsm-ndsm).
+- **Teren 3D** - z własnych modeli wysokościowych. O tym, czym jest NMT, pisaliśmy we wpisie [NMT, NMPT, zNMPT](/blog/3-dtm-dsm-ndsm).
 - **Analizy** - bufor, centroid, przycinanie, agregacja, złączenie przestrzenne, wybór przez lokalizację, pomiar i przecięcie. Każdy wynik zapisuje się jako nowy zbiór w katalogu.
 - **Story mapy i dashboardy** - opowieść prowadzona scena po scenie albo wskaźniki i wykresy obok mapy.
 - **Udostępnianie** - mapa prywatna, dla zespołu albo publiczna, z linkiem i kodem do osadzenia na innej stronie.

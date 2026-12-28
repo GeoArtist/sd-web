@@ -28,7 +28,7 @@ Digital terrain models need input data – the horizontal X, Y coordinates of ch
     - GNSS RTK,
     - precise levelling.
 3. **Photogrammetric data:**
-    - overlapping images from drones and helicopters,
+    - images from drones and helicopters with stereoscopic overlap,
     - aerial photographs from aeroplanes,
     - high-resolution satellite images.
 4. **Radar data (SAR – Synthetic Aperture Radar):**
@@ -95,8 +95,8 @@ ________________________________________
 ### Terrain model as a raster – how does it work?
 Digital terrain and surface models are often stored in raster format.
 A raster is simply a grid of squares (called pixels) with the same side length – e.g. 1 m, 5 m or 30 m – which together cover the whole area being analysed.
-Each pixel has an assigned value describing a given feature of the terrain.
-In a DTM or DSM, that feature is elevation (usually in metres above sea level); in an nDSM it is height above the ground.
+Each pixel has an assigned value describing a given property of the terrain.
+In a DTM or DSM, that property is elevation (usually in metres above sea level); in an nDSM it is height above the ground.
 This makes calculations, spatial analyses and visualizations simple – because the computer can treat such a raster as a “height map” and perform mathematical operations on it.
 For example:
 - Pixel (50, 100) may have a value of 128.5 m – which means that the elevation of this piece of terrain is 128.5 m above sea level.

@@ -32,7 +32,7 @@ ________________________________________
 ### Jak wykrywa się drzewa z CHM? 🛠️
 
 **1. Wstępne przetwarzanie CHM** 
-CHM często zawiera szumy: drobne nierówności liści, podszyt czy cienie. Przetwarzanie wstępne redukuje te zakłócenia.Proces ten polega m.in. na:
+CHM często zawiera szumy: drobne nierówności liści, podszyt czy cienie. Przetwarzanie wstępne redukuje te zakłócenia. Proces ten polega m.in. na:
 - Downsampling 📉 - CHM o wysokiej rozdzielczości (np. 0,25 m/piksel) może być bardzo dużym plikiem. Zmniejszenie rozdzielczości redukuje czas obliczeń przy zachowaniu istotnych wierzchołków drzew.
 - Wygładzanie 🌀 - najczęściej stosuje się filtr Gaussa, który wygładza drobne nierówności, np. sigma 2–3 piksele, aby połączyć małe piki liści w jeden szczyt drzewa.
 

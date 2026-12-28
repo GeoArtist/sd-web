@@ -96,7 +96,7 @@ The processing history records every run and lets you copy it as Python code.
 ________________________________________
 
 ### 🎨 Cartography, printing and presentation
-- **Symbology** - single symbol, categorized, graduated (several classification methods), rule-based and proportional renderers, heatmaps and clusters, diagrams, custom markers from images.
+- **Symbology** - single symbol, categorized, graduated (several classification methods), rule-based and proportional renderers, heat maps and clusters, diagrams, custom markers from images.
 - **Labels** - driven by expressions, with placement control and duplicate removal.
 - **Legend** - generated automatically from the symbology, editable and saved in the project.
 - **Print layout** - legend, scale bar, title, tables and charts, export to PNG, PDF and SVG, plus an **atlas** (one page per feature).

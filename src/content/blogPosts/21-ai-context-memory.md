@@ -21,6 +21,7 @@ keywords:
     - koszty ai
     - poradnik
 summary: "Kolejna część poradnika po świecie AI: czym jest kontekst, z czego się składa, ile kosztuje i jak nim zarządzać. Na przykładzie Claude Code wyjaśniamy cache, /compact, /clear, handoff i pamięć trwałą oraz wymieniamy sytuacje, w których model wczytuje wszystko od nowa."
+seoDescription: "Czym jest kontekst modelu AI, ile kosztuje i jak nim zarządzać. Na przykładzie Claude Code: cache, /compact, /clear, handoff i pamięć trwała."
 thumbnail: /images/blog/thumbnails/ai-context-memory-thumbnail.jpg
 thumbnailAlt: "robot przy laptopie otoczony kartami: okno kontekstu, cache, pamięć trwała i komendy /compact, /clear, /rewind, handoff miniaturka"
 ---
@@ -139,7 +140,7 @@ ________________________________________
 ### 🧹 Zarządzanie kontekstem: /context, /compact, /clear, /rewind
 Claude Code ma kilka komend do pracy z kontekstem:
 - **`/context`** - pokazuje, co zajmuje okno.
-- **`/compact`** - streszcza dotychczasową rozmowę i zastępuje nią historię. Możesz dopisać, na czym streszczenie ma się skupić, np. **`/compact zachowaj decyzje o strukturze bazy`**. Stałe zasady kompakcji można zapisać w sekcji „Compact instructions” w `CLAUDE.md`.
+- **`/compact`** - streszcza dotychczasową rozmowę i zastępuje historię tym streszczeniem. Możesz dopisać, na czym streszczenie ma się skupić, np. **`/compact zachowaj decyzje o strukturze bazy`**. Stałe zasady kompakcji można zapisać w sekcji „Compact instructions” w `CLAUDE.md`.
 - **Automatyczna kompakcja** - przy modelach z oknem 1 mln tokenów domyślnie uruchamia się przy około 367 tys. tokenów (próg ustawia **`/autocompact`**). Po kompakcji prompt systemowy nadal obowiązuje. Claude Code wczytuje ponownie z dysku `CLAUDE.md`, reguły i pamięć, podaje modelowi ścieżki do pięciu ostatnio zmienianych plików (bez ich treści) i przywraca treść użytych skilli.
 - **`/clear`** (także **`/reset`**, **`/new`**) - czyści kontekst i zaczyna nową rozmowę. Poprzednia zostaje zapisana i można do niej wrócić.
 - **`/rewind`** - cofa rozmowę (i opcjonalnie zmiany w plikach) do wcześniejszego punktu. Lepsze niż kompakcja, gdy poszliśmy w ślepą uliczkę: wracamy do prefiksu, który już jest w cache.

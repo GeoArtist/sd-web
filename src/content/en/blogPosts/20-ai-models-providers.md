@@ -26,6 +26,7 @@ keywords:
     - benchmarks
     - guide
 summary: "The second part of our guide to the world of AI: who makes artificial intelligence models today, which models they offer, how much they cost and how they do in the current rankings. Plus Chinese models, models you run locally and a new category: decision models."
+seoDescription: "Who makes AI models, which models they offer, how much they cost and how they do in the rankings. Plus Chinese, local and the new decision models."
 thumbnail: /images/blog/thumbnails/ai-models-providers-thumbnail.jpg
 thumbnailAlt: "globe surrounded by cards with the names of AI providers: Anthropic, OpenAI, Google, DeepSeek, Qwen, Kimi and MiniMax, thumbnail"
 ---
@@ -193,7 +194,7 @@ ________________________________________
 ### 🗂️ Providers at a glance
 Finally, all the providers of text models from this post in one table: flagship model, type of weights, API price and score in the Artificial Analysis index.
 
-![map of AI model providers in three columns: USA (Anthropic, OpenAI, Google, Meta, xAI, Microsoft and Amazon), Europe (Mistral AI, Black Forest Labs) and China (DeepSeek, Alibaba, Moonshot AI, MiniMax, Z.ai), with boxes for local models and decision models in the middle - schematic view](/images/blog/images/20/ai-providers-map.jpg "full")
+![map of AI model providers in three columns: USA (Anthropic, OpenAI, Google, Meta, xAI, Microsoft and Amazon), Europe (Mistral AI, Black Forest Labs) and China (DeepSeek, Alibaba, Moonshot AI, MiniMax, Z.ai), with boxes for local models and decision models in the middle - overview by Soft-Data](/images/blog/images/20/ai-providers-map.jpg "full")
 
 ![summary table: twelve providers (Anthropic, OpenAI, Google, Meta, xAI, Amazon, Mistral AI, Moonshot AI, MiniMax, Alibaba, Z.ai, DeepSeek) with country, flagship model, type of weights, API price per million tokens and score in the Artificial Analysis Intelligence Index - overview, as of 14 December 2026](/images/blog/images/20/ai-providers-summary-table.jpg "full invert")
 
@@ -219,4 +220,4 @@ ________________________________________
 - Local models: [Ollama - FAQ](https://docs.ollama.com/faq) and [model library](https://ollama.com/library?sort=popular), [LM Studio](https://lmstudio.ai/docs/app), [GGUF format](https://huggingface.co/docs/hub/gguf), [quantization in llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md), [definition of open weights (OSI)](https://opensource.org/ai/open-weights), hardware guides: [openalternative.co](https://openalternative.co/blog/best-local-llm-tools) and [modelfit.io](https://modelfit.io/blog/how-much-vram-for-llms/).
 - Decision models: [TypeSafe AI](https://typesafe.ai/), [post on Jev and System One models](https://typesafe.ai/blog/introducing-system-one-models-and-jev), [Jev documentation](https://docs.typesafe.ai/introduction), [TechCrunch on the Decisions API](https://techcrunch.com/2026/10/22/openai-makes-its-jev-competitor-widely-available-as-decision-model-competition-heats-up/), [Artificial Analysis Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) and the results of [GLiDE v1.3](https://artificialanalysis.ai/decision-models/glide-v1-3) and [SubQ Snap 1.3](https://artificialanalysis.ai/decision-models/subq-snap-1-3).
 - Rankings: [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) and [open models](https://artificialanalysis.ai/models/open-source), [Arena](https://arena.ai/leaderboard), [ARC Prize](https://arcprize.org/leaderboard), [GDPval-AA](https://artificialanalysis.ai/evaluations/gdpval-aa), [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), [SWE-bench Verified at Vals AI](https://www.vals.ai/benchmarks/swebench).
-- The screenshots come from the websites of the providers and rankings (7 December 2026; the screenshots of OpenAI models and Artificial Analysis rankings are from 14 December 2026); we rechecked prices and results on 14 December 2026. The summary tables and the provider map are schematic views prepared by Soft-Data.
+- The screenshots come from the websites of the providers and rankings (7 December 2026; the screenshots of OpenAI models and Artificial Analysis rankings are from 14 December 2026); we rechecked prices and results on 14 December 2026. The summary tables and the provider map are overviews prepared by Soft-Data.

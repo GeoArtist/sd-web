@@ -16,7 +16,7 @@ thumbnail: /images/blog/thumbnails/ai-qgis-plugins-thumbnail.jpg
 thumbnailAlt: "warstwy mapy w programie GIS połączone z układem AI i wtyczkami w kształcie puzzli miniaturka"
 ---
 
-**Wtyczki QGIS 🤖** to już nie tylko zwykłe, dodatkowe przyciski w menu. Coraz częściej są łącznikiem między światem GIS, a całą sztuczną inteligencją: dużymi modelami językowymi (LLM), algorytmami uczenia maszynowego oraz sieciami neuronowymi. Dzięki takim nowoczesnym narzędziom w tym samym, darmowym oprogramowaniu QGIS, można rozmawiać z projektem jak z asystentem, oddelegowywać część zadań, zlecić wykrywanie obiektów na zdjęciach lotniczych albo przeprowadzenie klasyfikacji chmury punktów LiDAR.
+**Wtyczki QGIS 🤖** to już nie tylko zwykłe, dodatkowe przyciski w menu. Coraz częściej są łącznikiem między światem GIS a całą sztuczną inteligencją: dużymi modelami językowymi (LLM), algorytmami uczenia maszynowego oraz sieciami neuronowymi. Dzięki takim nowoczesnym narzędziom w tym samym darmowym oprogramowaniu QGIS można rozmawiać z projektem jak z asystentem, oddelegowywać część zadań, zlecić wykrywanie obiektów na zdjęciach lotniczych albo przeprowadzenie klasyfikacji chmury punktów LiDAR.
 
 W tym artykule przedstawimy 5 przykładów takich rozwiązań: co robią, czego potrzebują i na co przy nich uważać.
 

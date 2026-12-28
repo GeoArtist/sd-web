@@ -6,7 +6,7 @@ modifyDate: 2025-08-15
 keywords:
     - geodezja
     - it
-summary: Dowiedz się, czym jest Numeryczny Model Terenu? Jak się go tworzy? Jakie są jego zastosowania?
+summary: Dowiedz się, czym jest Numeryczny Model Terenu. Jak się go tworzy? Jakie są jego zastosowania?
 thumbnail: /images/blog/thumbnails/dtm-usage-thumbnail.jpg
 thumbnailAlt: "numeryczny model terenu i jego zastosowania miniaturka"
 ---
@@ -24,10 +24,11 @@ ________________________________________
 - **dane radarowe z pułapu kosmicznego (np. z misji SRTM, TanDEM-X)** - umożliwiają pozyskanie modelu wysokościowego w skali globalnej.
 ________________________________________
 ### Dlaczego model w siatce GRID jest tak skuteczny?
-Prosta i regularna struktura danych – podział na kwadraty ułatwia matematyczne przetwarzanie, analizę statystyczną i integrację z innymi danymi przestrzennymi.
-Oszczędność miejsca – regularna siatka pozwala na efektywną kompresję i szybki odczyt danych. Łatwość wizualizacji – dane w siatce GRID można bezpośrednio prezentować w formie rastrowej, map kolorystycznych, cieniowania czy trójwymiarowych modeli.
-Uniwersalność – możliwe jest proste przekształcanie skali i rozdzielczości danych w zależności od potrzeb analizy.
-Szybka integracja z narzędziami GIS – pełna kompatybilność z popularnymi programami, takimi jak QGIS, ArcGIS czy GRASS GIS.
+- Prosta i regularna struktura danych – podział na kwadraty ułatwia matematyczne przetwarzanie, analizę statystyczną i integrację z innymi danymi przestrzennymi.
+- Oszczędność miejsca – regularna siatka pozwala na efektywną kompresję i szybki odczyt danych.
+- Łatwość wizualizacji – dane w siatce GRID można bezpośrednio prezentować w formie rastrowej, map kolorystycznych, cieniowania czy trójwymiarowych modeli.
+- Uniwersalność – możliwe jest proste przekształcanie skali i rozdzielczości danych w zależności od potrzeb analizy.
+- Szybka integracja z narzędziami GIS – pełna kompatybilność z popularnymi programami, takimi jak QGIS, ArcGIS czy GRASS GIS.
 ________________________________________
 ### Siatka GRID – jak to wygląda w praktyce?
 Wyobraź sobie teren podzielony na równą siatkę kwadratów, z których każdy posiada przypisaną wysokość w metrach nad poziomem morza. Te kwadraty mogą mieć różną wielkość (np. 1m, 5m, 10m), a im mniejsze, tym dokładniejszy jest model.

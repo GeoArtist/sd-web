@@ -12,6 +12,7 @@ keywords:
     - rust
     - open source
 summary: "RustGIS 0.3 - a free GIS written in Rust, with a ribbon interface, a browser version and an AI assistant. Features, installation, drawbacks, user opinions and a comparison with QGIS 4.2"
+seoDescription: "RustGIS 0.3 is a free GIS written in Rust with a ribbon, a browser version and an AI assistant. Features, installation, drawbacks and a comparison with QGIS."
 thumbnail: /images/blog/thumbnails/rustgis-vs-qgis-thumbnail.jpg
 thumbnailAlt: "program window with a globe next to a gear wheel, thumbnail"
 ---
@@ -183,7 +184,7 @@ The project is less than two weeks old, so opinions are few and most are first i
 - **It's FOSS (13 October)** - a description without criticism: a lightweight installer, a familiar ribbon interface, 1000 tools, streaming of large files.
 - **GIS Tuto / giscrack.com (14 October)** - the most critical piece. It praises the ribbon, ModelBuilder and the speed of the tools on a DTM (filling, flow directions, accumulation). But the test of the AI assistant on extracting a stream network failed: the result was "scattered pixels instead of connected channels", and some instructions were half done or ignored. The author also lists: no vertex editing, no multi-user editing, spatial join and intersect still in development, vectors in WGS 84 without a full projection system, an unencrypted API key. He notes a split in the community: enthusiasm for the idea and the author's track record, but also suspicions that this is a copy of ArcGIS Pro, and doubts about the quality of code written mainly by AI (174 commits and about 107,000 lines of code appeared in four days).
 - **Frontier Now (17 October)** - neutral: "Replayable commands, browser access, and multiple data interfaces are concrete strengths", but a list of formats does not prove stability on large production projects.
-- **LinkedIn and X** - enthusiasm about the web version and the MCP server. The recurring questions concern large datasets, how coordinate systems behave and whether processing is repeatable. Under the launch video one viewer reported a problem loading a Shapefile in a non-standard projection.
+- **LinkedIn and X** - enthusiasm about the web version and the MCP server. The recurring questions concern large datasets, whether coordinate reference systems are preserved and whether processing is repeatable. Under the launch video one viewer reported a problem loading a Shapefile in a non-standard projection.
 - **GitHub** - 30 open issues against 1750 stars, 14 new contributors in version 0.3.0.
 
 We found no opinions in Polish. Our own test: the same Sentinel-2 scene in COG format that we opened in GeoLibre without any trouble did not load within the 30-second limit in RustGIS, in a browser without a graphics card. The test environment was unusual, so we do not treat this as a verdict, rather as a sign that it is worth testing on your own data.

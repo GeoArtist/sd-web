@@ -1,25 +1,13 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, routing } from "@/i18n/routing";
-import { visitorLocale } from "@/i18n/visitorLocale";
+import { isArrival, visitorLocale } from "@/i18n/visitorLocale";
 
 const handleLocales = createMiddleware(routing);
 
-/**
- * Whether the visitor has just come to the site. Not when a link of the site is followed:
- * the logo on a Polish page leads to the Polish home page. Browsers send these headers;
- * without them it counts as a visit.
- */
-function isArrival({ headers }: NextRequest): boolean {
-  return (
-    (headers.get("sec-fetch-dest") ?? "document") === "document" &&
-    headers.get("sec-fetch-site") !== "same-origin"
-  );
-}
-
 export function proxy(request: NextRequest) {
   // Only the home page picks the language: a link to any other page opens that very page.
-  if (request.nextUrl.pathname === "/" && isArrival(request)) {
+  if (request.nextUrl.pathname === "/" && isArrival(request.headers)) {
     const locale = visitorLocale(
       request.cookies.get(LOCALE_COOKIE)?.value,
       request.headers.get("accept-language"),

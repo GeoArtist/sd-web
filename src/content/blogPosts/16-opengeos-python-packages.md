@@ -17,6 +17,7 @@ keywords:
     - jupyter
     - qgis
 summary: "Piętnaście pakietów Python z organizacji opengeos w jednym miejscu: do czego służy każdy z nich, jak go zainstalować, ile waży, czy jest trudny i kiedy opłaca się sięgnąć po niego zamiast po QGIS."
+seoDescription: "Piętnaście pakietów Python z organizacji opengeos: do czego służy każdy z nich, jak go zainstalować, ile waży i kiedy wybrać go zamiast QGIS."
 thumbnail: /images/blog/thumbnails/opengeos-python-thumbnail.jpg
 thumbnailAlt: "otwarty notatnik z mapą otoczony pakietami oprogramowania miniaturka"
 ---
@@ -123,7 +124,7 @@ ________________________________________
 - **Skala** - sto arkuszy NMT, tysiąc zdjęć, cała ortofotomapa powiatu: pętla w Pythonie z whitebox lub samgeo. W QGIS to przetwarzanie wsadowe, które działa, ale trudniej je włączyć w większy potok (baza, serwer, harmonogram).
 - **Dane w chmurze** - leafmap i geoai czytają COG, STAC i Planetary Computer natywnie. QGIS też potrafi, ale przez więcej klikania.
 - **AI** - segment-geospatial i geoai są o krok przed wtyczkami QGIS, bo dostają nowe modele (SAM 3, DINOv3) w ciągu tygodni od publikacji.
-- **Układy współrzędnych** - oba światy korzystają z PROJ przez pyproj i rasterio, więc PL-1992 i PL-2000 działają tak samo. To różnica wobec RustGIS z poprzedniego wpisu.
+- **Układy współrzędnych** - oba światy korzystają z PROJ (pakiety przez pyproj i rasterio), więc PL-1992 i PL-2000 działają tak samo. To różnica wobec RustGIS z poprzedniego wpisu.
 
 Nasz układ pracy: QGIS do digitalizacji, kontroli i map do druku; leafmap i whitebox w notatniku do przetwarzania seryjnego i raportów, które można oddać klientowi jako HTML; samgeo do pierwszego, szybkiego wycięcia obiektów, które potem poprawia się w QGIS.
 ________________________________________
