@@ -10,14 +10,49 @@ test.describe("technologies", () => {
     page,
   }) => {
     await openPage(page, "/technologie");
-    const links = technologyList(page).getByRole("link");
-    expect(await links.count()).toBeGreaterThanOrEqual(40);
-    for (const link of await links.all()) {
-      await expect(link).toHaveAttribute("href", /^https:\/\//);
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", /noopener/);
-      await expect(link).toHaveText(/\S/);
+    // read all at once: a question to the browser for each of them takes too long
+    const links = await technologyList(page)
+      .getByRole("link")
+      .evaluateAll((elements) =>
+        (elements as HTMLAnchorElement[]).map((link) => ({
+          name: link.textContent.trim(),
+          href: link.getAttribute("href"),
+          target: link.target,
+          rel: link.rel,
+        })),
+      );
+    expect(links.length).toBeGreaterThanOrEqual(40);
+    for (const { name, href, target, rel } of links) {
+      expect(name).not.toBe("");
+      expect(href, name).toMatch(/^https:\/\//);
+      expect(target, name).toBe("_blank");
+      expect(rel, name).toContain("noopener");
     }
+  });
+
+  test("the tools of a group stand in alphabetical order, in the whole list and alone", async ({
+    page,
+  }) => {
+    await openPage(page, "/technologie");
+    const section = technologyList(page);
+    const names = section.getByRole("listitem").getByRole("heading");
+    const sorted = (list: string[]) =>
+      list.toSorted((a, b) => a.localeCompare(b, "pl"));
+    const all = await names.allInnerTexts();
+
+    const inGroups: string[] = [];
+    const filters = section.getByRole("button", { name: /\d$/ });
+    for (const filter of (await filters.all()).slice(1)) {
+      await filter.click();
+      // not by the count alone: two groups may be equally long
+      await expect(filter).toHaveAttribute("aria-pressed", "true");
+      const count = Number((await filter.innerText()).match(/\d+$/)?.[0]);
+      await expect(names).toHaveCount(count);
+      const group = await names.allInnerTexts();
+      expect(group).toEqual(sorted(group));
+      inGroups.push(...group);
+    }
+    expect(all).toEqual(inGroups);
   });
 
   test("a filter leaves the tools of one group", async ({ page }) => {

@@ -64,6 +64,30 @@ import drawioLogo from "@/public/logos/technology/tech/drawio.svg";
 import notionLogo from "@/public/logos/technology/tech/notion.svg";
 import vueLogo from "@/public/logos/technology/web/vue.svg";
 import nuxtLogo from "@/public/logos/technology/web/nuxt.png";
+import polarsLogo from "@/public/logos/technology/data/polars.svg";
+import panderaLogo from "@/public/logos/technology/data/pandera.png";
+import pydanticLogo from "@/public/logos/technology/data/pydantic.svg";
+import opencvLogo from "@/public/logos/technology/data/opencv.svg";
+import scipyLogo from "@/public/logos/technology/data/scipy.svg";
+import pytorchLogo from "@/public/logos/technology/data/pytorch.svg";
+import numbaLogo from "@/public/logos/technology/data/numba.svg";
+import cupyLogo from "@/public/logos/technology/data/cupy.png";
+import daskLogo from "@/public/logos/technology/data/dask.svg";
+import dagsterLogo from "@/public/logos/technology/data/dagster.png";
+import luigiLogo from "@/public/logos/technology/data/luigi.png";
+import airflowLogo from "@/public/logos/technology/data/apache-airflow.svg";
+import sparkLogo from "@/public/logos/technology/data/apache-spark.svg";
+import figmaLogo from "@/public/logos/technology/web/figma.svg";
+import astroLogo from "@/public/logos/technology/web/astro.svg";
+import sassLogo from "@/public/logos/technology/web/sass.svg";
+import mermaidLogo from "@/public/logos/technology/tech/mermaid.svg";
+import fallowLogo from "@/public/logos/technology/tech/fallow.svg";
+import vitePlusLogo from "@/public/logos/technology/tech/vite-plus.svg";
+import pyreflyLogo from "@/public/logos/technology/tech/pyrefly.svg";
+import uvLogo from "@/public/logos/technology/tech/uv.svg";
+import tyLogo from "@/public/logos/technology/tech/ty.svg";
+import mysqlLogo from "@/public/logos/technology/db/mysql.svg";
+import sqlalchemyLogo from "@/public/logos/technology/db/sqlalchemy.svg";
 
 export type Technology = {
   name: MaybeLocalized;
@@ -472,6 +496,33 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: nuxtLogo,
         href: "https://nuxt.com/",
       },
+      {
+        name: "Figma",
+        text: {
+          pl: "Projekty stron i interfejsów.",
+          en: "Designs of websites and interfaces.",
+        },
+        logo: figmaLogo,
+        href: "https://www.figma.com/",
+      },
+      {
+        name: "Astro",
+        text: {
+          pl: "Szybkie strony z treścią, np. blogi i dokumentacje.",
+          en: "Fast content websites, e.g. blogs and documentation.",
+        },
+        logo: astroLogo,
+        href: "https://astro.build/",
+      },
+      {
+        name: "Sass/SCSS",
+        text: {
+          pl: "Uporządkowane style stron.",
+          en: "Well-organised styles of websites.",
+        },
+        logo: sassLogo,
+        href: "https://sass-lang.com/",
+      },
     ],
   },
   {
@@ -538,6 +589,123 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: tensorflowLogo,
         href: "https://www.tensorflow.org/",
+      },
+      {
+        name: "Polars",
+        text: {
+          pl: "Szybka praca z dużymi tabelami.",
+          en: "Fast work with large tables.",
+        },
+        logo: polarsLogo,
+        href: "https://pola.rs/",
+      },
+      {
+        name: "Pandera",
+        text: {
+          pl: "Sprawdzanie poprawności tabel z danymi.",
+          en: "Checking that data tables are correct.",
+        },
+        logo: panderaLogo,
+        href: "https://pandera.readthedocs.io/en/stable/",
+      },
+      {
+        name: "Pydantic",
+        text: {
+          pl: "Walidacja danych w Pythonie.",
+          en: "Data validation in Python.",
+        },
+        logo: pydanticLogo,
+        href: "https://pydantic.dev/",
+      },
+      {
+        name: "OpenCV",
+        text: {
+          pl: "Przetwarzanie i analiza obrazów.",
+          en: "Image processing and analysis.",
+        },
+        logo: opencvLogo,
+        href: "https://opencv.org/",
+      },
+      {
+        name: "SciPy",
+        text: {
+          pl: "Obliczenia naukowe: statystyka, interpolacja, optymalizacja.",
+          en: "Scientific computing: statistics, interpolation, optimisation.",
+        },
+        logo: scipyLogo,
+        href: "https://scipy.org/",
+      },
+      {
+        name: "PyTorch",
+        text: {
+          pl: "Trenowanie i uruchamianie sieci neuronowych.",
+          en: "Training and running neural networks.",
+        },
+        logo: pytorchLogo,
+        href: "https://pytorch.org/",
+      },
+      {
+        name: "Numba",
+        text: {
+          pl: "Przyspieszanie obliczeń w Pythonie.",
+          en: "Speeding up calculations in Python.",
+        },
+        logo: numbaLogo,
+        href: "https://numba.pydata.org/",
+      },
+      {
+        name: "CuPy",
+        text: {
+          pl: "Obliczenia na karcie graficznej.",
+          en: "Calculations on the graphics card.",
+        },
+        logo: cupyLogo,
+        href: "https://cupy.dev/",
+      },
+      {
+        name: "Dask",
+        text: {
+          pl: "Równoległe przetwarzanie dużych zbiorów danych.",
+          en: "Parallel processing of large datasets.",
+        },
+        logo: daskLogo,
+        href: "https://www.dask.org/",
+      },
+      {
+        name: "Dagster",
+        text: {
+          pl: "Planowanie i nadzór procesów przetwarzania danych.",
+          en: "Scheduling and monitoring data pipelines.",
+        },
+        logo: dagsterLogo,
+        href: "https://dagster.io/",
+      },
+      {
+        name: "Luigi",
+        text: {
+          pl: "Łączenie zadań w ciągi przetwarzania danych.",
+          en: "Chaining tasks into data pipelines.",
+        },
+        logo: luigiLogo,
+        href: "https://github.com/spotify/luigi",
+      },
+      {
+        name: "Apache Airflow",
+        text: {
+          pl: "Harmonogramy i automatyzacja przepływu danych.",
+          en: "Schedules and automation of data flows.",
+        },
+        logo: airflowLogo,
+        href: "https://airflow.apache.org/",
+      },
+      {
+        name: "PySpark",
+        text: {
+          pl: "Przetwarzanie bardzo dużych danych na wielu maszynach.",
+          en: "Processing very large data on many machines.",
+        },
+        logo: sparkLogo,
+        href: "https://spark.apache.org/docs/latest/api/python/",
       },
     ],
   },
@@ -614,6 +782,24 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: dbeaverLogo,
         href: "https://dbeaver.io/",
+      },
+      {
+        name: "MySQL",
+        text: {
+          pl: "Relacyjna baza danych aplikacji webowych.",
+          en: "A relational database for web applications.",
+        },
+        logo: mysqlLogo,
+        href: "https://www.mysql.com/",
+      },
+      {
+        name: "SQLAlchemy",
+        text: {
+          pl: "Praca z bazami danych w Pythonie.",
+          en: "Working with databases in Python.",
+        },
+        logo: sqlalchemyLogo,
+        href: "https://www.sqlalchemy.org/",
       },
     ],
   },
@@ -708,6 +894,60 @@ export const technologyGroups: TechnologyGroup[] = [
         text: { pl: "Szybki menedżer plików.", en: "A fast file manager." },
         logo: rustyfilesLogo,
         href: "https://rustyfiles.com/",
+      },
+      {
+        name: "Mermaid",
+        text: {
+          pl: "Diagramy zapisane jako tekst.",
+          en: "Diagrams written as text.",
+        },
+        logo: mermaidLogo,
+        href: "https://mermaid.js.org/",
+      },
+      {
+        name: "Fallow",
+        text: {
+          pl: "Wykrywanie zbędnego i powtórzonego kodu.",
+          en: "Finding unused and duplicated code.",
+        },
+        logo: fallowLogo,
+        href: "https://fallow.tools/",
+      },
+      {
+        name: "Vite+",
+        text: {
+          pl: "Budowanie, testy i kontrola kodu aplikacji webowych.",
+          en: "Building, testing and checking the code of web applications.",
+        },
+        logo: vitePlusLogo,
+        href: "https://viteplus.dev/",
+      },
+      {
+        name: "Pyrefly",
+        text: {
+          pl: "Sprawdzanie typów w Pythonie.",
+          en: "Type checking in Python.",
+        },
+        logo: pyreflyLogo,
+        href: "https://pyrefly.org/",
+      },
+      {
+        name: "uv",
+        text: {
+          pl: "Pakiety i środowiska Pythona.",
+          en: "Python packages and environments.",
+        },
+        logo: uvLogo,
+        href: "https://docs.astral.sh/uv/",
+      },
+      {
+        name: "ty",
+        text: {
+          pl: "Szybka kontrola typów w Pythonie od twórców uv.",
+          en: "Fast type checking in Python from the makers of uv.",
+        },
+        logo: tyLogo,
+        href: "https://docs.astral.sh/ty/",
       },
     ],
   },

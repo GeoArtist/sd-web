@@ -171,17 +171,17 @@ test("the picture and the title of a post travel there and back, to the same scr
 });
 
 test("logos of the strip fly to the list of tools", async ({ page }) => {
-  // only what is in the window flies: tall enough for the first row of the list
+  // only what is in the window flies: tall enough for the first tools of the list
   const { width } = page.viewportSize()!;
-  await page.setViewportSize({ width, height: 1000 });
+  await page.setViewportSize({ width, height: 1400 });
   await openPage(page, "/");
   const link = page.locator('main a[href="/technologie"]');
   await link.evaluate((element) =>
     element.scrollIntoView({ block: "end", behavior: "instant" }),
   );
-  // The strip moves on its own, and on a phone only the first tool of the list is in the
+  // The strip moves on its own, and on a phone only a few tools of the list are in the
   // window on the next page: stopped by its button, for the click on the link takes the
-  // focus away, and then brought to that tool by the focus. With the keyboard: after a
+  // focus away, and then brought to its start by the focus. With the keyboard: after a
   // mouse the focus would not count as visible, and the strip would stay where it was.
   const strip = page.locator("main [data-wide-row]");
   await page.getByRole("button", { name: "Zatrzymaj pasek" }).press("Enter");
