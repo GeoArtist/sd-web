@@ -18,6 +18,8 @@ declare global {
     changes: Change[];
     /** Scroll of the page when the post was clicked. */
     clickedAt: number;
+    /** The header and the footer of both pages, as the last change started. */
+    frame: { part: string; shown: boolean; cut: boolean; top: number }[];
   }
 }
 
@@ -200,6 +202,80 @@ test("a post left far below its picture closes with the scan", async ({
   await page.goBack();
   await expect(page).toHaveURL(LIST);
   expect(await change(page)).toMatchObject({ effect: "scan", back: true });
+});
+
+test("header and footer are cut with the page, from the bottom of one that is scrolled", async ({
+  page,
+}) => {
+  await openPage(page, "/technologie");
+  await page.evaluate(() => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (options) => {
+      const transition = start(options);
+      void transition.ready.then(() => {
+        const root = document.documentElement;
+        window.frame = ["page-header", "page-footer"].flatMap((name) =>
+          ["old", "new"].map((side) => {
+            const style = getComputedStyle(
+              root,
+              `::view-transition-${side}(${name})`,
+            );
+            const top = new DOMMatrix(
+              getComputedStyle(root, `::view-transition-group(${name})`)
+                .transform,
+            ).f;
+            const shift = parseFloat(style.translate.split(" ")[1] ?? "0");
+            return {
+              part: `${side} ${name}`,
+              shown: style.display !== "none",
+              cut: style.animationName === "page-scan",
+              top: Math.round(top + shift),
+            };
+          }),
+        );
+      });
+      return transition;
+    };
+  });
+  const tops = () =>
+    page.evaluate(() =>
+      ["header", "footer"].map((part) =>
+        Math.round(
+          document.querySelector(`[data-page-${part}]`)!.getBoundingClientRect()
+            .top,
+        ),
+      ),
+    );
+  /** Both stand where they were on the old page and where they are on the new one. */
+  const expectFrame = async (before: number[], cut: "old" | "new") => {
+    const after = await tops();
+    const frame = await page.evaluate(() => window.frame);
+    expect(frame.map(({ part }) => part)).toEqual([
+      "old page-header",
+      "new page-header",
+      "old page-footer",
+      "new page-footer",
+    ]);
+    [before[0], after[0], before[1], after[1]].forEach((top, index) => {
+      expect(Math.abs(frame[index].top - top)).toBeLessThan(3);
+      expect(frame[index].shown).toBe(true);
+      expect(frame[index].cut).toBe(frame[index].part.startsWith(cut));
+    });
+  };
+
+  const bottom = await tops();
+  expect(bottom[0]).toBeLessThan(0);
+  await follow(page, "/o-nas");
+  await expect(page).toHaveURL("/o-nas");
+  await change(page);
+  await expectFrame(bottom, "new");
+
+  const top = await tops();
+  await page.goBack();
+  await expect(page).toHaveURL("/technologie");
+  await change(page);
+  await expectFrame(top, "old");
 });
 
 test("nothing of a page stays hidden after the change", async ({ page }) => {

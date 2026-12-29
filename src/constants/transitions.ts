@@ -23,6 +23,7 @@ export const serviceTransition = (locale: string, path: string) =>
 // styles/transitions.scss). Set as inline styles: CSS modules would rename them.
 export const TOP_BAR_TRANSITION = "top-bar";
 export const PAGE_HEADER_TRANSITION = "page-header";
+export const PAGE_FOOTER_TRANSITION = "page-footer";
 export const COOKIE_BANNER_TRANSITION = "cookie-banner";
 /** Nothing to see at rest: the scan line and the ring of a page change. */
 export const PAGE_MARK_TRANSITION = "page-mark";

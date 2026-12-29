@@ -50,19 +50,39 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     z-index: 6;
 }
 
+// between the two pages: over the one that lies below, under the one that is cut
+::view-transition-group(page-header),
+::view-transition-group(page-footer) {
+    z-index: 1;
+}
+
 ::view-transition-group(top-bar),
 ::view-transition-group(page-header),
+::view-transition-group(page-footer),
 ::view-transition-group(cookie-banner),
 ::view-transition-new(top-bar),
 ::view-transition-new(cookie-banner),
-::view-transition-new(page-header):not(:only-child) {
+::view-transition-new(page-header),
+::view-transition-new(page-footer) {
     animation: none;
 }
 
 ::view-transition-old(top-bar),
 ::view-transition-old(cookie-banner),
-::view-transition-old(page-header):not(:only-child) {
+::view-transition-old(page-header),
+::view-transition-old(page-footer) {
     display: none;
+}
+
+// Only one of the pages has a header. (Not the other way round, `:not(:only-child)` for the
+// rules above: Chromium never matches it on these pseudo-elements.)
+::view-transition-old(page-header):only-child {
+    display: block;
+    animation: page-out 0.14s ease-in both;
+}
+
+::view-transition-new(page-header):only-child {
+    animation: page-in 0.3s 0.1s $ease both;
 }
 
 // --- Pages and services ------------------------------------------------------
@@ -148,7 +168,8 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 // Runs $animation on the page that is uncovered; the content styles that page. The header
-// goes with it where only one of the pages has one (to and from the home page).
+// and the footer are cut along with it. The old ones stand where they were: the group has
+// the place of the new ones, and the pages may be scrolled differently.
 // --vt-top: top edge of the snapshot in the window.
 @mixin uncover($effect, $animation) {
     :root[data-page-change="#{$effect}"] {
@@ -162,14 +183,38 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
             --vt-top: var(--header-top);
         }
 
+        &::view-transition-old(page-footer),
+        &::view-transition-new(page-footer) {
+            --vt-top: var(--footer-top);
+        }
+
+        &::view-transition-old(page-header),
+        &::view-transition-old(page-footer) {
+            display: block;
+        }
+
+        &::view-transition-old(page-header) {
+            translate: 0 var(--header-shift);
+        }
+
+        &::view-transition-old(page-footer) {
+            translate: 0 var(--footer-shift);
+        }
+
         &:not([data-page-back]) {
+            &::view-transition-group(.page-in) {
+                z-index: 2;
+            }
+
             &::view-transition-old(.page),
-            &::view-transition-old(page-header):only-child {
+            &::view-transition-old(page-header),
+            &::view-transition-old(page-footer) {
                 animation: none;
             }
 
             &::view-transition-new(.page),
-            &::view-transition-new(page-header):only-child {
+            &::view-transition-new(page-header),
+            &::view-transition-new(page-footer) {
                 @content;
                 animation: $animation both;
             }
@@ -177,21 +222,20 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
         &[data-page-back] {
             &::view-transition-group(.page-out) {
-                z-index: 1;
-            }
-
-            &[data-header-left]::view-transition-group(page-header) {
-                z-index: 1;
+                z-index: 2;
             }
 
             &::view-transition-old(.page),
-            &::view-transition-old(page-header):only-child {
+            &::view-transition-old(page-header),
+            &::view-transition-old(page-footer) {
                 @content;
+                z-index: 1;
                 animation: $animation reverse both;
             }
 
             &::view-transition-new(.page),
-            &::view-transition-new(page-header):only-child {
+            &::view-transition-new(page-header),
+            &::view-transition-new(page-footer) {
                 animation: none;
             }
         }
@@ -204,7 +248,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
         &::view-transition-group(page-mark) {
             @content;
             display: block;
-            z-index: 2;
+            z-index: 3;
             transform: none;
             animation: $animation both;
         }
@@ -267,6 +311,24 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
         box-shadow:
             0 0 2em rgb(from var(--clr-cyan) r g b / 0.6),
             inset 0 0 3em rgb(from var(--clr-pink) r g b / 0.35);
+    }
+
+    // a page that fades: a header or a footer that comes to another place fades with it
+    @each $part in (header, footer) {
+        :root:is(
+                [data-page-change="post"],
+                [data-page-change="turn"]
+            )[data-moved~="#{$part}"] {
+            &::view-transition-old(page-#{$part}) {
+                display: block;
+                translate: 0 var(--#{$part}-shift);
+                animation: page-out 0.14s ease-in both;
+            }
+
+            &::view-transition-new(page-#{$part}) {
+                animation: page-in 0.3s 0.1s $ease both;
+            }
+        }
     }
 
     // a post and its list: the page only fades, the picture and the title travel

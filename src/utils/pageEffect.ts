@@ -14,6 +14,8 @@ let pingFrom: Point | null = null;
 const shownPage = () => document.querySelector<HTMLElement>("[data-page]");
 const shownHeader = () =>
   document.querySelector<HTMLElement>("[data-page-header]");
+const shownFooter = () =>
+  document.querySelector<HTMLElement>("[data-page-footer]");
 const animates = () => "startViewTransition" in document;
 
 /** How far beyond the window a page is still drawn during a change, in window heights. */
@@ -75,6 +77,7 @@ type Measures = {
   /** Top edges in the window. */
   pageTop: number;
   headerTop: number;
+  footerTop: number;
   hasHeader: boolean;
   /** Pictures in the window that may stand on the other page as well. */
   shared: Set<string>;
@@ -86,6 +89,7 @@ function measure(): Measures {
   return {
     pageTop: shownPage()?.getBoundingClientRect().top ?? 0,
     headerTop: header?.getBoundingClientRect().top ?? 0,
+    footerTop: shownFooter()?.getBoundingClientRect().top ?? 0,
     hasHeader: !!header,
     shared: new Set(
       pictures
@@ -136,11 +140,14 @@ function clearEffect() {
   const root = document.documentElement;
   delete root.dataset.pageChange;
   delete root.dataset.pageBack;
-  delete root.dataset.headerLeft;
+  delete root.dataset.moved;
   showAll();
   for (const name of [
     "--page-top",
     "--header-top",
+    "--header-shift",
+    "--footer-top",
+    "--footer-shift",
     "--ping-x",
     "--ping-y",
     "--ping-r",
@@ -172,18 +179,39 @@ function clearAfter(transition: ViewTransition | null | undefined) {
 }
 
 /** The entrances of the content do not run (`arrived` in styles/ui/_motion.scss). */
-function markArrived(newHeader: boolean) {
+function markArrived() {
   shownPage()?.setAttribute("data-arrived", "");
-  if (!newHeader) return;
   for (const part of shownHeader()?.children ?? []) {
     part.setAttribute("data-arrived", "");
   }
 }
 
-function setTops({ pageTop, headerTop }: Measures) {
+function setTops({ pageTop, headerTop, footerTop }: Measures) {
   const { style } = document.documentElement;
   style.setProperty("--page-top", px(pageTop));
   style.setProperty("--header-top", px(headerTop));
+  style.setProperty("--footer-top", px(footerTop));
+}
+
+/**
+ * The header and the footer stand on both pages, but at another scroll: how far from its
+ * new place each of them was.
+ */
+function setShifts(before: Measures, after: Measures) {
+  const root = document.documentElement;
+  const header =
+    before.hasHeader && after.hasHeader
+      ? before.headerTop - after.headerTop
+      : 0;
+  const footer = before.footerTop - after.footerTop;
+  root.style.setProperty("--header-shift", px(header));
+  root.style.setProperty("--footer-shift", px(footer));
+  root.dataset.moved = [
+    Math.round(header) && "header",
+    Math.round(footer) && "footer",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** To call when the new page is in the document, at its scroll, and not yet painted. */
@@ -198,7 +226,7 @@ export function startEffect(from: string, to: string, wentBack: boolean) {
   const page = shownPage();
   if (page && effect !== "service") hideBeyond(page);
   const opened = measure();
-  markArrived(!left?.hasHeader);
+  markArrived();
 
   // the picture of the post is out of view, here or there: nothing to grow out of
   const travels = [...opened.shared].some((name) => left?.shared.has(name));
@@ -206,7 +234,7 @@ export function startEffect(from: string, to: string, wentBack: boolean) {
 
   root.dataset.pageChange = effect;
   if (back) root.dataset.pageBack = "";
-  if (left?.hasHeader && !opened.hasHeader) root.dataset.headerLeft = "";
+  if (left) setShifts(left, opened);
 
   // of the page that is cut by the effect: the new one, or on the way back the old one
   setTops((back && left) || opened);
