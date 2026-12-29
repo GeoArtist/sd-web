@@ -25,17 +25,30 @@
     }
 }
 
-// A translucent, lightly tinted pane that blurs what lies behind it.
-// Put it on the element that carries the reveal animation, not on a child:
-// an animated ancestor becomes the backdrop root and the blur would see nothing.
-@mixin glass($blur: 0.75em, $tint: 0.1) {
-    background: linear-gradient(
+// The tint of the glass.
+@function -glass-tint($tint) {
+    @return linear-gradient(
         135deg in oklab,
         rgb(from var(--clr-cyan) r g b / #{$tint}),
         rgb(from var(--clr-bg) r g b / 0.5) 50%,
         rgb(from var(--clr-pink) r g b / #{$tint * 0.8})
     );
+}
+
+// A translucent, lightly tinted pane that blurs what lies behind it.
+// Put it on the element that carries the reveal animation, not on a child:
+// an animated ancestor becomes the backdrop root and the blur would see nothing.
+@mixin glass($blur: 0.75em, $tint: 0.1) {
+    background: -glass-tint($tint);
     backdrop-filter: blur($blur) saturate(1.4);
+}
+
+// Goes over `glass` on a pattern of thin lines: a veil that hides them. While a page is
+// changed the browser does not blur the snapshot, so the lines showed through the cards
+// and went out when the change was over. The blur stays: without it the letters would be
+// smoothed in another way at rest than during the change.
+@mixin glass-veil($tint: 0.1) {
+    background: -glass-tint($tint), rgb(from var(--clr-bg) r g b / 0.92);
 }
 
 // Glass card: pane + ring.
