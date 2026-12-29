@@ -47,6 +47,23 @@ import hermesLogo from "@/public/logos/technology/ai/hermes.jpg";
 import lmStudioLogo from "@/public/logos/technology/ai/lmstudio.jpg";
 import handyLogo from "@/public/logos/technology/ai/handy.jpg";
 import whisperflowLogo from "@/public/logos/technology/ai/whisperflow.png";
+import orcaLogo from "@/public/logos/technology/ai/orca.png";
+import rexLogo from "@/public/logos/technology/ai/rex.png";
+import piLogo from "@/public/logos/technology/ai/pi.svg";
+import n8nLogo from "@/public/logos/technology/ai/n8n.svg";
+import dbeaverLogo from "@/public/logos/technology/db/dbeaver.png";
+import duckdbLogo from "@/public/logos/technology/db/duckdb.png";
+import smartgmlLogo from "@/public/logos/technology/geo/smartgml.png";
+import arcgisProLogo from "@/public/logos/technology/geo/arcgis-pro.svg";
+import rustgisLogo from "@/public/logos/technology/geo/rustgis.svg";
+import geolibreLogo from "@/public/logos/technology/geo/geolibre.png";
+import globalMapperLogo from "@/public/logos/technology/geo/global-mapper.png";
+import tailscaleLogo from "@/public/logos/technology/tech/tailscale.svg";
+import rustyfilesLogo from "@/public/logos/technology/tech/rustyfiles.svg";
+import drawioLogo from "@/public/logos/technology/tech/drawio.svg";
+import notionLogo from "@/public/logos/technology/tech/notion.svg";
+import vueLogo from "@/public/logos/technology/web/vue.svg";
+import nuxtLogo from "@/public/logos/technology/web/nuxt.png";
 
 export type Technology = {
   name: MaybeLocalized;
@@ -170,25 +187,52 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: whisperflowLogo,
         href: "https://wisprflow.ai/",
       },
+      {
+        name: "Orca",
+        text: {
+          pl: "Wiele agentów naraz, każdy na własnej kopii projektu.",
+          en: "Many agents at once, each on its own copy of the project.",
+        },
+        logo: orcaLogo,
+        href: "https://orca.dev/",
+      },
+      {
+        name: "Rex",
+        text: {
+          pl: "Terminal do równoległej pracy z agentami.",
+          en: "A terminal for working with agents in parallel.",
+        },
+        logo: rexLogo,
+        href: "https://www.superlogical.com/rex",
+      },
+      {
+        name: "Pi | Pi Roam",
+        text: {
+          pl: "Otwarty agent do programowania i wspólna przestrzeń do pracy z nim.",
+          en: "An open-source programming agent and a shared space for working with it.",
+        },
+        logo: piLogo,
+        href: "https://pi.dev/",
+      },
+      {
+        name: "n8n",
+        text: {
+          pl: "Automatyzacja procesów i łączenie usług z AI.",
+          en: "Automating processes and connecting services with AI.",
+        },
+        logo: n8nLogo,
+        href: "https://n8n.io/",
+      },
     ],
   },
   {
     id: "geodezja",
     title: { pl: "Geodezja", en: "Surveying" },
     text: {
-      pl: "Oprogramowanie do map numerycznych i opracowań geodezyjnych, CAD i GIS.",
-      en: "Software for digital maps and surveying work, CAD and GIS.",
+      pl: "Oprogramowanie do map numerycznych i opracowań geodezyjnych oraz CAD.",
+      en: "Software for digital maps and surveying work, and CAD.",
     },
     items: [
-      {
-        name: "QGIS",
-        text: {
-          pl: "Analizy przestrzenne, mapy i własne wtyczki.",
-          en: "Spatial analysis, maps and our own plugins.",
-        },
-        logo: qgisLogo,
-        href: "https://www.qgis.org/",
-      },
       {
         name: "EWMAPA",
         text: {
@@ -233,6 +277,79 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: autocadLogo,
         href: "https://www.autodesk.com/products/autocad/overview",
+      },
+      {
+        name: "SmartGML",
+        text: {
+          pl: "Podgląd i edycja plików GML baz EGiB, GESUT i BDOT500.",
+          en: "Viewing and editing GML files of Polish surveying databases.",
+        },
+        logo: smartgmlLogo,
+        href: "https://smartgml.pl/",
+      },
+    ],
+  },
+  {
+    id: "gis",
+    title: { pl: "GIS", en: "GIS" },
+    text: {
+      pl: "Programy do map, analiz przestrzennych i danych o terenie.",
+      en: "Software for maps, spatial analysis and terrain data.",
+    },
+    items: [
+      {
+        name: "QGIS",
+        text: {
+          pl: "Analizy przestrzenne, mapy i własne wtyczki.",
+          en: "Spatial analysis, maps and our own plugins.",
+        },
+        logo: qgisLogo,
+        href: "https://www.qgis.org/",
+      },
+      {
+        name: "ArcGIS Pro",
+        text: {
+          pl: "Mapy i analizy przestrzenne w środowisku Esri.",
+          en: "Maps and spatial analysis in the Esri environment.",
+        },
+        logo: arcgisProLogo,
+        href: "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview",
+      },
+      {
+        name: "GeoLibre",
+        text: {
+          pl: "Otwarty GIS w przeglądarce i na komputerze.",
+          en: "Open-source GIS in the browser and on the desktop.",
+        },
+        logo: geolibreLogo,
+        href: "https://geolibre.app/",
+      },
+      {
+        name: "RustGIS",
+        text: {
+          pl: "Otwarty GIS napisany w języku Rust.",
+          en: "Open-source GIS written in Rust.",
+        },
+        logo: rustgisLogo,
+        href: "https://rustgis.app/",
+      },
+      {
+        name: "Global Mapper",
+        text: {
+          pl: "Dane wysokościowe, chmury punktów i konwersja formatów.",
+          en: "Elevation data, point clouds and format conversion.",
+        },
+        logo: globalMapperLogo,
+        href: "https://www.bluemarblegeo.com/global-mapper/",
+      },
+      {
+        name: "SAGA GIS",
+        text: {
+          pl: "Analizy terenu i danych rastrowych.",
+          en: "Analysis of terrain and raster data.",
+        },
+        logo: sagaGisLogo,
+        href: "https://www.saga-gis.org/en/index.html",
       },
     ],
   },
@@ -337,6 +454,24 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: geoserverLogo,
         href: "https://geoserver.org/",
       },
+      {
+        name: "Vue.js",
+        text: {
+          pl: "Interfejsy aplikacji webowych.",
+          en: "Interfaces of web applications.",
+        },
+        logo: vueLogo,
+        href: "https://vuejs.org/",
+      },
+      {
+        name: "Nuxt",
+        text: {
+          pl: "Strony i aplikacje oparte na Vue.",
+          en: "Websites and applications built on Vue.",
+        },
+        logo: nuxtLogo,
+        href: "https://nuxt.com/",
+      },
     ],
   },
   {
@@ -385,15 +520,6 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: numpyLogo,
         href: "https://numpy.org/",
-      },
-      {
-        name: "SAGA GIS",
-        text: {
-          pl: "Analizy terenu i danych rastrowych.",
-          en: "Analysis of terrain and raster data.",
-        },
-        logo: sagaGisLogo,
-        href: "https://www.saga-gis.org/en/index.html",
       },
       {
         name: "scikit-learn",
@@ -471,14 +597,32 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: mongodbLogo,
         href: "https://www.mongodb.com/",
       },
+      {
+        name: "DuckDB",
+        text: {
+          pl: "Szybkie analizy dużych plików z danymi.",
+          en: "Fast analysis of large data files.",
+        },
+        logo: duckdbLogo,
+        href: "https://duckdb.org/",
+      },
+      {
+        name: "DBeaver",
+        text: {
+          pl: "Przeglądanie i edycja różnych baz danych.",
+          en: "Browsing and editing various databases.",
+        },
+        logo: dbeaverLogo,
+        href: "https://dbeaver.io/",
+      },
     ],
   },
   {
     id: "narzedzia",
     title: { pl: "Narzędzia", en: "Tools" },
     text: {
-      pl: "Kontrola wersji, edytor kodu, zarządzanie zadaniami i środowisko pracy.",
-      en: "Version control, a code editor, task management and the working environment.",
+      pl: "Kontrola wersji, edytor kodu, zarządzanie zadaniami, dokumentacja i środowisko pracy.",
+      en: "Version control, a code editor, task management, documentation and the working environment.",
     },
     items: [
       {
@@ -534,6 +678,36 @@ export const technologyGroups: TechnologyGroup[] = [
           pl: "https://www.adobe.com/pl/products/photoshop.html#modal-hash",
           en: "https://www.adobe.com/products/photoshop.html",
         },
+      },
+      {
+        name: "Notion",
+        text: {
+          pl: "Notatki, dokumentacja i baza wiedzy.",
+          en: "Notes, documentation and a knowledge base.",
+        },
+        logo: notionLogo,
+        href: "https://www.notion.com/",
+      },
+      {
+        name: "draw.io",
+        text: { pl: "Diagramy i schematy.", en: "Diagrams and flowcharts." },
+        logo: drawioLogo,
+        href: "https://www.drawio.com/",
+      },
+      {
+        name: "Tailscale",
+        text: {
+          pl: "Bezpieczna sieć prywatna między urządzeniami.",
+          en: "A secure private network between devices.",
+        },
+        logo: tailscaleLogo,
+        href: "https://tailscale.com/",
+      },
+      {
+        name: "rustyfiles",
+        text: { pl: "Szybki menedżer plików.", en: "A fast file manager." },
+        logo: rustyfilesLogo,
+        href: "https://rustyfiles.com/",
       },
     ],
   },

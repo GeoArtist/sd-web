@@ -28,7 +28,11 @@ test.describe("technologies", () => {
     const filter = section.getByRole("button", { name: "Bazy danych" });
     await filter.click();
     await expect(filter).toHaveAttribute("aria-pressed", "true");
-    await expect(section.getByRole("listitem")).toHaveCount(6);
+    // the button says how many tools the group has
+    const inGroup = Number((await filter.innerText()).match(/\d+/)?.[0]);
+    expect(inGroup).toBeGreaterThan(0);
+    expect(inGroup).toBeLessThan(all);
+    await expect(section.getByRole("listitem")).toHaveCount(inGroup);
     await expect(section.getByRole("link", { name: "PostGIS" })).toBeVisible();
 
     await section.getByRole("button", { name: "Wszystkie" }).click();
