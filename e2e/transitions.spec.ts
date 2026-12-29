@@ -179,10 +179,14 @@ test("logos of the strip fly to the list of tools", async ({ page }) => {
   await link.evaluate((element) =>
     element.scrollIntoView({ block: "end", behavior: "instant" }),
   );
-  // The strip moves on its own; the focus takes it back to the first tools of the list,
-  // the ones that are in the window on the next page.
-  await page.locator("main [data-wide-row] a").first().focus();
-  await page.waitForTimeout(100);
+  // The strip moves on its own, and on a phone only the first tool of the list is in the
+  // window on the next page: stopped by its button, for the click on the link takes the
+  // focus away, and then brought to that tool by the focus. With the keyboard: after a
+  // mouse the focus would not count as visible, and the strip would stay where it was.
+  const strip = page.locator("main [data-wide-row]");
+  await page.getByRole("button", { name: "Zatrzymaj pasek" }).press("Enter");
+  await strip.locator("a").first().focus();
+  await expect(strip).toHaveCSS("translate", "0px");
   await link.click();
   await expect(page).toHaveURL("/technologie");
   const { pairs } = await change(page);
