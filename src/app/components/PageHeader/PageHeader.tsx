@@ -29,6 +29,7 @@ export function PageHeader() {
   return (
     <header
       className={styles.header}
+      data-page-header
       style={{ viewTransitionName: PAGE_HEADER_TRANSITION }}
     >
       <div

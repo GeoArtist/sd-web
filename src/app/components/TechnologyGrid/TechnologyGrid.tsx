@@ -1,7 +1,8 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { startTransition, useState, ViewTransition } from "react";
+import { toolTransition } from "@/constants/transitions";
 
 import styles from "./TechnologyGrid.module.scss";
 
@@ -18,6 +19,7 @@ export type ToolGroup = {
 /** The tools as tiles; a filter leaves one group and the tiles glide to new places. */
 export function TechnologyGrid({ groups }: { groups: ToolGroup[] }) {
   const t = useTranslations("technologies");
+  const locale = useLocale();
   const [filter, setFilter] = useState(ALL);
   const group = groups.find(({ id }) => id === filter);
   const shown = groups.filter(({ id }) => filter === ALL || id === filter);
@@ -69,7 +71,13 @@ export function TechnologyGrid({ groups }: { groups: ToolGroup[] }) {
             >
               <li className={styles.tile}>
                 <span className={styles.tile__logo}>
-                  <Image src={logo} alt="" width={64} height={64} />
+                  <ViewTransition
+                    name={toolTransition(locale, name)}
+                    share="fly"
+                    default="none"
+                  >
+                    <Image src={logo} alt="" width={64} height={64} />
+                  </ViewTransition>
                 </span>
                 <span className={styles.tile__group}>{title}</span>
                 <h3 className={styles.tile__name}>

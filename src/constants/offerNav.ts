@@ -21,6 +21,9 @@ export const offerCategoryNav = [
   },
 ] as const;
 
+/** Id of the list of the offer menu: its links give the order of the services. */
+export const OFFER_MENU_ID = "offer-menu";
+
 /** Id of the block that holds the text of a service: the offer menu scrolls to it. */
 export const OFFER_CONTENT_ID = "offer-content";
 

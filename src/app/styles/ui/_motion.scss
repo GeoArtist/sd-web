@@ -28,6 +28,15 @@
     }
 }
 
+// On a page that came in with a transition (utils/pageEffect.ts), and not as the first one:
+// the transition is its entrance, a second one would leave its content blank meanwhile.
+@mixin arrived {
+    :global([data-arrived]) &,
+    &:global([data-arrived]) {
+        @content;
+    }
+}
+
 // Fade + rise once, when the page loads (for content that is on screen from the start).
 // Fills backwards only: an animation that still holds `opacity` after it has ended
 // would make later changes of the opacity jump instead of running their transition.
@@ -36,5 +45,9 @@
 
     @include motion-ok {
         animation: ui-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) $delay backwards;
+
+        @include arrived {
+            animation: none;
+        }
     }
 }

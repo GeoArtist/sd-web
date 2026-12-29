@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
-import { postTransition } from "@/constants/transitions";
+import { postTitleTransition, postTransition } from "@/constants/transitions";
 import { BlogPostMeta } from "@/types/blogPost";
 import { formatDate } from "@/utils/formatDate";
 import { ButtonLink } from "@/components/Button/Button";
@@ -27,9 +27,15 @@ export function BlogCard({ post, index }: BlogCardProps) {
       className={styles.blogCard}
       style={{ "--i": index } as React.CSSProperties}
     >
-      <h2 className={styles.blogCard__title}>
-        <Link href={href}>{post.title}</Link>
-      </h2>
+      <ViewTransition
+        name={postTitleTransition(locale, post.slug)}
+        share="title"
+        default="none"
+      >
+        <h2 className={styles.blogCard__title}>
+          <Link href={href}>{post.title}</Link>
+        </h2>
+      </ViewTransition>
       <p className={styles.blogCard__date}>
         {formatDate(post.addDate, locale)}
       </p>
@@ -37,11 +43,12 @@ export function BlogCard({ post, index }: BlogCardProps) {
       {post.thumbnail && (
         <Link href={href} tabIndex={-1} aria-hidden="true">
           <ViewTransition
-            name={postTransition(post.slug)}
+            name={postTransition(locale, post.slug)}
             share="morph"
             default="none"
           >
             <Image
+              data-shared={postTransition(locale, post.slug)}
               src={post.thumbnail.src}
               alt={post.thumbnail.alt}
               width={post.thumbnail.width}

@@ -105,7 +105,7 @@ export function ServiceDescription({
           className={styles.service__zoom}
         >
           <ViewTransition
-            name={serviceTransition(offer.path)}
+            name={serviceTransition(locale, offer.path)}
             share="morph"
             default="none"
           >

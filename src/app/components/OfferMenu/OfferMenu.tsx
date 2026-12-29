@@ -3,11 +3,10 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { OfferMenuCategory } from "@/types/offerCategory";
 import { SubCategoryMenu } from "@/components/SubCategoryMenu/SubCategoryMenu";
+import { OFFER_MENU_ID } from "@/constants/offerNav";
 import { useCurrentPath } from "@/contexts/CurrentPathContext";
 
 import styles from "./OfferMenu.module.scss";
-
-const LIST_ID = "offer-menu";
 
 /**
  * Side menu of the offer pages: every category with its services, one open at a time.
@@ -74,7 +73,7 @@ export function OfferMenu({
         type="button"
         className={styles.menu__button}
         aria-expanded={unfolded}
-        aria-controls={LIST_ID}
+        aria-controls={OFFER_MENU_ID}
         onClick={() => setUnfoldedOn(unfolded ? null : currentPath)}
       >
         <span>
@@ -83,7 +82,7 @@ export function OfferMenu({
         </span>
       </button>
       <ul
-        id={LIST_ID}
+        id={OFFER_MENU_ID}
         className={`${styles.menu__list} ${unfolded ? styles.unfolded : ""}`}
       >
         {categories.map((category) => {

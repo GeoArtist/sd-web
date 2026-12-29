@@ -1,6 +1,8 @@
 // The change from one page to another (view transitions). React names the parts that
 // take part, with the classes used here (see PageTransition, constants/transitions.ts);
 // the top bar and the page header carry names of their own.
+// Which effect a page opens with stands on <html> while it runs: `data-page-change`, and
+// `data-page-back` when it runs backwards (utils/pageChange.ts, utils/pageEffect.ts).
 
 $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -22,6 +24,15 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 }
 
+// parts of a page far from the window, while it is changed (utils/pageEffect.ts)
+[data-beyond="hidden"] {
+    visibility: hidden !important;
+}
+
+[data-beyond="gone"] {
+    display: none !important;
+}
+
 // links work while the animation runs
 ::view-transition {
     pointer-events: none;
@@ -36,7 +47,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 ::view-transition-group(top-bar),
 ::view-transition-group(cookie-banner) {
-    z-index: 5;
+    z-index: 6;
 }
 
 ::view-transition-group(top-bar),
@@ -74,6 +85,242 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     animation: page-in 0.3s 0.1s $ease both;
 }
 
+// --- The effects of the pages -----------------------------------------------
+// Forward, the new page is uncovered over the old one, which stands still under it. Back,
+// the old page lies on top and is covered the same way, played in reverse.
+
+// How far the scan has come, from the top edge of the window. One number for the edge of
+// the page and for the line on it: as two animations, of `clip-path` and of `translate`,
+// the browser ran them apart and the line left the edge.
+@property --vt-scan {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+// Down to the bottom edge of the window (with room for a bar of a phone that hides).
+@keyframes page-scan {
+    from {
+        --vt-scan: 0px;
+    }
+    to {
+        --vt-scan: 110vh;
+    }
+}
+
+@keyframes page-ping {
+    from {
+        clip-path: circle(
+            0 at var(--ping-x) calc(var(--ping-y) - var(--vt-top))
+        );
+    }
+    to {
+        clip-path: circle(
+            var(--ping-r) at var(--ping-x) calc(var(--ping-y) - var(--vt-top))
+        );
+    }
+}
+
+@keyframes mark-ping {
+    from {
+        scale: 0;
+    }
+    70% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-aside {
+    from {
+        opacity: 0;
+        translate: var(--vt-aside) 0;
+    }
+}
+
+@keyframes page-step {
+    from {
+        opacity: 0;
+        translate: 0 var(--vt-step);
+    }
+}
+
+// Runs $animation on the page that is uncovered; the content styles that page. The header
+// goes with it where only one of the pages has one (to and from the home page).
+// --vt-top: top edge of the snapshot in the window.
+@mixin uncover($effect, $animation) {
+    :root[data-page-change="#{$effect}"] {
+        &::view-transition-old(.page),
+        &::view-transition-new(.page) {
+            --vt-top: var(--page-top);
+        }
+
+        &::view-transition-old(page-header),
+        &::view-transition-new(page-header) {
+            --vt-top: var(--header-top);
+        }
+
+        &:not([data-page-back]) {
+            &::view-transition-old(.page),
+            &::view-transition-old(page-header):only-child {
+                animation: none;
+            }
+
+            &::view-transition-new(.page),
+            &::view-transition-new(page-header):only-child {
+                @content;
+                animation: $animation both;
+            }
+        }
+
+        &[data-page-back] {
+            &::view-transition-group(.page-out) {
+                z-index: 1;
+            }
+
+            &[data-header-left]::view-transition-group(page-header) {
+                z-index: 1;
+            }
+
+            &::view-transition-old(.page),
+            &::view-transition-old(page-header):only-child {
+                @content;
+                animation: $animation reverse both;
+            }
+
+            &::view-transition-new(.page),
+            &::view-transition-new(page-header):only-child {
+                animation: none;
+            }
+        }
+    }
+}
+
+// Draws the empty mark of the page over both of them.
+@mixin mark($effect, $animation) {
+    :root[data-page-change="#{$effect}"] {
+        &::view-transition-group(page-mark) {
+            @content;
+            display: block;
+            z-index: 2;
+            transform: none;
+            animation: $animation both;
+        }
+
+        &[data-page-back]::view-transition-group(page-mark) {
+            animation-direction: reverse;
+        }
+    }
+}
+
+::view-transition-group(page-mark) {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    // the whole site: a line scans the page from the top
+    $scan: 0.6s cubic-bezier(0.45, 0.1, 0.3, 1);
+
+    @mixin scanned {
+        background: var(--clr-bg);
+        clip-path: inset(0 0 calc(100% + var(--vt-top) - var(--vt-scan)) 0);
+    }
+
+    @include uncover(scan, page-scan $scan) {
+        @include scanned;
+    }
+
+    @mixin line {
+        translate: 0 var(--vt-scan);
+        inline-size: 100vw;
+        block-size: 7em;
+        border-block-end: 2px solid var(--clr-cyan);
+        background: linear-gradient(
+            to top,
+            rgb(from var(--clr-cyan) r g b / 0.28),
+            transparent
+        );
+        // its lower edge, the line, is the edge of the page that is uncovered
+        margin-block-start: -7em;
+    }
+
+    @include mark(scan, page-scan $scan) {
+        @include line;
+    }
+
+    // the contact, the one accent: a ping on the map, from the button that was pressed
+    $ping: 0.6s cubic-bezier(0.4, 0.1, 0.3, 1);
+
+    @include uncover(ping, page-ping $ping) {
+        background: var(--clr-bg);
+    }
+
+    @include mark(ping, mark-ping $ping) {
+        inset-block-start: calc(var(--ping-y) - var(--ping-r));
+        inset-inline-start: calc(var(--ping-x) - var(--ping-r));
+        inline-size: calc(var(--ping-r) * 2);
+        block-size: calc(var(--ping-r) * 2);
+        border: 4px solid var(--clr-cyan);
+        border-radius: 50%;
+        box-shadow:
+            0 0 2em rgb(from var(--clr-cyan) r g b / 0.6),
+            inset 0 0 3em rgb(from var(--clr-pink) r g b / 0.35);
+    }
+
+    // a post and its list: the page only fades, the picture and the title travel
+    :root[data-page-change="post"] {
+        &::view-transition-new(.page) {
+            animation: page-in 0.35s 0.1s $ease both;
+        }
+    }
+
+    // pages of the blog list: turned to the side
+    :root[data-page-change="turn"] {
+        --vt-aside: 5em;
+
+        &::view-transition-old(.page) {
+            --vt-aside: -5em;
+            animation: page-aside 0.2s ease-out reverse both;
+        }
+
+        &::view-transition-new(.page) {
+            animation: page-aside 0.4s 0.08s $ease both;
+        }
+
+        &[data-page-back] {
+            --vt-aside: -5em;
+
+            &::view-transition-old(.page) {
+                --vt-aside: 5em;
+            }
+        }
+    }
+
+    // services: up or down, as they stand in the menu beside them
+    :root[data-page-change="service"] {
+        --vt-step: 3em;
+
+        &::view-transition-old(.service) {
+            --vt-step: -2em;
+            animation: page-step 0.16s ease-out reverse both;
+        }
+
+        &::view-transition-new(.service) {
+            animation: page-step 0.4s 0.08s $ease both;
+        }
+
+        &[data-page-back] {
+            --vt-step: -3em;
+
+            &::view-transition-old(.service) {
+                --vt-step: 2em;
+            }
+        }
+    }
+}
+
 // --- A picture that becomes the picture of the next page -----------------------
 
 ::view-transition-group(.morph) {
@@ -86,6 +333,30 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     border-radius: 1em;
     object-fit: cover;
     overflow: clip;
+}
+
+// The title of a post: other lines and another size on both pages, so the two are not
+// stretched into each other but keep their shape while one fades into the other.
+::view-transition-group(.title) {
+    z-index: 5;
+}
+
+::view-transition-old(.title),
+::view-transition-new(.title) {
+    block-size: 100%;
+    object-fit: contain;
+}
+
+// The logos of the strip on the home page fly to their places in the list of tools.
+::view-transition-group(.fly) {
+    z-index: 4;
+    animation-duration: 0.55s;
+}
+
+::view-transition-old(.fly),
+::view-transition-new(.fly) {
+    block-size: 100%;
+    object-fit: contain;
 }
 
 // --- Tiles of a filtered list --------------------------------------------------

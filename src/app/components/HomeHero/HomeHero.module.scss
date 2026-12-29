@@ -143,6 +143,10 @@ $scroll-range: 0 70vh;
 
     @include ui.motion-ok {
         animation: copy-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+        @include ui.arrived {
+            animation-name: none;
+        }
     }
 
     @include ui.scroll-driven {
@@ -151,6 +155,10 @@ $scroll-range: 0 70vh;
             lift-out linear forwards;
         animation-timeline: auto, scroll(root block);
         animation-range: normal, $scroll-range;
+
+        @include ui.arrived {
+            animation-name: none, lift-out;
+        }
     }
 }
 

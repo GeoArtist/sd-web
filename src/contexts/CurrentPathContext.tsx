@@ -1,7 +1,15 @@
 "use client";
-import { createContext, useContext, useLayoutEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { usePathname } from "next/navigation";
 import { internalPath } from "@/i18n/paths";
+import { finishTraversal, watchHistory } from "@/utils/historyTransition";
+import { startEffect, watchClicks } from "@/utils/pageEffect";
 
 const CurrentPath = createContext("/");
 
@@ -69,12 +77,22 @@ export const CurrentPathProvider = ({
 }) => {
   const currentPath = internalPath(usePathname());
 
+  useEffect(() => watchHistory(), []);
+  useEffect(() => watchClicks(), []);
+
+  const shownPath = useRef(currentPath);
+
   // before the first frame of the new page: the change of pages is animated from the
   // place the page opens at, not from where the old one was
   useLayoutEffect(() => {
     // a navigation that was given up must not scroll the page opened after it
     if (afterNavigation?.href === currentPath) afterNavigation.scroll();
     afterNavigation = null;
+    const wentBack = finishTraversal(currentPath);
+    if (shownPath.current !== currentPath) {
+      startEffect(shownPath.current, currentPath, wentBack);
+    }
+    shownPath.current = currentPath;
   }, [currentPath]);
 
   return <CurrentPath value={currentPath}>{children}</CurrentPath>;

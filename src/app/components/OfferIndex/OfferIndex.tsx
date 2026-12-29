@@ -1,4 +1,5 @@
 "use client";
+import { useLocale } from "next-intl";
 import Image, { type StaticImageData } from "next/image";
 import { useState, ViewTransition } from "react";
 import { Link } from "@/i18n/Link";
@@ -28,11 +29,12 @@ function SharedPicture({
   path?: string;
   children: React.ReactNode;
 }) {
+  const locale = useLocale();
   return (
     <ViewTransition
       // a new name needs a new element: a name must never stand on two at once
       key={path}
-      name={path && serviceTransition(path)}
+      name={path && serviceTransition(locale, path)}
       share="morph"
       default="none"
     >

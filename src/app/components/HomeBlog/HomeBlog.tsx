@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/Link";
 import { ViewTransition } from "react";
 import { blogPageHref } from "@/constants/blog";
-import { postTransition } from "@/constants/transitions";
+import { postTitleTransition, postTransition } from "@/constants/transitions";
 import type { BlogPostMeta } from "@/types/blogPost";
 import { formatDate } from "@/utils/formatDate";
 import { ButtonLink } from "@/components/Button/Button";
@@ -32,11 +32,12 @@ export function HomeBlog({ posts }: { posts: BlogPostMeta[] }) {
             <li key={slug} className={styles.tile}>
               {thumbnail && (
                 <ViewTransition
-                  name={postTransition(slug)}
+                  name={postTransition(locale, slug)}
                   share="morph"
                   default="none"
                 >
                   <Image
+                    data-shared={postTransition(locale, slug)}
                     src={thumbnail.src}
                     alt=""
                     width={thumbnail.width}
@@ -50,11 +51,17 @@ export function HomeBlog({ posts }: { posts: BlogPostMeta[] }) {
                 <p className={styles.tile__date}>
                   {formatDate(addDate, locale)}
                 </p>
-                <h3 className={styles.tile__title}>
-                  <Link href={`/blog/${slug}`} className={styles.tile__link}>
-                    {title}
-                  </Link>
-                </h3>
+                <ViewTransition
+                  name={postTitleTransition(locale, slug)}
+                  share="title"
+                  default="none"
+                >
+                  <h3 className={styles.tile__title}>
+                    <Link href={`/blog/${slug}`} className={styles.tile__link}>
+                      {title}
+                    </Link>
+                  </h3>
+                </ViewTransition>
                 <p className={styles.tile__summary}>{summary}</p>
               </div>
             </li>

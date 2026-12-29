@@ -3,7 +3,7 @@ import { ViewTransition } from "react";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import Image from "next/image";
 import remarkGfm from "remark-gfm";
-import { postTransition } from "@/constants/transitions";
+import { postTitleTransition, postTransition } from "@/constants/transitions";
 import { BlogPost } from "@/types/blogPost";
 import { formatDate } from "@/utils/formatDate";
 import { outlinePost, remarkSectionIds } from "@/utils/postSections";
@@ -31,7 +31,13 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         <TableOfContents sections={sections} />
       </aside>
       <article className={styles.blogPost}>
-        <h1 className={styles.blogPost__title}>{title}</h1>
+        <ViewTransition
+          name={postTitleTransition(locale, slug)}
+          share="title"
+          default="none"
+        >
+          <h1 className={styles.blogPost__title}>{title}</h1>
+        </ViewTransition>
         <p className={styles.blogPost__meta}>
           <time dateTime={addDate.toISOString().slice(0, 10)}>
             {formatDate(addDate, locale)}
@@ -41,11 +47,12 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         {cover && (
           <ImageZoom {...cover} className={styles.blogPost__cover}>
             <ViewTransition
-              name={postTransition(slug)}
+              name={postTransition(locale, slug)}
               share="morph"
               default="none"
             >
               <Image
+                data-shared={postTransition(locale, slug)}
                 src={cover.src}
                 alt={cover.alt}
                 width={cover.width}

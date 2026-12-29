@@ -66,6 +66,10 @@
 
     @include ui.motion-ok {
         animation: art-in 0.7s ease;
+
+        @include ui.arrived {
+            animation: none;
+        }
     }
 
     // on a narrow header the picture lies under the title: keep it faint
