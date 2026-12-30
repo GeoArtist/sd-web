@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { Link } from "@/i18n/Link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,7 +13,13 @@ import { Wordmark } from "@/components/Wordmark/Wordmark";
 
 import styles from "./FooterLinks.module.scss";
 
-export function FooterLinks({ year }: { year: number }) {
+type FooterLinksProps = {
+  year: number;
+  /** Stands in the right corner, on the line of the icons. */
+  children: ReactNode;
+};
+
+export function FooterLinks({ year, children }: FooterLinksProps) {
   const t = useTranslations();
   const locale = useLocale();
   const currentPath = useCurrentPath();
@@ -53,19 +60,22 @@ export function FooterLinks({ year }: { year: number }) {
           {t("cookies.settings")}
         </button>
       </section>
-      <section className={styles.footer__socials}>
-        {socialLinks.map((socialLink) => (
-          <Link
-            href={socialLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            key={socialLink.url}
-            className={`${styles.social} ${styles[`social--${socialLink.shape}`]}`}
-          >
-            <Image src={socialLink.icon} alt={socialLink.alt[locale]} />
-          </Link>
-        ))}
-      </section>
+      <div className={styles.footer__end}>
+        <section className={styles.footer__socials}>
+          {socialLinks.map((socialLink) => (
+            <Link
+              href={socialLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              key={socialLink.url}
+              className={`${styles.social} ${styles[`social--${socialLink.shape}`]}`}
+            >
+              <Image src={socialLink.icon} alt={socialLink.alt[locale]} />
+            </Link>
+          ))}
+        </section>
+        {children}
+      </div>
     </div>
   );
 }

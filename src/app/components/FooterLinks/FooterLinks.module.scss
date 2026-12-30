@@ -1,33 +1,28 @@
 @use "../../styles/ui";
 
-// Laid out by the width of the footer (the container), see Footer.module.scss.
+// One line: the logo on the left, the links, the icons and the version in the right corner.
+// What does not fit moves to the next line, from the end; every line starts at the left
+// edge of the page column. No breakpoints: the length of the texts decides, in both languages.
 .footer__wrapper {
-    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 1em 2em;
-    padding-inline: clamp(0em, 5cqi - 5em, 4em);
+    // the column of the top bar: both logos stand on one line
+    max-inline-size: var(--page-max);
+    margin-inline: auto;
+    padding-inline: clamp(min(1.25em, 5vi), 5vi, 4em);
 
     & :is(a, button) {
         @include ui.focus-ring(1px);
     }
-
-    // narrow footer: one centred column
-    @container (max-width: 56em) {
-        grid-column: 1 / -1;
-        flex-direction: column;
-        justify-content: center;
-        gap: 1.25em;
-        padding-inline: 1.25em;
-    }
 }
 
 .footer__card {
-    display: inline-flex;
+    // takes the free space of its line, which pushes the links to the right
+    flex: 9999 1 auto;
+    display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
     gap: 0.6em;
 }
@@ -51,8 +46,10 @@
 .footer__links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.5em 0.4em;
+    // the padding of the outer links reaches out, so their text stands on the edge
+    // (4vi: less than the padding of the footer, so enlarged text stays on a narrow screen)
+    margin-inline: calc(-1 * min(0.55em, 4vi));
 
     // "Ustawienia cookies" is a button with the look of the links
     & button {
@@ -100,8 +97,21 @@
     }
 }
 
+// The icons and the version. Beside the logo it is as wide as its content (the logo takes
+// the space); on a line of its own it fills it: icons on the left, version on the right.
+.footer__end {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em 1.5em;
+}
+
 .footer__socials {
     display: inline-flex;
+    // the marks are 2px smaller than their boxes on each side: the first one stands on the edge
+    margin-inline-start: -2px;
     align-items: center;
     gap: 0.75em;
 }

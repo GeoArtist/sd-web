@@ -1,24 +1,8 @@
-.footer {
-    // Wide footer: a small pill in the right margin, on the line of the links.
-    &__version {
-        grid-column: 3;
-        justify-self: end;
-        margin-inline-end: 1.9em;
-        padding: 0.15em 0.77em;
-        border: 1.5px solid rgb(from var(--clr-cyan) r g b / 0.6);
-        border-radius: 999px;
-        color: var(--clr-cyan);
-        font-size: 0.65em;
-        font-weight: var(--fw-bold);
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.04em;
-        line-height: 1.4;
-
-        // narrow, one-column footer: centred under the rest
-        @container (max-width: 56em) {
-            grid-column: 1 / -1;
-            justify-self: center;
-            margin-inline-end: 0;
-        }
-    }
+// Quiet on purpose: it is not a link, so it must not look like a button beside the icons.
+.version {
+    // to the right corner, also when it is alone on its line
+    margin-inline-start: auto;
+    color: var(--clr-muted);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
 }

@@ -483,6 +483,35 @@ test.describe("logo and footer", () => {
     }
   });
 
+  test("the version stands in the right corner of the footer, level with the icons", async ({
+    page,
+  }) => {
+    for (const path of ["/o-nas", "/en/about"]) {
+      await openPage(page, path);
+      const footer = page.getByRole("contentinfo");
+      for (const width of [360, 600, 850, 1024, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        const logo = (await footer
+          .getByRole("link", { name: "SOFT-DATA", exact: true })
+          .boundingBox())!;
+        const icon = (await footer
+          .getByRole("link", { name: /LinkedIn/ })
+          .boundingBox())!;
+        const version = (await footer.getByText(/^v\d/).boundingBox())!;
+        const middle = (box: typeof icon) => box.y + box.height / 2;
+        const at = `${path} at ${width}px`;
+        expect(Math.abs(middle(version) - middle(icon)), at).toBeLessThan(2);
+        // as far from the right edge as the logo is from the left one, whose link has
+        // 12px of padding outside the column
+        const inner = await page.evaluate(
+          () => document.documentElement.clientWidth,
+        );
+        const right = inner - version.x - version.width;
+        expect(Math.abs(right - logo.x - 12), at).toBeLessThan(4);
+      }
+    }
+  });
+
   test("the logo of the footer leads home", async ({ page }) => {
     await openPage(page, "/o-nas");
     await page

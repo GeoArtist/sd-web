@@ -15,8 +15,9 @@ export function Footer() {
       data-page-footer
       style={{ viewTransitionName: PAGE_FOOTER_TRANSITION }}
     >
-      <FooterLinks year={year} />
-      <VersionTag />
+      <FooterLinks year={year}>
+        <VersionTag />
+      </FooterLinks>
     </footer>
   );
 }
