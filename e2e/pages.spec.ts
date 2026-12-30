@@ -55,6 +55,31 @@ test.describe("technologies", () => {
     expect(all).toEqual(inGroups);
   });
 
+  test("the chosen filter does not react to the pointer, the others do", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await openPage(page, "/technologie");
+    const filter = (name: RegExp) =>
+      technologyList(page).getByRole("button", { name });
+    // the beam and the ring
+    const look = (name: RegExp) =>
+      filter(name).evaluate((button) => [
+        getComputedStyle(button, "::before").getPropertyValue("--beam-on"),
+        getComputedStyle(button).boxShadow,
+        getComputedStyle(button).color,
+      ]);
+    const [chosen, other] = [/^Wszystkie/, /^Geodezja/];
+    const [chosenAtRest, otherAtRest] = [await look(chosen), await look(other)];
+    await filter(other).hover();
+    await expect.poll(() => look(other)).not.toEqual(otherAtRest);
+    await filter(chosen).hover();
+    // the other one has calmed down: the pointer has arrived
+    await expect.poll(() => look(other)).toEqual(otherAtRest);
+    expect(await look(chosen)).toEqual(chosenAtRest);
+  });
+
   test("a filter leaves the tools of one group", async ({ page }) => {
     await openPage(page, "/technologie");
     const section = technologyList(page);

@@ -18,12 +18,7 @@
 }
 
 .filter {
-    @include ui.choice-pill('[aria-pressed="true"]');
-
-    // pressed again it changes nothing
-    &[aria-pressed="true"] {
-        cursor: default;
-    }
+    @include ui.choice-pill('[aria-pressed="true"]', $live: false);
 }
 
 .filter__count {

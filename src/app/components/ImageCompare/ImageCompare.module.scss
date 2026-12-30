@@ -19,11 +19,18 @@
     & [aria-pressed="true"] {
         --button-fill: #{ui.solid(ui.chosen-fill())};
         color: var(--clr-cyan);
-        @include ui.chosen-hover;
 
         // pressed again, only the magnifier changes something: it goes off
+        &.controls__lens {
+            @include ui.chosen-hover;
+        }
+
         &:not(.controls__lens) {
-            cursor: default;
+            @include ui.chosen-hover($live: false);
+
+            &::before {
+                border-width: var(--ring-control);
+            }
         }
     }
 }
