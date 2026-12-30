@@ -88,6 +88,32 @@ import uvLogo from "@/public/logos/technology/tech/uv.svg";
 import tyLogo from "@/public/logos/technology/tech/ty.svg";
 import mysqlLogo from "@/public/logos/technology/db/mysql.svg";
 import sqlalchemyLogo from "@/public/logos/technology/db/sqlalchemy.svg";
+import deepseekLogo from "@/public/logos/technology/ai/deepseek.svg";
+import jevLogo from "@/public/logos/technology/ai/jev.png";
+import qwenLogo from "@/public/logos/technology/ai/qwen.svg";
+import kimiLogo from "@/public/logos/technology/ai/kimi.svg";
+import minimaxLogo from "@/public/logos/technology/ai/minimax.svg";
+import maplibreLogo from "@/public/logos/technology/web/maplibre.svg";
+import geodjangoLogo from "@/public/logos/technology/web/geodjango.svg";
+import seleniumLogo from "@/public/logos/technology/web/selenium.svg";
+import cypressLogo from "@/public/logos/technology/web/cypress.svg";
+import playwrightLogo from "@/public/logos/technology/web/playwright.svg";
+import fasthtmlLogo from "@/public/logos/technology/web/fasthtml.svg";
+import opentelemetryLogo from "@/public/logos/technology/web/opentelemetry.svg";
+import grafanaLogo from "@/public/logos/technology/web/grafana.svg";
+import nginxLogo from "@/public/logos/technology/web/nginx.svg";
+import prometheusLogo from "@/public/logos/technology/web/prometheus.svg";
+import restLogo from "@/public/logos/technology/db/rest.svg";
+import djangoNinjaLogo from "@/public/logos/technology/db/django-ninja.svg";
+import websocketLogo from "@/public/logos/technology/db/websocket.svg";
+import graphqlLogo from "@/public/logos/technology/db/graphql.svg";
+import celeryLogo from "@/public/logos/technology/db/celery.png";
+import kafkaLogo from "@/public/logos/technology/db/apache-kafka.svg";
+import rabbitmqLogo from "@/public/logos/technology/db/rabbitmq.svg";
+import grpcLogo from "@/public/logos/technology/db/grpc.png";
+import jupyterLogo from "@/public/logos/technology/data/jupyter.svg";
+import marimoLogo from "@/public/logos/technology/data/marimo.png";
+import mljarStudioLogo from "@/public/logos/technology/data/mljar-studio.png";
 
 export type Technology = {
   name: MaybeLocalized;
@@ -105,158 +131,29 @@ type TechnologyGroup = {
   items: Technology[];
 };
 
-/** The tools we work with, by their use: the single source for the whole site. */
+/**
+ * The tools we work with, by their use: the single source for the whole site. The groups
+ * stand in the order of the offer. The page sorts the tools of a group by name; the strip
+ * of the home page takes them as they stand here, so the best known come first.
+ */
 export const technologyGroups: TechnologyGroup[] = [
-  {
-    id: "ai",
-    title: { pl: "AI", en: "AI" },
-    text: {
-      pl: "Modele językowe i narzędzia do pracy z nimi: w chmurze i uruchamiane lokalnie.",
-      en: "Language models and tools for working with them: in the cloud and running locally.",
-    },
-    items: [
-      {
-        name: "Claude",
-        text: {
-          pl: "Modele i agent Claude Code do pracy z kodem i dokumentami.",
-          en: "Models and the Claude Code agent for working with code and documents.",
-        },
-        logo: claudeLogo,
-        href: "https://claude.com/",
-      },
-      {
-        name: "Codex",
-        text: {
-          pl: "Agent OpenAI do programowania.",
-          en: "OpenAI’s programming agent.",
-        },
-        logo: codexLogo,
-        href: "https://openai.com/codex/",
-      },
-      {
-        name: "Gemini",
-        text: {
-          pl: "Modele językowe Google.",
-          en: "Google’s language models.",
-        },
-        logo: geminiLogo,
-        href: "https://gemini.google.com/",
-      },
-      {
-        name: "Ollama",
-        text: {
-          pl: "Uruchamianie modeli językowych na własnym komputerze.",
-          en: "Running language models on your own computer.",
-        },
-        logo: ollamaLogo,
-        href: "https://ollama.com/",
-      },
-      {
-        name: "Bielik",
-        text: { pl: "Polski model językowy.", en: "A Polish language model." },
-        logo: bielikLogo,
-        href: "https://www.bielik.ai/",
-      },
-      {
-        name: "Herdr",
-        text: {
-          pl: "Aplikacja do pracy z wieloma agentami naraz.",
-          en: "An application for working with many agents at once.",
-        },
-        logo: herdrLogo,
-        href: "https://www.herdr.dev/",
-      },
-      {
-        name: "T3 Code",
-        text: {
-          pl: "Zarządzanie agentami do programowania.",
-          en: "Managing programming agents.",
-        },
-        logo: t3CodeLogo,
-        href: "https://t3.codes/",
-      },
-      {
-        name: "Hermes",
-        text: {
-          pl: "Otwarty agent AI z pamięcią i umiejętnościami.",
-          en: "An open-source AI agent with memory and skills.",
-        },
-        logo: hermesLogo,
-        href: "https://hermes-agent.nousresearch.com/",
-      },
-      {
-        name: "LM Studio",
-        text: {
-          pl: "Modele lokalne z wygodnym interfejsem.",
-          en: "Local models with a convenient interface.",
-        },
-        logo: lmStudioLogo,
-        href: "https://lmstudio.ai/",
-      },
-      {
-        name: "Handy",
-        text: {
-          pl: "Zamiana mowy na tekst, otwarty kod.",
-          en: "Speech to text, open source.",
-        },
-        logo: handyLogo,
-        href: "https://handy.computer/",
-      },
-      {
-        name: "Wispr Flow",
-        text: {
-          pl: "Dyktowanie tekstu głosem.",
-          en: "Dictating text by voice.",
-        },
-        logo: whisperflowLogo,
-        href: "https://wisprflow.ai/",
-      },
-      {
-        name: "Orca",
-        text: {
-          pl: "Wiele agentów naraz, każdy na własnej kopii projektu.",
-          en: "Many agents at once, each on its own copy of the project.",
-        },
-        logo: orcaLogo,
-        href: "https://orca.dev/",
-      },
-      {
-        name: "Rex",
-        text: {
-          pl: "Terminal do równoległej pracy z agentami.",
-          en: "A terminal for working with agents in parallel.",
-        },
-        logo: rexLogo,
-        href: "https://www.superlogical.com/rex",
-      },
-      {
-        name: "Pi | Pi Roam",
-        text: {
-          pl: "Otwarty agent do programowania i wspólna przestrzeń do pracy z nim.",
-          en: "An open-source programming agent and a shared space for working with it.",
-        },
-        logo: piLogo,
-        href: "https://pi.dev/",
-      },
-      {
-        name: "n8n",
-        text: {
-          pl: "Automatyzacja procesów i łączenie usług z AI.",
-          en: "Automating processes and connecting services with AI.",
-        },
-        logo: n8nLogo,
-        href: "https://n8n.io/",
-      },
-    ],
-  },
   {
     id: "geodezja",
     title: { pl: "Geodezja", en: "Surveying" },
     text: {
-      pl: "Oprogramowanie do map numerycznych i opracowań geodezyjnych oraz CAD.",
-      en: "Software for digital maps and surveying work, and CAD.",
+      pl: "Mapy numeryczne, obliczenia geodezyjne, pliki GML i rysunki CAD.",
+      en: "Digital maps, surveying calculations, GML files and CAD drawings.",
     },
     items: [
+      {
+        name: "AutoCAD",
+        text: {
+          pl: "Rysunki CAD, wymiana plików DWG i DXF.",
+          en: "CAD drawings, exchange of DWG and DXF files.",
+        },
+        logo: autocadLogo,
+        href: "https://www.autodesk.com/products/autocad/overview",
+      },
       {
         name: "EWMAPA",
         text: {
@@ -267,10 +164,10 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://geobid.pl/",
       },
       {
-        name: "TurboMap",
+        name: "TurboMAP",
         text: {
-          pl: "Mapy numeryczne i obiektowe.",
-          en: "Digital and object-based maps.",
+          pl: "Tworzenie i konwersja map numerycznych.",
+          en: "Creating and converting digital maps.",
         },
         logo: turbomapLogo,
         href: "https://geomatyka-krakow.pl/portal/index.php/oprogramowanie/13-turbomap",
@@ -278,8 +175,8 @@ export const technologyGroups: TechnologyGroup[] = [
       {
         name: "C-GML",
         text: {
-          pl: "Dane geodezyjne w formacie GML.",
-          en: "Surveying data in GML format.",
+          pl: "Edycja map obiektowych zapisanych w GML.",
+          en: "Editing object-based maps saved in GML.",
         },
         logo: cgmlLogo,
         href: "https://softline.geo.pl/index.php/oferta?view=article&id=22&catid=8",
@@ -287,20 +184,11 @@ export const technologyGroups: TechnologyGroup[] = [
       {
         name: { pl: "WinKalk i MikroMap", en: "WinKalk and MikroMap" },
         text: {
-          pl: "Obliczenia geodezyjne i mapy firmy Coder.",
-          en: "Surveying calculations and maps by Coder.",
+          pl: "Obliczenia geodezyjne, mapy i szkice.",
+          en: "Surveying calculations, maps and sketches.",
         },
         logo: coderLogo,
         href: "https://www.coder.pl",
-      },
-      {
-        name: "AutoCAD",
-        text: {
-          pl: "Rysunki CAD, wymiana plików DWG i DXF.",
-          en: "CAD drawings, exchange of DWG and DXF files.",
-        },
-        logo: autocadLogo,
-        href: "https://www.autodesk.com/products/autocad/overview",
       },
       {
         name: "SmartGML",
@@ -314,11 +202,11 @@ export const technologyGroups: TechnologyGroup[] = [
     ],
   },
   {
-    id: "gis",
-    title: { pl: "GIS", en: "GIS" },
+    id: "gis-i-mapy",
+    title: { pl: "GIS i mapy", en: "GIS and maps" },
     text: {
-      pl: "Programy do map, analiz przestrzennych i danych o terenie.",
-      en: "Software for maps, spatial analysis and terrain data.",
+      pl: "Programy GIS, dane przestrzenne i mapy interaktywne.",
+      en: "GIS software, spatial data and interactive maps.",
     },
     items: [
       {
@@ -331,6 +219,15 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://www.qgis.org/",
       },
       {
+        name: "GDAL",
+        text: {
+          pl: "Odczyt i konwersja danych rastrowych i wektorowych.",
+          en: "Reading and converting raster and vector data.",
+        },
+        logo: gdalLogo,
+        href: "https://gdal.org/en/stable/",
+      },
+      {
         name: "ArcGIS Pro",
         text: {
           pl: "Mapy i analizy przestrzenne w środowisku Esri.",
@@ -338,6 +235,42 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: arcgisProLogo,
         href: "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview",
+      },
+      {
+        name: "GeoServer",
+        text: {
+          pl: "Udostępnianie map przez usługi WMS i WFS.",
+          en: "Publishing maps through WMS and WFS services.",
+        },
+        logo: geoserverLogo,
+        href: "https://geoserver.org/",
+      },
+      {
+        name: "Leaflet",
+        text: {
+          pl: "Mapy interaktywne na stronach.",
+          en: "Interactive maps on websites.",
+        },
+        logo: leafletLogo,
+        href: "https://leafletjs.com/",
+      },
+      {
+        name: "GeoPandas",
+        text: {
+          pl: "Dane przestrzenne w tabelach Pythona.",
+          en: "Spatial data in Python tables.",
+        },
+        logo: geopandasLogo,
+        href: "https://geopandas.org/",
+      },
+      {
+        name: "MapLibre",
+        text: {
+          pl: "Mapy wektorowe na stronach i w aplikacjach.",
+          en: "Vector maps on websites and in applications.",
+        },
+        logo: maplibreLogo,
+        href: "https://maplibre.org/",
       },
       {
         name: "GeoLibre",
@@ -351,8 +284,8 @@ export const technologyGroups: TechnologyGroup[] = [
       {
         name: "RustGIS",
         text: {
-          pl: "Otwarty GIS napisany w języku Rust.",
-          en: "Open-source GIS written in Rust.",
+          pl: "Otwarty GIS w języku Rust: mapy, edycja danych i analizy.",
+          en: "Open-source GIS in Rust: maps, data editing and analysis.",
         },
         logo: rustgisLogo,
         href: "https://rustgis.app/",
@@ -367,6 +300,15 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://www.bluemarblegeo.com/global-mapper/",
       },
       {
+        name: "GeoDjango",
+        text: {
+          pl: "Dane przestrzenne w aplikacjach Django.",
+          en: "Spatial data in Django applications.",
+        },
+        logo: geodjangoLogo,
+        href: "https://docs.djangoproject.com/en/stable/ref/contrib/gis/",
+      },
+      {
         name: "SAGA GIS",
         text: {
           pl: "Analizy terenu i danych rastrowych.",
@@ -378,182 +320,13 @@ export const technologyGroups: TechnologyGroup[] = [
     ],
   },
   {
-    id: "strony-aplikacje-mapy",
-    title: {
-      pl: "Strony, aplikacje i mapy",
-      en: "Websites, applications and maps",
-    },
-    text: {
-      pl: "Strony i aplikacje webowe, dashboardy oraz mapy interaktywne.",
-      en: "Websites and web applications, dashboards and interactive maps.",
-    },
-    items: [
-      {
-        name: "Next.js",
-        text: {
-          pl: "Szybkie strony i aplikacje webowe.",
-          en: "Fast websites and web applications.",
-        },
-        logo: nextJsLogo,
-        href: "https://nextjs.org/",
-      },
-      {
-        name: {
-          pl: "JavaScript i TypeScript",
-          en: "JavaScript and TypeScript",
-        },
-        text: {
-          pl: "Języki aplikacji działających w przeglądarce.",
-          en: "The languages of applications that run in the browser.",
-        },
-        logo: jsTsLogo,
-        href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-      },
-      {
-        name: "CSS",
-        text: {
-          pl: "Wygląd i animacje stron.",
-          en: "The look and animations of websites.",
-        },
-        logo: cssLogo,
-        href: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-      },
-      {
-        name: "Django",
-        text: {
-          pl: "Rozbudowane aplikacje webowe w Pythonie.",
-          en: "Large web applications in Python.",
-        },
-        logo: djangoLogo,
-        href: "https://www.djangoproject.com/",
-      },
-      {
-        name: "FastAPI",
-        text: { pl: "Szybkie API w Pythonie.", en: "Fast APIs in Python." },
-        logo: fastapiLogo,
-        href: "https://fastapi.tiangolo.com/",
-      },
-      {
-        name: "Flask",
-        text: {
-          pl: "Lekkie aplikacje i usługi w Pythonie.",
-          en: "Lightweight applications and services in Python.",
-        },
-        logo: flaskLogo,
-        href: "https://flask.palletsprojects.com/",
-      },
-      {
-        name: "Dash",
-        text: {
-          pl: "Interaktywne dashboardy w Pythonie.",
-          en: "Interactive dashboards in Python.",
-        },
-        logo: dashLogo,
-        href: "https://dash.plotly.com/",
-      },
-      {
-        name: "Streamlit",
-        text: {
-          pl: "Proste aplikacje do pracy z danymi.",
-          en: "Simple applications for working with data.",
-        },
-        logo: streamlitLogo,
-        href: "https://streamlit.io/",
-      },
-      {
-        name: "Leaflet",
-        text: {
-          pl: "Mapy interaktywne na stronach.",
-          en: "Interactive maps on websites.",
-        },
-        logo: leafletLogo,
-        href: "https://leafletjs.com/",
-      },
-      {
-        name: "GeoServer",
-        text: {
-          pl: "Udostępnianie map i danych przestrzennych.",
-          en: "Publishing maps and spatial data.",
-        },
-        logo: geoserverLogo,
-        href: "https://geoserver.org/",
-      },
-      {
-        name: "Vue.js",
-        text: {
-          pl: "Interfejsy aplikacji webowych.",
-          en: "Interfaces of web applications.",
-        },
-        logo: vueLogo,
-        href: "https://vuejs.org/",
-      },
-      {
-        name: "Nuxt",
-        text: {
-          pl: "Strony i aplikacje oparte na Vue.",
-          en: "Websites and applications built on Vue.",
-        },
-        logo: nuxtLogo,
-        href: "https://nuxt.com/",
-      },
-      {
-        name: "Figma",
-        text: {
-          pl: "Projekty stron i interfejsów.",
-          en: "Designs of websites and interfaces.",
-        },
-        logo: figmaLogo,
-        href: "https://www.figma.com/",
-      },
-      {
-        name: "Astro",
-        text: {
-          pl: "Szybkie strony z treścią, np. blogi i dokumentacje.",
-          en: "Fast content websites, e.g. blogs and documentation.",
-        },
-        logo: astroLogo,
-        href: "https://astro.build/",
-      },
-      {
-        name: "Sass/SCSS",
-        text: {
-          pl: "Uporządkowane style stron.",
-          en: "Well-organised styles of websites.",
-        },
-        logo: sassLogo,
-        href: "https://sass-lang.com/",
-      },
-    ],
-  },
-  {
     id: "analiza-danych",
-    title: {
-      pl: "Analiza i przetwarzanie danych",
-      en: "Data analysis and processing",
-    },
+    title: { pl: "Analiza danych", en: "Data analysis" },
     text: {
-      pl: "Przetwarzanie danych przestrzennych i tabelarycznych, uczenie maszynowe.",
-      en: "Processing of spatial and tabular data, machine learning.",
+      pl: "Tabele, obliczenia, notatniki i uczenie maszynowe.",
+      en: "Tables, calculations, notebooks and machine learning.",
     },
     items: [
-      {
-        name: "GDAL",
-        text: {
-          pl: "Odczyt i konwersja danych rastrowych i wektorowych.",
-          en: "Reading and converting raster and vector data.",
-        },
-        logo: gdalLogo,
-        href: "https://gdal.org/en/stable/",
-      },
-      {
-        name: "GeoPandas",
-        text: {
-          pl: "Dane przestrzenne w tabelach Pythona.",
-          en: "Spatial data in Python tables.",
-        },
-        logo: geopandasLogo,
-        href: "https://geopandas.org/",
-      },
       {
         name: "pandas",
         text: {
@@ -571,6 +344,42 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: numpyLogo,
         href: "https://numpy.org/",
+      },
+      {
+        name: "PyTorch",
+        text: {
+          pl: "Trenowanie i uruchamianie sieci neuronowych.",
+          en: "Training and running neural networks.",
+        },
+        logo: pytorchLogo,
+        href: "https://pytorch.org/",
+      },
+      {
+        name: "Jupyter Notebook",
+        text: {
+          pl: "Notatniki z kodem, wykresami i opisem.",
+          en: "Notebooks with code, charts and text.",
+        },
+        logo: jupyterLogo,
+        href: "https://jupyter.org/",
+      },
+      {
+        name: "OpenCV",
+        text: {
+          pl: "Przetwarzanie i analiza obrazów.",
+          en: "Image processing and analysis.",
+        },
+        logo: opencvLogo,
+        href: "https://opencv.org/",
+      },
+      {
+        name: "Polars",
+        text: {
+          pl: "Szybka praca z dużymi tabelami.",
+          en: "Fast work with large tables.",
+        },
+        logo: polarsLogo,
+        href: "https://polars.io/",
       },
       {
         name: "scikit-learn",
@@ -591,42 +400,6 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://www.tensorflow.org/",
       },
       {
-        name: "Polars",
-        text: {
-          pl: "Szybka praca z dużymi tabelami.",
-          en: "Fast work with large tables.",
-        },
-        logo: polarsLogo,
-        href: "https://pola.rs/",
-      },
-      {
-        name: "Pandera",
-        text: {
-          pl: "Sprawdzanie poprawności tabel z danymi.",
-          en: "Checking that data tables are correct.",
-        },
-        logo: panderaLogo,
-        href: "https://pandera.readthedocs.io/en/stable/",
-      },
-      {
-        name: "Pydantic",
-        text: {
-          pl: "Walidacja danych w Pythonie.",
-          en: "Data validation in Python.",
-        },
-        logo: pydanticLogo,
-        href: "https://pydantic.dev/",
-      },
-      {
-        name: "OpenCV",
-        text: {
-          pl: "Przetwarzanie i analiza obrazów.",
-          en: "Image processing and analysis.",
-        },
-        logo: opencvLogo,
-        href: "https://opencv.org/",
-      },
-      {
         name: "SciPy",
         text: {
           pl: "Obliczenia naukowe: statystyka, interpolacja, optymalizacja.",
@@ -636,13 +409,13 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://scipy.org/",
       },
       {
-        name: "PyTorch",
+        name: "Pandera",
         text: {
-          pl: "Trenowanie i uruchamianie sieci neuronowych.",
-          en: "Training and running neural networks.",
+          pl: "Sprawdzanie poprawności tabel z danymi.",
+          en: "Checking that data tables are correct.",
         },
-        logo: pytorchLogo,
-        href: "https://pytorch.org/",
+        logo: panderaLogo,
+        href: "https://pandera.readthedocs.io/en/stable/",
       },
       {
         name: "Numba",
@@ -656,11 +429,75 @@ export const technologyGroups: TechnologyGroup[] = [
       {
         name: "CuPy",
         text: {
-          pl: "Obliczenia na karcie graficznej.",
-          en: "Calculations on the graphics card.",
+          pl: "Obliczenia w stylu NumPy na karcie graficznej.",
+          en: "NumPy-style calculations on the graphics card.",
         },
         logo: cupyLogo,
         href: "https://cupy.dev/",
+      },
+      {
+        name: "marimo",
+        text: {
+          pl: "Notatniki Pythona, które same się przeliczają.",
+          en: "Python notebooks that recalculate themselves.",
+        },
+        logo: marimoLogo,
+        href: "https://marimo.io/",
+      },
+      {
+        name: "MLJAR Studio",
+        text: {
+          pl: "Analiza plików i baz danych z pomocą AI.",
+          en: "Analysing files and databases with the help of AI.",
+        },
+        logo: mljarStudioLogo,
+        href: "https://mljar.com/",
+      },
+    ],
+  },
+  {
+    id: "przeplywy-danych",
+    title: { pl: "Przepływy danych", en: "Data pipelines" },
+    text: {
+      pl: "Harmonogramy, strumienie i przetwarzanie dużych zbiorów.",
+      en: "Schedules, streams and processing of large datasets.",
+    },
+    items: [
+      {
+        name: "Apache Airflow",
+        text: {
+          pl: "Uruchamianie procesów według harmonogramu.",
+          en: "Running workflows on a schedule.",
+        },
+        logo: airflowLogo,
+        href: "https://airflow.apache.org/",
+      },
+      {
+        name: "Apache Kafka",
+        text: {
+          pl: "Strumienie zdarzeń w czasie rzeczywistym.",
+          en: "Event streams in real time.",
+        },
+        logo: kafkaLogo,
+        href: "https://kafka.apache.org/",
+      },
+      {
+        name: "Dagster",
+        text: {
+          pl: "Planowanie i monitorowanie przetwarzania danych.",
+          en: "Scheduling and monitoring data pipelines.",
+        },
+        logo: dagsterLogo,
+        href: "https://dagster.io/",
+      },
+      {
+        name: "PySpark",
+        text: {
+          pl: "Przetwarzanie bardzo dużych zbiorów na wielu maszynach.",
+          en: "Processing very large datasets on many machines.",
+        },
+        logo: sparkLogo,
+        href: "https://spark.apache.org/docs/latest/api/python/",
       },
       {
         name: "Dask",
@@ -669,16 +506,7 @@ export const technologyGroups: TechnologyGroup[] = [
           en: "Parallel processing of large datasets.",
         },
         logo: daskLogo,
-        href: "https://www.dask.org/",
-      },
-      {
-        name: "Dagster",
-        text: {
-          pl: "Planowanie i nadzór procesów przetwarzania danych.",
-          en: "Scheduling and monitoring data pipelines.",
-        },
-        logo: dagsterLogo,
-        href: "https://dagster.io/",
+        href: "https://dask.org/",
       },
       {
         name: "Luigi",
@@ -689,32 +517,14 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: luigiLogo,
         href: "https://github.com/spotify/luigi",
       },
-      {
-        name: "Apache Airflow",
-        text: {
-          pl: "Harmonogramy i automatyzacja przepływu danych.",
-          en: "Schedules and automation of data flows.",
-        },
-        logo: airflowLogo,
-        href: "https://airflow.apache.org/",
-      },
-      {
-        name: "PySpark",
-        text: {
-          pl: "Przetwarzanie bardzo dużych danych na wielu maszynach.",
-          en: "Processing very large data on many machines.",
-        },
-        logo: sparkLogo,
-        href: "https://spark.apache.org/docs/latest/api/python/",
-      },
     ],
   },
   {
     id: "bazy-danych",
     title: { pl: "Bazy danych", en: "Databases" },
     text: {
-      pl: "Bazy relacyjne i przestrzenne, bazy szeregów czasowych oraz bazy nierelacyjne.",
-      en: "Relational and spatial databases, time series databases and non-relational databases.",
+      pl: "Bazy relacyjne, przestrzenne i nierelacyjne oraz praca z nimi.",
+      en: "Relational, spatial and non-relational databases and tools for them.",
     },
     items: [
       {
@@ -733,13 +543,13 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://postgis.net/",
       },
       {
-        name: "SQL",
+        name: "DuckDB",
         text: {
-          pl: "Język zapytań do baz danych.",
-          en: "A database query language.",
+          pl: "Szybkie analizy dużych plików z danymi.",
+          en: "Fast analysis of large data files.",
         },
-        logo: sqlLogo,
-        href: "https://www.w3schools.com/sql/sql_intro.asp",
+        logo: duckdbLogo,
+        href: "https://duckdb.org/",
       },
       {
         name: "Redis",
@@ -751,39 +561,6 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://redis.io/",
       },
       {
-        name: "InfluxDB",
-        text: {
-          pl: "Szeregi czasowe, np. pomiary z czujników.",
-          en: "Time series, e.g. sensor measurements.",
-        },
-        logo: influxLogo,
-        href: "https://www.influxdata.com/",
-      },
-      {
-        name: "MongoDB",
-        text: { pl: "Baza dokumentowa.", en: "A document database." },
-        logo: mongodbLogo,
-        href: "https://www.mongodb.com/",
-      },
-      {
-        name: "DuckDB",
-        text: {
-          pl: "Szybkie analizy dużych plików z danymi.",
-          en: "Fast analysis of large data files.",
-        },
-        logo: duckdbLogo,
-        href: "https://duckdb.org/",
-      },
-      {
-        name: "DBeaver",
-        text: {
-          pl: "Przeglądanie i edycja różnych baz danych.",
-          en: "Browsing and editing various databases.",
-        },
-        logo: dbeaverLogo,
-        href: "https://dbeaver.io/",
-      },
-      {
         name: "MySQL",
         text: {
           pl: "Relacyjna baza danych aplikacji webowych.",
@@ -791,6 +568,33 @@ export const technologyGroups: TechnologyGroup[] = [
         },
         logo: mysqlLogo,
         href: "https://www.mysql.com/",
+      },
+      {
+        name: "MongoDB",
+        text: {
+          pl: "Baza danych z dokumentami w stylu JSON.",
+          en: "A database of JSON-like documents.",
+        },
+        logo: mongodbLogo,
+        href: "https://www.mongodb.com/",
+      },
+      {
+        name: "SQL",
+        text: {
+          pl: "Język zapytań do baz danych.",
+          en: "A database query language.",
+        },
+        logo: sqlLogo,
+        href: "https://www.w3schools.com/sql/sql_intro.asp",
+      },
+      {
+        name: "InfluxDB",
+        text: {
+          pl: "Szeregi czasowe, np. pomiary z czujników.",
+          en: "Time series, e.g. sensor measurements.",
+        },
+        logo: influxLogo,
+        href: "https://www.influxdata.com/",
       },
       {
         name: "SQLAlchemy",
@@ -801,14 +605,265 @@ export const technologyGroups: TechnologyGroup[] = [
         logo: sqlalchemyLogo,
         href: "https://www.sqlalchemy.org/",
       },
+      {
+        name: "DBeaver",
+        text: {
+          pl: "Przeglądanie i edycja różnych baz danych.",
+          en: "Browsing and editing various databases.",
+        },
+        logo: dbeaverLogo,
+        href: "https://dbeaver.io/",
+      },
     ],
   },
   {
-    id: "narzedzia",
-    title: { pl: "Narzędzia", en: "Tools" },
+    id: "strony-i-aplikacje",
+    title: { pl: "Strony i aplikacje", en: "Websites and apps" },
     text: {
-      pl: "Kontrola wersji, edytor kodu, zarządzanie zadaniami, dokumentacja i środowisko pracy.",
-      en: "Version control, a code editor, task management, documentation and the working environment.",
+      pl: "Wygląd i działanie stron, aplikacji webowych i dashboardów.",
+      en: "The look and behaviour of websites, web applications and dashboards.",
+    },
+    items: [
+      {
+        name: "Next.js",
+        text: {
+          pl: "Strony i aplikacje oparte na React.",
+          en: "Websites and applications built on React.",
+        },
+        logo: nextJsLogo,
+        href: "https://nextjs.org/",
+      },
+      {
+        name: {
+          pl: "JavaScript i TypeScript",
+          en: "JavaScript and TypeScript",
+        },
+        text: {
+          pl: "Języki aplikacji działających w przeglądarce.",
+          en: "The languages of applications that run in the browser.",
+        },
+        logo: jsTsLogo,
+        href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      },
+      {
+        name: "Vue.js",
+        text: {
+          pl: "Interfejsy aplikacji webowych.",
+          en: "Web application interfaces.",
+        },
+        logo: vueLogo,
+        href: "https://vuejs.org/",
+      },
+      {
+        name: "CSS",
+        text: {
+          pl: "Wygląd i animacje stron.",
+          en: "How websites look and animate.",
+        },
+        logo: cssLogo,
+        href: "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      },
+      {
+        name: "Figma",
+        text: {
+          pl: "Projekty stron i interfejsów.",
+          en: "Website and interface design.",
+        },
+        logo: figmaLogo,
+        href: "https://www.figma.com/",
+      },
+      {
+        name: "Nuxt",
+        text: {
+          pl: "Strony i aplikacje oparte na Vue.",
+          en: "Websites and applications built on Vue.",
+        },
+        logo: nuxtLogo,
+        href: "https://nuxt.com/",
+      },
+      {
+        name: "Astro",
+        text: {
+          pl: "Szybkie strony z treścią, np. blogi i dokumentacje.",
+          en: "Fast content websites, e.g. blogs and documentation.",
+        },
+        logo: astroLogo,
+        href: "https://astro.build/",
+      },
+      {
+        name: "Streamlit",
+        text: {
+          pl: "Proste aplikacje do pracy z danymi.",
+          en: "Simple applications for working with data.",
+        },
+        logo: streamlitLogo,
+        href: "https://streamlit.io/",
+      },
+      {
+        name: "Dash",
+        text: {
+          pl: "Interaktywne dashboardy w Pythonie.",
+          en: "Interactive dashboards in Python.",
+        },
+        logo: dashLogo,
+        href: "https://dash.plotly.com/",
+      },
+      {
+        name: "Sass/SCSS",
+        text: {
+          pl: "Style stron pisane w rozszerzonym CSS.",
+          en: "Website styles written in extended CSS.",
+        },
+        logo: sassLogo,
+        href: "https://sass-lang.com/",
+      },
+      {
+        name: "Adobe Photoshop",
+        text: {
+          pl: "Obróbka grafiki i zdjęć.",
+          en: "Editing graphics and photos.",
+        },
+        logo: psLogo,
+        href: {
+          pl: "https://www.adobe.com/pl/products/photoshop.html",
+          en: "https://www.adobe.com/products/photoshop.html",
+        },
+      },
+    ],
+  },
+  {
+    id: "backend-i-api",
+    title: { pl: "Backend i API", en: "Backend and APIs" },
+    text: {
+      pl: "Część serwerowa aplikacji, wymiana danych i zadania w tle.",
+      en: "The server side of applications, data exchange and background tasks.",
+    },
+    items: [
+      {
+        name: "Django",
+        text: {
+          pl: "Rozbudowane aplikacje webowe w Pythonie.",
+          en: "Large web applications in Python.",
+        },
+        logo: djangoLogo,
+        href: "https://www.djangoproject.com/",
+      },
+      {
+        name: "FastAPI",
+        text: {
+          pl: "API w Pythonie z automatyczną dokumentacją.",
+          en: "APIs in Python with automatic documentation.",
+        },
+        logo: fastapiLogo,
+        href: "https://fastapi.tiangolo.com/",
+      },
+      {
+        name: "Node.js",
+        text: {
+          pl: "Uruchamianie JavaScriptu na serwerze.",
+          en: "Running JavaScript on a server.",
+        },
+        logo: nodeLogo,
+        href: "https://nodejs.org/en/",
+      },
+      {
+        name: "GraphQL",
+        text: {
+          pl: "API, w którym klient wybiera potrzebne pola.",
+          en: "An API where the client picks the fields it needs.",
+        },
+        logo: graphqlLogo,
+        href: "https://graphql.org/",
+      },
+      {
+        name: "Flask",
+        text: {
+          pl: "Lekkie aplikacje i usługi w Pythonie.",
+          en: "Lightweight applications and services in Python.",
+        },
+        logo: flaskLogo,
+        href: "https://flask.palletsprojects.com/",
+      },
+      {
+        name: "Celery",
+        text: {
+          pl: "Zadania w tle i harmonogramy w Pythonie.",
+          en: "Background tasks and schedules in Python.",
+        },
+        logo: celeryLogo,
+        href: "https://docs.celeryq.dev/en/stable/",
+      },
+      {
+        name: "RabbitMQ",
+        text: {
+          pl: "Kolejki wiadomości między usługami.",
+          en: "Message queues between services.",
+        },
+        logo: rabbitmqLogo,
+        href: "https://www.rabbitmq.com/",
+      },
+      {
+        name: "Pydantic",
+        text: {
+          pl: "Walidacja danych na podstawie typów Pythona.",
+          en: "Data validation based on Python types.",
+        },
+        logo: pydanticLogo,
+        href: "https://pydantic.dev/",
+      },
+      {
+        name: "Django Ninja",
+        text: {
+          pl: "API w aplikacjach Django z walidacją danych.",
+          en: "APIs in Django applications with data validation.",
+        },
+        logo: djangoNinjaLogo,
+        href: "https://django-ninja.dev/",
+      },
+      {
+        name: "REST",
+        text: {
+          pl: "Styl budowy API opartych na HTTP.",
+          en: "A style of building APIs over HTTP.",
+        },
+        logo: restLogo,
+        href: "https://developer.mozilla.org/en-US/docs/Glossary/REST",
+      },
+      {
+        name: "WebSocket",
+        text: {
+          pl: "Dwukierunkowa komunikacja na żywo.",
+          en: "Live two-way communication.",
+        },
+        logo: websocketLogo,
+        href: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      },
+      {
+        name: "gRPC",
+        text: {
+          pl: "Wywoływanie funkcji w innych usługach.",
+          en: "Calling functions in other services.",
+        },
+        logo: grpcLogo,
+        href: "https://grpc.io/",
+      },
+      {
+        name: "FastHTML",
+        text: {
+          pl: "Proste aplikacje webowe w samym Pythonie.",
+          en: "Simple web applications in pure Python.",
+        },
+        logo: fasthtmlLogo,
+        href: "https://fastht.ml/",
+      },
+    ],
+  },
+  {
+    id: "kod-i-testy",
+    title: { pl: "Kod i testy", en: "Code and testing" },
+    text: {
+      pl: "Pisanie kodu, historia zmian, testy i kontrola jakości.",
+      en: "Writing code, version history, testing and quality checks.",
     },
     items: [
       {
@@ -827,43 +882,341 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://code.visualstudio.com/",
       },
       {
-        name: "Jira",
+        name: "Playwright",
         text: {
-          pl: "Planowanie zadań i postępu prac.",
-          en: "Planning tasks and tracking progress.",
+          pl: "Testy stron w różnych przeglądarkach.",
+          en: "Testing websites across browsers.",
         },
-        logo: jiraLogo,
-        href: "https://www.atlassian.com/software/jira",
+        logo: playwrightLogo,
+        href: "https://playwright.dev/",
       },
       {
-        name: "Node.js",
+        name: "uv",
         text: {
-          pl: "Uruchamianie JavaScriptu na serwerze.",
-          en: "Running JavaScript on a server.",
+          pl: "Pakiety i środowiska Pythona.",
+          en: "Python packages and environments.",
         },
-        logo: nodeLogo,
-        href: "https://nodejs.org/en/",
+        logo: uvLogo,
+        href: "https://docs.astral.sh/uv/",
       },
+      {
+        name: "Vite+",
+        text: {
+          pl: "Budowanie, testy i kontrola kodu aplikacji webowych.",
+          en: "Building, testing and checking the code of web applications.",
+        },
+        logo: vitePlusLogo,
+        href: "https://viteplus.dev/",
+      },
+      {
+        name: "Selenium",
+        text: {
+          pl: "Automatyzacja przeglądarki i testy stron.",
+          en: "Browser automation and website testing.",
+        },
+        logo: seleniumLogo,
+        href: "https://www.selenium.dev/",
+      },
+      {
+        name: "Cypress",
+        text: {
+          pl: "Testy aplikacji webowych w przeglądarce.",
+          en: "Testing web applications in the browser.",
+        },
+        logo: cypressLogo,
+        href: "https://www.cypress.io/",
+      },
+      {
+        name: "Pyrefly",
+        text: {
+          pl: "Kontrola typów w dużych projektach Pythona.",
+          en: "Type checking in large Python projects.",
+        },
+        logo: pyreflyLogo,
+        href: "https://pyrefly.org/",
+      },
+      {
+        name: "ty",
+        text: {
+          pl: "Kontrola typów w Pythonie od twórców uv.",
+          en: "Type checking in Python from the makers of uv.",
+        },
+        logo: tyLogo,
+        href: "https://docs.astral.sh/ty/",
+      },
+      {
+        name: "Fallow",
+        text: {
+          pl: "Wykrywanie zbędnego i powtórzonego kodu JS i TS.",
+          en: "Finding unused and duplicated JS and TS code.",
+        },
+        logo: fallowLogo,
+        href: "https://fallow.tools/",
+      },
+    ],
+  },
+  {
+    id: "serwery-i-monitoring",
+    title: { pl: "Serwery i monitoring", en: "Servers and monitoring" },
+    text: {
+      pl: "Serwery, sieć i nadzór nad działaniem aplikacji.",
+      en: "Servers, networking and monitoring of applications.",
+    },
+    items: [
       {
         name: "Linux",
         text: {
-          pl: "System serwerów i środowisk pracy.",
-          en: "The operating system of our servers and working environments.",
+          pl: "System operacyjny serwerów i komputerów.",
+          en: "An operating system for servers and computers.",
         },
         logo: linuxLogo,
         href: "https://www.linux.org/",
       },
       {
-        name: "Adobe Photoshop",
+        name: "Grafana",
         text: {
-          pl: "Obróbka grafiki i zdjęć.",
-          en: "Editing graphics and photos.",
+          pl: "Wykresy i alerty z monitoringu.",
+          en: "Monitoring charts and alerts.",
         },
-        logo: psLogo,
-        href: {
-          pl: "https://www.adobe.com/pl/products/photoshop.html#modal-hash",
-          en: "https://www.adobe.com/products/photoshop.html",
+        logo: grafanaLogo,
+        href: "https://grafana.com/",
+      },
+      {
+        name: "NGINX",
+        text: {
+          pl: "Serwer WWW i reverse proxy.",
+          en: "A web server and reverse proxy.",
         },
+        logo: nginxLogo,
+        href: "https://nginx.org/",
+      },
+      {
+        name: "Prometheus",
+        text: {
+          pl: "Metryki i monitoring serwerów i aplikacji.",
+          en: "Metrics and monitoring of servers and applications.",
+        },
+        logo: prometheusLogo,
+        href: "https://prometheus.io/",
+      },
+      {
+        name: "Tailscale",
+        text: {
+          pl: "Bezpieczna sieć prywatna między urządzeniami.",
+          en: "A secure private network between devices.",
+        },
+        logo: tailscaleLogo,
+        href: "https://tailscale.com/",
+      },
+      {
+        name: "OpenTelemetry",
+        text: {
+          pl: "Ślady, metryki i logi z działania aplikacji.",
+          en: "Traces, metrics and logs from running applications.",
+        },
+        logo: opentelemetryLogo,
+        href: "https://opentelemetry.io/",
+      },
+    ],
+  },
+  {
+    id: "modele-ai",
+    title: { pl: "Modele AI", en: "AI models" },
+    text: {
+      pl: "Modele językowe w chmurze i do uruchomienia lokalnie.",
+      en: "Language models in the cloud and to run locally.",
+    },
+    items: [
+      {
+        name: "Claude",
+        text: {
+          pl: "Modele i agent Claude Code do pracy z kodem i dokumentami.",
+          en: "Models and the Claude Code agent for code and documents.",
+        },
+        logo: claudeLogo,
+        href: "https://claude.com/",
+      },
+      {
+        name: "Gemini",
+        text: {
+          pl: "Modele językowe Google.",
+          en: "Google’s language models.",
+        },
+        logo: geminiLogo,
+        href: "https://gemini.google.com/",
+      },
+      {
+        name: "Bielik",
+        text: {
+          pl: "Polskie otwarte modele językowe.",
+          en: "Open Polish language models.",
+        },
+        logo: bielikLogo,
+        href: "https://www.bielik.ai/",
+      },
+      {
+        name: "DeepSeek",
+        text: {
+          pl: "Modele językowe do kodu i rozumowania.",
+          en: "Language models for code and reasoning.",
+        },
+        logo: deepseekLogo,
+        href: "https://www.deepseek.com/",
+      },
+      {
+        name: "Qwen",
+        text: {
+          pl: "Modele językowe Alibaby, w dużej części otwarte.",
+          en: "Language models by Alibaba, many of them open.",
+        },
+        logo: qwenLogo,
+        href: "https://qwen.ai/",
+      },
+      {
+        name: "Kimi",
+        text: {
+          pl: "Modele Moonshot AI do kodu i pracy agentów.",
+          en: "Moonshot AI models for code and agents.",
+        },
+        logo: kimiLogo,
+        href: "https://www.kimi.com/",
+      },
+      {
+        name: "MiniMax",
+        text: {
+          pl: "Modele do tekstu, głosu, obrazu i wideo.",
+          en: "Models for text, voice, images and video.",
+        },
+        logo: minimaxLogo,
+        href: "https://www.minimax.io/",
+      },
+      {
+        name: "Jev",
+        text: {
+          pl: "Model do szybkich decyzji w programach.",
+          en: "A model for fast decisions inside software.",
+        },
+        logo: jevLogo,
+        href: "https://typesafe.ai/",
+      },
+    ],
+  },
+  {
+    id: "narzedzia-ai",
+    title: { pl: "Narzędzia AI", en: "AI tools" },
+    text: {
+      pl: "Agenci do programowania, modele na własnym komputerze i automatyzacja.",
+      en: "Coding agents, models on your own computer and automation.",
+    },
+    items: [
+      {
+        name: "Codex",
+        text: {
+          pl: "Agent OpenAI do programowania.",
+          en: "OpenAI’s coding agent.",
+        },
+        logo: codexLogo,
+        href: "https://openai.com/codex/",
+      },
+      {
+        name: "Ollama",
+        text: {
+          pl: "Uruchamianie modeli językowych na własnym komputerze.",
+          en: "Running language models on your own computer.",
+        },
+        logo: ollamaLogo,
+        href: "https://ollama.com/",
+      },
+      {
+        name: "n8n",
+        text: {
+          pl: "Automatyzacja procesów i łączenie usług, także z AI.",
+          en: "Automating processes and connecting services, also with AI.",
+        },
+        logo: n8nLogo,
+        href: "https://n8n.io/",
+      },
+      {
+        name: "Herdr",
+        text: {
+          pl: "Agenci do programowania działający w tle.",
+          en: "Coding agents running in the background.",
+        },
+        logo: herdrLogo,
+        href: "https://herdr.dev/",
+      },
+      {
+        name: "Orca",
+        text: {
+          pl: "Wiele agentów naraz, każdy na własnej kopii projektu.",
+          en: "Many agents at once, each on its own copy of the project.",
+        },
+        logo: orcaLogo,
+        href: "https://orca.dev/",
+      },
+      {
+        name: "T3 Code",
+        text: {
+          pl: "Różni agenci do programowania w jednej aplikacji.",
+          en: "Different coding agents in one application.",
+        },
+        logo: t3CodeLogo,
+        href: "https://t3.codes/",
+      },
+      {
+        name: "Hermes Agent",
+        text: {
+          pl: "Otwarty agent AI, który zapamiętuje sposoby pracy.",
+          en: "An open-source AI agent that remembers how to do tasks.",
+        },
+        logo: hermesLogo,
+        href: "https://hermesagent.com/",
+      },
+      {
+        name: "Rex",
+        text: {
+          pl: "Terminal do pracy na wielu komputerach, także z agentami.",
+          en: "A terminal for working on many machines, also with agents.",
+        },
+        logo: rexLogo,
+        href: "https://www.superlogical.com/rex",
+      },
+      {
+        name: "Pi | Pi Roam",
+        text: {
+          pl: "Agent do kodu w terminalu i wspólna przestrzeń pracy.",
+          en: "A terminal coding agent and a shared workspace.",
+        },
+        logo: piLogo,
+        href: "https://pi.dev/",
+      },
+      {
+        name: "LM Studio",
+        text: {
+          pl: "Rozmowa z lokalnymi modelami i ich udostępnianie.",
+          en: "Chatting with local models and serving them.",
+        },
+        logo: lmStudioLogo,
+        href: "https://lmstudio.ai/",
+      },
+    ],
+  },
+  {
+    id: "organizacja-pracy",
+    title: { pl: "Organizacja pracy", en: "Work tools" },
+    text: {
+      pl: "Zadania, notatki, diagramy, dyktowanie i pliki.",
+      en: "Tasks, notes, diagrams, dictation and files.",
+    },
+    items: [
+      {
+        name: "Jira",
+        text: {
+          pl: "Planowanie zadań i śledzenie postępu prac.",
+          en: "Planning tasks and tracking progress.",
+        },
+        logo: jiraLogo,
+        href: "https://www.atlassian.com/software/jira",
       },
       {
         name: "Notion",
@@ -881,21 +1234,6 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://www.drawio.com/",
       },
       {
-        name: "Tailscale",
-        text: {
-          pl: "Bezpieczna sieć prywatna między urządzeniami.",
-          en: "A secure private network between devices.",
-        },
-        logo: tailscaleLogo,
-        href: "https://tailscale.com/",
-      },
-      {
-        name: "rustyfiles",
-        text: { pl: "Szybki menedżer plików.", en: "A fast file manager." },
-        logo: rustyfilesLogo,
-        href: "https://rustyfiles.com/",
-      },
-      {
         name: "Mermaid",
         text: {
           pl: "Diagramy zapisane jako tekst.",
@@ -905,49 +1243,31 @@ export const technologyGroups: TechnologyGroup[] = [
         href: "https://mermaid.js.org/",
       },
       {
-        name: "Fallow",
+        name: "Handy",
         text: {
-          pl: "Wykrywanie zbędnego i powtórzonego kodu.",
-          en: "Finding unused and duplicated code.",
+          pl: "Dyktowanie na własnym komputerze, otwarty kod.",
+          en: "Dictation on your own computer, open source.",
         },
-        logo: fallowLogo,
-        href: "https://fallow.tools/",
+        logo: handyLogo,
+        href: "https://handy.computer/",
       },
       {
-        name: "Vite+",
+        name: "Wispr Flow",
         text: {
-          pl: "Budowanie, testy i kontrola kodu aplikacji webowych.",
-          en: "Building, testing and checking the code of web applications.",
+          pl: "Dyktowanie tekstu w dowolnej aplikacji.",
+          en: "Dictating text in any application.",
         },
-        logo: vitePlusLogo,
-        href: "https://viteplus.dev/",
+        logo: whisperflowLogo,
+        href: "https://wisprflow.ai/",
       },
       {
-        name: "Pyrefly",
+        name: "rustyfiles",
         text: {
-          pl: "Sprawdzanie typów w Pythonie.",
-          en: "Type checking in Python.",
+          pl: "Menedżer plików z kartami i dwoma panelami.",
+          en: "A file manager with tabs and dual panes.",
         },
-        logo: pyreflyLogo,
-        href: "https://pyrefly.org/",
-      },
-      {
-        name: "uv",
-        text: {
-          pl: "Pakiety i środowiska Pythona.",
-          en: "Python packages and environments.",
-        },
-        logo: uvLogo,
-        href: "https://docs.astral.sh/uv/",
-      },
-      {
-        name: "ty",
-        text: {
-          pl: "Szybka kontrola typów w Pythonie od twórców uv.",
-          en: "Fast type checking in Python from the makers of uv.",
-        },
-        logo: tyLogo,
-        href: "https://docs.astral.sh/ty/",
+        logo: rustyfilesLogo,
+        href: "https://rustyfiles.com/",
       },
     ],
   },
