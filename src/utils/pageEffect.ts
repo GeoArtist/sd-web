@@ -33,16 +33,22 @@ function showAll() {
   }
 }
 
-/** Hides the parts far above and below the window; they keep their place. */
-function hideFarParts(page: Element) {
-  for (const part of page.children) {
+/** The parts far above and below the window. */
+function farParts(page: Element): Element[] {
+  return [...page.children].flatMap((part) => {
     const { top, bottom, height } = part.getBoundingClientRect();
-    if (far(top, bottom, window.innerHeight)) {
-      part.setAttribute("data-beyond", "hidden");
-    } else if (height > window.innerHeight * 2) {
-      hideFarParts(part);
-    }
-  }
+    if (far(top, bottom, window.innerHeight)) return [part];
+    return height > window.innerHeight * 2 ? farParts(part) : [];
+  });
+}
+
+/**
+ * Hides these parts; they keep their place. All are measured before the first one is
+ * hidden: in turns, each measure made the browser lay out the whole page again, and a list
+ * of a hundred tiles stopped Safari for four seconds.
+ */
+function hideFarParts(page: Element) {
+  for (const part of farParts(page)) part.setAttribute("data-beyond", "hidden");
 }
 
 /** Takes the far items out of a row many windows wide; the near ones stay where they are. */
