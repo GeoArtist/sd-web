@@ -19,6 +19,11 @@
 
 .filter {
     @include ui.choice-pill('[aria-pressed="true"]');
+
+    // pressed again it changes nothing
+    &[aria-pressed="true"] {
+        cursor: default;
+    }
 }
 
 .filter__count {

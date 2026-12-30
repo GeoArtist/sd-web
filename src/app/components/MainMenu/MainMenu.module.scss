@@ -28,17 +28,21 @@
                 inset-block: anchor(top) anchor(bottom);
                 inset-inline: anchor(left) anchor(right);
                 border-radius: 999px;
-                background: color-mix(
-                    in oklab,
-                    var(--clr-cyan) 17%,
-                    var(--clr-bg)
-                );
+                background: ui.chosen-fill();
                 box-shadow: inset 0 0 0 var(--ring-control)
                     var(--clr-ring-control);
+                transition: box-shadow 0.2s ease;
 
                 @include ui.motion-ok {
-                    transition: inset 0.35s ui.$wipe-ease;
+                    transition:
+                        inset 0.35s ui.$wipe-ease,
+                        box-shadow 0.2s ease;
                 }
+            }
+
+            // as on a button that is on (chosen-hover in styles/ui/_button.scss)
+            &:has(> li > .active:is(:hover, :focus-visible))::before {
+                box-shadow: inset 0 0 0 var(--ring-on) var(--clr-cyan);
             }
         }
     }
@@ -60,6 +64,7 @@
         }
 
         & > .active {
+            color: var(--clr-cyan);
             font-weight: var(--fw-bold);
             anchor-name: --menu-current;
 

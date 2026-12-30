@@ -577,3 +577,25 @@ test.describe("home page", () => {
     }
   });
 });
+
+test("only the current language has no hand: a link to the open page still scrolls it up", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "needs a mouse");
+  const cursors = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluateAll((links) => [
+        ...new Set(links.map((link) => getComputedStyle(link).cursor)),
+      ]);
+  await openPage(page, "/oferta/gis/ai-w-gis");
+  expect(await cursors("nav a[hreflang][aria-current]")).toEqual(["default"]);
+  // "pointer", or "auto" in WebKit, which gives a link the hand by itself
+  expect(await cursors('a[aria-current="page"]')).not.toContain("default");
+
+  await openPage(page, "/technologie");
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+  await page.locator('header a[aria-current="page"]').first().click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});

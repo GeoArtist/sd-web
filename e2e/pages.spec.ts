@@ -256,6 +256,30 @@ test.describe("home page: AI in GIS", () => {
     await expect(slider).toHaveValue("88");
   });
 
+  test("one button at a time is on: the place of the border or the magnifier", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    const names = ["Więcej zdjęcia", "Pół na pół", "Więcej wyniku", "Lupa"];
+    const button = (name: string) => page.getByRole("button", { name });
+    const expectOn = async (on?: string) => {
+      for (const name of names) {
+        await expect(button(name)).toHaveAttribute(
+          "aria-pressed",
+          String(name === on),
+        );
+      }
+    };
+    await expectOn("Pół na pół");
+    for (const name of ["Więcej zdjęcia", "Lupa", "Więcej wyniku"]) {
+      await button(name).click();
+      await expectOn(name);
+    }
+    // moved by hand to a place no button sets
+    await box(page).getByRole("slider").press("ArrowLeft");
+    await expectOn();
+  });
+
   test("the centre of the magnifier is the pointer, also after a scroll", async ({
     page,
     isMobile,

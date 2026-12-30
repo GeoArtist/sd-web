@@ -132,6 +132,11 @@
     text-align: start;
 
     @include ui.focus-ring(4px, 999px);
+
+    // the open step: pressed again it changes nothing
+    .step[data-state="open"] & {
+        cursor: default;
+    }
 }
 
 .step__number {
@@ -265,7 +270,7 @@
     }
 
     & label {
-        @include ui.choice-pill(":has(:checked)", $filled: false);
+        @include ui.choice-pill(":has(:checked)");
         min-block-size: 2.6em;
         padding: 0.25em 0.95em;
         font-weight: 400;

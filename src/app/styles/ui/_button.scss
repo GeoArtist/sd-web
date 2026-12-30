@@ -98,10 +98,37 @@
     padding: 0.8em 1.7em;
 }
 
+// Fill of what is on: a chosen button, a mode, the current page in the menu and in the
+// pagination, the current language. The same everywhere, always with a cyan label.
+@function chosen-fill() {
+    @return color-mix(in oklab, var(--clr-cyan) 24%, var(--clr-bg));
+}
+
+// A button that is on, under the pointer or with the focus: a brighter ring and nothing that
+// moves, as on the current page in the menu and the current language. The beam says
+// "press, and something happens"; here it would also run on right after the click.
+@mixin chosen-hover {
+    &:is(:hover, :focus-visible, :has(:focus-visible)) {
+        box-shadow: inset 0 0 0 var(--ring-on) var(--clr-cyan);
+        scale: none;
+
+        // paused, not taken away: the beam of the click fades where it was
+        &::before {
+            --beam-on: 0;
+            animation-play-state: paused;
+        }
+
+        &::after {
+            opacity: 0;
+            animation-play-state: paused;
+        }
+    }
+}
+
 // A pressed control that is not a plain button: a filter of a list, a layer that is
 // switched on. The same ring and the same beam on hover as a button. $chosen: a selector
-// of the state in which it is on; $filled: the chosen one is solid cyan.
-@mixin choice-pill($chosen, $filled: true) {
+// of the state in which it is on.
+@mixin choice-pill($chosen) {
     --_fill: rgb(from var(--clr-surface) r g b / 0.9);
     @include beam.beam-border(999px, 2.5px, var(--_fill));
     display: inline-flex;
@@ -115,19 +142,18 @@
     color: var(--clr-text);
     font-weight: 700;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition:
+        color 0.2s ease,
+        box-shadow 0.2s ease;
 
     &:hover {
         color: var(--clr-cyan);
     }
 
     &#{$chosen} {
-        @if $filled {
-            --_fill: var(--clr-cyan);
-            color: var(--clr-bg);
-        } @else {
-            --_fill: color-mix(in oklab, var(--clr-cyan) 17%, var(--clr-bg));
-        }
+        --_fill: #{chosen-fill()};
+        color: var(--clr-cyan);
+        @include chosen-hover;
     }
 
     @include type.focus-ring;

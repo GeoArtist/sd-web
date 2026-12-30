@@ -19,6 +19,12 @@ type ImageCompareProps = {
 
 const SIZES = "(max-width: 100em) 92vw, 92em";
 const START = 50;
+/** The places of the border the buttons set; the texts are in `compare`. */
+const SPLITS = [
+  { value: 12, label: "morePhoto" },
+  { value: START, label: "half" },
+  { value: 88, label: "moreResult" },
+] as const;
 /** Radius of the magnifier, in hundredths of the width of the pictures. */
 const LENS = { min: 6, max: 24, start: 11 };
 /** One press of an arrow key moves the magnifier by this many hundredths. */
@@ -89,15 +95,17 @@ export function ImageCompare({ source, result, label }: ImageCompareProps) {
   return (
     <div className={styles.compare}>
       <div className={styles.controls}>
-        <Button size="sm" onClick={() => chooseSplit(12)}>
-          {t("morePhoto")}
-        </Button>
-        <Button size="sm" onClick={() => chooseSplit(START)}>
-          {t("half")}
-        </Button>
-        <Button size="sm" onClick={() => chooseSplit(88)}>
-          {t("moreResult")}
-        </Button>
+        {SPLITS.map(({ value, label }) => (
+          <Button
+            key={value}
+            size="sm"
+            // none of them after the handle was dragged elsewhere
+            aria-pressed={!lens && split === value}
+            onClick={() => chooseSplit(value)}
+          >
+            {t(label)}
+          </Button>
+        ))}
         <Button
           size="sm"
           className={styles.controls__lens}

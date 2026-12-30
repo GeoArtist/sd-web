@@ -15,19 +15,23 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
     }
+
+    & [aria-pressed="true"] {
+        --button-fill: #{ui.solid(ui.chosen-fill())};
+        color: var(--clr-cyan);
+        @include ui.chosen-hover;
+
+        // pressed again, only the magnifier changes something: it goes off
+        &:not(.controls__lens) {
+            cursor: default;
+        }
+    }
 }
 
 .controls__lens {
     // apart from the three buttons that move the border
     @container (min-width: 40.01em) {
         margin-inline-start: auto;
-    }
-
-    &[aria-pressed="true"] {
-        --button-fill: #{ui.solid(
-                color-mix(in oklab, var(--clr-cyan) 24%, var(--clr-bg))
-            )};
-        color: var(--clr-cyan);
     }
 }
 
