@@ -1,5 +1,5 @@
 // Renders the brand assets (logos, covers for social media, the link preview) into
-// `brand/` as PNG + JPG, and copies the link previews to `public/logos/social_logo.png`
+// `brand/` as PNG + JPG, and puts lighter copies of the link previews into `public/logos/social_logo.png`
 // (Polish) and `social_logo_en.png`.
 //
 // The pictures are drawn in headless Edge on a page of the running site, so they use
@@ -11,8 +11,10 @@
 // - the name starts in cyan and ends in pink; the two meet in a gradient across
 //   most of the name (its middle three quarters);
 // - a feather beside the name is cyan, like the start of the name;
-// - a feather above the name is centred on it and changes colour exactly where
-//   the name does: cyan to the left of that stretch, pink to the right.
+// - a feather above the name changes colour where the name does: cyan to the left of that
+//   stretch, pink to the right.
+// The pictures in brand/art were generated in Higgsfield (Nano Banana 3); the logo and every
+// text are drawn here, never generated.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -74,79 +76,100 @@ await sleep(5000);
 
 const CYAN = "#3fe1ff",
   PINK = "#feabfd",
-  BG = "#050b18";
+  BG = "#050b18",
+  TEXT = "#eaf3ff",
+  MUTED = "#a3b6d2";
+// the texts come from the messages of the site, so the pictures say the same as the pages
+const texts = (locale) => {
+  const { home, headers } = JSON.parse(
+    fs.readFileSync(`src/messages/${locale}.json`, "utf8"),
+  );
+  return { ...home, services: headers.aboutTagline };
+};
+const pl = texts("pl"),
+  en = texts("en");
+// the pictures of brand/art are not served by the site: they go into the page as data
+const art = (file) =>
+  `url(data:image/webp;base64,${fs.readFileSync(`brand/art/${file}.webp`).toString("base64")})`;
+
 // cyan at the start of the name, pink at its end, the change over the 76% between
 const BLEND = `linear-gradient(to right in oklch, ${CYAN} 12%, ${PINK} 88%)`;
 const FEATHER = "mask:url(/icons/feather.svg) center/contain no-repeat";
-// the name: three parts, so the gradient lies on "T-D" alone
-const name = (extra = "") =>
-  `<span style="background:${BLEND};background-clip:text;-webkit-background-clip:text;color:transparent;${extra}">SOFT-DATA</span>`;
-// feather + name of letter height h (px): in a row, or the feather above the name
-const wordmark = (h, stack = false) => {
-  const icon = h * 1.55,
-    gap = h * 0.26;
-  // Stacked: one grid column, as wide as the name. The cell of the feather is a
-  // size container, so 100cqi is the width of the name: the gradient of the feather
-  // starts and ends where the gradient of the name does.
-  if (stack) {
-    const big = icon * 3.1;
-    return `<div class="wm" style="display:inline-grid;row-gap:${h * 0.05}px;font-size:${h}px"><span style="position:relative;container-type:inline-size;height:${big}px"><span style="position:absolute;left:50%;top:0;translate:-50% 0;display:block;width:${big}px;height:${big}px;background:linear-gradient(to right in oklch, ${CYAN} calc(50% - 38cqi), ${PINK} calc(50% + 38cqi));${FEATHER}"></span></span>${name()}</div>`;
-  }
-  return `<div style="display:inline-flex;align-items:center;gap:${gap}px"><span style="display:block;width:${icon}px;height:${icon}px;background:${CYAN};${FEATHER}"></span><span class="wm" style="font-size:${h}px">${name()}</span></div>`;
-};
+// the padding keeps the end of the last letter, which the negative letter spacing cuts off
+const name = `<span style="background:${BLEND};background-clip:text;-webkit-background-clip:text;color:transparent;padding-right:.02em">SOFT-DATA</span>`;
+// feather + name of letter height h (px) in a row, spaced as in Wordmark.module.scss:
+// the negative margin takes away the empty margin of the feather file
+const wordmark = (h) =>
+  `<div class="wm" style="display:inline-flex;align-items:center;gap:.26em;font-size:${h}px"><span style="display:block;margin-left:-.38em;width:1.54em;height:1.54em;background:${CYAN};${FEATHER}"></span>${name}</div>`;
+const full = "position:absolute;inset:0;";
 const bgArt = `radial-gradient(110% 80% at 85% 0%, rgb(63 225 255 / .24), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgb(254 171 253 / .10), transparent 60%), ${BG}`;
-const contours = `<div style="position:absolute;inset:-10% 0;background:url(/images/home/contours.svg) center/cover no-repeat;opacity:.5"></div>`;
-const layers = ["pozyskanie", "przetwarzanie", "analiza", "wizualizacja"];
-const stack = (size) =>
-  `<div style="position:relative;width:${size}px;height:${size}px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-40deg)">${layers.map((n, i) => `<div style="position:absolute;inset:16% 6%;transform:translateZ(${i * size * 0.16}px);border:${Math.max(2, size * 0.004)}px solid transparent;border-radius:${size * 0.03}px;background:linear-gradient(#0a1428,#0a1428) padding-box, linear-gradient(100deg in oklch, ${CYAN}, ${PINK}) border-box;box-shadow:0 0 ${size * 0.04}px rgb(63 225 255 / .35), ${-size * 0.03}px ${size * 0.04}px ${size * 0.06}px rgb(0 0 0 / .55);overflow:clip"><img src="/images/home/layer-${n}.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join("")}</div>`;
+const ground = (opacity = 0.5) =>
+  `<div style="${full}background:${bgArt}"></div><div style="position:absolute;inset:-10% 0;background:url(/images/home/contours.svg) center/cover no-repeat;opacity:${opacity}"></div>`;
+// The sign of the set: the quill of the feather touches a summit and the contour lines
+// spread from that point. (x, y) is the point, "size" the side of the feather file, "spread"
+// the width of the contour picture. The fractions say where the tip of the quill and the
+// summit lie in their files.
+const quill = ({ x, y, size, spread, fill }) =>
+  `<div style="position:absolute;left:${x - spread * 0.317}px;top:${y - spread * 0.652}px;width:${spread}px;height:${spread}px;background:${art("warstwice")} center/100% 100%;mix-blend-mode:screen;mask:radial-gradient(closest-side, #000 70%, transparent)"></div><div style="position:absolute;left:${x - size * 0.229}px;top:${y - size * 0.804}px;filter:drop-shadow(0 0 ${size * 0.035}px rgb(63 225 255 / .4))"><span style="display:block;width:${size}px;height:${size}px;background:${fill};${FEATHER}"></span></div>`;
+// The scene of the home page (components/HeroScene) at rest, w px wide
+const plane = (file, style) =>
+  `<img src="/images/home/hero-${file}.webp" style="position:absolute;height:auto;${style}">`;
+const scene = (w) =>
+  `<div style="position:relative;width:${w}px;height:${w * 0.94}px">${plane("satellite", "top:0;right:2%;width:36%;opacity:.85")}${plane("terrain", "bottom:2%;left:0;width:100%")}${plane("drone", "top:9%;left:15%;width:41%")}<div style="position:absolute;bottom:0;right:8%;width:39%;filter:drop-shadow(0 18px 24px rgb(0 0 0 / .6))"><div style="position:absolute;inset:6% 3%;border-radius:12px;background:rgb(5 11 24 / .75);clip-path:polygon(0 10%, 100% 0, 100% 100%, 0 88%)"></div>${plane("window", "position:relative;display:block;width:100%")}</div></div>`;
+const line = (text, size, style = "") =>
+  `<div class="disp" style="font-size:${size}px;color:${TEXT};line-height:1.1;white-space:nowrap;${style}">${text}</div>`;
+const LIGHT = "font-weight:300;";
+const services = (text, size, style = "") =>
+  line(text, size, `font-weight:600;font-stretch:115%;color:${MUTED};${style}`);
+
+// Open Graph image: the texts end above the satellite and the drone
+const linkPreview = (t) => ({
+  w: 1200,
+  h: 630,
+  html: `${ground(0.3)}<div style="position:absolute;left:0;top:58px;width:1200px;height:675px;background:${art("dolina")} center/100% 100%;mix-blend-mode:screen;mask:linear-gradient(transparent 25%, #000 45%)"></div><div style="${full}display:grid;align-content:start;justify-items:center;padding-top:30px">${wordmark(116)}${line(t.slogan, 50, LIGHT + "margin-top:2px")}${services(t.services, 25, "margin-top:18px")}</div>`,
+});
 
 const assets = {
   // logo on the dark background of the site
   "logo-poziome": {
     w: 1600,
     h: 520,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-items:center">${wordmark(170)}</div>`,
+    html: `${ground(0.25)}<div style="${full}background:${art("horyzont")} center bottom/100% auto no-repeat;mix-blend-mode:screen;mask:linear-gradient(transparent 30%, #000 60%)"></div><div style="${full}display:grid;place-items:center;padding-bottom:50px">${wordmark(186)}</div>`,
   },
   "logo-poziome-przezroczyste": {
     w: 1500,
     h: 380,
     transparent: true,
-    html: `<div style="position:absolute;inset:0;display:grid;place-items:center">${wordmark(190)}</div>`,
+    html: `<div style="${full}display:grid;place-items:center">${wordmark(200)}</div>`,
   },
+  // The colours of the feather change exactly where the colours of the name do.
   "logo-kwadrat-linkedin": {
     w: 1200,
     h: 1200,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-items:center">${wordmark(165, true)}</div>`,
+    html: `<div style="${full}background:${bgArt}"></div>${quill({ x: 307, y: 720, size: 1020, spread: 1700, fill: `linear-gradient(to right in oklch, ${CYAN} 205px, ${PINK} 850px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 78%)"></div><div class="wm" style="position:absolute;inset:auto 0 110px;text-align:center;font-size:172px">${name}</div>`,
   },
   // round profile picture: everything important inside the inscribed circle
   "ikona-piorko-okragla": {
     w: 1024,
     h: 1024,
-    html: `<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgb(63 225 255 / .38), transparent 55%), radial-gradient(circle at 80% 90%, rgb(254 171 253 / .32), transparent 55%), ${BG}"></div><div style="position:absolute;inset:-20%;background:url(/images/home/contours.svg) center/cover no-repeat;opacity:.45"></div><div style="position:absolute;inset:6%;border-radius:50%;border:10px solid transparent;background:linear-gradient(100deg in oklch, ${CYAN}, ${PINK}) border-box;mask:linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0)"></div><div style="position:absolute;inset:0;display:grid;place-items:center"><span style="display:block;width:760px;height:760px;background:linear-gradient(100deg in oklch, ${CYAN} 15%, ${PINK} 90%);mask:url(/icons/feather.svg) center/contain no-repeat;filter:drop-shadow(0 0 40px rgb(63 225 255 / .45))"></span></div>`,
+    html: `<div style="${full}background:radial-gradient(circle at 75% 15%, rgb(63 225 255 / .3), transparent 55%), radial-gradient(circle at 85% 95%, rgb(254 171 253 / .2), transparent 50%), ${BG}"></div>${quill({ x: 236, y: 762, size: 960, spread: 1640, fill: `linear-gradient(100deg in oklch, ${CYAN} 25%, ${PINK} 80%)` })}`,
   },
-  // Open Graph image of the site (link previews)
-  "og-1200x630": {
-    w: 1200,
-    h: 630,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:0">${wordmark(120)}<div class="disp" style="font-size:44px;color:#eaf3ff;font-weight:300;margin-top:-6px">więcej niż dane</div><div style="font:400 26px var(--font-roboto),Arial;color:#a3b6d2;margin-top:44px">Geodezja | GIS | Analiza danych | Programowanie | AI</div></div>`,
-  },
+  "og-1200x630": linkPreview(pl),
   // the same for the English pages
-  "link-preview-en-1200x630": {
-    w: 1200,
-    h: 630,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:0">${wordmark(120)}<div class="disp" style="font-size:44px;color:#eaf3ff;font-weight:300;margin-top:-6px">more than data</div><div style="font:400 26px var(--font-roboto),Arial;color:#a3b6d2;margin-top:44px">Land surveying | GIS | Data analysis | Software | AI</div></div>`,
-  },
-  // LinkedIn company cover 6:1 (1128x191 at 2x)
+  "link-preview-en-1200x630": linkPreview(en),
+  // LinkedIn company cover 6:1 (1128x191 at 2x). The profile picture covers the lower
+  // left corner, so the text starts to the right of it.
   "linkedin-tlo-2256x382": {
     w: 2256,
     h: 382,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0 0 0 auto;width:34%;background:url(/images/backgrounds/bg-home.webp) right center/cover no-repeat;opacity:.5;mask:linear-gradient(to right, transparent, #000 60%)"></div><div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px">${wordmark(104)}<div style="font:400 30px var(--font-roboto),Arial;color:#a3b6d2">Geodezja | GIS | Analiza danych | Programowanie | AI</div></div>`,
+    html: `${ground(0.35)}<div style="position:absolute;right:10px;top:30px;width:1270px;height:317px;background:${art("droga-danych")} center/100% 100%;mix-blend-mode:screen;mask:linear-gradient(to right, transparent, #000 8% 96%, transparent), linear-gradient(transparent, #000 12% 88%, transparent);mask-composite:intersect"></div><div style="position:absolute;left:340px;top:0;bottom:0;display:grid;align-content:center;justify-items:start">${wordmark(94)}${line(pl.terrain, 34, LIGHT + "margin-top:6px")}${services(pl.services, 22, "margin-top:24px")}</div>`,
   },
-  // Facebook cover: the hero of the home page, static. Text in the middle band that phones keep.
+  // Facebook cover: the hero of the home page, static. Phones show only the middle
+  // 1109 px, so the text and most of the scene stay between 266 and 1375.
   "facebook-tlo-1640x624": {
     w: 1640,
     h: 624,
-    html: `<div style="position:absolute;inset:0;background:${bgArt}">${contours}</div><div style="position:absolute;inset:0;background:url(/images/backgrounds/bg-home.webp) right top/cover no-repeat;opacity:.38;mask:linear-gradient(to right, transparent 15%, #000 70%)"></div><div style="position:absolute;left:58%;top:22%;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side, rgb(63 225 255 / .38), transparent)"></div><div style="position:absolute;right:120px;top:50%;translate:0 -36%">${stack(440)}</div><div style="position:absolute;left:190px;top:0;bottom:0;display:grid;align-content:center;gap:14px"><div class="disp" style="font-size:96px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.95;white-space:nowrap">${name()}</div><div class="disp" style="font-size:50px;font-weight:300;color:#eaf3ff;line-height:1.1">więcej niż dane</div><div style="font:400 26px/1.5 var(--font-roboto),Arial;color:#a3b6d2;margin-top:10px">Geodezja, GIS, analiza danych i oprogramowanie.<br>Od pomiaru w terenie po działającą aplikację.</div></div>`,
+    html: `${ground()}<div style="${full}background:url(/images/backgrounds/bg-home.webp) right top/cover no-repeat;opacity:.38;mask:linear-gradient(to right, transparent 15%, #000 70%)"></div><div style="position:absolute;left:890px;top:26px">${scene(610)}</div><div style="position:absolute;left:280px;top:0;bottom:0;display:grid;align-content:center;gap:12px"><div class="disp" style="font-size:84px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.95;white-space:nowrap">${name}</div>${line(pl.slogan, 50, LIGHT)}<div style="font:400 25px/1.5 var(--font-roboto),Arial;color:${MUTED};margin-top:10px">${pl.lead1}<br>${pl.lead2}</div></div>`,
   },
 };
 for (const [name, a] of Object.entries(assets)) {
@@ -180,16 +203,17 @@ for (const [name, a] of Object.entries(assets)) {
   await send("Page.navigate", { url: SITE + "/regulaminy/polityka-cookies" });
   await sleep(2500);
 }
-if (!only || "og-1200x630".includes(only))
-  fs.copyFileSync(
-    path.join(outDir, "og-1200x630.png"),
-    "public/logos/social_logo.png",
-  );
-if (!only || "link-preview-en-1200x630".includes(only))
-  fs.copyFileSync(
-    path.join(outDir, "link-preview-en-1200x630.png"),
-    "public/logos/social_logo_en.png",
-  );
+// The copies for the site have a palette of 256 colours: some messengers skip a link
+// picture that is too heavy.
+for (const [file, copy] of [
+  ["og-1200x630", "social_logo"],
+  ["link-preview-en-1200x630", "social_logo_en"],
+]) {
+  if (only && !file.includes(only)) continue;
+  await sharp(path.join(outDir, file + ".png"))
+    .png({ palette: true, quality: 95, effort: 10 })
+    .toFile(`public/logos/${copy}.png`);
+}
 ws.close();
 p.kill();
 await sleep(300);
