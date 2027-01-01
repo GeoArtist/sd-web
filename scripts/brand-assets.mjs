@@ -103,8 +103,10 @@ const wordmark = (h) =>
   `<div class="wm" style="display:inline-flex;align-items:center;gap:.26em;font-size:${h}px"><span style="display:block;margin-left:-.38em;width:1.54em;height:1.54em;background:${CYAN};${FEATHER}"></span>${name}</div>`;
 const full = "position:absolute;inset:0;";
 const bgArt = `radial-gradient(110% 80% at 85% 0%, rgb(63 225 255 / .24), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgb(254 171 253 / .10), transparent 60%), ${BG}`;
-const ground = (opacity = 0.5) =>
-  `<div style="${full}background:${bgArt}"></div><div style="position:absolute;inset:-10% 0;background:url(/images/home/contours.svg) center/cover no-repeat;opacity:${opacity}"></div>`;
+// the logos have a smaller light, in the upper left corner, away from the feather
+const logoArt = `radial-gradient(55% 50% at 8% 0%, rgb(63 225 255 / .24), transparent 75%), ${BG}`;
+const ground = (opacity = 0.5, light = bgArt) =>
+  `<div style="${full}background:${light}"></div><div style="position:absolute;inset:-10% 0;background:url(/images/home/contours.svg) center/cover no-repeat;opacity:${opacity}"></div>`;
 // The sign of the set: the quill of the feather touches a summit and the contour lines
 // spread from that point. (x, y) is the point, "size" the side of the feather file, "spread"
 // the width of the contour picture. The fractions say where the tip of the quill and the
@@ -134,7 +136,7 @@ const assets = {
   "logo-poziome": {
     w: 1600,
     h: 520,
-    html: `${ground(0.25)}<div style="${full}background:${art("horyzont")} center bottom/100% auto no-repeat;mix-blend-mode:screen;mask:linear-gradient(transparent 30%, #000 60%)"></div><div style="${full}display:grid;place-items:center;padding-bottom:50px">${wordmark(186)}</div>`,
+    html: `${ground(0.25, logoArt)}<div style="${full}background:${art("horyzont")} center bottom/100% auto no-repeat;mix-blend-mode:screen;mask:linear-gradient(transparent 30%, #000 60%)"></div><div style="${full}display:grid;place-items:center;padding-bottom:50px">${wordmark(186)}</div>`,
   },
   "logo-poziome-przezroczyste": {
     w: 1500,
@@ -146,14 +148,14 @@ const assets = {
   "logo-kwadrat-linkedin": {
     w: 1200,
     h: 1200,
-    html: `<div style="${full}background:${bgArt}"></div>${quill({ x: 307, y: 720, size: 1020, spread: 1700, fill: `linear-gradient(to right in oklch, ${CYAN} 205px, ${PINK} 850px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 78%)"></div><div class="wm" style="position:absolute;inset:auto 0 62px;text-align:center;font-size:172px">${name}</div>`,
+    html: `<div style="${full}background:${logoArt}"></div>${quill({ x: 307, y: 720, size: 1020, spread: 1700, fill: `linear-gradient(to right in oklch, ${CYAN} 205px, ${PINK} 850px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 78%)"></div><div class="wm" style="position:absolute;inset:auto 0 62px;text-align:center;font-size:172px">${name}</div>`,
   },
   // Round profile picture with the name: the feather and the whole name stay inside the
   // inscribed circle, with a margin. The colours of the feather follow the name here too.
   "ikona-piorko-okragla": {
     w: 1024,
     h: 1024,
-    html: `<div style="${full}background:radial-gradient(circle at 75% 15%, rgb(63 225 255 / .3), transparent 55%), radial-gradient(circle at 85% 95%, rgb(254 171 253 / .2), transparent 50%), ${BG}"></div>${quill({ x: 262, y: 650, size: 860, spread: 1440, fill: `linear-gradient(to right in oklch, ${CYAN} 182px, ${PINK} 712px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 74%)"></div><div class="wm" style="position:absolute;inset:auto 0 184px;text-align:center;font-size:136px">${name}</div>`,
+    html: `<div style="${full}background:radial-gradient(circle at 20% 14%, rgb(63 225 255 / .28), transparent 36%), radial-gradient(circle at 85% 95%, rgb(254 171 253 / .2), transparent 50%), ${BG}"></div>${quill({ x: 262, y: 650, size: 860, spread: 1440, fill: `linear-gradient(to right in oklch, ${CYAN} 182px, ${PINK} 712px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 74%)"></div><div class="wm" style="position:absolute;inset:auto 0 184px;text-align:center;font-size:136px">${name}</div>`,
   },
   "og-1200x630": linkPreview(pl),
   // the same for the English pages
