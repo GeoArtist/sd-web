@@ -146,23 +146,25 @@ const assets = {
   "logo-kwadrat-linkedin": {
     w: 1200,
     h: 1200,
-    html: `<div style="${full}background:${bgArt}"></div>${quill({ x: 307, y: 720, size: 1020, spread: 1700, fill: `linear-gradient(to right in oklch, ${CYAN} 205px, ${PINK} 850px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 78%)"></div><div class="wm" style="position:absolute;inset:auto 0 110px;text-align:center;font-size:172px">${name}</div>`,
+    html: `<div style="${full}background:${bgArt}"></div>${quill({ x: 307, y: 720, size: 1020, spread: 1700, fill: `linear-gradient(to right in oklch, ${CYAN} 205px, ${PINK} 850px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 78%)"></div><div class="wm" style="position:absolute;inset:auto 0 62px;text-align:center;font-size:172px">${name}</div>`,
   },
-  // round profile picture: everything important inside the inscribed circle
+  // Round profile picture with the name: the feather and the whole name stay inside the
+  // inscribed circle, with a margin. The colours of the feather follow the name here too.
   "ikona-piorko-okragla": {
     w: 1024,
     h: 1024,
-    html: `<div style="${full}background:radial-gradient(circle at 75% 15%, rgb(63 225 255 / .3), transparent 55%), radial-gradient(circle at 85% 95%, rgb(254 171 253 / .2), transparent 50%), ${BG}"></div>${quill({ x: 236, y: 762, size: 960, spread: 1640, fill: `linear-gradient(100deg in oklch, ${CYAN} 25%, ${PINK} 80%)` })}`,
+    html: `<div style="${full}background:radial-gradient(circle at 75% 15%, rgb(63 225 255 / .3), transparent 55%), radial-gradient(circle at 85% 95%, rgb(254 171 253 / .2), transparent 50%), ${BG}"></div>${quill({ x: 262, y: 650, size: 860, spread: 1440, fill: `linear-gradient(to right in oklch, ${CYAN} 182px, ${PINK} 712px)` })}<div style="${full}background:linear-gradient(transparent 62%, rgb(5 11 24 / .88) 74%)"></div><div class="wm" style="position:absolute;inset:auto 0 184px;text-align:center;font-size:136px">${name}</div>`,
   },
   "og-1200x630": linkPreview(pl),
   // the same for the English pages
   "link-preview-en-1200x630": linkPreview(en),
-  // LinkedIn company cover 6:1 (1128x191 at 2x). The profile picture covers the lower
-  // left corner, so the text starts to the right of it.
+  // LinkedIn company cover 6:1 (1128x191 at 2x), only the picture: the name is in the profile
+  // picture beside it. That one covers x 68-524 from y 137 down, so the drone starts to the
+  // right of it and only the first points of the cloud go behind it.
   "linkedin-tlo-2256x382": {
     w: 2256,
     h: 382,
-    html: `${ground(0.35)}<div style="position:absolute;right:10px;top:30px;width:1270px;height:317px;background:${art("droga-danych")} center/100% 100%;mix-blend-mode:screen;mask:linear-gradient(to right, transparent, #000 8% 96%, transparent), linear-gradient(transparent, #000 12% 88%, transparent);mask-composite:intersect"></div><div style="position:absolute;left:340px;top:0;bottom:0;display:grid;align-content:center;justify-items:start">${wordmark(94)}${line(pl.terrain, 34, LIGHT + "margin-top:6px")}${services(pl.services, 22, "margin-top:24px")}</div>`,
+    html: `${ground(0.35)}<div style="position:absolute;left:414px;top:-55px;width:1860px;height:465px;background:${art("droga-danych")} center/100% 100%;mix-blend-mode:screen;mask:linear-gradient(to right, transparent, #000 14%), linear-gradient(transparent 8%, #000 15% 92%, transparent);mask-composite:intersect"></div>`,
   },
   // Facebook cover: the hero of the home page, static. Phones show only the middle
   // 1109 px, so the text and most of the scene stay between 266 and 1375.
