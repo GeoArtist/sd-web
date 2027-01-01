@@ -1,6 +1,8 @@
 @use "../../styles/ui";
 
 .footer {
+    // FooterLinks is laid out by its width
+    container-type: inline-size;
     position: relative;
     // room for the consent banner while it asks (see reset.scss)
     padding-block: 1.25em var(--banner-strip, 1.25em);

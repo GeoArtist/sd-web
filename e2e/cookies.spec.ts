@@ -24,6 +24,19 @@ test.describe("consent to cookies", () => {
     expect(await page.evaluate(() => document.cookie)).toBe("");
   });
 
+  test("the frame lights up under the pointer, but not over an answer", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await page.goto("/");
+    const lit = "rgb(63, 225, 255)";
+    await banner(page).getByText("Za Twoją zgodą").hover();
+    await expect(banner(page)).toHaveCSS("border-top-color", lit);
+    await banner(page).getByRole("button", { name: "Odrzuć" }).hover();
+    await expect(banner(page)).not.toHaveCSS("border-top-color", lit);
+  });
+
   test("refused: the banner goes, analytics never load, the answer is remembered", async ({
     page,
     analyticsRequests,

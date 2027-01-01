@@ -10,10 +10,20 @@
     display: grid;
     inline-size: 13.5em;
     padding: 0.4em;
-    border: var(--ring-frame) solid var(--clr-ring-frame);
+    border: var(--ring) solid var(--clr-ring-frame);
     border-radius: 1em;
     background: rgb(from var(--clr-surface) r g b / 0.96);
     box-shadow: 0 1.25em 3em rgb(0 0 0 / 0.55);
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+    &:hover {
+        border-color: var(--clr-cyan);
+        box-shadow:
+            0 1.25em 3em rgb(0 0 0 / 0.55),
+            var(--glow);
+    }
 
     // bridges the gap to the menu item, so the pointer can travel down without closing it
     &::before {
@@ -55,7 +65,12 @@
     margin-block: 0.1em 0.5em;
     margin-inline-start: 0.35em;
     padding-inline-start: 1em;
-    border-inline-start: 2px solid var(--clr-line-strong);
+    border-inline-start: var(--ring) solid var(--clr-ring-frame);
+    transition: border-color 0.25s ease;
+
+    &:hover {
+        border-color: var(--clr-cyan);
+    }
 
     & a {
         display: block;

@@ -12,7 +12,14 @@
 .folded {
     border-radius: 0.8em;
     background: var(--clr-surface-2);
-    box-shadow: inset 0 0 0 var(--ring-frame) var(--clr-ring-frame);
+    box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-frame);
+    transition: box-shadow 0.25s ease;
+
+    &:hover {
+        box-shadow:
+            inset 0 0 0 var(--ring) var(--clr-cyan),
+            var(--glow);
+    }
 
     @container (min-width: 62em) {
         display: none;

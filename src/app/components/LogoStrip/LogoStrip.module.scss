@@ -13,8 +13,10 @@
     overflow: clip;
     // the ring of the first logo when it is focused at the very edge
     overflow-clip-margin: 6px;
-    // room for the hovered tile to grow without being clipped
-    padding-block: 0.85em;
+    // room for the hovered tile to grow and for its glow, without being clipped; the margin
+    // takes back what the glow needs
+    padding-block: 1.5em;
+    margin-block: -0.65em;
     // dragged sideways by a finger; up and down the page scrolls
     touch-action: pan-y;
     user-select: none;
@@ -90,14 +92,14 @@
 
 // the pair of the button beside it: as high, and with the same border
 .pause {
-    @include ui.beam-border(50%, 2px, var(--clr-bg));
+    @include ui.beam-border(50%, var(--ring), var(--clr-bg));
     display: grid;
     place-items: center;
     inline-size: 3em;
     aspect-ratio: 1;
     border: 0;
     background: none;
-    box-shadow: inset 0 0 0 var(--ring-control) var(--clr-ring-control);
+    box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-control);
     color: var(--clr-text);
     transition:
         color 0.2s ease,
@@ -105,10 +107,6 @@
 
     &:is(:hover, :focus-visible) {
         color: var(--clr-cyan);
-
-        &::before {
-            border-width: var(--ring-on);
-        }
 
         @include ui.motion-ok {
             scale: 1.07;

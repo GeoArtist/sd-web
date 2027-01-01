@@ -36,13 +36,17 @@
     --clr-line: rgb(from var(--clr-cyan) r g b / 0.16);
     --clr-line-strong: rgb(from var(--clr-cyan) r g b / 0.4);
 
-    // rings: one width and colour per group. Frames are cards, tiles, panels and
-    // pictures; controls are everything that is pressed.
-    --ring-frame: 1.5px;
-    --ring-control: 2px;
-    --ring-on: 2.5px;
+    // rings: one width for the whole site, at rest and under the pointer, where only the
+    // colour changes to the full cyan. A whole pixel: the browser rounds a border or an
+    // outline down (1.5px to 1px) but not a shadow, so one ring came out in two widths.
+    --ring: 2px;
+    // the colour at rest: frames are cards, tiles, panels and pictures; controls are
+    // everything that is pressed
     --clr-ring-frame: rgb(from var(--clr-cyan) r g b / 0.4);
     --clr-ring-control: rgb(from var(--clr-cyan) r g b / 0.6);
+    // the soft light around a frame whose ring is lit; smaller around logos, which stand close
+    --glow: 0 0 2.2em rgb(from var(--clr-cyan) r g b / 0.3);
+    --glow-small: 0 0 1.4em rgb(from var(--clr-cyan) r g b / 0.5);
 
     // feedback
     --clr-danger: #ff6b7d;

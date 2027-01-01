@@ -91,21 +91,30 @@ export function OfferIndex({ rows }: { rows: OfferRow[] }) {
         ))}
       </ul>
       <div className={styles.preview} aria-hidden="true">
-        {wide &&
-          shown.map((index) => {
-            const { path, image } = rows[index];
-            return (
-              <SharedPicture key={path} path={path}>
-                <Image
-                  src={image}
-                  alt=""
-                  placeholder="blur"
-                  sizes="(max-width: 100em) 50vw, 50em"
-                  className={styles.preview__image}
-                />
-              </SharedPicture>
-            );
-          })}
+        {/* for the mouse only: the same link as the row that is unfolded */}
+        {wide && (
+          <Link
+            href={rows[active].href}
+            {...opensAtTop(rows[active].href)}
+            tabIndex={-1}
+            className={styles.preview__link}
+          >
+            {shown.map((index) => {
+              const { path, image } = rows[index];
+              return (
+                <SharedPicture key={path} path={path}>
+                  <Image
+                    src={image}
+                    alt=""
+                    placeholder="blur"
+                    sizes="(max-width: 100em) 50vw, 50em"
+                    className={styles.preview__image}
+                  />
+                </SharedPicture>
+              );
+            })}
+          </Link>
+        )}
       </div>
     </div>
   );

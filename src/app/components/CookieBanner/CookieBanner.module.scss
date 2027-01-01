@@ -25,12 +25,23 @@ $stacked: 36em;
     inline-size: fit-content;
     margin-inline: auto;
     padding: 0.7em 0.9em 0.7em 1.2em;
-    border: var(--ring-frame) solid var(--clr-ring-frame);
+    border: var(--ring) solid var(--clr-ring-frame);
     border-radius: 0.8em;
     background: rgb(from var(--clr-surface) r g b / 0.95);
     backdrop-filter: blur(0.85em);
     box-shadow: 0 0.6em 2em rgb(0 0 0 / 0.5);
     font-size: 0.875em;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+    // as every panel; over a button only the button lights up
+    &:hover:not(:has([data-lights]:hover)) {
+        border-color: var(--clr-cyan);
+        box-shadow:
+            0 0.6em 2em rgb(0 0 0 / 0.5),
+            var(--glow);
+    }
 
     // takes the focus only from the button that brings it back
     &:focus {

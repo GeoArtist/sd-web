@@ -7,6 +7,7 @@ import type { MapLayer, TerrainView } from "@/terrain/TerrainView";
 import { randomFlowStart, type FlowPath } from "@/terrain/flow";
 import type { World } from "@/terrain/world";
 import { Button } from "@/components/Button/Button";
+import { PointerLight } from "@/components/PointerLight/PointerLight";
 import { stages } from "./stages";
 
 import styles from "./TerrainInspector.module.scss";
@@ -218,6 +219,7 @@ export function TerrainInspector() {
 
   return (
     <div className={styles.inspector}>
+      <PointerLight />
       <div className={styles.inspector__inner}>
         <div
           ref={box}

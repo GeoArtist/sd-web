@@ -26,7 +26,7 @@ $speed: 2.8s;
     }
 }
 
-// One thickness for the whole site: a 2px ring at rest, a 2.5px beam on hover. Pass 2.5px as $width; only the size of the glow
+// One thickness for the whole site: a ring and a beam of --ring; only the size of the glow
 // and the time of a lap grow with the size of the element.
 // Border with the beam. `::before` is the surface plus the ring (the beam shows in its
 // transparent border), `::after` is the same beam, blurred: a soft glow that leaks
@@ -36,7 +36,7 @@ $speed: 2.8s;
 // $surface must be a colour; pass an image (gradient) with $surface-image: true.
 @mixin beam-border(
     $radius: 1.25em,
-    $width: 1.5px,
+    $width: var(--ring),
     $surface: var(--clr-surface),
     $speed: $speed,
     $surface-image: false,

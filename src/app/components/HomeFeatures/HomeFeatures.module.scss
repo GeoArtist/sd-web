@@ -45,10 +45,10 @@ $count: 5;
     // One highlight for the whole list, gliding to the card under the pointer.
     // It appears on that card together with the pointer light (same time).
     @include ui.glide(home-feature, $count, $move: 0.3s, $fade: 0.3s) {
-        border: var(--ring-on) solid var(--clr-cyan);
+        border: var(--ring) solid var(--clr-cyan);
         border-radius: 1.1em;
         background: var(--clr-surface-2);
-        box-shadow: 0 0 2.2em rgb(from var(--clr-cyan) r g b / 0.3);
+        box-shadow: var(--glow);
 
         @media (forced-colors: active) {
             border-color: Highlight;

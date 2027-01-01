@@ -45,10 +45,23 @@
     max-inline-size: 52em;
     margin-inline: auto;
     padding: clamp(2em, 6cqi, 4em) clamp(1.25em, 4cqi, 3em);
-    box-shadow:
-        0 0 5em rgb(from var(--clr-cyan) r g b / 0.16),
-        0 0 11em rgb(from var(--clr-pink) r g b / 0.1);
     text-align: center;
+
+    // the light it always has
+    &,
+    &:has([data-lights]:hover) {
+        box-shadow:
+            0 0 5em rgb(from var(--clr-cyan) r g b / 0.16),
+            0 0 11em rgb(from var(--clr-pink) r g b / 0.1);
+    }
+
+    // and the one of a lit frame
+    &:hover:not(:has([data-lights]:hover)) {
+        box-shadow:
+            0 0 5em rgb(from var(--clr-cyan) r g b / 0.16),
+            0 0 11em rgb(from var(--clr-pink) r g b / 0.1),
+            var(--glow);
+    }
 }
 
 .contact__heading {

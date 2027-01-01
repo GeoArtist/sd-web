@@ -1,8 +1,8 @@
 @use "../../styles/ui";
 
-// One line: the logo on the left, the links, the icons and the version in the right corner.
-// What does not fit moves to the next line, from the end; every line starts at the left
-// edge of the page column. No breakpoints: the length of the texts decides, in both languages.
+// Wide: the logo on the left, the links in the middle of the page, the icons and the version
+// in the right corner. Narrower: what does not fit moves to the next line, from the end, and
+// every line starts at the left edge of the page column.
 .footer__wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -12,6 +12,15 @@
     max-inline-size: var(--page-max);
     margin-inline: auto;
     padding-inline: clamp(min(1.25em, 5vi), 5vi, 4em);
+
+    // equal sides keep the links in the middle
+    @container (min-width: 76em) {
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) auto minmax(
+                max-content,
+                1fr
+            );
+    }
 
     & :is(a, button) {
         @include ui.focus-ring(1px);
@@ -106,6 +115,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75em 1.5em;
+
+    // as wide as its content: the icons stay beside the version
+    @container (min-width: 76em) {
+        justify-self: end;
+    }
 }
 
 .footer__socials {
@@ -127,7 +141,7 @@
     block-size: 2.15em;
 
     // The files have empty margins: the mark is made larger by them, up to the border
-    // (2.5px on each side, half a pixel of it covered, so no gap shows).
+    // (--ring on each side, a pixel of it covered, so no gap shows).
     // Its empty padding reaches past the box: a finger hits 44px, nothing looks larger.
     & img {
         --_size: calc((2.15em - 4px) * var(--_file));
@@ -142,7 +156,7 @@
 
     &:is(:hover, :focus-visible) {
         // the whole outline, over which the beam runs
-        box-shadow: inset 0 0 0 var(--ring-on) var(--clr-ring-control);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-control);
 
         & img {
             opacity: 1;
@@ -153,7 +167,7 @@
 .social--circle {
     // the disc takes 38 of the 48 units of its file
     --_file: calc(48 / 38);
-    @include ui.beam-border(50%, 2.5px, transparent);
+    @include ui.beam-border(50%, var(--ring), transparent);
 
     &:not(:hover, :focus-visible) {
         box-shadow: none;
@@ -162,7 +176,7 @@
 
 .social--square {
     --_file: calc(48 / 36);
-    @include ui.beam-border(0.42em, 2.5px, transparent);
+    @include ui.beam-border(0.42em, var(--ring), transparent);
 
     &:not(:hover, :focus-visible) {
         box-shadow: none;

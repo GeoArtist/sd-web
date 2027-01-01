@@ -18,7 +18,7 @@
         gap: 0.15em;
         padding: 0.25em;
         border-radius: 999px;
-        box-shadow: inset 0 0 0 var(--ring-control) var(--clr-ring-control);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-control);
     }
 
     & a {
@@ -46,7 +46,7 @@
     // a ring too, not colour alone
     & a[aria-current] {
         background: ui.chosen-fill();
-        box-shadow: inset 0 0 0 var(--ring-control) var(--clr-ring-control);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-control);
         color: var(--clr-cyan);
         // pressed again it changes nothing
         cursor: default;
@@ -55,7 +55,7 @@
     // The ring of the other language, not of the whole switch. Not thicker, as on larger
     // controls: the outer ring is two pixels away.
     & a:not([aria-current]):is(:hover, :focus-visible) {
-        box-shadow: inset 0 0 0 var(--ring-control) var(--clr-cyan);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-cyan);
         color: var(--clr-cyan);
     }
 }

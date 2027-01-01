@@ -10,7 +10,7 @@
     --_accent: var(--clr-cyan);
     gap: 0.75em;
     padding: 1em 1.15em;
-    border: var(--ring-frame) solid rgb(from var(--_accent) r g b / 0.55);
+    border: var(--ring) solid rgb(from var(--_accent) r g b / 0.55);
     border-radius: 1em;
     background: linear-gradient(
         135deg in oklab,
@@ -24,6 +24,14 @@
     color: var(--clr-text);
     font-size: 0.95em;
     line-height: 1.4;
+
+    // as every panel, in the colour of its state
+    &:hover {
+        border-color: var(--_accent);
+        box-shadow:
+            0 0.6em 2em rgb(0 0 0 / 0.5),
+            0 0 2.2em rgb(from var(--_accent) r g b / 0.3);
+    }
 
     &.success {
         --_accent: var(--clr-success);

@@ -276,6 +276,28 @@ test.describe("menu of the top bar (narrow screen)", () => {
     }
   });
 
+  test("one line at a time lights up under the pointer, both as wide as the frames", async ({
+    page,
+  }) => {
+    await openPage(page, "/");
+    await toggle(page).click();
+    const list = panel(page).locator("ul ul");
+    const edge = panel(page).locator("> ul");
+    const lit = "rgb(63, 225, 255)";
+
+    await panel(page).getByRole("link", { name: "Kontakt" }).hover();
+    await expect(edge).toHaveCSS("box-shadow", `${lit} 2px 0px 0px 0px inset`);
+    await expect(list).not.toHaveCSS("border-left-color", lit);
+
+    await panel(page).getByRole("link", { name: "GIS", exact: true }).hover();
+    await expect(list).toHaveCSS("border-left-color", lit);
+    await expect(list).toHaveCSS("border-left-width", "2px");
+    await expect(edge).not.toHaveCSS(
+      "box-shadow",
+      `${lit} 2px 0px 0px 0px inset`,
+    );
+  });
+
   test("closes when the category of the current page is chosen", async ({
     page,
   }) => {
@@ -508,6 +530,40 @@ test.describe("logo and footer", () => {
         );
         const right = inner - version.x - version.width;
         expect(Math.abs(right - logo.x - 12), at).toBeLessThan(4);
+      }
+    }
+  });
+
+  test("the links of the footer stand in the middle of a wide page", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the links have lines of their own");
+    for (const path of ["/", "/en"]) {
+      await openPage(page, path);
+      for (const width of [1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        const at = `${path} at ${width}px`;
+        const footer = page.getByRole("contentinfo");
+        // measured at one moment: after the resize the page above still changes its height
+        const { offCentre, linksTop, logoBottom } = await footer.evaluate(
+          (element) => {
+            const whole = element.getBoundingClientRect();
+            const links = element
+              .querySelectorAll("section")[1]
+              .getBoundingClientRect();
+            const logo = element.querySelector("a")!.getBoundingClientRect();
+            return {
+              offCentre:
+                links.x + links.width / 2 - (whole.x + whole.width / 2),
+              linksTop: links.top,
+              logoBottom: logo.bottom,
+            };
+          },
+        );
+        expect(Math.abs(offCentre), at).toBeLessThan(2);
+        // one line
+        expect(linksTop, at).toBeLessThan(logoBottom);
       }
     }
   });

@@ -8,7 +8,7 @@ import styles from "./RegulationView.module.scss";
 export function RegulationView({ html }: { html: string }) {
   return (
     <PageSection pattern="lines" width="text">
-      <GlassCard as="article" light={false} solid className={styles.regulation}>
+      <GlassCard as="article" solid className={styles.regulation}>
         <Prose html={html} />
       </GlassCard>
     </PageSection>

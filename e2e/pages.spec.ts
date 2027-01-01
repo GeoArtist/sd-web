@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import sharp from "sharp";
-import { expect, openPage, test } from "./fixtures";
+import { expect, isNarrow, openPage, test } from "./fixtures";
 
 const technologyList = (page: Page) =>
   page.getByRole("region", { name: /^Narzędzia dobieramy/ });
@@ -258,7 +258,117 @@ test.describe("home page: from a measurement to a map", () => {
   });
 });
 
+test.describe("home page: from a measurement to a map, under the pointer", () => {
+  test("the panel lights up as a whole, also over the model, whose own frame stays calm", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await openPage(page, "/");
+    const step = page.getByRole("button", { name: /Wizualizacja/ });
+    const list = page.getByRole("list").filter({ has: step }).last();
+    const stage = list.locator("xpath=preceding-sibling::*[1]");
+    const panel = list.locator("xpath=../..");
+    const lit = /rgb\(63, 225, 255\)/;
+    const ringOfStage = () =>
+      stage.evaluate((box) => getComputedStyle(box, "::after").boxShadow);
+
+    await expect(panel).not.toHaveCSS("box-shadow", lit);
+    for (const part of [stage, step]) {
+      await part.hover();
+      await expect(panel).toHaveCSS("box-shadow", lit);
+      expect(await ringOfStage()).not.toMatch(lit);
+    }
+  });
+});
+
+test.describe("frames under the pointer", () => {
+  // a tile that clips its picture, a glass card, a tile of a list, a picture that opens enlarged
+  for (const [what, path, find] of [
+    [
+      "a tile of the blog on the home page",
+      "/",
+      (page: Page) =>
+        page
+          .getByRole("region", { name: "Ostatnio na blogu" })
+          .getByRole("listitem")
+          .first(),
+    ],
+    [
+      "a card of the blog",
+      "/blog/strona/1",
+      (page: Page) =>
+        page
+          .getByRole("main")
+          .getByRole("listitem")
+          .filter({ has: page.getByRole("heading") })
+          .first(),
+    ],
+    [
+      "the picture of a service",
+      "/oferta/geodezja/mapa-do-celow-projektowych",
+      (page: Page) =>
+        page.getByRole("button", { name: /^Powiększ obraz/ }).first(),
+    ],
+  ] as const) {
+    test(`${what} gets a soft glow around its ring`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, "a touch screen has no hover");
+      await openPage(page, path);
+      const frame = find(page);
+      await frame.scrollIntoViewIfNeeded();
+      await expect(frame).toHaveCSS("box-shadow", "none");
+      await frame.hover();
+      await expect(frame).toHaveCSS(
+        "box-shadow",
+        /0\.3\) 0px 0px \d[\d.]*px 0px$/,
+      );
+    });
+  }
+});
+
+test.describe("a button in a card", () => {
+  test("lights up alone: the card around it is then calm", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await openPage(page, "/");
+    const button = page
+      .getByRole("region", { name: /^Zadzwoń do nas/ })
+      .getByRole("link", { name: "Napisz do nas" });
+    const card = button.locator("xpath=..");
+    const ring = () =>
+      card.evaluate((box) => getComputedStyle(box, "::after").boxShadow);
+    const lit = /^rgb\(63, 225, 255\)/;
+
+    await card.getByRole("heading").hover();
+    await expect.poll(ring).toMatch(lit);
+    await button.hover();
+    await expect.poll(ring).not.toMatch(lit);
+  });
+});
+
 test.describe("home page: offer", () => {
+  test("the picture beside the list opens the service of the unfolded row", async ({
+    page,
+  }) => {
+    test.skip(isNarrow(page), "the pictures are in the rows");
+    await openPage(page, "/");
+    const offer = page.getByRole("region", { name: "Czym się zajmujemy" });
+    const row = offer.getByRole("link", { name: /^GIS/ });
+    await row.hover();
+    const href = (await row.getAttribute("href"))!;
+    const picture = offer.locator('div[aria-hidden="true"] a');
+    await expect(picture).toHaveAttribute("href", href);
+    // the rows have the link already: this one is not met twice with the keyboard
+    await expect(picture).toHaveAttribute("tabindex", "-1");
+    await picture.click();
+    await expect(page).toHaveURL(href);
+  });
+
   test("the row that is pointed at shows its own picture", async ({
     page,
     isMobile,
@@ -615,7 +725,7 @@ test.describe("home page sections", () => {
 });
 
 test.describe("about us", () => {
-  test("a logo under the pointer gets a cyan ring outside its light tile", async ({
+  test("a logo under the pointer gets a cyan ring outside its light tile, and a glow", async ({
     page,
     isMobile,
   }) => {
@@ -627,7 +737,32 @@ test.describe("about us", () => {
     expect(await ring()).toBe("none");
     await logo.hover();
     // --clr-cyan, outside the light tile
-    await expect.poll(ring).toBe("rgb(63, 225, 255) 0px 0px 0px 3px");
+    await expect
+      .poll(ring)
+      .toMatch(
+        /^rgb\(63, 225, 255\) 0px 0px 0px 2px, \S.* 0px 0px \d[\d.]*px 0px$/,
+      );
+  });
+
+  test("one frame at a time lights up: a tile or the card around it", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await openPage(page, "/o-nas");
+    const tile = page.getByRole("listitem").filter({ hasText: /^Prostota/ });
+    const card = tile.locator(
+      "xpath=ancestor::div[contains(@class,'card')][1]",
+    );
+    const glow = /0\.3\) 0px 0px \d[\d.]*px 0px$/;
+
+    await tile.hover();
+    await expect(tile).toHaveCSS("box-shadow", glow);
+    await expect(card).toHaveCSS("box-shadow", "none");
+
+    await card.getByRole("heading").first().hover();
+    await expect(card).toHaveCSS("box-shadow", glow);
+    await expect(tile).toHaveCSS("box-shadow", "none");
   });
 
   test("a picture opens enlarged and closes with Escape", async ({ page }) => {

@@ -3,15 +3,18 @@
 
 // One rule of the whole site: the colour beam runs only around buttons and small controls
 // (see button.scss). Every other frame (cards, pictures, tiles, logos) has a thin ring that
-// turns solid cyan and thicker under the pointer. The ring is a pseudo-element (`::after`), so it lies over
-// the content; the element must be positioned.
+// turns solid cyan under the pointer, with a soft glow around it. The ring is a pseudo-element
+// (`::after`), so it lies over the content; the element must be positioned. The glow is the
+// shadow of the element itself: one that clips its content would clip it on `::after`.
 @mixin frame-ring {
+    transition: box-shadow 0.25s ease;
+
     &::after {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        box-shadow: inset 0 0 0 var(--ring-frame) var(--clr-ring-frame);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-frame);
         pointer-events: none;
         transition: box-shadow 0.25s ease;
     }
@@ -19,8 +22,19 @@
 
 // The state of the ring under the pointer.
 @mixin frame-ring-on {
+    box-shadow: var(--glow);
+
     &::after {
-        box-shadow: inset 0 0 0 var(--ring-on) var(--clr-cyan);
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-cyan);
+    }
+}
+
+// Back to rest, for a frame that holds other frames: one lights up at a time, the inner one.
+@mixin frame-ring-calm {
+    box-shadow: none;
+
+    &::after {
+        box-shadow: inset 0 0 0 var(--ring) var(--clr-ring-frame);
     }
 }
 
@@ -60,6 +74,11 @@
 
     &:hover {
         @include frame-ring-on;
+    }
+
+    // a button in it lights up alone (Button.tsx)
+    &:has([data-lights]:hover) {
+        @include frame-ring-calm;
     }
 }
 
@@ -115,7 +134,9 @@
     );
 
     &:is(:hover, :focus-visible) {
-        box-shadow: 0 0 0 3px var(--clr-cyan);
+        box-shadow:
+            0 0 0 var(--ring) var(--clr-cyan),
+            var(--glow-small);
     }
 
     &:focus-visible {

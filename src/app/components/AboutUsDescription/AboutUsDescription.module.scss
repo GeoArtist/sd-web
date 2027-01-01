@@ -99,6 +99,12 @@
 .about__card.about__work {
     @include ui.reveal;
 
+    // One frame at a time: over the tiles the card is calm. Over their whole list, or it
+    // would blink in the gaps between them.
+    &:has(ul:hover) {
+        @include ui.frame-ring-calm;
+    }
+
     // six tiles: one, two or three in a row, never a row with a single leftover
     & ul {
         display: grid;
