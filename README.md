@@ -21,13 +21,23 @@ The site runs on Vercel.
 The version lives in `package.json` and is shown in the footer. When the changes on `main` are committed and ready to go live, run one command instead of `git push`:
 
 ```bash
-npm run release:minor     # or release:patch, release:major
+npm run release -- --dry-run   # only says which version it would be
+npm run release                # counts the version from the commits
+npm run release:major          # or :minor, :patch: chosen by hand
 ```
 
-- It raises the version, commits it as `release: vX.Y.Z`, puts the tag `vX.Y.Z` on that commit and pushes the current branch with the tag. It refuses to run with uncommitted changes.
-- **patch**: a fix or a blog post, **minor**: a new feature or page, **major**: a redesign.
-- If only the push fails, the release already exists locally: run `git push --follow-tags`, not the release again.
-- A plain `git push` without a release is fine: the site then keeps the last version number.
+- It raises the version, commits it as `release: vX.Y.Z`, puts the tag `vX.Y.Z` on that commit and pushes `main` with that tag. It refuses to run with uncommitted changes, on another branch, or when `origin/main` is ahead.
+- **Every commit message starts with a type** (`feat: new-page`, `fix(map): popup`); a git hook refuses one without it. The types since the last tag decide the version:
+
+  | Type                                                          | Version   |
+  | ------------------------------------------------------------- | --------- |
+  | `feat`                                                        | minor     |
+  | `fix`, `perf`, `revert`                                       | patch     |
+  | `!` before the colon (`feat!: redesign`)                      | major     |
+  | `blog`, `docs`, `style`, `refactor`, `test`, `build`, `chore` | unchanged |
+
+- **A blog post is no release**: commit it as `blog: ...` and run `git push origin main`. The site keeps its version number.
+- If only the push fails, the release already exists locally: run `git push --atomic origin main vX.Y.Z`, not the release again.
 
 ## Tests
 

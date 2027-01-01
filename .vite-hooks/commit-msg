@@ -1,0 +1,2 @@
+# Every commit has a type: the next version is counted from them (scripts/release.mjs).
+node scripts/commit-msg.mjs "$1"

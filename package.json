@@ -19,9 +19,10 @@
     "optimize:images": "node scripts/optimize-blog-images.mjs",
     "brand:assets": "node scripts/brand-assets.mjs",
     "brand:icons": "node scripts/site-icons.mjs",
-    "release:patch": "npm version patch -m \"release: v%s\" && git push --follow-tags",
-    "release:minor": "npm version minor -m \"release: v%s\" && git push --follow-tags",
-    "release:major": "npm version major -m \"release: v%s\" && git push --follow-tags"
+    "release": "node scripts/release.mjs",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
