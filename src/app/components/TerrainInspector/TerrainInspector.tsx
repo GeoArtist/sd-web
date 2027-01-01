@@ -204,7 +204,7 @@ export function TerrainInspector() {
       <fieldset key="layers" className={styles.layers}>
         <legend>{t("layers")}</legend>
         {mapLayers.map(({ id, name }) => (
-          <label key={id}>
+          <label key={id} data-lights="">
             <input
               type="checkbox"
               checked={!hidden.includes(id)}
@@ -268,6 +268,8 @@ export function TerrainInspector() {
                     type="button"
                     className={styles.step__button}
                     aria-expanded={open}
+                    // pressed again the open step changes nothing
+                    data-lights={open ? undefined : ""}
                     aria-controls={`etap-${id}`}
                     onClick={() => setStage(index)}
                   >

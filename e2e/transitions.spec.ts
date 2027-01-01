@@ -151,7 +151,8 @@ test("the picture and the title of a post travel there and back, to the same scr
       { capture: true, once: true },
     ),
   );
-  await picture.click();
+  // forced: the link of the card lies over its picture
+  await picture.click({ force: true });
   await expect(page).toHaveURL(href);
   const before = await page.evaluate(() => window.clickedAt);
   expect(before).toBeGreaterThan(0);

@@ -18,14 +18,37 @@ export function PointerLight() {
     const light = clip.current?.firstElementChild as HTMLElement | null;
     if (!host || !light) return;
 
-    function follow(event: PointerEvent) {
-      if (event.pointerType !== "mouse") return;
+    /** Where the mouse is in the window, as last heard of. */
+    let mouse = { x: 0, y: 0 };
+
+    function place() {
       const rect = host!.getBoundingClientRect();
-      light!.style.translate = `${event.clientX - rect.left}px ${event.clientY - rect.top}px`;
+      light!.style.translate = `${mouse.x - rect.left}px ${mouse.y - rect.top}px`;
     }
 
+    function follow(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      mouse = { x: event.clientX, y: event.clientY };
+      place();
+    }
+
+    // the wheel moves the card under a mouse that stands still, without a pointermove
+    function enter(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      follow(event);
+      window.addEventListener("scroll", place, { passive: true });
+    }
+    const leave = () => window.removeEventListener("scroll", place);
+
+    host.addEventListener("pointerenter", enter);
     host.addEventListener("pointermove", follow);
-    return () => host.removeEventListener("pointermove", follow);
+    host.addEventListener("pointerleave", leave);
+    return () => {
+      leave();
+      host.removeEventListener("pointerenter", enter);
+      host.removeEventListener("pointermove", follow);
+      host.removeEventListener("pointerleave", leave);
+    };
   }, []);
 
   return (

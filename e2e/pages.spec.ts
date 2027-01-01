@@ -274,11 +274,15 @@ test.describe("home page: from a measurement to a map, under the pointer", () =>
       stage.evaluate((box) => getComputedStyle(box, "::after").boxShadow);
 
     await expect(panel).not.toHaveCSS("box-shadow", lit);
-    for (const part of [stage, step]) {
-      await part.hover();
-      await expect(panel).toHaveCSS("box-shadow", lit);
-      expect(await ringOfStage()).not.toMatch(lit);
-    }
+    await stage.hover();
+    await expect(panel).toHaveCSS("box-shadow", lit);
+    expect(await ringOfStage()).not.toMatch(lit);
+    // over a step or a layer that can be pressed only that one
+    await step.hover();
+    await expect(panel).not.toHaveCSS("box-shadow", lit);
+    await step.click();
+    await page.getByText("Budynki", { exact: true }).hover();
+    await expect(panel).not.toHaveCSS("box-shadow", lit);
   });
 });
 
@@ -327,6 +331,63 @@ test.describe("frames under the pointer", () => {
       );
     });
   }
+});
+
+test.describe("the light under the pointer", () => {
+  test("stays under a mouse that stands still while the page is scrolled", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "only for a mouse");
+    await openPage(page, "/blog/strona/1");
+    const card = page.locator("main li:has(h2)").first();
+    await card.hover();
+    const light = card.locator("> span[aria-hidden] > span");
+    const mouse = (await card.boundingBox())!;
+    const [x, y] = [mouse.x + mouse.width / 2, mouse.y + 60];
+    await page.mouse.move(x, y);
+    await page.evaluate(() =>
+      window.scrollBy({ top: 40, behavior: "instant" }),
+    );
+    await expect
+      .poll(() =>
+        light.evaluate(
+          (disc, [x, y]) => {
+            const box = disc.getBoundingClientRect();
+            return Math.hypot(
+              box.x + box.width / 2 - x,
+              box.y + box.height / 2 - y,
+            );
+          },
+          [x, y],
+        ),
+      )
+      // the browsers round the place of the mouse
+      .toBeLessThan(2);
+  });
+
+  test("is not on a card to read, which lights up like every other", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    for (const [path, words] of [
+      ["/regulaminy/polityka-cookies", /określa zasady przechowywania/],
+      ["/o-nas", /^Mamy bogate doświadczenie/],
+    ] as const) {
+      await openPage(page, path);
+      const text = page.getByRole("main").getByText(words);
+      const card = text.locator(
+        "xpath=ancestor::*[contains(@class,'card')][1]",
+      );
+      await text.hover();
+      await expect(card).toHaveCSS(
+        "box-shadow",
+        /0\.3\) 0px 0px \d[\d.]*px 0px$/,
+      );
+      await expect(card.locator("> span[aria-hidden]")).toHaveCount(0);
+    }
+  });
 });
 
 test.describe("a button in a card", () => {

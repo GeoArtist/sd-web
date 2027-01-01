@@ -31,7 +31,7 @@ function buttonClass({
 type ButtonProps = ButtonLook &
   Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className">;
 
-/** Tells a card (ui.glass-card) that under the pointer the button lights up, not the card. */
+/** Tells the card around it that under the pointer the button lights up, not the card. */
 const LIGHTS_UP = { "data-lights": "" };
 
 export function Button({

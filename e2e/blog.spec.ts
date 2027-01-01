@@ -40,11 +40,17 @@ test.describe("list of posts", () => {
     await expect(page).toHaveURL(href!);
   });
 
-  test("the picture of a card opens the post too", async ({ page }) => {
-    await openPage(page, LIST);
-    const href = await page.locator("main h2 a").nth(2).getAttribute("href");
-    await page.locator("main li").nth(2).locator("a:has(img)").click();
-    await expect(page).toHaveURL(href!);
+  test("the whole card opens the post: its picture and its summary too", async ({
+    page,
+  }) => {
+    for (const part of ["img", "p:last-of-type"]) {
+      await openPage(page, LIST);
+      const card = page.locator("main li:has(h2)").nth(2);
+      const href = await card.locator("h2 a").getAttribute("href");
+      // forced: the link of the title lies over them
+      await card.locator(part).click({ force: true });
+      await expect(page).toHaveURL(href!);
+    }
   });
 
   test("pages of the list: next, previous and by number", async ({ page }) => {

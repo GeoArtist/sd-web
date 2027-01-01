@@ -8,7 +8,10 @@
     @include ui.light-disc;
 }
 
-// visible while the pointer is over the host (the parent of the clip)
-:hover > .clip > .light {
-    opacity: 1;
+// Visible while the pointer is over the host (the parent of the clip). Only for a mouse: a
+// tap leaves `:hover` on, and the light would stand in the corner of the card.
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :hover > .clip > .light {
+        opacity: 1;
+    }
 }

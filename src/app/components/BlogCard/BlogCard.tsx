@@ -24,6 +24,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
   return (
     <GlassCard
       as="li"
+      light
       className={styles.blogCard}
       style={{ "--i": index } as React.CSSProperties}
     >
@@ -39,28 +40,26 @@ export function BlogCard({ post, index }: BlogCardProps) {
       <p className={styles.blogCard__date}>
         {formatDate(post.addDate, locale)}
       </p>
-      {/* the image repeats the link of the title: skipped by Tab and by assistive tech */}
       {post.thumbnail && (
-        <Link href={href} tabIndex={-1} aria-hidden="true">
-          <ViewTransition
-            name={postTransition(locale, post.slug)}
-            share="morph"
-            default="none"
-          >
-            <Image
-              data-shared={postTransition(locale, post.slug)}
-              src={post.thumbnail.src}
-              alt={post.thumbnail.alt}
-              width={post.thumbnail.width}
-              height={post.thumbnail.height}
-              sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
-              // the first row is in the first view
-              loading={index < 3 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : undefined}
-              className={styles.blogCard__image}
-            />
-          </ViewTransition>
-        </Link>
+        <ViewTransition
+          name={postTransition(locale, post.slug)}
+          share="morph"
+          default="none"
+        >
+          <Image
+            data-shared={postTransition(locale, post.slug)}
+            src={post.thumbnail.src}
+            // the card is one link, named by its title
+            alt=""
+            width={post.thumbnail.width}
+            height={post.thumbnail.height}
+            sizes="(max-width: 44em) 100vw, (max-width: 66em) 50vw, 480px"
+            // the first row is in the first view
+            loading={index < 3 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : undefined}
+            className={styles.blogCard__image}
+          />
+        </ViewTransition>
       )}
       <p className={styles.blogCard__summary}>{post.summary}</p>
       <ButtonLink

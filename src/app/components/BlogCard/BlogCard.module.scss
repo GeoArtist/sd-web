@@ -21,6 +21,15 @@
     text-wrap: balance;
     transition: color 0.2s ease;
 
+    // the whole card is the link
+    & a::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border-radius: 1.25em;
+    }
+
     & a {
         @include ui.focus-ring(3px, 0.25em);
     }
@@ -61,4 +70,6 @@
 .blogCard__more {
     grid-row: 5;
     justify-self: start;
+    // over the link of the card: it has a hover and a name of its own
+    z-index: 2;
 }
