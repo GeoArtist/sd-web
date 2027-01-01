@@ -13,7 +13,7 @@ export const company = {
   country: "PL",
   nip: "739-387-00-60",
   regon: "281628752",
-  /** Latitude and longitude of the office. */
-  position: [53.7487, 20.51345],
+  /** Latitude and longitude of the office: the entrance of its staircase. Two buildings there have the number 13. */
+  position: [53.748715, 20.513332],
   logoPath: "/logos/social_logo.png",
 } as const;
