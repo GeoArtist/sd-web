@@ -170,27 +170,19 @@ test("the picture and the title of a post travel there and back, to the same scr
   expect(await scrollTop(page)).toBe(0);
 });
 
-test("logos of the strip fly to the list of tools", async ({ page }) => {
-  // only what is in the window flies: tall enough for the first tools of the list
-  const { width } = page.viewportSize()!;
-  await page.setViewportSize({ width, height: 1400 });
+// They used to fly to their tiles, but only those with a tile in the window did: of a long
+// list one or two, alone over an empty page.
+test("the strip of logos leaves with its page, no logo on its own", async ({
+  page,
+}) => {
   await openPage(page, "/");
   const link = page.locator('main a[href="/technologie"]');
-  await link.evaluate((element) =>
-    element.scrollIntoView({ block: "end", behavior: "instant" }),
-  );
-  // The strip moves on its own, and on a phone only a few tools of the list are in the
-  // window on the next page: stopped by its button, for the click on the link takes the
-  // focus away, and then brought to its start by the focus. With the keyboard: after a
-  // mouse the focus would not count as visible, and the strip would stay where it was.
-  const strip = page.locator("main [data-wide-row]");
-  await page.getByRole("button", { name: "Zatrzymaj pasek" }).press("Enter");
-  await strip.locator("a").first().focus();
-  await expect(strip).toHaveCSS("translate", "0px");
+  await link.scrollIntoViewIfNeeded();
   await link.click();
   await expect(page).toHaveURL("/technologie");
-  const { pairs } = await change(page);
-  expect(pairs.some((name) => name.startsWith("tool-"))).toBe(true);
+  const { effect, pairs } = await change(page);
+  expect(effect).toBe("scan");
+  expect(pairs.filter((name) => name.startsWith("tool-"))).toEqual([]);
 });
 
 test("a post left far below its picture closes with the scan", async ({

@@ -11,10 +11,6 @@ export const postTransition = (locale: string, slug: string) =>
 export const postTitleTransition = (locale: string, slug: string) =>
   `post-title-${locale}-${slug}`;
 
-/** The logo of a tool: in the strip of the home page and in the list of tools. */
-export const toolTransition = (locale: string, name: string) =>
-  `tool-${locale}-${name}`;
-
 /** The picture of a service: on the home page and on its page of the offer. */
 export const serviceTransition = (locale: string, path: string) =>
   `service-${locale}-${path}`;

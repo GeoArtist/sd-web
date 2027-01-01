@@ -1,8 +1,7 @@
 "use client";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useRef, useState, ViewTransition } from "react";
-import { toolTransition } from "@/constants/transitions";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 
 import styles from "./LogoStrip.module.scss";
@@ -45,7 +44,6 @@ export function LogoStrip({
   children?: React.ReactNode;
 }) {
   const t = useTranslations("home");
-  const locale = useLocale();
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLUListElement>(null);
@@ -217,24 +215,6 @@ export function LogoStrip({
     setPaused(!paused);
   }
 
-  // The logos in view fly to the list of tools. A name must stand on one element only:
-  // on the first copy, or on the second where that is the one in view. Checked when the
-  // link to the list is followed.
-  const [onSecond, setOnSecond] = useState<ReadonlySet<string>>(new Set());
-
-  function nameLogosInView() {
-    const inView = (tile?: Element) => {
-      const box = tile?.getBoundingClientRect();
-      return !!box && box.right > 0 && box.left < window.innerWidth;
-    };
-    const tiles = track.current?.children;
-    const second = items.filter(
-      (_, index) =>
-        !inView(tiles?.[index]) && inView(tiles?.[items.length + index]),
-    );
-    setOnSecond(new Set(second.map(({ name }) => name)));
-  }
-
   const copies = reduced ? [0] : [0, 1];
 
   return (
@@ -276,36 +256,24 @@ export function LogoStrip({
                   tabIndex={copy > 0 ? -1 : undefined}
                   draggable={false}
                 >
-                  <ViewTransition
-                    // a new name needs a new element
-                    key={String(onSecond.has(name))}
-                    name={
-                      onSecond.has(name) === copy > 0
-                        ? toolTransition(locale, name)
-                        : undefined
-                    }
-                    share="fly"
-                    default="none"
-                  >
-                    <Image
-                      src={logo}
-                      alt={copy > 0 ? "" : name}
-                      // a fixed size, not `sizes`: two files to choose from, not sixteen
-                      width={112}
-                      height={112}
-                      // all at once before the strip is seen: a lazy image would pop in
-                      // while its tile is already moving
-                      loading={near ? "eager" : "lazy"}
-                      draggable={false}
-                    />
-                  </ViewTransition>
+                  <Image
+                    src={logo}
+                    alt={copy > 0 ? "" : name}
+                    // a fixed size, not `sizes`: two files to choose from, not sixteen
+                    width={112}
+                    height={112}
+                    // all at once before the strip is seen: a lazy image would pop in
+                    // while its tile is already moving
+                    loading={near ? "eager" : "lazy"}
+                    draggable={false}
+                  />
                 </a>
               </li>
             )),
           )}
         </ul>
       </div>
-      <div className={styles.controls} onClickCapture={nameLogosInView}>
+      <div className={styles.controls}>
         {children}
         {!reduced && (
           <button

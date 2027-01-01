@@ -409,18 +409,6 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     object-fit: contain;
 }
 
-// The logos of the strip on the home page fly to their places in the list of tools.
-::view-transition-group(.fly) {
-    z-index: 4;
-    animation-duration: 0.55s;
-}
-
-::view-transition-old(.fly),
-::view-transition-new(.fly) {
-    block-size: 100%;
-    object-fit: contain;
-}
-
 // --- Tiles of a filtered list --------------------------------------------------
 
 ::view-transition-old(.tile):only-child {
