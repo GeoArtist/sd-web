@@ -18,6 +18,7 @@
     "e2e:ui": "playwright test --ui",
     "optimize:images": "node scripts/optimize-blog-images.mjs",
     "brand:assets": "node scripts/brand-assets.mjs",
+    "brand:icons": "node scripts/site-icons.mjs",
     "release:patch": "npm version patch -m \"release: v%s\" && git push --follow-tags",
     "release:minor": "npm version minor -m \"release: v%s\" && git push --follow-tags",
     "release:major": "npm version major -m \"release: v%s\" && git push --follow-tags"

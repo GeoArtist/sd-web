@@ -183,6 +183,24 @@ test.describe("what the server sends", () => {
     }
   });
 
+  test("the icons of the tab and of the phone exist", async ({ page }) => {
+    await page.goto("/");
+    const icons = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((links) =>
+        (links as HTMLLinkElement[]).map(({ rel, href }) => ({ rel, href })),
+      );
+    const names = icons.map(({ href }) => new URL(href).pathname);
+    expect(names.some((name) => name.endsWith(".svg"))).toBe(true);
+    expect(names).toContain("/favicon.ico");
+    expect(icons.some(({ rel }) => rel === "apple-touch-icon")).toBe(true);
+    for (const { href } of icons) {
+      const response = await page.request.get(href);
+      expect(response.status(), href).toBe(200);
+      expect(response.headers()["content-type"], href).toMatch(/^image\//);
+    }
+  });
+
   test("the picture of link previews exists", async ({ page }) => {
     await page.goto("/");
     const image = await page
