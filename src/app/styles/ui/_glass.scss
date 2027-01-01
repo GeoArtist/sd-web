@@ -1,10 +1,9 @@
 // Glass surfaces and the pointer light that plays on them.
-@use "beam";
 @use "motion";
 
-// One rule of the whole site: the colour beam runs only around buttons (see button.scss)
-// and logos, which are pressed like buttons. Every other frame (cards, pictures, tiles) has a thin ring that turns solid cyan and
-// thicker under the pointer. The ring is a pseudo-element (`::after`), so it lies over
+// One rule of the whole site: the colour beam runs only around buttons and small controls
+// (see button.scss). Every other frame (cards, pictures, tiles, logos) has a thin ring that
+// turns solid cyan and thicker under the pointer. The ring is a pseudo-element (`::after`), so it lies over
 // the content; the element must be positioned.
 @mixin frame-ring {
     &::after {
@@ -98,27 +97,34 @@
     transition: opacity 0.3s ease;
 }
 
-// Light, slightly tinted tile for a logo, with the colour beam on hover. Logo files carry
+// Light, slightly tinted tile for a logo. Its ring lies outside, on the dark page, and only
+// under the pointer: cyan on the almost white tile would hardly be seen. It shows the focus too. Logo files carry
 // their own white background: `multiply` lets it take the colour of the tile.
 // An almost white tile: logos are drawn for a white page. `multiply` lets a white
 // background of a logo take the faint tint of the tile.
 // $dim: the tile is slightly darkened at rest, so a row of them does not glare on
 // the dark page, and comes to full brightness when pointed at or focused.
 @mixin logo-tile($radius: 1em, $dim: false) {
-    $surface: linear-gradient(
+    position: relative;
+    isolation: isolate;
+    border-radius: $radius;
+    background: linear-gradient(
         135deg in oklab,
         color-mix(in oklab, var(--clr-cyan) 16%, #fff),
         color-mix(in oklab, var(--clr-pink) 20%, #fff)
     );
 
-    @include beam.beam-border($radius, 3px, $surface, $surface-image: true);
+    &:is(:hover, :focus-visible) {
+        box-shadow: 0 0 0 3px var(--clr-cyan);
+    }
 
-    // no glow: the tiles sit in a strip that clips them
-    &::after {
-        display: none;
+    &:focus-visible {
+        // seen only in high contrast
+        outline: 2px solid transparent;
     }
 
     transition:
+        box-shadow 0.2s ease,
         scale 0.2s ease,
         filter 0.2s ease;
 

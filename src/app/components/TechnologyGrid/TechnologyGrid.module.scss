@@ -56,6 +56,51 @@
     &:is(:hover, :has(:focus-visible)) {
         @include ui.frame-ring-on;
     }
+
+    // the arrow in the corner: the link opens a new tab. Without a pointer there is
+    // nothing to wait for, so it is always there, quieter.
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 1em;
+        inset-inline-end: 1em;
+        inline-size: 1.3em;
+        aspect-ratio: 1;
+        background: var(--clr-cyan);
+        mask: url("/icons/arrow-out.svg") center / contain no-repeat;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+
+        @include ui.motion-ok {
+            translate: -2px 2px;
+            transition:
+                opacity 0.2s ease,
+                translate 0.2s ease;
+        }
+
+        // on every tile at once, so smaller
+        @media (hover: none) {
+            inline-size: 1em;
+            background: var(--clr-muted);
+            opacity: 1;
+            translate: none;
+        }
+
+        @media (forced-colors: active) {
+            background: CanvasText;
+        }
+    }
+
+    &:is(:hover, :has(:focus-visible))::before {
+        background: var(--clr-cyan);
+        opacity: 1;
+        translate: none;
+
+        @media (forced-colors: active) {
+            background: CanvasText;
+        }
+    }
 }
 
 .tile__logo {
@@ -70,6 +115,15 @@
     padding: 0.5em;
     border-radius: 0.75em;
     background: #fff;
+
+    // as much as the logos of the strip on the home page
+    @include ui.motion-ok {
+        transition: scale 0.2s ease;
+
+        .tile:is(:hover, :has(:focus-visible)) & {
+            scale: 1.06;
+        }
+    }
 
     & img {
         inline-size: 100%;
@@ -88,6 +142,9 @@
     font-size: 1.3em;
     line-height: 1.2;
     text-wrap: balance;
+    // room for the arrow
+    padding-inline-end: 1.15em;
+    transition: color 0.2s ease;
 
     // the whole tile is the link
     & a::after {

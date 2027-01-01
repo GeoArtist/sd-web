@@ -80,7 +80,7 @@ test.describe("technologies", () => {
     expect(await look(chosen)).toEqual(chosenAtRest);
   });
 
-  test("a tile under the pointer changes its name and ring, not its background", async ({
+  test("a tile under the pointer changes its name and ring and shows an arrow, not another background", async ({
     page,
     isMobile,
   }) => {
@@ -92,10 +92,14 @@ test.describe("technologies", () => {
         background: getComputedStyle(item).backgroundColor,
         ring: getComputedStyle(item, "::after").boxShadow,
         name: getComputedStyle(item.querySelector("h3")!).color,
+        arrow: getComputedStyle(item, "::before").opacity,
       }));
     const atRest = await look();
     await tile.hover();
     await expect.poll(async () => (await look()).ring).not.toBe(atRest.ring);
+    // the arrow of a link to another tab
+    expect(atRest.arrow).toBe("0");
+    await expect.poll(async () => (await look()).arrow).toBe("1");
     const hovered = await look();
     expect(hovered.name).not.toBe(atRest.name);
     expect(hovered.background).toBe(atRest.background);
@@ -611,6 +615,21 @@ test.describe("home page sections", () => {
 });
 
 test.describe("about us", () => {
+  test("a logo under the pointer gets a cyan ring outside its light tile", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await openPage(page, "/o-nas");
+    const logo = page.getByRole("link", { name: "GUGiK" });
+    const ring = () =>
+      logo.evaluate((tile) => getComputedStyle(tile).boxShadow);
+    expect(await ring()).toBe("none");
+    await logo.hover();
+    // --clr-cyan, outside the light tile
+    await expect.poll(ring).toBe("rgb(63, 225, 255) 0px 0px 0px 3px");
+  });
+
   test("a picture opens enlarged and closes with Escape", async ({ page }) => {
     await openPage(page, "/o-nas");
     const zoom = page.getByRole("button", { name: /^Powiększ obraz/ }).first();
