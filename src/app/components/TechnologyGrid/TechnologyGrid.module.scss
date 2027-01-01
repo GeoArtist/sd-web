@@ -49,15 +49,11 @@
     padding: 1.1em;
     border-radius: 1em;
     background: rgb(from var(--clr-surface-2) r g b / 0.7);
-    transition: background-color 0.2s ease;
     @include ui.frame-ring;
 
+    // the ring and the name, as on the cards of the blog; a tinted background would look
+    // like a chosen filter above
     &:is(:hover, :has(:focus-visible)) {
-        background: color-mix(
-            in oklab,
-            var(--clr-cyan) 14%,
-            var(--clr-surface-2)
-        );
         @include ui.frame-ring-on;
     }
 }
@@ -105,7 +101,7 @@
         outline: 2px solid transparent;
     }
 
-    .tile:hover & {
+    .tile:is(:hover, :has(:focus-visible)) & {
         color: var(--clr-cyan);
     }
 }

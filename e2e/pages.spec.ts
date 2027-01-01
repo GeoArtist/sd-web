@@ -80,6 +80,27 @@ test.describe("technologies", () => {
     expect(await look(chosen)).toEqual(chosenAtRest);
   });
 
+  test("a tile under the pointer changes its name and ring, not its background", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "needs a mouse");
+    await openPage(page, "/technologie");
+    const tile = technologyList(page).getByRole("listitem").first();
+    const look = () =>
+      tile.evaluate((item) => ({
+        background: getComputedStyle(item).backgroundColor,
+        ring: getComputedStyle(item, "::after").boxShadow,
+        name: getComputedStyle(item.querySelector("h3")!).color,
+      }));
+    const atRest = await look();
+    await tile.hover();
+    await expect.poll(async () => (await look()).ring).not.toBe(atRest.ring);
+    const hovered = await look();
+    expect(hovered.name).not.toBe(atRest.name);
+    expect(hovered.background).toBe(atRest.background);
+  });
+
   test("a filter leaves the tools of one group", async ({ page }) => {
     await openPage(page, "/technologie");
     const section = technologyList(page);

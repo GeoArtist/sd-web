@@ -283,6 +283,27 @@ test.describe("contact page", () => {
     }
   });
 
+  test("the beam of the buttons runs around the marker, which stays in its place", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "a touch screen has no hover");
+    await openPage(page, "/kontakt");
+    const marker = page.locator(".leaflet-marker-icon");
+    await marker.scrollIntoViewIfNeeded();
+    const beam = () =>
+      marker.evaluate((icon) =>
+        getComputedStyle(icon).getPropertyValue("--beam-on"),
+      );
+    const place = () =>
+      marker.evaluate((icon) => getComputedStyle(icon).transform);
+    const atRest = await place();
+    expect(await beam()).toBe("0");
+    await marker.hover();
+    await expect.poll(beam).toBe("1");
+    expect(await place()).toBe(atRest);
+  });
+
   test("the map shows the office, named after the company", async ({
     page,
   }) => {
