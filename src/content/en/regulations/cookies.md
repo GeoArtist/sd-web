@@ -4,7 +4,7 @@
 This Policy sets out the rules for storing and accessing information by means of cookies on the devices of users of the website, in order to ensure the proper operation of the services offered by the controller.
 
 ## I. Definitions
-- Website – the website available at https://soft-data.pl.
+- Website – the website available at https://www.soft-data.pl.
 - Controller – the entity that manages the Website and is responsible for storing data on users’ devices.
 - User – a natural or legal person who uses the services offered by the Website.
 - Device – any electronic device with which the User views the content of the Website.
