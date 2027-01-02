@@ -52,7 +52,8 @@ ________________________________________
 ### 🥇 The big three: Anthropic, OpenAI and Google
 These three companies hold the top places in most rankings today. Each has a similar “ladder”: the most powerful model, an everyday flagship, a faster and cheaper one, and a small one.
 
-**Anthropic (Claude).** A San Francisco company founded in 2021 by former OpenAI employees. Known for its emphasis on model safety, for the Claude Code tool and for the MCP protocol, which we described in the previous part.
+#### Anthropic (Claude)
+A San Francisco company founded in 2021 by former OpenAI employees. Known for its emphasis on model safety, for the Claude Code tool and for the MCP protocol, which we described in the previous part.
 - **Claude Fable 5.2** (9 November 2026) - the most powerful, for demanding reasoning and long tasks. $8 per million input tokens and $40 for output.
 - **Claude Opus 5.5** - the model Anthropic recommends starting with for most work. $4/20.
 - **Claude Sonnet 5.5** - faster, $2/10. **Claude Haiku 5.5** - the smallest, from $0.10/0.50.
@@ -62,7 +63,8 @@ These three companies hold the top places in most rankings today. Each has a sim
 
 ![screenshot of the Claude documentation: the Latest models table with four models - Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 - their prices per million tokens, a context window of 1M tokens and a maximum answer length of 128K tokens](/images/blog/images/20/claude-models-overview-screenshot.jpg "full")
 
-**OpenAI (GPT, ChatGPT).** A company founded in 2015, also from San Francisco. It was OpenAI that released ChatGPT in November 2022 and set off the current AI boom. Model names consist of a version number and a word for the tier: Astra, Sol, Terra, Luna.
+#### OpenAI (GPT, ChatGPT)
+A company founded in 2015, also from San Francisco. It was OpenAI that released ChatGPT in November 2022 and set off the current AI boom. Model names consist of a version number and a word for the tier: Astra, Sol, Terra, Luna.
 - **GPT-6.3 Astra** (11 December 2026) - the most powerful, $8/40. It replaced GPT-6.2 Astra, which was less than a month old.
 - **GPT-6.2 Sol** - for everyday work, $2/10.
 - **GPT-6.1 Terra** - fast and cheaper, $1/5. **GPT-6 Luna** - the smallest, $0.10/0.50.
@@ -71,7 +73,8 @@ These three companies hold the top places in most rankings today. Each has a sim
 
 ![screenshot of the OpenAI documentation: four cards of flagship models - GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna - with reasoning levels from low to max and input and output prices per million tokens](/images/blog/images/20/openai-models-overview-screenshot.jpg "full")
 
-**Google (Gemini).** The models are developed by Google DeepMind, previously known for AlphaGo and AlphaFold. Gemini 4 models are named after chemical elements and accept text, images, sound, video and documents as input.
+#### Google (Gemini)
+The models are developed by Google DeepMind, previously known for AlphaGo and AlphaFold. Gemini 4 models are named after chemical elements and accept text, images, sound, video and documents as input.
 - **Gemini 4 Carbon** (10 November 2026) - the strongest at reasoning, $4/20.
 - **Gemini 4 Neon** - $3/15. **Gemini 4 Hydrogen** - fast, $1.50/7.50.
 - For simple, high-volume tasks there is still the older **Gemini 3.5 Flash-Lite** ($0.30/2.50).
@@ -83,6 +86,7 @@ These three companies hold the top places in most rankings today. Each has a sim
 
 ![screenshot of the Polish Gemini subscriptions page: a free plan, Google AI Plus for PLN 23.99 a month with Gemini 4 Hydrogen, Google AI Pro for PLN 97.99 with Gemini 4 Neon and Google AI Ultra from PLN 469.99 with Gemini 4 Carbon](/images/blog/images/20/gemini-subscriptions-pln-screenshot.jpg "full")
 
+#### All three in one table
 Below is the same data in one table. The division into tiers is ours: the providers themselves do not line up their models this way.
 
 ![table: Anthropic, OpenAI and Google models at four tiers (most powerful, everyday flagship, fast and cheaper, small) with API prices in USD per million tokens, context windows and prices of paid application plans - overview, as of 14 December 2026](/images/blog/images/20/ai-big-three-models-prices-table.jpg "full invert")

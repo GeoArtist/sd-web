@@ -21,9 +21,7 @@ ________________________________________
 ### Qualitative methods
 They are used to show the occurrence and kind of a phenomenon, without information about its intensity. Suitable when we want to answer the question: “What? Where?”.
 
-________________________________________
-
-**Symbol method**
+#### Symbol method
 Uses point, line or area symbols to show the occurrence and distribution of features. Symbols can be: 
 - Geometric: Geometric figures, e.g. squares for cities. 
 - Symbolic: Signs associated with the feature, e.g. blue lines for rivers. 
@@ -36,17 +34,13 @@ Examples:
 
 ![map of public transport stops](/images/blog/images/7/mapa-przystankow.jpg)
 
-________________________________________
-
-**Range method**
+#### Range method
 Marks the areas in which a given phenomenon occurs, often by filling them with a colour or pattern. It shows where something appears / may occur. 
 The boundaries can be conventional or approximate, sometimes dashed, and ranges can overlap (e.g. the ranges of two species). Examples: 
 - a map of the range of the wolf in Poland, 
 - heritage conservation areas.
 
-________________________________________
-
-**Chorochromatic method (qualitative area method)**
+#### Chorochromatic method (qualitative area method)
 Areas are filled with different colours, patterns or textures – each colour denotes a kind or type of phenomenon, without indicating its intensity. This map shows “what occurs where”. 
 The boundaries of the phenomena are continuous and complete (e.g. boundaries of soils or plant formations). It does not, however, show “intensity” or “number”, only qualitative differences. Examples: 
 - a soil map of Poland,
@@ -60,8 +54,7 @@ ________________________________________
 ### Quantitative methods
 Used when we want to present the number, intensity or distribution of values. Suitable when we ask: “How many? How much? How intense?”.
 
-________________________________________
-**Choropleth method**
+#### Choropleth method
 Shows the intensity of a phenomenon over a given area (e.g. an administrative unit) using colours or hatching, as on population density maps, for example. Examples:
 - population density in Poland,
 - the share of farmland in counties,
@@ -69,16 +62,13 @@ Shows the intensity of a phenomenon over a given area (e.g. an administrative un
 
 ![counties by area](/images/blog/images/7/powiaty-powierzchnie.jpg)
 
-________________________________________
-
-**Diagram map method**
+#### Diagram map method
 Combines the presentation of a spatial phenomenon with charts or diagrams placed at the appropriate locations. Diagrams (pie, bar) showing numerical values are placed on the map. Examples:
 - pie charts in cities showing the share of energy sources,
 - bar charts at ports illustrating the volume of cargo handled,
 - diagrams next to counties presenting the employment structure.
 
-________________________________________
-**Isarithmic method (isolines)**
+#### Isarithmic method (isolines)
 Uses isarithms (isolines) — lines connecting points with the same value of a given phenomenon. Examples:
 - Isobars: lines connecting points of equal pressure. 
 - Isotherms: lines connecting points of equal temperature. 
@@ -87,18 +77,14 @@ Uses isarithms (isolines) — lines connecting points with the same value of a g
 
 ![isolines](/images/blog/images/7/izolinie.jpg)
 
-________________________________________
-
-**Dot method**
+#### Dot method
 Covers the map with dots, where each dot symbolizes a certain number of objects or a value of the phenomenon, and their density shows its intensity. Examples:
 
 - population distribution in counties,
 - the number of cattle on farms (e.g. 1 dot = 10 cows),
 - the location of GPS-tracked objects in mobility studies.
 
-________________________________________
-
-**Flow method (flow map)**
+#### Flow method (flow map)
 Presents movement or directions of flow (e.g. of people, goods, energy, vehicles) using arrows or lines. The thickness of the line denotes the intensity of the flow. Examples:
 
 - population migration between voivodeships (provinces),
@@ -106,9 +92,7 @@ Presents movement or directions of flow (e.g. of people, goods, energy, vehicles
 - air traffic in Europe (maps from Flightradar24),
 - trade flows between countries.
 
-________________________________________
-
-**Area method (quantitative – dasymetric)**
+#### Area method (quantitative – dasymetric)
 Statistical data (e.g. population) is distributed not by administrative boundaries but in a more realistic way – e.g. in a grid of squares, land use polygons or mathematical models.
 It eliminates the problem of “artificial” administrative boundaries. Examples:
 

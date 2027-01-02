@@ -21,9 +21,7 @@ ________________________________________
 ### Metody jakościowe
 Służą do pokazania występowania i rodzaju zjawiska, bez informacji o jego intensywności. Odpowiednie, gdy chcemy odpowiedzieć na pytanie: „Co? Gdzie?”.
 
-________________________________________
-
-**Metoda sygnaturowa**
+#### Metoda sygnaturowa
 Używa znaków punktowych, liniowych lub powierzchniowych do przedstawienia występowania i rozmieszczenia obiektów. Sygnatury mogą być: 
 - Geometryczne: figury geometryczne, np. kwadraty dla miast. 
 - Symboliczne: znaki kojarzące się z obiektem, np. niebieskie linie dla rzek. 
@@ -36,17 +34,13 @@ Przykłady:
 
 ![mapa przystanków](/images/blog/images/7/mapa-przystankow.jpg)
 
-________________________________________
-
-**Metoda zasięgów**
+#### Metoda zasięgów
 Zaznacza obszary, w których występuje określone zjawisko, często przez wypełnienie tych obszarów barwą lub deseniem. Pokazuje, gdzie coś się pojawia / może wystąpić. 
 Granice mogą być umowne lub orientacyjne, czasem przerywane, a zasięgi mogą się nakładać (np. zasięg dwóch gatunków). Przykłady: 
 - mapa zasięgu występowania wilka w Polsce, 
 - obszary ochrony konserwatorskiej.
 
-________________________________________
-
-**Metoda chorochromatyczna (powierzchniowa jakościowa)**
+#### Metoda chorochromatyczna (powierzchniowa jakościowa)
 Powierzchnie (obszary) wypełnione są różnymi barwami, wzorami lub teksturami – każda barwa oznacza rodzaj lub typ zjawiska, bez wskazania jego intensywności. Mapa ta pokazuje „co gdzie występuje”. 
 Granice zjawisk są ciągłe i pełne (np. granice gleb, formacji roślinnych). Nie pokazuje natomiast „natężenia” czy „liczby”, tylko różnice jakościowe. Przykłady: 
 - mapa gleb Polski,
@@ -60,8 +54,7 @@ ________________________________________
 ### Metody ilościowe
 Stosowane, gdy chcemy przedstawić liczbę, natężenie, rozkład wartości. Odpowiednie, gdy pytamy: „Ile? Jak dużo? Jak intensywnie?”.
 
-________________________________________
-**Metoda kartogramu (choropleth)**
+#### Metoda kartogramu (choropleth)
 Pokazuje intensywność zjawiska na określonej powierzchni (np. jednostce administracyjnej) za pomocą barw lub szrafur jak np. na mapach gęstości zaludnienia. Przykłady:
 - gęstość zaludnienia w Polsce,
 - udział terenów rolnych w powiatach,
@@ -69,16 +62,13 @@ Pokazuje intensywność zjawiska na określonej powierzchni (np. jednostce admin
 
 ![powiaty-powierzchnie](/images/blog/images/7/powiaty-powierzchnie.jpg)
 
-________________________________________
-
-**Metoda kartodiagramu**
+#### Metoda kartodiagramu
 Łączy prezentację zjawiska przestrzennego z wykresami lub diagramami umieszczonymi w odpowiednich miejscach. Na mapie umieszcza się diagramy (kołowe, słupkowe) pokazujące wartości liczbowe. Przykłady:
 - wykresy kołowe w miastach pokazujące udział źródeł energii,
 - słupki w portach obrazujące wielkość przeładunku,
 - diagramy przy powiatach przedstawiające strukturę zatrudnienia.
 
-________________________________________
-**Metoda izarytmiczna (izolinie)**
+#### Metoda izarytmiczna (izolinie)
 Wykorzystuje izarytmy (izolinie) — linie łączące punkty o jednakowej wartości danego zjawiska. Przykłady:
 - Izobary: linie łączące punkty o tym samym ciśnieniu. 
 - Izotermy: linie łączące punkty o tej samej temperaturze. 
@@ -87,18 +77,14 @@ Wykorzystuje izarytmy (izolinie) — linie łączące punkty o jednakowej warto�
 
 ![izolinie](/images/blog/images/7/izolinie.jpg)
 
-________________________________________
-
-**Metoda kropkowa**
+#### Metoda kropkowa
 Pokrywa mapę kropkami, gdzie każda kropka symbolizuje określoną liczbę obiektów lub wartość zjawiska, a ich gęstość pokazuje jego natężenie. Przykłady:
 
 - rozmieszczenie ludności w powiatach,
 - liczba bydła w gospodarstwach (np. 1 kropka = 10 krów),
 - lokalizacja obiektów GPS w badaniach mobilności.
 
-________________________________________
-
-**Metoda przepływów (flow map)**
+#### Metoda przepływów (flow map)
 Przedstawia ruch lub kierunki przepływu (np. ludzi, towarów, energii, pojazdów) za pomocą strzałek lub linii. Grubość linii oznacza intensywność przepływu. Przykłady:
 
 - migracje ludności między województwami,
@@ -106,9 +92,7 @@ Przedstawia ruch lub kierunki przepływu (np. ludzi, towarów, energii, pojazdó
 - ruch lotniczy w Europie (mapy z Flightradar24),
 - przepływy handlowe między krajami.
 
-________________________________________
-
-**Metoda powierzchniowa (ilościowa – dasymetryczna)**
+#### Metoda powierzchniowa (ilościowa – dasymetryczna)
 Dane statystyczne (np. ludność) są rozdzielane nie według granic administracyjnych, ale w sposób bardziej realistyczny – np. w siatce kwadratów, poligonach użytkowania terenu, modelach matematycznych.
 Eliminuje problem „sztuczności” granic administracyjnych. Przykłady:
 

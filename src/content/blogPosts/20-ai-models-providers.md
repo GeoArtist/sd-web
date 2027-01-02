@@ -52,7 +52,8 @@ ________________________________________
 ### 🥇 Wielka trójka: Anthropic, OpenAI i Google
 Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda ma podobną „drabinkę”: model najmocniejszy, flagowy na co dzień, szybszy i tańszy oraz mały.
 
-**Anthropic (Claude).** Firma z San Francisco, założona w 2021 r. przez byłych pracowników OpenAI. Znana z nacisku na bezpieczeństwo modeli, z narzędzia Claude Code i z protokołu MCP, który opisaliśmy w poprzedniej części.
+#### Anthropic (Claude)
+Firma z San Francisco, założona w 2021 r. przez byłych pracowników OpenAI. Znana z nacisku na bezpieczeństwo modeli, z narzędzia Claude Code i z protokołu MCP, który opisaliśmy w poprzedniej części.
 - **Claude Fable 5.2** (9 listopada 2026 r.) - najmocniejszy, do wymagającego rozumowania i długich zadań. 8 USD za milion tokenów wejścia i 40 USD za wyjście.
 - **Claude Opus 5.5** - model, od którego Anthropic radzi zaczynać większość prac. 4/20 USD.
 - **Claude Sonnet 5.5** - szybszy, 2/10 USD. **Claude Haiku 5.5** - najmniejszy, od 0,10/0,50 USD.
@@ -62,7 +63,8 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 
 ![zrzut ekranu z dokumentacji Claude: tabela Latest models z czterema modelami - Claude Fable 5.2, Opus 5.5, Sonnet 5.5 i Haiku 5.5 - ich cenami za milion tokenów, oknem kontekstu 1M tokenów i maksymalną długością odpowiedzi 128K tokenów](/images/blog/images/20/claude-models-overview-screenshot.jpg "full")
 
-**OpenAI (GPT, ChatGPT).** Firma założona w 2015 r., również z San Francisco. To ona w listopadzie 2022 r. wypuściła ChatGPT i zapoczątkowała obecny boom na AI. Nazwy modeli składają się z numeru wersji i słowa oznaczającego poziom: Astra, Sol, Terra, Luna.
+#### OpenAI (GPT, ChatGPT)
+Firma założona w 2015 r., również z San Francisco. To ona w listopadzie 2022 r. wypuściła ChatGPT i zapoczątkowała obecny boom na AI. Nazwy modeli składają się z numeru wersji i słowa oznaczającego poziom: Astra, Sol, Terra, Luna.
 - **GPT-6.3 Astra** (11 grudnia 2026 r.) - najmocniejszy, 8/40 USD. Zastąpił starszy o niecały miesiąc GPT-6.2 Astra.
 - **GPT-6.2 Sol** - do codziennej pracy, 2/10 USD.
 - **GPT-6.1 Terra** - szybki i tańszy, 1/5 USD. **GPT-6 Luna** - najmniejszy, 0,10/0,50 USD.
@@ -71,7 +73,8 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 
 ![zrzut ekranu z dokumentacji OpenAI: cztery karty modeli flagowych - GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra i GPT-6 Luna - z poziomami rozumowania od low do max oraz cenami wejścia i wyjścia za milion tokenów](/images/blog/images/20/openai-models-overview-screenshot.jpg "full")
 
-**Google (Gemini).** Modele rozwija Google DeepMind, znany wcześniej z AlphaGo i AlphaFold. Modele Gemini 4 noszą nazwy pierwiastków i przyjmują na wejściu tekst, obraz, dźwięk, wideo i dokumenty.
+#### Google (Gemini)
+Modele rozwija Google DeepMind, znany wcześniej z AlphaGo i AlphaFold. Modele Gemini 4 noszą nazwy pierwiastków i przyjmują na wejściu tekst, obraz, dźwięk, wideo i dokumenty.
 - **Gemini 4 Carbon** (10 listopada 2026 r.) - najmocniejszy w rozumowaniu, 4/20 USD.
 - **Gemini 4 Neon** - 3/15 USD. **Gemini 4 Hydrogen** - szybki, 1,50/7,50 USD.
 - Do prostych, masowych zadań zostaje starszy **Gemini 3.5 Flash-Lite** (0,30/2,50 USD).
@@ -83,6 +86,7 @@ Te trzy firmy zajmują dziś pierwsze miejsca w większości rankingów. Każda 
 
 ![zrzut ekranu polskiej strony subskrypcji Gemini: plan bezpłatny, Google AI Plus za 23,99 zł miesięcznie z Gemini 4 Hydrogen, Google AI Pro za 97,99 zł z Gemini 4 Neon i Google AI Ultra od 469,99 zł z Gemini 4 Carbon](/images/blog/images/20/gemini-subscriptions-pln-screenshot.jpg "full")
 
+#### Cała trójka w jednej tabeli
 Poniżej te same dane w jednej tabeli. Podział na poziomy jest nasz: dostawcy sami tak swoich modeli nie zestawiają.
 
 ![tabela: modele Anthropic, OpenAI i Google na czterech poziomach (najmocniejszy, flagowy na co dzień, szybki i tańszy, mały) z cenami API w USD za milion tokenów, oknem kontekstu i cenami planów płatnych w aplikacjach - zestawienie poglądowe, stan na 14 grudnia 2026 r.](/images/blog/images/20/ai-big-three-models-prices-table.jpg "full invert")
