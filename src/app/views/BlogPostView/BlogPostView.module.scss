@@ -71,8 +71,6 @@
     margin-block: 0.5em 1em;
     font-size: clamp(1em, 0.95em + 0.3cqi, 1.12em);
     overflow-wrap: break-word;
-    // pictures rise from behind the edge of the text column (see BlogImage)
-    overflow-x: clip;
 
     // section headings of a post
     & h2 {
