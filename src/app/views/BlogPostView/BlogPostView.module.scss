@@ -72,13 +72,31 @@
     font-size: clamp(1em, 0.95em + 0.3cqi, 1.12em);
     overflow-wrap: break-word;
 
+    // the line before a chapter opens it: the title stands right under the line
+    & hr:has(+ h2) {
+        block-size: 0.16em;
+        margin-block: 3em 0;
+        border: 0;
+        border-radius: 1em;
+        background: linear-gradient(
+            to right,
+            var(--clr-cyan),
+            var(--clr-pink) 35%,
+            transparent 90%
+        );
+    }
+
+    & hr + h2 {
+        margin-block-start: 0.7em;
+    }
+
     // section headings of a post
     & h2 {
         inline-size: fit-content;
-        margin-block-start: 2em;
+        margin-block: 2em 0.65em;
         border-radius: 0.2em;
         color: var(--clr-cyan);
-        font-size: clamp(1.25em, 1.05em + 0.9cqi, 1.6em);
+        font-size: clamp(1.4em, 1.1em + 1.2cqi, 1.85em);
         scroll-margin-block-start: calc(var(--navbar-height) + 1em);
 
         &:focus {
@@ -98,6 +116,24 @@
                 animation: heading-chosen 1.6s ease-out 0.35s backwards;
             }
         }
+    }
+
+    // parts of a section: a quiet band, easy to find but below the chapter title
+    & h3 {
+        margin-block: 1.8em 0.55em;
+        padding: 0.35em 0.75em;
+        border-inline-start: 0.15em solid rgb(from var(--clr-pink) r g b / 0.65);
+        border-radius: 0.2em 0.5em 0.5em 0.2em;
+        background: linear-gradient(
+            to right,
+            rgb(from var(--clr-cyan) r g b / 0.07),
+            transparent 80%
+        );
+        color: var(--clr-text);
+        font-size: clamp(1.05em, 0.95em + 0.4cqi, 1.15em);
+        // balanced lines would leave the right side of the band empty
+        text-wrap: wrap;
+        scroll-margin-block-start: calc(var(--navbar-height) + 1em);
     }
 
     // images are centred; the size itself is set by BlogImage
